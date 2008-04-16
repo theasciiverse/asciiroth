@@ -1,0 +1,57 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.terrain;
+
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.effects.InFlightItem;
+
+/**
+ * A terrain that is impassable.
+ *
+ */
+public abstract class Impassable extends AbstractTerrain {
+
+    /**
+     * Constructor.
+     * @param name
+     * @param symbol
+     */
+    public Impassable(String name, Symbol symbol) {
+        super(name, symbol);
+    }
+    @Override
+    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+        event.cancel();
+    }
+    @Override
+    public void onExit(Event event, Agent agent, Cell from, Cell to) {
+        event.cancel();
+    }
+    @Override
+    public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
+        event.cancel();
+    }
+    @Override
+    public void onDrop(Event event, Cell cell, Item item) {
+        // Althought this really should never happen. How would the
+        // item get here to *be* dropped?
+        event.cancel();
+    }
+}

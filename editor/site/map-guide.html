@@ -1,0 +1,94 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <title>Guide to Creating Asciiroth Maps</title>
+  
+<style type="text/css">
+body, td { background-color: black; color: white; font: 9pt Tahoma, sans-serif; margin: 5% 20%; }
+td { vertical-align: top; padding: 1px 2px; }
+.playType { width: 100px; font-weight: bold; font-variant: small-caps; }
+.playExpl {  }
+.playFor { margin: .25em; color: #999; font-size: smaller; }
+.playLink { white-space: nowrap; }
+.playDep { white-space: nowrap; width: 150px; text-align: right; }
+a { text-decoration: none; color: steelblue; font-weight: bold; }
+</style>
+  
+</head>
+<body>
+<!--
+<div class="header">
+    <h1>Guide to Creating Asciiroth Maps</h1>
+</div>
+-->
+<div class="section" id="guide">
+
+<h3>Basic concepts</h3>
+
+<p>Maps are described in text files using the JavaScript Object Notation language (JSON for short). It's a simple way to mark-up a map, and you don't need to know anything about JavaScript to create a map file. It's best to show an example file right up front, and we can then spend the rest of this article describing how it works.</p>
+
+<pre>
+{
+    color: "#FFFFFF",
+    south: "maps/test.js",
+    diagram: [
+        "0000000000000000000000000000000000000000",
+        "0000000000000000000000000000000000000000",
+        "0000000000000000000000000000000000000000",
+        "0000000000000000000000000000000000000000",
+        "0000000000000000000000000000000000000000",
+        "0000000000000000000000000000000000000000",
+        "0000000000000000000000000000000000000000",
+        "0000000000000000000000000000000000000000",
+        "0000000000000000000000000000000000000000",
+        "0000000000000000000000000000000000000000",
+        "0000000000000000000000000000000000000000",
+        "0000000000000000000000000000000000000000",
+        "0000000000000000000000000000000000000000",
+        "0000000000000000000000000000000000000000",
+        "0000000000000000000000000000000000000000",
+        "0000000000000000000000000000000000000000",
+        "0000000000000000000000000000000000000000",
+        "00000000000001............00000000000000",
+        "00000000000000............00000000000000",
+        "00000000000000..........................",
+        "000000000000000000.000000000000000000000",
+        "000000000000000000.000000000000000000000",
+        "000000000000000000.000000000000000000000",
+        "000000000000000000.000000000000000000000",
+        "000000000000000000.000000000000000000000"
+    ],
+    terrain: {
+    	"0": "Wall",
+    	".": "Floor",
+    	"1": "Shooter|east|Black|on"
+    }
+}
+</pre>
+
+<p>A map has two main components: 1) there's some metadata about the map's connection to other maps and the like; and 2) there's a description of the map itself. That's the more intriguing part, so let's start there first. </p>
+
+<p>A map is composed of only three kinds of pieces: </p>
+
+<dl>
+    <dt>Terrain</dt>
+    <dd>These are intrinsically part of the board, there is only one terrain for a given cell on the map.</dd>
+    
+    <td>Items</td>
+    <dd>These are things that can be picked up, carried and dropped by the player. There can be any number of these on a given cell.</dd>
+    
+    <td>Agents</td>
+    <dd>These are things that occupy cells (the player is an agent, as are pillars). Some agents are animated and move around, some just sit there, unmoving and unmoved. There can only be one agent on a given cell.</dd>
+</dl>
+
+<!--
+
+
+-->
+    
+</div>
+
+
+</body>
+</html>

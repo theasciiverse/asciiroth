@@ -1,0 +1,130 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.core;
+
+import us.asciiroth.client.event.Events;
+import us.asciiroth.client.items.EmptyHanded;
+
+/**
+ * A bag that tracks the player's inventory. What makes the inventory
+ * unique, as bags go, is that one item in the bag is selected, and there
+ * is an item called "empty-handed" that simulates the player using nothing
+ * at all in the bag.
+ *
+ */
+public class PlayerBag extends Bag<Item> {
+
+    /**
+     * An item that represents "no item".
+     */
+    public static final EmptyHanded EMPTY_HANDED = new EmptyHanded();
+
+    private Entry<Item> selected;
+    
+    /** Constructor. */
+    public PlayerBag() {
+        super();
+        entries.add(new Entry<Item>(PlayerBag.EMPTY_HANDED));
+        selected = entries.get(0);
+    }
+    /** Select the next highest item in the bag (wraps around to the end of the list. */
+    public void selectUp() {
+        changeIndex(-1);
+    }
+    /** Select the next lowest item in the bag (wraps around to the end of the list. */
+    public void selectDown() {
+        changeIndex(1);
+    }
+    /** Select the empty handed item in the bag. */
+    public void selectEmptyHanded() {
+        selected = entries.get(0);
+        Events.get().fireInventoryChanged(this);
+    }
+    /** 
+     * Is this entry selected
+     * @param entry
+     * @return          true if this entry is selected, false otherwise
+     */ 
+    public boolean isSelected(Entry entry) {
+        if (entry == null || selected == null) {
+            return false;
+        }
+        return (entry.getPiece() == selected.getPiece());
+    }
+    /**
+     * Get the currently selected item (the item that is being "wielded" and 
+     * is assumed to be in use when the player moves toward something that 
+     * will respond to an item).
+     * @return  the currently selected item.
+     */
+    public Item getSelected() {
+        return selected.getPiece();
+    }
+    /**
+     * Find an item by its name, the name displayed to the user. 
+     * @param name  the name of the item as displayed to the user
+     * @return      the item if it is in inventory, null otherwise
+     */
+    public Item getByName(String name) {
+        for (Entry<Item> entry : entries) {
+            if (entry.getPiece().getName().equals(name)) {
+                return entry.getPiece();
+            }
+        }
+        return null;
+    }
+    public void add(Item item) {
+        super.add(item);
+        Events.get().fireInventoryChanged(this);
+    }
+    public void remove(Item item) {
+        if (item != PlayerBag.EMPTY_HANDED) {
+            if (selected != null && selected.getPiece() == item && selected.getCount() <= 1) {
+                selectUp(); // It's safe because empty-handed can't be removed.
+            }
+            super.remove(item);
+            Events.get().fireInventoryChanged(this);
+        }
+    }
+    /**
+     * Add one instance of the supplied item and remove one instance of the currently
+     * selected item. Simulates an exchange.
+     * @param item      the item the player receives
+     * @return          the item the player is giving up in return
+     */
+    public Item exchange(Item item) {
+        Item sel = null;
+        if (selected.getPiece() != PlayerBag.EMPTY_HANDED) {
+            sel = selected.getPiece();
+            remove(selected.getPiece());
+            add(item);
+            selected = entries.get( getIndex(item) );
+            Events.get().fireInventoryChanged(this);
+        }
+        return sel;
+    }
+    private void changeIndex(int delta) {
+        int index = entries.indexOf(selected);
+        index += delta;
+        if (index < 0) {
+            index = entries.size()-1;
+        } else if (index > (entries.size()-1)) {
+            index = 0;
+        }
+        selected = entries.get(index);
+        Events.get().fireInventoryChanged(this);
+    }
+}

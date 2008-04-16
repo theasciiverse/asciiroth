@@ -1,0 +1,135 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.terrain;
+
+import us.asciiroth.client.agents.Boulder;
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.HasColor;
+import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Piece;
+import us.asciiroth.client.core.PlayerBag;
+import us.asciiroth.client.core.Serializer;
+import us.asciiroth.client.core.State;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.effects.InFlightItem;
+import us.asciiroth.client.items.Key;
+import us.asciiroth.client.util.Util;
+
+/**
+ * My god this got complicated... it's just a stupid door. You know, 
+ * one that locks whenever it's closed that requires a key of the same
+ * color in order to open, just like your average household front door. 
+ */
+public class Door extends AbstractTerrain implements HasColor {
+    
+    private final Color color;
+    private final State state;
+    
+    /**
+     * Constructor.
+     * @param color
+     * @param state
+     */
+    public Door(Color color, State state) {
+        super(color.getName() + " Door", 
+            (state == State.ON) ?
+            new Symbol("&middot;", color).setOutside(color, Color.BUILDING_FLOOR) :
+            new Symbol("&middot;", Color.WHITE, color).setOutside(Color.BUILDING_FLOOR, color)
+        );
+        this.color = color;
+        this.state = state;
+    }
+    public Color getColor() {
+        return color;
+    }
+    /** Get state of door
+     * 
+     * @return  state of door (on for open, off for closed)
+     */
+    public State getState() {
+        return state;
+    }
+    @Override
+    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+        if (event.getDirection().isDiagonal() || event.getDirection().isVertical()) {
+            event.cancel();
+        } else if (agent == event.getPlayer()) {
+            PlayerBag bag = event.getPlayer().getBag();
+            Item item = bag.getSelected();
+            if (state.isOff()) {
+                enterClosedDoor(event, to, bag, item);
+            } else {
+                enterOpenDoor(event, to, bag, item);        
+            }
+        } else if (state == State.OFF) {
+            event.cancel();
+        } else if (agent instanceof Boulder) {
+            // You won't see this message because it's not the from or to cell.
+            event.cancel(to, "It's too big.");
+        }
+    }
+    @Override
+    public void onExit(Event event, Agent agent, Cell from, Cell to) {
+        if (event.getDirection().isDiagonal() || event.getDirection().isVertical()) {
+            event.cancel();
+        }
+    }
+    @Override
+    public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
+        if (state.isOff() || event.getDirection().isDiagonal()) {
+            event.cancel();
+        }
+    }
+    @Override
+    public void onTrigger(Cell cell) {
+        Util.toggleCellState(cell, state);
+    }
+    private void enterOpenDoor(Event event, Cell to, PlayerBag bag, Item item) {
+        if (item instanceof Key && ((HasColor)item).getColor() == color) {
+            onTrigger(to);
+            bag.selectEmptyHanded();
+            event.cancel(to, "You lock the door.");
+        }
+    }
+    private void enterClosedDoor(Event event, Cell to, PlayerBag bag, Item item) {
+        if (item instanceof Key && ((HasColor)item).getColor() == color) {
+            onTrigger(to);
+            bag.selectEmptyHanded();
+            event.cancel(to, "Door unlocks.");
+        } else {
+            event.cancel(to, "The door is locked.");
+        }
+    }
+    /** Type serializer. */
+    public static final Serializer SERIALIZER = new Serializer() {
+        public Piece create(String[] args) {
+            return new Door(Color.byName(args[1]), State.byName(args[2]));
+        }
+        public String store(Piece piece) {
+            Door d = (Door)piece;
+            return Util.format("Door|{0}|{1}", d.color.getName(), d.state.getName());
+        }
+        public Piece example() {
+            return new Door(Color.STEELBLUE, State.OFF);
+        }
+        public String template(String key) {
+            return "Door|{color}|{state}";
+        }
+    };    
+}

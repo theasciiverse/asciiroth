@@ -1,0 +1,58 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.agents;
+
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Game;
+import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Serializer;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.core.TypeOnlySerializer;
+
+/**
+ * The stupidest possible agent: when touched, it gets out of the 
+ * way (if it can).
+ */
+public class Boulder extends AbstractAgent {
+
+    /** Constructor. */
+    public Boulder() {
+        super("Boulder", 300, new Symbol("O", Color.DARKGOLDENROD));
+    }
+    @Override
+    public void onTouchedBy(Event event, Cell agentLoc, Agent agent) {
+        // For the moment, only the player can push the boulder.
+        if (agent == event.getPlayer()) {
+            Game.get().agentMove(event, agentLoc, this);
+        } else {
+            event.cancel();
+        }
+    }
+    @Override
+    public void onTouchedBy(Event event, Cell itemLoc, Item item) {
+        // Boulders are so big that when you throw things, they bounce off.
+        event.cancel();
+    }
+    /** Type serializer. */
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<Boulder>() {
+        public Boulder create(String[] args) {
+            return new Boulder();
+        }
+    };
+}

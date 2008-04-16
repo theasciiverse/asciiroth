@@ -1,0 +1,160 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.core;
+
+import java.util.HashMap;
+import java.util.Map;
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.event.Events;
+import us.asciiroth.client.ui.InputManager;
+import us.asciiroth.client.util.Util;
+
+/**
+ * This represents both the player, and the state of the game for the 
+ * player. Not to be confused with the Game object which is the primary
+ * controller component for the game.
+ *  
+ */
+public class Player implements Agent, Animated {
+    public static final int MAX_HEALTH = 255;
+    
+    private String name;
+    private InputManager inputManager;
+    private Map<String, String> unsavedMaps;
+    private PlayerBag bag;
+    private Flags flags;
+    private int health;
+    private String scenarioURL;
+    private String boardID;
+	private int startX;
+	private int startY;
+    private int damageCountDown;
+    private int healCountDown;
+	
+	public Player(InputManager inputManager) {
+        this.inputManager = inputManager;
+        this.bag = new PlayerBag();
+        this.flags = new Flags();
+        this.health = MAX_HEALTH;
+        this.unsavedMaps = new HashMap<String, String>();
+	}
+    
+    // The player as game state store
+    
+    public String getName() {
+        return name;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+    public String getBoardID() {
+        return boardID;
+    }
+    public void setBoardID(String url) {
+        this.boardID = url;
+    }
+    public String getScenarioURL() {
+        return (scenarioURL == null) ? "" : scenarioURL;
+    }
+    public void setScenarioURL(String base) {
+        this.scenarioURL = base;
+    }
+    public Map<String, String> getUnsavedMaps() {
+        return unsavedMaps;
+    }
+    public void setUnsavedMaps(Map<String, String> unsavedMaps) {
+        this.unsavedMaps = unsavedMaps;
+    }
+    public PlayerBag getBag() {
+        return bag;
+    }
+    public Flags getFlags() {
+        return flags;
+    }
+    public void setHealth(int health) {
+        this.health = health;
+        Events.get().firePlayerChanged(this);
+    }
+    public int damage(int delta) {
+        if (delta == 0) {
+            return health;
+        }
+        int old = health;
+        health = Util.inRange(health+delta, 0, MAX_HEALTH);
+        if (health < old) {
+            damageCountDown = 2;
+        } else if (old < health) {
+            healCountDown = 2;
+        }
+        // Well...
+        Events.get().fireCellChanged(Game.get().getBoard().getCurrentCell());
+        Events.get().firePlayerChanged(this);
+        if (health <= 0) {
+            Game.get().gameOver(null);    
+        }
+        return health;
+    }
+    public int getStartX() {
+        return startX;
+    }
+    public int getStartY() {
+        return startY;
+    }
+    public void setStartXY(int x, int y) {
+        this.startX = x;
+        this.startY = y;
+    }
+    
+    // Agent
+    public Symbol getSymbol() {
+        boolean outside = Game.get().getBoard().isOutside();
+        Color healthColor = (outside) ? 
+                new Color(MAX_HEALTH-health, 0, 0) : new Color(MAX_HEALTH, health, health);
+        if (healCountDown > 0) {
+            return new Symbol("@", healthColor, Color.GREEN);
+            // return new Symbol("&#x263B;", healthColor, Color.GREEN);
+        }
+        if (damageCountDown > 0) {
+            return new Symbol("@", healthColor, Color.RED);
+        }
+        return new Symbol("@", healthColor);
+    }
+    public void onHit(Event event, Cell agentLoc, Agent agent) {
+        // If you have a sword, etc. etc.
+    }
+    public void onTouchedBy(Event event, Cell agentLoc, Agent agent) {
+        event.cancel();
+    }
+    public void onTouchedBy(Event event, Cell itemLoc, Item item) {
+    }
+
+    // Animated
+    public void onTick(Cell cell, int tick) {
+        if (damageCountDown > 0) {
+            damageCountDown--;
+            if (damageCountDown == 0) {
+                Events.get().fireRerender(cell, this, getSymbol());
+            }
+        }
+        if (healCountDown > 0) {
+            healCountDown--;
+            if (healCountDown == 0) {
+                Events.get().fireRerender(cell, this, getSymbol());
+            }
+        }
+        inputManager.processNextAction();
+    }
+}

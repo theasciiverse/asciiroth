@@ -1,0 +1,154 @@
+<?xml version="1.0"?>
+<project name="The Tombs of Asciiroth" basedir="." default="compile">
+    <description>The Tombs of Asciiroth: A real-time roguelike adventure game</description>
+    
+    <property file="build.properties"/>
+
+    <path id="classpath">
+        <pathelement location="./${src.dir}" />
+        <pathelement location="./${bin.dir}" />
+        <pathelement location="${GWT_HOME}/gwt-user.jar" />
+        <pathelement location="${GWT_HOME}/gwt-dev-windows.jar" />
+    </path>
+    
+    <target name="clean">
+        <delete dir="${dist.dir}"/>
+        
+        <!-- GWT/Eclipse project temp directories. -->
+        <delete dir="${bin.dir}"/>
+        <delete dir=".gwt-cache"/>
+        <delete dir="tomcat"/>
+        <delete file="${app.filename}-${app.version}.jar"/>
+    </target>
+    
+    <target name="prepare">
+        <mkdir dir="${dist.dir}"/>
+        <mkdir dir="${bin.dir}"/>
+    </target>
+    
+    <target name="compile" depends="prepare"
+        description="Produces JavaScript web site. Java only compiled for jar file">
+        <java className="com.google.gwt.dev.GWTCompiler" fork="true">
+            <classpath refid="classpath"/>
+            <arg value="-style"/>
+            <arg value="PRETTY"/>
+            <arg value="-out"/>
+            <arg value="${app.dir}"/>
+            <arg value="${app.entry.class}"/>
+        </java>
+        <!-- Post compile clean-up. Some of the output is not needed. -->
+        <delete>
+            <fileset dir="${app.dir}/${app.entry.class}"
+                includes="*.xml, *.cache.js, history.html"/>
+        </delete>
+        <!-- All new as of GWT 1.5. -->
+        <copy todir="${app.dir}/${app.entry.class}">
+            <fileset dir="${app.dir}/${app.entry.class}/std"/>
+        </copy>
+        <delete includeEmptyDirs="true">
+            <fileset dir="${app.dir}/${app.entry.class}/std"/>
+            <fileset dir="${app.dir}/${app.entry.class}/.gwt-compiler"/>
+        </delete>
+    </target>
+
+    <target name="hosted" depends="prepare"
+        description="Run the hosted mode browser">
+        <java classname="com.google.gwt.dev.GWTShell" fork="true">
+            <jvmarg value="-Xms100M"/>
+            <jvmarg value="-Xmx250M"/>
+            <classpath refid="classpath"/>
+            <arg value="-out" />
+            <arg value="${app.dir}"/>
+            <arg value="${app.entry.point}" />
+        </java>
+    </target>
+    
+    <target name="debug" depends="prepare"
+        description="Run GWT shell in debug mode on port 3408">
+        <java classname="com.google.gwt.dev.GWTShell" fork="true">
+        	<jvmarg value="-Xdebug"/>
+        	<jvmarg value="-Xnoagent"/>
+        	<jvmarg value="-Djava.compiler=NONE"/>
+        	<jvmarg value="-Xrunjdwp:transport=dt_socket,server=y,address=3408,suspend=y"/>
+            <jvmarg value="-Xms100M"/>
+            <jvmarg value="-Xmx250M"/>
+            <classpath refid="classpath"/>
+            <arg value="-out" />
+            <arg value="${app.dir}"/>
+            <arg value="${app.entry.point}" />
+        </java>
+    </target>
+	
+    <target name="docs" depends="prepare">
+        <copy todir="${dist.dir}">
+            <fileset dir="${site.dir}"/>
+        </copy>
+        <javadoc    packagenames="*"        sourcepath="${src.dir}"                       
+                    destdir="${api.dir}"    nodeprecated="true"
+                    public="true"           nodeprecatedlist="true"
+                    author="true"           version="true"
+                    use="true"              windowtitle="${app.name} API"
+                    footer="${app.version}"
+                    doctitle="&lt;h1&gt;${app.name} API&lt;/h1&gt;"
+                    bottom="&lt;p style=&quot;text-align:center&quot;&gt;&lt;i&gt;${app.copyright}&lt;/i&gt;&lt;/p&gt;">
+            <classpath refid="classpath"/>
+            <link href="${api.gwt.url}"/>
+        </javadoc>
+    </target>
+    
+    <!-- Not actually useful, at least when using Eclipse. The Eclipse project files
+        just include asciiroth as a dependent project of asciiroth-editor
+    <target name="jar" depends="prepare, compile">
+        <javac srcdir="${src.dir}" destdir="${bin.dir}" debug="on" source="1.5">
+            <classpath refid="classpath"/>
+        </javac>
+        <jar destfile="${app.filename}-${app.version}.jar">
+            <fileset dir="${bin.dir}"/>
+            <fileset dir="${src.dir}"/>
+        </jar>    
+    </target>
+
+    <target name="cert">
+        <java jar="${AIR_HOME}/lib/adt.jar" fork="true" failonerror="true">
+            <arg value="-certificate"/>
+            <arg value="-cn"/>
+            <arg value="AsciirothAirCertificate"/>
+            <arg value="1024-RSA"/>
+            <arg value="aircert.pfx"/>
+            <arg value="4ntw3rp"/>
+        </java>
+    </target>
+    -->
+    
+    <target name="air" depends="prepare, compile">
+        <java jar="${AIR_HOME}/lib/adt.jar" fork="true" failonerror="true">
+            <arg value="-package"/>
+            <arg value="-storetype"/>
+            <arg value="pkcs12"/>
+            <arg value="-keystore"/>
+            <arg value="${asciiroth.dir}/aircert.pfx"/>
+            <arg value="-storepass"/>
+            <arg value="4ntw3rp"/>
+            
+            <arg value="${app.dir}/${app.filename}.air"/>
+            <arg value="src/application.xml"/>
+            <arg value="-C"/>
+            <arg value="${app.dir}/${app.entry.class}"/>
+            <arg value="."/>
+        </java>    
+    </target>
+    
+    <target name="stamp">
+        <replace dir="${dist.dir}" token="@app.version@" value="${app.version}">
+            <include name="**/*.html"/>
+            <include name="**/*.xml"/>
+        </replace>
+        <replace dir="${dist.dir}" token="@app.date@" value="${app.date}">
+            <include name="**/*.html"/>
+            <include name="**/*.xml"/>
+        </replace>
+    </target>
+
+    <!-- Stamp the files before bundling them into AIR app. -->    
+    <target name="dist" depends="compile, docs, stamp, air"/>
+</project>

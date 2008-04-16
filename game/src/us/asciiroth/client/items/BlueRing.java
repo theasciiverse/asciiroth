@@ -1,0 +1,57 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.items;
+
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Serializer;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.core.TypeOnlySerializer;
+import us.asciiroth.client.terrain.TerrainUtil;
+
+public class BlueRing extends AbstractItem {
+
+    public BlueRing() {
+        super("Blue Ring", new Symbol("o", Color.BLUE));
+    }
+    
+    @Override
+    public void onDeselect(Event event, Cell cell) {
+        if (TerrainUtil.isWater(cell.getTerrain())) {
+            event.cancel("You can't swim. You've got to keep the ring on.");
+        }
+    }
+    
+    @Override
+    public void onDrop(Event event, Cell cell) {
+        if (TerrainUtil.isWater(cell.getTerrain())) {
+            event.cancel("You'd drown. Really.");
+        }
+    }
+    
+    @Override
+    public void onUse(Event event) {
+        event.cancel("To wear the ring, just keep it selected");
+    }
+
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<BlueRing>() {
+        public BlueRing create(String[] args) {
+            return new BlueRing();
+        }
+    };
+    
+}

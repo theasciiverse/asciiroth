@@ -1,0 +1,62 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.terrain;
+
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Piece;
+import us.asciiroth.client.core.PlayerBag;
+import us.asciiroth.client.core.Serializer;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.core.TypeOnlySerializer;
+
+/**
+ * This is a simple trade-off piece: when the player walks into it, the item
+ * the player is holding is exchanged with the piece on the other side of the
+ * exchanger (some worthless pieces excluded). It really needs to be embedded
+ * in a wall so there's no way around it.
+ *
+ */
+public class Exchanger extends Impassable {
+
+    /** Constructor. */
+    public Exchanger() {
+        super("Exchanger", new Symbol("&#247;", Color.LIGHTSLATEGRAY, Color.NEARBLACK));
+    }
+    @Override
+    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+        event.cancel();
+        if (event.getPlayer() == agent) {
+            if (event.getPlayer().getBag().getSelected() != PlayerBag.EMPTY_HANDED) {
+                Cell otherSide = to.getAdjacentCell(event.getDirection());
+                Item otherItem = (Item)otherSide.getBag().last();
+                otherSide.getBag().remove(otherItem);
+
+                Item selected = event.getPlayer().getBag().exchange(otherItem);
+                otherSide.getBag().add(selected);    
+            }
+        }
+    }
+    /** Type serializer. */
+    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
+        public Piece create(String[] args) {
+            return new Exchanger();
+        }
+    };
+}

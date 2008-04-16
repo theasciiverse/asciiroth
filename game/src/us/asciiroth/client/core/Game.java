@@ -1,0 +1,654 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.core;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import us.asciiroth.client.board.Board;
+import us.asciiroth.client.board.BoardLoader;
+import us.asciiroth.client.board.BoardReader;
+import us.asciiroth.client.board.BoardWriter;
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.effects.Hit;
+import us.asciiroth.client.effects.InFlightItem;
+import us.asciiroth.client.event.Events;
+import us.asciiroth.client.store.AirStore;
+import us.asciiroth.client.store.GearsStore;
+import us.asciiroth.client.store.MemoryStore;
+import us.asciiroth.client.store.Store;
+import us.asciiroth.client.store.StoreLoadCallback;
+import us.asciiroth.client.ui.BoardView;
+import us.asciiroth.client.ui.CellInfoPanel;
+import us.asciiroth.client.ui.ConfirmQuitDialog;
+import us.asciiroth.client.ui.GameOverDialog;
+import us.asciiroth.client.ui.HTMLDialog;
+import us.asciiroth.client.ui.InputManager;
+import us.asciiroth.client.ui.InventoryPalette;
+import us.asciiroth.client.ui.LinkBar;
+import us.asciiroth.client.ui.Log;
+import us.asciiroth.client.ui.MainMenu;
+import us.asciiroth.client.ui.PlayerPalette;
+import us.asciiroth.client.util.Profile;
+import us.asciiroth.client.util.Util;
+
+import com.google.gwt.user.client.Command;
+import com.google.gwt.user.client.DOM;
+import com.google.gwt.user.client.Element;
+import com.google.gwt.user.client.Timer;
+
+/**
+ * Central controller for the game. 
+ *
+ */
+public class Game implements HasBoard {
+    
+    private static Game instance = new Game();
+    public static Game get() {
+        return instance;
+    }
+    
+    // Model
+    private Board board;
+    private Player player;
+    
+    // Controller
+    private InputManager inputManager;
+    private AnimationManager animator;
+
+    // Views
+    private boolean gameInProgress;
+    private int pauseCalls = 0;
+    private BoardView boardView;
+    private GameOverDialog gameOverDialog;
+    private HTMLDialog messageDialog;
+    private ConfirmQuitDialog confirmQuitDialog;
+    private MainMenu mainMenu;
+    private Element layout;
+    
+    // IO
+    // Yeow. That's a lot of readers/writers. Encapsulate? Combine?
+    private Profile profile;
+    private BoardReader boardReader;
+    private BoardWriter boardWriter;
+    private BoardLoader boardLoader;
+    private PlayerReader playerReader;
+    private PlayerWriter playerWriter;
+    private Store store;
+    
+    private static final Command SHOW_LAYOUT_AND_LAND = new Command() {
+        public void execute() {
+            Element layout = DOM.getElementById("layout");
+            DOM.setStyleAttribute(layout, "visibility", "visible");
+            Game.get().land();
+        }
+    };
+    
+    private static final Command LAND_ONLY = new Command() {
+        public void execute() {
+            Game.get().land();
+        }
+    };
+
+    /**
+     * Because this is a singleton and functions a lot like a function library,
+     * and the UI is fired directly from the model components, there's a lot
+     * of danger of the editor eventually calling Game.get() (to show an error
+     * for example). That's safe, but not if it leads to the side-effect of 
+     * initializing other components. So initialization is done in an init() 
+     * method that is only called from the Launch class of the game module, 
+     * not the editor module. It's the downside of the otherwise easy approach
+     * of having one massive controller for the whole game.
+     *
+     */
+    private Game() {
+        layout = DOM.getElementById("layout");
+    }
+    
+    public void init() {
+        profile = new Profile();
+        
+        if (profile.isAirProvided()) {
+            Log.get().debug("Using Adobe AIR store");
+            store = new AirStore();            
+        } else if (profile.isGearsProvided()) {
+            Log.get().debug("Using Google Gears store");
+            store = new GearsStore();
+        } else {
+            Log.get().debug("Using temporary in-memory store");
+            store = new MemoryStore();
+        }
+        
+        new LinkBar();
+
+        inputManager = new InputManager();
+        Events.get().addGameListener(inputManager);
+        animator = new AnimationManager(this);
+        Events.get().addGameListener(animator);
+        
+        PlayerPalette playerPalette = new PlayerPalette();
+        Events.get().addPlayerListener(playerPalette);
+        Events.get().addFlagsListener(playerPalette);
+        Events.get().addInventoryListener(new InventoryPalette());
+        
+        boardView = new BoardView(this);
+        boardView.addMouseCellListener(new CellInfoPanel());
+        Events.get().addCellListener(boardView);
+        
+        boardReader = new BoardReader();
+        boardWriter = new BoardWriter();
+        boardLoader = new BoardLoader(boardReader);
+        playerReader = new PlayerReader();
+        playerWriter = new PlayerWriter();
+    }
+    
+    public boolean isGamePaused() {
+        return (pauseCalls >0);
+    }
+    public boolean isGameInProgress() {
+        return gameInProgress;
+    }
+    public native void quitApplication() /*-{
+        $wnd.close();
+    }-*/;
+    
+    
+    /* --------------------------------------------------------------------- */
+    /* Accessors (I hate these, but it's simple) */
+    /* --------------------------------------------------------------------- */
+
+    // There are now 3 references to this that I can't get rid of. 
+    public Board getBoard() {
+        return board;
+    }
+    /**
+     * Loads an adjacent board in order to manipulate it. The board will be
+     * added to the player's unsaved maps, so the next save, whatever state
+     * has been changed will be persisted.
+     * 
+     * TODO: This is feasible, but the loader is tied up with the player, that
+     * would have to be pulled out.
+     * 
+     * @return  a board for an adjacent board
+    public void alterAdjacentBoard(Direction direction, final BoardCallback boardCallback) {
+        final String url = board.getAdjacentMap(direction);
+        store.loadBoard(player.getName(), url, new StoreLoadCallback() {
+            public void load(String json) {
+                // Have to load the board without altering the player, the existing
+                // board, etc.
+                boardCallback.execute(board);
+                String json = boardWriter.write(board);
+                player.getUnsavedMaps().put(url, json);
+                command.execute();
+            }
+        });
+    }
+     */
+    public Profile getProfile() {
+        return profile;
+    }
+    public Event createEvent(Direction direction, boolean forPlayer) {
+        return new Event(player, board, direction, forPlayer);
+    }
+    
+    /* --------------------------------------------------------------------- */
+    /* Game start/stop/save. If feels pretty darn messy.
+    /* --------------------------------------------------------------------- */
+    
+    public void continueGame() {
+        pauseCalls--;
+        if (pauseCalls == 0) {
+            Util.setOpacity(layout, 1.0);
+            Events.get().fireGameResumed();
+        }
+    }
+    public void pauseGame() {
+        if (pauseCalls == 0) {
+            Util.setOpacity(layout, 0.6);
+            Events.get().fireGamePaused();
+        }
+        pauseCalls++;
+    }
+    
+    public void mainMenu() {
+        if (mainMenu == null) {
+            mainMenu = new MainMenu();    
+        }
+        mainMenu.display();
+    }
+    public void newGame(String name, String scenarioUrl) {
+        gameInProgress = true;
+        player = new Player(inputManager);
+        player.setName(name);
+        player.setScenarioURL(scenarioUrl);
+        player.setBoardID("start");
+        player.setStartXY(-1, -1);
+        Events.get().firePlayerChanged(player);
+        Events.get().fireInventoryChanged(player.getBag());
+
+        loadBoard(player, SHOW_LAYOUT_AND_LAND);
+    }
+    public void saveGame(final Command callback) {
+        // See Board.hasNonAmmunitionFliers() for details.
+        Timer timer = new Timer() {
+            public void run() {
+                if (!board.hasNonTransientEffect()) {
+                    this.cancel();
+                    // Save current board, all unsaved boards, and the player's state.
+                    Map<String, String> boards = new HashMap<String, String>();
+                    boards.put(player.getBoardID(), boardWriter.write(board, true));
+                    boards.putAll(player.getUnsavedMaps());
+                    
+                    // I don't believe that we need to use a callback to continue... although it
+                    // may be necessary.
+                    Cell current = board.getCurrentCell();
+                    String playerJSON = playerWriter.write(player, current.getX(), current.getY());
+                    store.saveGame(player.getName(), playerJSON, boards, callback);
+                    player.getUnsavedMaps().clear();
+                }
+            }
+        };
+        timer.scheduleRepeating(1);
+    }
+    public void loadGame(String name) {
+        store.loadGame(name, new StoreLoadCallback() {
+            public void load(String json) {
+                gameInProgress = true;
+                player = playerReader.read(inputManager, json);
+                
+                Events.get().firePlayerChanged(player);
+                Events.get().fireInventoryChanged(player.getBag());
+                loadBoard(player, SHOW_LAYOUT_AND_LAND);
+            }
+        });
+    }
+    public void loadBoard(final Player player, final Command command) {
+        board = new Board();
+        String unsavedMap = (String)player.getUnsavedMaps().get(player.getBoardID());
+        if (unsavedMap != null) {
+            boardReader.read(player, board, unsavedMap, command);
+        } else {
+            store.loadBoard(player.getName(), player.getBoardID(), new StoreLoadCallback() {
+                public void load(String json) {
+                    if (json != null) {
+                        boardReader.read(player, board, json, command);
+                    } else {
+                        boardLoader.load(player, board, command);
+                    }
+                }
+            });
+        }
+    }
+    public void deleteGame(String name, Command callback) {
+        store.deleteGame(name, callback);
+    }
+    public List<String> getSavedGames() {
+        return store.getSavedGames();
+    }
+    public void gameOver(String url) {
+        gameInProgress = false;
+        if (url == null) {
+            url = "dead.html";
+        }
+        if (gameOverDialog == null) {
+            gameOverDialog = new GameOverDialog();
+            gameOverDialog.setWidth("300px");
+        }
+        gameOverDialog.displayHTML(url);        
+    }
+    public void confirmQuit() {
+        if (gameInProgress) {
+            if (confirmQuitDialog == null) {
+                confirmQuitDialog = new ConfirmQuitDialog();
+            }
+            confirmQuitDialog.display();
+        } else {
+            quitApplication();
+        }            
+    }
+    /**
+     * Display an HTML file in the modal dialog. Does not adjust for the
+     * URL of the scenario; used for help, about and similar dialogs.
+     * 
+     * @param width
+     * @param url
+     */
+    public void displaySystemDialog(String width, String url) {
+        if (messageDialog == null) {
+            messageDialog = new HTMLDialog();
+        }
+        messageDialog.setWidth(width);
+        messageDialog.displayHTML(url);
+    }
+    /**
+     * Used to display HTML in a modal dialog that comes from a specific
+     * scenario, and so is adjusted to the scenario base URL. 
+     * 
+     * @param url
+     */
+    public void displayDialog(String url) {
+        displaySystemDialog("300px", player.getScenarioURL()+url);
+    }
+    
+    /* --------------------------------------------------------------------- */
+    /* In-game actions
+    /* --------------------------------------------------------------------- */
+    
+    public void shootItem(Event event, Cell cell, Item item) {
+        shootItem(event, cell, item, 100);
+    }
+    
+    public void shootItem(Event event, Cell cell, Item item, int squares) {
+        InFlightItem flier = new InFlightItem(item, event.getDirection(), squares);
+        cell.getEffects().addInFlightItem(flier);
+        event.cancel();
+    }
+    
+    public Event throwItem(Direction direction) {
+        return throwItem(direction, 100);
+    }
+    
+    public Event throwItem(Direction direction, int squares) {
+        Event event = createEvent(direction, true);
+        Item item = player.getBag().getSelected();
+        if (item == PlayerBag.EMPTY_HANDED) {
+            return event;
+        }
+        item.onThrow(event);
+        if (event.isCancelled()) {
+            return event;
+        }
+        InFlightItem flier = new InFlightItem(item, event.getDirection(), squares);
+        player.getBag().remove(item);
+        board.getCurrentCell().getEffects().addInFlightItem(flier);
+        return event;
+    }
+    
+    // Cell in one case is the cell of the agent (
+    public void agentMove(Event event, Cell from, Agent agent) {
+        Cell next = from.getAdjacentCell(event.getDirection());
+        
+        from.getTerrain().onExit(event, agent, from, next);
+        if (event.isCancelled()) {
+            return;
+        }
+        
+        if (next == null) {
+            // Agents can't cross map boundaries. 
+            event.cancel();
+            return;
+        }
+        next.getTerrain().onEnter(event, agent, from, next);
+        if (event.isCancelled()) {
+            return;
+        }
+        if (next.getAgent() != null) {
+            if (next.getAgent() == player) {
+                agent.onHit(event, next, next.getAgent());    
+            }
+            next.getAgent().onTouchedBy(event, from, agent);
+            if (event.isCancelled()) {
+                return;
+            }
+        }
+        from.moveAgentTo(next, from.getAgent());
+    }
+    /**
+     * This fires a terrain enter event to generate any trigger or item 
+     * messages for the square once a board is loaded and everything is 
+     * in place.  
+     */
+    public void land() {
+        Cell current = board.getCurrentCell();
+        if (current != null) { // which is the case when using the map editor...
+            Event event = Game.get().createEvent(null, true);
+            current.getTerrain().onEnter(event, player, current, current);
+            Game.get().displayMessages(event);
+        }
+    }
+    public Event move(Direction direction) {
+        Event event = createEvent(direction, true);
+        Cell origin = board.getCurrentCell();
+        Cell target = origin.getAdjacentCell(event.getDirection());
+        
+        origin.getTerrain().onExit(event, player, origin, target);
+        if (event.isCancelled()) {
+            return event;
+        }
+        // if they're equal, player is going up or down. onEnter, et al,
+        // these are irrelevant for up/down, but the game must ensure 
+        // it's always legal (e.g. can't push an agent onto stairs).
+        // if (target == null || target.equals(origin)) {
+        if (target == null) {
+            moveOffBoard(event);
+            return event;
+        }
+        target.getTerrain().onEnter(event, player, origin, target);
+        if (event.isCancelled()) {
+            return event;
+        }
+        if (target.getAgent() != null) {
+            Agent agent = target.getAgent();
+            player.onHit(event, target, agent);
+            agent.onTouchedBy(event, target, player);
+            if (event.isCancelled()) {
+                return event;
+            }
+        }
+        origin.moveAgentTo(target, player);
+        return event;
+    }
+    /**
+     * Do not allow an agent to move due to animation, when we're in the middle
+     * of figuring out if their dead or not. Or we won't successfully remove 
+     * the agent from the cell (it'll be in a different cell), and it'll 
+     * simultaneously die and move away. Rare but annoying. This basically 
+     * means changeHealth should never be called anywhere but here, how 
+     * to enforce? There's just generally this tension between the animation
+     * timeline and the keyboard-triggered events, I don't have a robust solution
+     * for this yet.
+     *  
+     * @param cell
+     * @param agent
+     * @param delta
+     */
+    public void damage(Cell cell, Agent agent, int delta) {
+        int value = agent.damage(delta);
+        if (value == 0) {
+            cell.removeAgent(agent);
+            cell.getEffects().add(new Hit(agent));
+        }
+    }
+    public Event selectUp() {
+        Event event = createEvent(null, true);
+        Item item = player.getBag().getSelected();
+        item.onDeselect(event, board.getCurrentCell());
+        if (!event.isCancelled()) {
+            player.getBag().selectUp();    
+        }
+        return event;
+    }
+    public Event selectDown() {
+        Event event = createEvent(null, true);
+        Item item = player.getBag().getSelected();
+        item.onDeselect(event, board.getCurrentCell());
+        if (!event.isCancelled()) {
+            player.getBag().selectDown();    
+        }
+        return event;
+    }
+    public Event selectEmptyHanded() {
+        Event event = createEvent(null, true);
+        Item item = player.getBag().getSelected();
+        item.onDeselect(event, board.getCurrentCell());
+        if (!event.isCancelled()) {
+            player.getBag().selectEmptyHanded();
+        }
+        return event;
+    }
+    public Event useSelectedItem() {
+        Event event = createEvent(null, true);
+        player.getBag().getSelected().onUse(event);
+        return event;
+    }
+    public Event pickupItem(int index) {
+        // don't currently use event but the onDrop event is 
+        // analogous to this so it's likely to be implemented.
+        Event event = createEvent(null, true);
+        Cell cell = board.getCurrentCell();
+        Item item = (Item)cell.getBag().get(index);
+        if (item != null) {
+            player.getBag().add(item);
+            cell.getBag().remove(item);
+        }
+        return event;
+    }
+    public Event dropSelectedItem() {
+        Event event = createEvent(null, true);
+        Item item = player.getBag().getSelected();
+        if (item == PlayerBag.EMPTY_HANDED) {
+            return event;
+        }
+        // If item cancels the event, it is not dropped
+        Cell current = board.getCurrentCell();
+        item.onDrop(event, current);
+        if (event.isCancelled()) {
+            return event;
+        }
+        player.getBag().remove(item);
+        
+        // If terrain cancels event, it does not fall to floor. 
+        current.getTerrain().onDrop(event, current, item);
+        if (event.isCancelled()) {
+            return event;
+        }
+        current.getBag().add(item);
+        return event;
+    }
+    /**
+     * Although you can drop or throw things to the point where they are not
+     * listed in the menu of ten items, you can then rotate the list to see
+     * each item, for the obscure case where you'd want to do that.
+     */
+    public void rotateItems() {
+        Cell cell = board.getCurrentCell();
+        Bag<Item> bag = cell.getBag();
+        if (bag.size() > 1) {
+            List<Bag<Item>.Entry<Item>> entries = bag.asEntryList();
+            entries.add(entries.remove(0));
+        }
+    }
+    /* --------------------------------------------------------------------- */
+    /* Messaging the user */
+    /* --------------------------------------------------------------------- */
+    
+    public void displayMessages(Event event) {
+        // Some Game actions don't take an event and the InputManager doesn't create
+        // one, but then here we need it as the hook to display inventory messages. 
+        event = (event == null) ? createEvent(null, true) : event;
+        Cell current = board.getCurrentCell();
+        Cell target = (event.getDirection() == null) ? 
+            null : current.getAdjacentCell(event.getDirection());
+        if (!current.isBagEmpty()) {
+            if (current.getBag().size() > 10) {   
+                event.addMessage(current, "Use 'r' to rotate items in list");
+            }
+            int len = (current.getBag().size() <= 10) ? current.getBag().size() : 10;
+            for (int i=0; i < len; i++) {
+                int j = (i < 9) ? (i+1) : 0;
+                Bag.Entry entry = (Bag.Entry)current.getBag().entries.get(i);
+                event.addMessage(current, j + ". " + 
+                    Util.renderSymbolAndLabel(event.getBoard().isOutside(), (Item)entry.getPiece(), entry.getCount()));
+            }
+        }
+        boardView.showMessages(event, current, target);
+    }
+    public void clearMessages() {
+        boardView.clearMessages();
+    }
+    
+    /* --------------------------------------------------------------------- */
+    /* Private */
+    /* --------------------------------------------------------------------- */
+    
+    public void teleport(final String boardID, final int x, final int y) {
+        boardView.clearMessages();
+        Timer timer = new Timer() {
+            public void run() {
+                if (!board.hasNonTransientEffect()) {
+                    this.cancel();
+                    String json = boardWriter.write(board, true);
+                    player.getUnsavedMaps().put(player.getBoardID(), json);
+                    
+                    player.setBoardID(boardID);
+                    player.setStartXY(x, y);
+
+                    loadBoard(player, LAND_ONLY);
+                }
+            }
+        };
+        timer.scheduleRepeating(1);
+    }
+    private void moveOffBoard(Event event) {
+        final Direction direction = event.getDirection();
+        boardView.clearMessages();
+        // Diagonals now allowed... there's no way you can tie two maps together
+        // where a diagonal move won't lead you into rock, unless we preload the 
+        // target map and examine it, and it isn't worth it.
+        final String url = board.getAdjacentBoard(direction);
+        if (direction.isDiagonal()) {
+            event.cancel("You cannot move diagonally off a map");
+        } else if (url == null){
+            event.cancel("Currently this leads nowhere");
+        } else {
+            // See Board.hasNonAmmunitionFliers() for details.
+            Timer timer = new Timer() {
+                public void run() {
+                    if (!board.hasNonTransientEffect()) {
+                        this.cancel();
+                        String json = boardWriter.write(board, true);
+                        player.getUnsavedMaps().put(player.getBoardID(), json);
+                        
+                        int x = board.getCurrentCell().getX();
+                        int y = board.getCurrentCell().getY();
+                        
+                        // Now adjust player to the new anticipated board and location.
+                        // Player now acts as a parameter object to the board loader/readers.
+                        player.setBoardID(url);
+                        if (Direction.UP == direction || Direction.DOWN == direction) {
+                            player.setStartXY(x, y);
+                            loadBoard(player, LAND_ONLY);
+                        } else if (Direction.NORTH == direction) {
+                            player.setStartXY(x, Board.ROWS-1);
+                            loadBoard(player, LAND_ONLY);
+                        } else if (Direction.SOUTH == direction) {
+                            player.setStartXY(x, 0);
+                            loadBoard(player, LAND_ONLY);
+                        } else if (Direction.EAST == direction) {
+                            player.setStartXY(0, y);
+                            loadBoard(player, LAND_ONLY);
+                        } else if (Direction.WEST == direction) {
+                            player.setStartXY(Board.COLUMNS-1, y);
+                            loadBoard(player, LAND_ONLY);
+                        }
+                    }
+                }
+            };
+            timer.scheduleRepeating(1);
+        }
+    }
+}

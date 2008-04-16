@@ -1,0 +1,35 @@
+package us.asciiroth.client.terrain;
+
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.AbstractPiece;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.effects.InFlightItem;
+
+/**
+ * A simple abstract adapter for the terrain interface. 
+ */
+public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
+
+    /**
+     * Constructor.
+     * @param name
+     * @param symbol
+     */
+    public AbstractTerrain(String name, Symbol symbol) {
+        super(name, symbol);
+    }
+    public void onDrop(Event event, Cell cell, Item item) {
+    }
+    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+    }
+    public void onExit(Event event, Agent agent, Cell from, Cell to) {
+    }
+    public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
+    }
+    public void onTrigger(Cell cell) {
+    }
+}

@@ -1,0 +1,70 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.terrain;
+
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Piece;
+import us.asciiroth.client.core.Serializer;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.core.TypeOnlySerializer;
+
+/**
+ * A cave entrance, that acts like either up stairs or down stairs depending on whether
+ * it is outside or inside (being a cave entrance, it must be the means to move between
+ * an outside and an inside map).  
+ * <p>
+ * Cave entrance uses the color of low rocks when placed outside and is presumed to 
+ * be something that you would place near rocks.
+ *
+ */
+public class CaveEntrance extends FlatTerrain {
+
+    /** Constructor. */
+    public CaveEntrance() {
+        super("Cave Entrance", new Symbol("&#8745;", Color.SILVER)
+            .setOutside(Color.NEARBLACK, Color.LOW_ROCKS));
+    }
+    @Override
+    public void onExit(Event event, Agent agent, Cell from, Cell to) {
+        // Don't allow movement up/down that's not in the right direction given 
+        // orientation of the cave.
+        if ((event.getBoard().isOutside() && event.getDirection() == Direction.UP) || 
+            (!event.getBoard().isOutside() && event.getDirection() == Direction.DOWN)) {
+            event.cancel();
+        }
+    }
+    @Override
+    public void onEnter(final Event event, Agent agent, final Cell from, final Cell to) {
+        super.onEnter(event, agent, from, to);
+        if (event.getPlayer() == agent) {
+            if (event.getBoard().isOutside()) {
+                event.addMessage(to, "Use the '>' key to enter the cave");    
+            } else {
+                event.addMessage(to, "Use the '<' key to exit the cave");
+            }
+        }
+    }
+    /** Type serializer. */
+    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
+        public Piece create(String[] args) {
+            return new CaveEntrance();
+        }
+    };
+}

@@ -1,0 +1,314 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.board;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Animated;
+import us.asciiroth.client.core.AnimationProxy;
+import us.asciiroth.client.core.Bag;
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
+import us.asciiroth.client.core.Effect;
+import us.asciiroth.client.core.HasColor;
+import us.asciiroth.client.core.Piece;
+import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.util.Matrix;
+
+/**
+ * The main model object in the game, the board represents the 
+ * entire map and all the pieces on it.
+ *
+ */
+public class Board {
+    
+    /**
+     * The size of boards in columns. 
+     */
+    public static final int COLUMNS = 40;
+    /**
+     * The size of boards in rows.
+     */
+    public static final int ROWS = 25;
+    
+    boolean outside;
+    Cell[][] cells;
+    List<AnimationProxy> animated;
+    Matrix<ItemBag> items;
+    Matrix<EffectBag> effects;
+    Matrix<Agent> agents;
+    Map<String, String> adjacentBoards;
+    int playerX;
+    int playerY;
+    /**
+     * Recorded for use by the map editor, but otherwise these are
+     * not used.
+     */
+    int startX;
+    /**
+     * Recorded for use by the map editor, but otherwise these are
+     * not used.
+     */
+    int startY;
+    /**
+     * Get the start X position of the board. If the player does not enter the 
+     * board from another board, this is the X position that will be used to 
+     * place the player. Used for the entry map of a scenario as well as testing.
+     * 
+     * @return  the start X position assigned to this board
+     */
+    public int getStartX() {
+        return startX;
+    }
+    /**
+     * Get the start Y position of the board. If the player does not enter the 
+     * board from another board, this is the Y position that will be used to 
+     * place the player. Used for the entry map of a scenario as well as testing.
+     * 
+     * @return  the start Y position assigned to this board
+     */
+    public int getStartY() {
+        return startY;
+    }
+    /**
+     * Set the starting X/Y coordinates of the player on this board. 
+     * @param x     
+     * @param y
+     */
+    public void setStartXY(int x, int y) {
+        startX = x;
+        startY = y;
+    }
+
+    /**
+     * Constructor.
+     *
+     */
+    public Board() {
+        this.cells = new Cell[COLUMNS][ROWS];
+        this.animated = new ArrayList<AnimationProxy>();
+        this.items = new Matrix<ItemBag>();
+        this.effects = new Matrix<EffectBag>();
+        this.agents = new Matrix<Agent>();
+        this.adjacentBoards = new HashMap<String, String>();
+        this.startX = -1;
+        this.startY = -1;
+    }
+    /**
+     * Is the terrain represented by this board above-ground?
+     * @return  true if outside, false otherwise
+     */
+    public boolean isOutside() {
+        return outside;
+    }
+    /**
+     * 
+     * @param outside
+     */
+    public void setOutside(boolean outside) {
+        this.outside = outside;
+    }
+    /**
+     * Get the list of pieces currently on the board that are animated.
+     * @return  a list of <cdoe>AnimationProxy</code> elements, one for each animated piece on the board
+     */
+    public List getAnimated() {
+        return animated;
+    }
+    /**
+     * Add a piece to the board as an animation. Since pieces are immutable, an 
+     * <code>AnimationProxy</code> is generated for each animated piece that records 
+     * its position and manages its animation, in order to keep such state out of 
+     * the piece itself.
+     * 
+     * @param x
+     * @param y
+     * @param piece
+     */
+    void addAnimated(int x, int y, Animated piece) {
+        if (piece instanceof Animated) {
+            animated.add(new AnimationProxy(x, y, piece));    
+        }
+        
+    }
+    /**
+     * Remove the <code>AnimationProxy</code> for a piece on the board. 
+     * @param x
+     * @param y
+     * @param piece
+     */
+    void removeAnimated(int x, int y, Animated piece) {
+        if (piece instanceof Animated) {
+            for (int i=0, len = animated.size(); i < len; i++) {
+                AnimationProxy proxy = animated.get(i);
+                if (proxy.proxyFor(x, y, piece)) {
+                    animated.remove(proxy);
+                    return;
+                }
+            }
+        }
+    }
+    /**
+     * Move an animated piece on the board. This is more efficient than removing 
+     * the piece at one location and adding it to another, since that approach 
+     * would involve creating a new animation proxy each time. Use this method 
+     * to perform movement animation on the board.
+     *  
+     * @param fromX
+     * @param fromY
+     * @param piece     the piece that has been animated (may not be an instance of
+     *                  <code>Animated</code>, as some animation like throwing/shooting is done
+     *                  using proxies).
+     * @param toX
+     * @param toY
+     */
+    void moveAnimated(int fromX, int fromY, Piece piece, int toX, int toY) {
+        if (piece instanceof Animated) {
+            for (int i=0, len = animated.size(); i < len; i++) {
+                AnimationProxy proxy = animated.get(i);
+                if (proxy.proxyFor(fromX, fromY, piece)) { 
+                    proxy.setXY(toX, toY);
+                    return;
+                }
+            }
+        }
+    }
+    /**
+     * If the board is serialized (player leaves board or saves) while there are 
+     * effects in the air that are not transient (ie. not ammunition), this is an 
+     * issue. You don't want these items to hang in the air until the player returns, 
+     * or disappear, and they can't drop to the ground because some terrain would 
+     * destroy the item and that would have to be tested. So instead, these actions 
+     * occur on a timer that checks until there are no such effects, allowing them 
+     * to all resolve their movement before the board is serialized.
+     * @return  true if there are any non-Ammunition items currently in flight on the board.
+     */
+    public boolean hasNonTransientEffect() {
+        for (Iterator i = effects.values().iterator(); i.hasNext();) {
+            EffectBag bag = (EffectBag)i.next();
+            for (Bag<Effect>.Entry<Effect> entry : bag.asEntryList()) {
+                Effect effect = entry.getPiece();
+                if (!effect.isTransient()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+    
+    /**
+     * Visit every cell on the board, for whatever reason.
+     * @param visitor
+     */
+    public void visit(BoardVisitor visitor) {
+        for (int y=0; y < Board.ROWS; ++y) {
+            for (int x=0; x < Board.COLUMNS; ++x) {
+                visitor.visit( cells[x][y] );
+            }
+        }
+    }
+    
+    public Cell find(BoardSelector selector) {
+        for (int y=0; y < Board.ROWS; ++y) {
+            for (int x=0; x < Board.COLUMNS; ++x) {
+                if (selector.matches( cells[x][y] )) {
+                    return cells[x][y];
+                }
+            }
+        }
+        return null;
+    }
+    
+    /**
+     * Given a location on the board and a direction, get the adjacent cell.
+     * 
+     * @param x     the x location of the starting cell
+     * @param y     the y location of the starting cell
+     * @param dir   the direction to retrieve the adjacent cell from
+     * @return      the adjacent cell
+     */
+    public Cell getAdjacentCell(int x, int y, Direction dir) {
+        return getCellAt(x+dir.getXDelta(), y+dir.getYDelta());
+    }
+    /**
+     * Get the cell currently occupied by the player.
+     * @return  the cell currently occupied by the player
+     */
+    public Cell getCurrentCell() {
+        return getCellAt(playerX, playerY);
+    }
+    /**
+     * Get the cell at the given coordinates
+     * @param x
+     * @param y
+     * @return  the cell at the given coordinates.
+     */
+    public Cell getCellAt(int x, int y) {
+        return (x < 0 || x > (COLUMNS-1) || y < 0 || y > (ROWS-1)) ? 
+            null : cells[x][y];
+    }
+    /**
+     * Fire a color-related trigger across the board. All terrain that has 
+     * color, and that matches the color of the event, will have its <code>
+     * onTrigger</code> method fired. Each terrain type can have behavior 
+     * under these circumstances. Triggers set up conditions for when such 
+     * an event can occur.
+     * @param color     the color of the event; <code>onTrigger</code> will 
+     *                  be called on all terrain of this color
+     */
+    public void trigger(Color color) {
+        if (color == Color.NONE) {
+            return;
+        }
+        Cell cell = null;
+        Terrain terrain = null;
+        for (int y=0; y < Board.ROWS; ++y) {
+            for (int x=0; x < Board.COLUMNS; ++x) {
+                cell = getCellAt(x,y);
+                terrain = cell.getTerrain();
+                if (terrain instanceof HasColor) {
+                    if (((HasColor)terrain).getColor() == color) {
+                        // TODO: Really, why does trigger take an event? It causes
+                        // a lot of issues.
+                        terrain.onTrigger(cell);
+                    }
+                }
+            }
+        }
+    }
+    /**
+     * Set an adjacent board.
+     * @param direction     the direction of the board
+     * @param boardID       the boardID of the new board.
+     */
+    public void setAdjacentBoard(String direction, String boardID) {
+        adjacentBoards.put(direction, boardID);
+    }
+    /**
+     * Get a board adjacent to the current board in the indicated direction. 
+     * This includes boards above and below the current one.
+     * @param   direction
+     * @return  the adjacent boardID or null if there is none.
+     */
+    public String getAdjacentBoard(Direction direction) {
+        return adjacentBoards.get(direction.getName());
+    }
+}

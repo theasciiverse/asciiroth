@@ -1,0 +1,64 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.board;
+
+import us.asciiroth.client.core.Animated;
+import us.asciiroth.client.core.Bag;
+import us.asciiroth.client.core.Item;
+import us.asciiroth.client.event.Events;
+
+/**
+ * A bag representing the items in a cell. Following the simple 
+ * C --> M --> V design of the application, this decorates a bag 
+ * and adds updates to the map/view.
+ */
+public class ItemBag extends Bag<Item> {
+    
+    private Cell cell;
+    
+    /**
+     * Constructor.
+     * @param cell
+     */
+    public ItemBag(Cell cell) {
+        super();
+        if (cell == null) {
+            throw new RuntimeException("Cell is null on ItemBag");
+        }
+        this.cell = cell;
+    }
+    public void add(int index, Item item) {
+        super.add(index, item);
+        if (item instanceof Animated) {
+            cell.getBoard().addAnimated(cell.getX(), cell.getY(), (Animated)item);
+        }
+        Events.get().fireCellChanged(cell);
+    }
+    public void add(Item item) {
+        super.add(item);
+        if (item instanceof Animated) {
+            cell.getBoard().addAnimated(cell.getX(), cell.getY(), (Animated)item);
+        }
+        Events.get().fireCellChanged(cell);
+    }
+    public void remove(Item item) {
+        super.remove(item);
+        if (item instanceof Animated) {
+            cell.getBoard().removeAnimated(cell.getX(), cell.getY(), (Animated)item);
+        }
+        Events.get().fireCellChanged(cell);
+    }
+}

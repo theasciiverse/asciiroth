@@ -1,0 +1,150 @@
+html, td { cursor: url("cursor.png"), auto; }
+html, body { overflow: hidden; }
+body { background-color: black; color: white; }
+body, td { font: 9pt Trebuchet MS, sans-serif; }
+a { font: 9pt Trebuchet MS, sans-serif; color: steelblue; }
+small { color: steelblue; }
+
+#linkBar { text-align: center; margin-top: .5em; }
+#linkBar div.gwt-Hyperlink, #linkBar div.gwt-Label, #linkBar div.gwt-HTML { display: inline; }
+
+#layout { visibility: hidden; }
+
+/* --------------------------------------------------- */
+/* Dialogs */
+/* --------------------------------------------------- */
+
+.n-dialog { background-color: silver; padding: 1em 1em .5em 1em;
+    border: 2px groove rgb(246,227,188); border-radius: 6px;
+    -moz-border-radius: 6px; -webkit-border-radius: 6px; }
+.n-dialog td { font-size: 10pt; color: black; margin-bottom: 1em; }
+.n-dialog td a { font-size: 10pt; }
+.n-dialog .gwt-Label, .n-dialog .gwt-ListBox, .n-dialog .gwt-TextBox, .n-dialog .gwt-HTML {
+    margin-bottom: .5em; cursor: url("cursor.png"), auto; }
+.n-dialog .gwt-HTML { padding: .5em 1em; cursor: url("cursor.png"), auto; }
+.n-dialog .scroller { margin-bottom: .5em; border: 1px solid #666; background-color: #E5E5E5; }
+.n-scrollDialog { margin: -.25em; }
+.n-scrollDialog button { margin-left: .5em; }
+
+button {
+    padding: 2px 0em 0em 0em;
+    margin-bottom: .5em;
+    margin-right: .5em;
+    text-align: center;
+    border: 1px outset black;
+    background: #666 url("gradient.png") top repeat-x;
+    cursor: url("cursor.png"), auto;
+    font: 11pt serif;
+    color: black;
+    white-space: pre;
+    letter-spacing: 3px;
+}
+.n-hover { border: 1px solid black; background: #666 url("gradient.png") bottom repeat-x;
+    cursor: url("cursor.png"), auto; }
+
+#title { font: 13pt Georgia, serif; }
+#boardPanel { border-space: collapse; border: 3px double #333333; }
+
+.n-grid td { text-align: center; }
+/* The 10.5pt line-spacing makes almost no difference except on IE it fixes the vertical 
+    spacing when certain characters are rendered in the cells. Right now IE does not 
+    show some of the letters... presume there's a differen font being used. */
+.n-grid td span { display: block; font: 11pt/10.5pt "Liberation Mono", "Courier New", "Courier", monospace; width: 8pt; }
+
+#sideViews { width: 200px; vertical-align: top; }
+.paddingTable { padding: 2px 4px; }
+
+.n-sideView { margin-bottom: .5em; }
+.n-sideView div.content td { font: 8pt/8.5pt Tahoma, serif; vertical-align: top; }
+
+/*	May be too big at the expense of inventory; may revisit in order to make inv. 13 items 
+	Further, we might want to position absolute and show the whole thing on mouseover, 
+	to hide the native scrollbar. */
+.flagsContent { height: 60px; overflow-y: auto; }
+
+#invContent { height: 200px; }
+
+.n-sideView .title {
+    background-color: #333;
+    border-bottom: 1px solid lightyellow;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    -moz-border-radius-topleft: 4px;
+    -moz-border-radius-topright: 4px;
+    -webkit-border-top-left-radius: 4px;
+    -webkit-border-top-right-radius: 4px;
+}
+.n-sideView .content { 
+	background-color: #222;
+	/* padding: 2px 4px; */
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+    -moz-border-radius-bottomleft: 4px;
+    -moz-border-radius-bottomright: 4px;
+    -webkit-border-bottom-left-radius: 4px;
+    -webkit-border-bottom-right-radius: 4px;
+}
+.healthBar { border: 1px inset #800000; width: 120px; }
+
+.selectedItem { background-color: #555; padding: 3px 4px; border-radius: 2px; 
+    -moz-border-radius: 2px; -webkit-border-radius: 2px;
+}
+.notSelectedItem { padding: 3px 4px; border-radius: 2px; -moz-border-radius: 2px;
+    -webkit-border-radius: 2px;
+}
+.n-arrow { font: 11pt/10pt "Liberation Mono", "Courier New", "Courier", monospace; opacity: .9; }
+.n-error { color: #B22222; }
+.n-message {
+    border: 1px solid #FFFFFF;
+    padding: 2px 4px;
+    background-color: #000000;
+    width: 14em;
+    border-radius: 4px;
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    opacity: .7;
+}
+.n-messageModal {
+    border: 1px solid #FFFFFF;
+    padding: 2px 4px;
+    background-color: #000000;
+    width: 18em;
+    border-radius: 4px;
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    opacity: .8;
+}
+.n-messageDialog {
+    border: 1px solid #FFFFFF;
+    padding: 2px 4px;
+    background-color: #000000;
+    width: 20em;
+    border-radius: 4px;
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    opacity: .7;
+    line-height: 10pt;
+}
+.n-info {
+    border: 1px solid #FFFFFF;
+    padding: 2px 4px;
+    background-color: #000022;
+    width: 14em;
+    border-radius: 4px;
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    opacity: 1.0;
+}
+
+*::-moz-selection { background-color: inherit; color: inherit; }
+*::selection { background-color: inherit; color: inherit; }
+* { MozUserSelect: none; }
+* { -moz-user-select: none; }
+* { user-select: none; }
+
+/* Used to mark (or not) the terrain as rendered on the grid. */
+.s { font-family: "Liberation Mono", "Courier New", "Courier", monospace; }
+/* The color white is immediately overridden by the explicit color. */
+.sc { font-family: "Liberation Mono", "Courier New", "Courier", monospace; background: transparent url(icons/decorator.gif) bottom right no-repeat; }

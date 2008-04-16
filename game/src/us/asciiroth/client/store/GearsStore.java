@@ -1,0 +1,147 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.store;
+
+import com.google.gwt.user.client.Command;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * It's nothing fancy but it works. 
+ * 
+ * TODO: If I cared, and I really don't, I could get rid of the
+ * alert dialogs. Probably instead, I'll start using them anywhere
+ * an error dialog is used...
+ *
+ */
+public class GearsStore implements Store {
+
+    private List<String> names;
+    
+    public GearsStore() {
+        createTables();
+    }
+
+    public List<String> getSavedGames() {
+        if (names == null) {
+            names = new ArrayList<String>();
+        }
+        names.clear();
+        doGetSavedGames();
+        return names;
+    }
+    public void saveGame(String name, String player,
+            Map<String, String> boards, Command callback) {
+        
+        // Delete old version of the game.
+        deleteGame(name, null);
+        doSaveGame(name, player);
+        for (String boardID : boards.keySet()) {
+            String boardJSON = boards.get(boardID);
+            doSaveBoard(name, boardID, boardJSON);
+        }
+        // Here it really needs to be done outside the native methods.
+        if (callback != null) {
+            callback.execute();
+        }
+    }
+    private native void createTables() /*-{
+        try {
+            $wnd.db = $wnd.google.gears.factory.create('beta.database');
+            $wnd.db.open('asciiroth');
+            $wnd.db.execute("CREATE TABLE IF NOT EXISTS player(name TEXT, playerJSON TEXT)");
+            $wnd.db.execute("CREATE TABLE IF NOT EXISTS boards(name TEXT, boardID TEXT, boardJSON TEXT)");
+        } catch (e) {
+            $wnd.alert("createTables error message:" + e.message);
+        }
+        // Try not closing it.
+    }-*/;
+    public native void loadGame(String name, StoreLoadCallback callback) /*-{
+        try {
+            var result = $wnd.db.execute(
+                "SELECT playerJSON FROM player WHERE name = ?;",
+                [name]);
+            var json = null;
+            if (result.isValidRow()) {
+                json = result.field(0);
+            }
+            callback.@us.asciiroth.client.store.StoreLoadCallback::load(Ljava/lang/String;)(json);
+        } catch (e) {
+            $wnd.alert("doLoadGame error message:" + e.message);
+        }
+    }-*/;
+    public native void loadBoard(String name, String boardID, StoreLoadCallback callback) /*-{
+        try {
+            var result = $wnd.db.execute(
+                "SELECT boardJSON FROM boards WHERE name = ? and boardID = ?;",
+                [name, boardID]);
+            
+            var json = null;
+            if (result.isValidRow()) {
+                json = result.field(0);
+            }
+            callback.@us.asciiroth.client.store.StoreLoadCallback::load(Ljava/lang/String;)(json);
+        } catch (e) {
+            $wnd.alert("doLoadBoard error message:" + e.message);
+        }
+    }-*/;
+    
+    public native void deleteGame(String name, Command callback) /*-{
+        try {
+            $wnd.db.execute("DELETE FROM player WHERE name = ?;",[name]);
+            $wnd.db.execute("DELETE FROM boards WHERE name = ?;",[name]);
+            if (callback != null) {
+                callback.@com.google.gwt.user.client.Command::execute()();
+            }
+        } catch (e) {
+            $wnd.alert("deleteGame error message:" + e.message);
+        }
+    }-*/;
+    
+    private native void doSaveGame(String name, String playerJSON) /*-{
+        try {
+            $wnd.db.execute(
+                "INSERT INTO player(name, playerJSON) VALUES (?, ?);",
+                [name, playerJSON]);
+        } catch (e) {
+            $wnd.alert("doSaveGame error message:" + e.message);
+        }
+    }-*/;
+    
+    private native void doSaveBoard(String name, String boardID, String boardJSON) /*-{
+        try {
+            $wnd.db.execute(
+                "INSERT INTO boards(name, boardID, boardJSON) VALUES (?, ?, ?);",
+                [name, boardID, boardJSON]);
+        } catch (e) {
+            $wnd.alert("doSaveBoard error message:" + e.message);
+        }
+    }-*/;
+    private native void doGetSavedGames() /*-{
+        try {
+            var result = $wnd.db.execute("SELECT name FROM player ORDER BY name;");
+            var names = this.@us.asciiroth.client.store.AirStore::names;
+            while (result.isValidRow()) {
+                var name = result.field(0);
+                names.@java.util.List::add(Ljava/lang/Object;)(name);
+                result.next();
+            }
+        } catch (e) {
+            $wnd.alert("doGetSavedGames error message:" + e.message);
+        }
+    }-*/;
+}

@@ -1,0 +1,314 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.util;
+
+import com.google.gwt.core.client.JavaScriptObject;
+import com.google.gwt.core.client.GWT.UncaughtExceptionHandler;
+import com.google.gwt.user.client.DOM;
+import com.google.gwt.user.client.Element;
+import com.google.gwt.user.client.Random;
+import java.util.List;
+import us.asciiroth.client.Registry;
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
+import us.asciiroth.client.core.HasColor;
+import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Piece;
+import us.asciiroth.client.core.State;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.core.TerrainProxy;
+import us.asciiroth.client.terrain.TerrainUtil;
+import us.asciiroth.client.ui.ErrorDialog;
+import us.asciiroth.client.ui.Log;
+
+/**
+ * Static utility methods for the game.
+ *
+ */
+public class Util {
+         
+    private static final String INSTANCE_PALETTE_FORMAT = 
+        "<span class='{0}' style='color: {1}; background-color: {2}'>{3}</span>";
+    private static final String TYPE_PALETTE_FORMAT = 
+        "<span class='{0}' style='color: {1}; background-color: {2}'>{3}</span>&emsp;{4}";
+    
+    // This is frickin' insane, but used for performance reasons. Except someplaces we just
+    // concatenate them, which is slower than array joins, or use the templates below, which
+    // are actually comprehensible.
+    private static final String S1 = "<span class='s' style='color: ";
+    private static final String S2 = "; background-color: ";
+    private static final String S3 = "'>";
+    private static final String S4 = "</span>";
+    private static final String S5 = "&emsp;";
+
+    private static final String S6 = "<span class='";
+    private static final String S7 = "' style='color: ";
+    private static final String S8 = "; background-color: ";
+    private static final String S9 = "'>";
+    private static final String S10 = "</span>";
+    
+    public static String renderSymbolForTypePalette(Piece piece) {
+        Symbol symbol = piece.getSymbol();
+        String color = (symbol.getColor(false) != null) ? symbol.getColor(false).toString() : "inherit";
+        String bgcolor = (symbol.getBackground(false) != null) ? symbol.getBackground(false).toString() : "inherit";
+        return Util.format(TYPE_PALETTE_FORMAT,
+            (piece instanceof TerrainProxy) ? "sc" : "s",
+            color, bgcolor, symbol.getEntity(), Util.getType(piece) );
+    }
+    
+    /**
+     * Render the symbol for a piece. This would be the fourth way this happens, always in a span, too.
+     * @param piece
+     * @return  an HTML string rendering the terrain with a tick if it has been augmented
+     */
+    public static String renderSymbolForInstancePalette(Piece piece) {
+        Symbol symbol = piece.getSymbol();
+        String color = (symbol.getColor(false) != null) ? symbol.getColor(false).toString() : "inherit";
+        String bgcolor = (symbol.getBackground(false) != null) ? symbol.getBackground(false).toString() : "inherit";
+        return Util.format(INSTANCE_PALETTE_FORMAT,
+            (piece instanceof TerrainProxy) ? "sc" : "s",
+            color, bgcolor, symbol.getEntity());
+    }
+    
+    public static native String renderSymbol(String className, String entity, String color, String bgcolor) /*-{
+        return [
+            @us.asciiroth.client.util.Util::S6,
+            className,
+            @us.asciiroth.client.util.Util::S7,
+            color,
+            @us.asciiroth.client.util.Util::S8,
+            bgcolor,
+            @us.asciiroth.client.util.Util::S9,
+            entity,
+            @us.asciiroth.client.util.Util::S10
+        ].join("");
+    }-*/;    
+    
+    public static native String renderSymbol(String entity, String color, String bgcolor) /*-{
+        return [
+            @us.asciiroth.client.util.Util::S1,
+            color,
+            @us.asciiroth.client.util.Util::S2,
+            bgcolor,
+            @us.asciiroth.client.util.Util::S3,
+            entity,
+            @us.asciiroth.client.util.Util::S4
+        ].join("");
+    }-*/;
+    
+    public static String renderSymbolAndLabel(boolean outside, Piece piece, int count) {
+        Symbol symbol = piece.getSymbol();
+        String color = (symbol.getColor(outside) != null) ? symbol.getColor(outside).toString() : "inherit";
+        String bgcolor = (symbol.getBackground(outside) != null) ? symbol.getBackground(outside).toString() : "inherit";
+        return renderSymbolAndLabel(symbol.getEntity(), color, bgcolor, piece.getName(), count);
+    }
+    
+    public static String renderSymbolAndLabel(String entity, String color, String bgcolor, String name, int count) {
+        String p = (count > 1) ? (" (x"+count+")") : "";
+        return S1+color+S2+bgcolor+S3+entity+S4+S5+name+p;
+    }
+    
+    /**
+     * Get the simple name for this class (the class name without the package), 
+     * which is used for serializing and deserializing pieces. GWT doesn't support
+     * the Java library methods for this such as Class.class.getSimpleName().
+     * @param c     the class of the piece
+     * @return      the string simple name of the class
+     */
+    public static String getType(Class c) {
+        if (c == null) {
+            return null;
+        }
+        return c.getName().substring(c.getName().lastIndexOf(".")+1);
+    }
+    
+    /**
+     * Get the simple name of this object's class, which is used for serializing 
+     * and deserializing pieces in the game. GWT doesn't support the Java library
+     * methods for this such as obj.getClass().getSimpleName().
+     * @param obj   a piece
+     * @return      the string simple name of the class
+     */
+    public static String getType(Object obj) {
+        if (obj == null) {
+            return null;
+        }
+        String s = obj.getClass().getName();
+        return s.substring(s.lastIndexOf(".")+1);
+    }
+    
+    /**
+     * A generic uncaught exception handler that defers to the minimal logging
+     * implementation. Registered for both the game and the editor, currently.
+     */
+    public static final UncaughtExceptionHandler UNCAUGHT_EXCEPTION_HANDLER = new UncaughtExceptionHandler() {
+        public void onUncaughtException(Throwable e) {
+            Log.get().debug(e.getClass().getName() + ": " + e.getMessage());
+        }
+    };
+    
+    /**
+     * Show an error to the user. This could just as well be a Window.alert() 
+     * dialog... 
+     * @param error
+     */
+    public static void showError(String error) {
+        ErrorDialog errorDialog = new ErrorDialog(error);
+        errorDialog.display();        
+    }
+    
+    /**
+     * Set the opacity on this element. Does not account for opacity in Internet
+     * Explorer. I feel this is likely to be fixed by IE8, least I hope.
+     * 
+     * @param el
+     * @param opacity   a double value for opacity (from 0.0 to 1.0)
+     */
+    public static void setOpacity(Element el, double opacity) {
+        if (opacity < 0.00001) {
+            opacity = 0.0;
+        }
+        if (opacity > 1.0) {
+            opacity = 1.0;
+        }
+        DOM.setStyleAttribute(el, "opacity", Double.toString(opacity));
+    }    
+    
+    /**
+     * Given a list of directions, choose one at random.
+     * 
+     * @param directions
+     * @return  a randomly chosen direction taken from the list of directions
+     */
+    public static Direction getRandomDirection(List<Direction> directions) {
+        return (directions.isEmpty()) ? 
+            null : (Direction)directions.get(Random.nextInt(directions.size()));
+    }
+    
+    /**
+     * Give a list of cells, choose one at random.
+     * 
+     * @param cells
+     * @return  a randomly chosen cell taken from the list of cells
+     */
+    public static Cell getRandomCell(List<Cell> cells) {
+        return (cells.isEmpty()) ?
+            null : (Cell)cells.get(Random.nextInt(cells.size()));
+    }
+    
+    /**
+     * Expecting the cell to contain a terrain type that has on/off state, 
+     * this function gets the key for the terrain instance, flips the state,
+     * and changes the terrain. 
+     *
+     * @param cell
+     * @param state
+     */
+    public static void toggleCellState(Cell cell, State state) {
+        Terrain other = TerrainUtil.getTerrainOtherState(cell.getTerrain(), state);
+        cell.setTerrain(other);
+    }
+    
+    /**
+     * Get an item of a similar type, but change it to the specified color.
+     * @param item      the item serving as a prototype
+     * @param color     the new color for the new item created
+     * @return          the item with a new color.
+     */
+    public static Item getItemOtherColor(HasColor item, Color color) {
+        String key = Registry.get().getKey((Item)item);
+        key = key.replaceAll("\\b"+item.getColor().getName()+"\\b", color.getName());
+        return (Item)Registry.get().getPiece(key);
+    }
+    
+    /**
+     * Return a value or the lower/upper bound of a range within which the 
+     * value should fall.
+     * @param value     the value being tested
+     * @param lower     the lowest number that can be returned
+     * @param upper     the highest number that can be returned
+     * @return          the value, or the lower/upper value if the provided
+     *                  value falls outside of the range
+     */
+    public static int inRange(int value, int lower, int upper) {
+        return (value < lower) ? lower : (value > upper) ? upper : value;
+    }
+   
+    /**
+     * Format a string of the format "This is a {0} format string {1}" by 
+     * substituting the string values provided (there must be one for each
+     * braced substitution marker in the string). 
+     * @param format    a string to format
+     * @param values    one or more values to substitute into the string.
+     * @return          the formatted string
+     */
+    public static String format(String format, String... values) {
+        return Util.format(format, convert(values));
+    }
+
+    /**
+     * Format a string of the format "This is a {0} format string {1}" by 
+     * substituting the int values provided (there must be one for each
+     * braced substitution marker in the string). 
+     * @param format    a string to format
+     * @param values    one or more values to substitute into the string.
+     * @return          the formatted string
+     */
+    public static String format(String format, int... values) {
+        return Util.format(format, convert(values));
+    }
+
+    // Ext's String.format() method.
+    
+    private static native String format(String format, JavaScriptObject values) /*-{
+        return format.replace(/\{(\d+)\}/g, function(m, i){
+            return (values[i] == null) ? "" : values[i];
+        });        
+    }-*/;
+    
+    // Interesting fix to an annoying problem:
+    // http://www.ibm.com/developerworks/web/library/j-gwtcontrols/
+    
+    private static JavaScriptObject convert(String[] array) { 
+        JavaScriptObject result = newJSArray(array.length); 
+        for (int i = 0; i<array.length; i++) { 
+          arraySet(result, i, array[i]); 
+        } 
+        return result; 
+    }
+
+    private static JavaScriptObject convert(int[] array) { 
+        JavaScriptObject result = newJSArray(array.length); 
+        for (int i = 0; i<array.length; i++) { 
+          arraySet(result, i, array[i]); 
+        } 
+        return result; 
+    }
+    
+    private static native void arraySet(JavaScriptObject array, int index, String value) /*-{ 
+        array[index] = value; 
+    }-*/;
+    private static native void arraySet(JavaScriptObject array, int index, int value) /*-{ 
+        array[index] = value; 
+    }-*/;
+    
+    private static native JavaScriptObject newJSArray(int length) /*-{ 
+        return new Array(length);  
+    }-*/;     
+
+}

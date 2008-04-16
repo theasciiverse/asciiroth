@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<project name="The Tombs of Asciiroth Editor" basedir="." default="compile">
+    <description>The Tombs of Asciiroth Editor</description>
+    
+    <!-- Resolve a reference to the base properities in Asciiroth... -->
+    <property file="build.properties"/>
+    <property file="${asciiroth.dir}/build.properties"/>
+    <import file="${asciiroth.dir}/build.xml"/>
+    
+    <path id="classpath">
+        <pathelement location="./${src.dir}" />
+        <pathelement location="./${bin.dir}" />
+        <!-- This does pull in the public directory, where a jar might not,
+            but it's far more convenient when working. -->
+        <pathelement location="${asciiroth.dir}/${src.dir}" />
+        <pathelement location="${GWT_HOME}/gwt-user.jar" />
+        <pathelement location="${GWT_HOME}/gwt-dev-windows.jar" />
+    </path>
+    
+    <target name="dist" depends="air">
+        <replace dir="${dist.dir}" token="@app.version@" value="${app.version}">
+            <include name="**/*.html"/>
+            <include name="**/*.xml"/>
+        </replace>
+        <replace dir="${dist.dir}" token="@app.date@" value="${app.date}">
+            <include name="**/*.html"/>
+            <include name="**/*.xml"/>
+        </replace>
+        
+        <copy todir="${asciiroth.dir}/${dist.dir}">
+            <fileset dir="${site.dir}"/>
+        </copy>    
+        <copy todir="${asciiroth.dir}/${dist.dir}">
+            <fileset dir="${dist.dir}"/>
+        </copy>
+    </target>
+</project>

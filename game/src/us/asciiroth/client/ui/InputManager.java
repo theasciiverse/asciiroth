@@ -1,0 +1,289 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.ui;
+
+import com.google.gwt.user.client.DOM;
+import com.google.gwt.user.client.Timer;
+import com.google.gwt.user.client.ui.FocusPanel;
+import com.google.gwt.user.client.ui.RootPanel;
+import us.asciiroth.client.core.Direction;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Game;
+import us.asciiroth.client.event.GameListener;
+
+/**
+ * The key manager is a widget that listens to keyboard events at the document
+ * level for the entire application. The goal is to make the application 
+ * "modeless".
+ */
+public class InputManager extends FocusPanel implements GameListener {
+
+	// Movement keys
+    public static final int KEY_UP =           38;
+	public static final int KEY_DOWN =         40;
+	public static final int KEY_LEFT =         37;
+	public static final int KEY_RIGHT = 	    39;
+
+	public static final int KEY_RETURN = 	    13;
+	public static final int KEY_ESC = 		    27;
+	public static final int KEY_COMMA = 	    188;
+	public static final int KEY_PERIOD = 	    190;
+
+    public static final int KEY_A =            65;
+    public static final int KEY_B =            66;
+    // private static final int KEY_C =            67;
+    public static final int KEY_D =            68;
+    public static final int KEY_E =            69;
+    // private static final int KEY_F =            70;
+    // private static final int KEY_G =            71;
+    public static final int KEY_H =            72;
+    // private static final int KEY_I =            73;
+    public static final int KEY_J =            74;
+    public static final int KEY_K =            75;
+    public static final int KEY_L =            76;
+    // private static final int KEY_M =            77;
+    public static final int KEY_N =            78;
+    // private static final int KEY_O =            79;
+    // private static final int KEY_P =            80;
+    // private static final int KEY_Q =            81;
+    public static final int KEY_R =            82;
+    public static final int KEY_S =            83;
+    // private static final int KEY_T =            84;
+    public static final int KEY_U =            85;
+    // private static final int KEY_V =            86;
+    // private static final int KEY_W =            87;
+    // private static final int KEY_X =            88;
+    public static final int KEY_Y =            89;
+    // private static final int KEY_Z =            90;
+
+    public static final int KEY_0 =            48;
+    public static final int KEY_1 =            49;
+    public static final int KEY_2 =            50;
+    public static final int KEY_3 =            51;
+    public static final int KEY_4 =            52;
+    public static final int KEY_5 =            53;
+    public static final int KEY_6 =            54;
+    public static final int KEY_7 =            55;
+    public static final int KEY_8 =            56;
+    public static final int KEY_9 =            57;
+    
+    public static final int KEY_NUM_0 =         96;
+    public static final int KEY_NUM_1 =         97;
+    public static final int KEY_NUM_2 =         98;
+    public static final int KEY_NUM_3 =         99;
+    public static final int KEY_NUM_4 =         100;
+    public static final int KEY_NUM_5 =         101;
+    public static final int KEY_NUM_6 =         102;
+    public static final int KEY_NUM_7 =         103;
+    public static final int KEY_NUM_8 =         104;
+    public static final int KEY_NUM_9 =         105;
+    
+    //public static final int KEY_NUM_SLASH =     111;
+    //public static final int KEY_NUM_ASTERIX =   106;
+    //public static final int KEY_NUM_MINUS =     109;
+    //public static final int KEY_NUM_PLUS =      107;
+    //public static final int KEY_NUM_ENTER =     13;
+    //public static final int KEY_NUM_PERIOD =    110;
+    
+    //public static final int KEY_PAGEUP =        33;
+    // public static final int KEY_PAGEDOWN =      34;
+    
+	public InputManager() {
+        super();
+        final InputManager that = this;
+        timer = new Timer() {
+            public void run() {
+                that.setFocus(true);
+            }
+        };
+        sinkEvents( com.google.gwt.user.client.Event.ONBLUR & 
+                    com.google.gwt.user.client.Event.ONKEYDOWN); 
+        RootPanel.get().add(this);
+	}
+	
+    private Timer timer;
+    private int charCode;
+    private boolean isSpecialCommand;
+    
+    public void onGamePaused() {
+        timer.cancel();
+    }
+    public void onGameResumed() {
+        timer.scheduleRepeating(1000);
+    }
+    
+	/* (non-Javadoc)
+	 * @see com.google.gwt.user.client.ui.FocusPanel#onBrowserEvent(com.google.gwt.user.client.Event)
+	 */
+	public void onBrowserEvent(com.google.gwt.user.client.Event event) {
+        DOM.eventPreventDefault(event);
+        if (com.google.gwt.user.client.Event.ONKEYDOWN == DOM.eventGetType(event)) {
+            this.charCode = DOM.eventGetKeyCode(event);
+            
+            // On the normal keyboard, shift works better because control with AIR/Safair
+            // leads to odd side effects that preventing the default doesn't prevent. However
+            // when you use the number pad, the numbers change when you press shift, you 
+            // don't get the same charCode with the shift key, so there you have two sets of
+            // numbers. Alt also works, testing that now for cross-browser compat.
+            
+            // TODO: But does it work on the Mac? or Linux?
+            // Doesn't work properly on safari for windows
+            // this.isSpecialCommand = DOM.eventGetAltKey(event);
+            this.isSpecialCommand = DOM.eventGetShiftKey(event);
+            /*
+            StringBuffer sb = new StringBuffer();
+            if (DOM.eventGetShiftKey(event)) {
+                sb.append("shift ");
+            }
+            if (DOM.eventGetAltKey(event)) {
+                sb.append("alt ");
+            }
+            if (DOM.eventGetCtrlKey(event)) {
+                sb.append("ctrl ");
+            }
+            sb.append(Integer.toString(this.charCode));
+            Log.get().debug(sb.toString());
+            */
+        }
+	}
+    
+    public void processNextAction() {
+        // Need to prevent timers from trying to execute the same action twice, 
+        // and need to clear the action so it isn't executed over and over.
+        if (charCode == -1) {
+            return;
+        }
+        
+        int tempCharCode = this.charCode;
+        charCode = -1;
+        
+        Game.get().clearMessages();
+        Event e = null;
+        if (isSpecialCommand) {
+            e = handleSpecialCommand(tempCharCode);
+        } else {
+            e = handleCommand(tempCharCode);
+        }
+        if (tempCharCode != KEY_ESC) {
+            Game.get().displayMessages(e);
+        }
+    }
+    
+    private Event handleSpecialCommand(int charCode) {
+        switch(charCode) {
+        case KEY_COMMA: // less than
+            return Game.get().move(Direction.UP);
+        case KEY_PERIOD: // greater than
+            return Game.get().move(Direction.DOWN);
+        case KEY_K:
+        case KEY_UP:
+        case KEY_NUM_8:
+            return Game.get().throwItem(Direction.NORTH);
+        case KEY_J:
+        case KEY_DOWN:
+        case KEY_NUM_2:
+            return Game.get().throwItem(Direction.SOUTH);
+        case KEY_L:
+        case KEY_RIGHT:
+        case KEY_NUM_6:
+            return Game.get().throwItem(Direction.EAST);
+        case KEY_H:
+        case KEY_LEFT:
+        case KEY_NUM_4:
+            return Game.get().throwItem(Direction.WEST);
+        case KEY_U:
+        case KEY_NUM_9:
+            return Game.get().throwItem(Direction.NORTHEAST);
+        case KEY_B:
+        case KEY_NUM_1:
+            return Game.get().throwItem(Direction.SOUTHWEST);
+        case KEY_Y:
+        case KEY_NUM_7:
+            return Game.get().throwItem(Direction.NORTHWEST);
+        case KEY_N:
+        case KEY_NUM_3:
+            return Game.get().throwItem(Direction.SOUTHEAST);
+        }
+        return null;
+    }
+	private Event handleCommand(int charCode) {
+        switch(charCode) {
+        case KEY_ESC:
+            Game.get().mainMenu();
+            break;
+        case KEY_A:
+        // case KEY_PAGEUP:
+            return Game.get().selectUp();
+        case KEY_S:
+        // case KEY_PAGEDOWN:
+            return Game.get().selectDown();
+        case KEY_D:
+            return Game.get().dropSelectedItem();
+        case KEY_NUM_5:
+        case KEY_PERIOD:
+            return Game.get().pickupItem(0);
+        case KEY_E:
+            return Game.get().selectEmptyHanded();
+        case KEY_R:
+            Game.get().rotateItems();
+            break;
+        case KEY_RETURN:
+            return Game.get().useSelectedItem();
+        case KEY_1:
+        case KEY_2:
+        case KEY_3:
+        case KEY_4:
+        case KEY_5:
+        case KEY_6:
+        case KEY_7:
+        case KEY_8:
+        case KEY_9:
+            int index = charCode-49; // 1 == 49 == index 0
+            return Game.get().pickupItem(index);
+        case KEY_0:
+            return Game.get().pickupItem(9);
+		case KEY_K:
+		case KEY_UP:
+        case KEY_NUM_8:
+            return Game.get().move(Direction.NORTH);
+		case KEY_J:
+		case KEY_DOWN:
+        case KEY_NUM_2:
+            return Game.get().move(Direction.SOUTH);
+		case KEY_L:
+		case KEY_RIGHT:
+		case KEY_NUM_6:
+            return Game.get().move(Direction.EAST);
+		case KEY_H:
+		case KEY_LEFT:
+        case KEY_NUM_4:
+            return Game.get().move(Direction.WEST);
+		case KEY_U:
+        case KEY_NUM_9:
+            return Game.get().move(Direction.NORTHEAST);
+		case KEY_B:
+        case KEY_NUM_1:
+            return Game.get().move(Direction.SOUTHWEST);
+		case KEY_Y:
+        case KEY_NUM_7:
+            return Game.get().move(Direction.NORTHWEST);
+		case KEY_N:
+        case KEY_NUM_3:
+            return Game.get().move(Direction.SOUTHEAST);
+		}
+        return null;
+	}
+}

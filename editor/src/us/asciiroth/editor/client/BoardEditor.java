@@ -1,0 +1,167 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.editor.client;
+
+import com.google.gwt.user.client.Element;
+import us.asciiroth.client.Registry;
+import us.asciiroth.client.board.Board;
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.HasBoard;
+import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.ModifiableSymbol;
+import us.asciiroth.client.core.Piece;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.core.TerrainProxy;
+import us.asciiroth.client.event.Events;
+import us.asciiroth.client.terrain.Floor;
+import us.asciiroth.client.terrain.Ocean;
+import us.asciiroth.client.ui.BoardView;
+import us.asciiroth.client.ui.MouseCellListener;
+import us.asciiroth.client.util.Util;
+import us.asciiroth.editor.client.ui.BrushPalette;
+
+public class BoardEditor extends BoardView implements MouseCellListener {
+    
+    private Cell lastCell;
+    private boolean dragging;
+    private BrushPalette brushPalette;
+    private CellEditor cellEditor;
+    
+    public BoardEditor(HasBoard hasBoard) {
+        super(hasBoard);
+        grid.addMouseCellListener(this);
+        // TODO: Ugh. Why is this different than HasBoard, why not HasBrushPalette?
+        // It just goes on and on. All of this needs to be rewritten, that's going
+        // to be painful.
+        brushPalette = Editor.get().getBrushPalette();
+    }
+    public void onMouseDown(Element td, Cell cell, boolean shifted) {
+        if (shifted) {
+            showCellEditor(td, cell);
+        } else {
+            dragging = true;
+            paint(td, cell, true);
+        }
+    }
+    public void onMouseOver(Element td, Cell cell, boolean shifted) {
+        if (dragging && cell != lastCell) {
+            lastCell = cell;
+            paint(td, cell, false);
+        }
+        brushPalette.setXY(cell.getX(), cell.getY());
+    }
+    public void onMouseUp(Element td, Cell cell, boolean shifted) {
+        dragging = false;
+    }    
+    public Terrain getDefaultTerrain() {
+        if (hasBoard.getBoard().isOutside()) {
+            return (Terrain)Registry.get().getPiece(Ocean.class);
+        } else {
+            return (Terrain)Registry.get().getPiece(Floor.class);
+        }
+    }
+    public void removePiece(Piece piece) {
+        Editor.get().setDirty(true);
+        Board board = hasBoard.getBoard();
+        Terrain defaultTerrain = getDefaultTerrain();
+        for (int y=0; y < Board.ROWS; ++y) {
+            for (int x=0; x < Board.COLUMNS; ++x) {
+                Cell cell = board.getCellAt(x, y);
+                if (piece instanceof Terrain) {
+                    if (cell.getTerrain() == piece) {
+                        cell.setTerrain(defaultTerrain);
+                    }
+                } else if (piece instanceof Item) {
+                    cell.getBag().remove((Item)piece);
+                } else if (piece instanceof Agent) {
+                    cell.removeAgent((Agent)piece);
+                }
+            }
+        }
+    }
+    
+    private void showCellEditor(Element td, Cell cell) {
+        cellEditor = new CellEditor(cell);
+        cellEditor.display();
+    }
+    /**
+     * 
+     * @param td
+     * @param cell
+     * @param doAll - should any kind of piece be rendered. Used to limit mouse dragging
+     *  to the painting of terrain only. Neither items nor agents are usefully laid down
+     *  this way.
+     */
+    private void paint(Element td, Cell cell, boolean doAll) {
+        Editor.get().setDirty(true);
+        InstanceEditor editor = Editor.get().getInstancePalette().getSelectedEditor();
+        if (editor != null) {
+            Piece piece = editor.getPiece();
+            if (piece != null) {
+                if (piece instanceof Terrain) {
+                    paintTerrain(cell, (Terrain)piece);
+                } else if (piece instanceof Item && doAll) {
+                    Item item = (Item)piece;
+                    if (cell.getBag().contains(item)) {
+                        cell.getBag().remove(item);
+                    } else {
+                        cell.getBag().add(item);    
+                    }
+                } else if (piece instanceof Agent && doAll) {
+                    Agent agent = (Agent)piece;
+                    if (cell.getAgent() == agent) {
+                        cell.removeAgent(agent);
+                    } else {
+                        cell.setAgent(agent);
+                    }
+                }
+                Events.get().fireCellChanged(cell);
+            }
+        }
+    }
+    private void paintTerrain(Cell targetCell, Terrain terrain) {
+        int brushSize = brushPalette.getBrushSize();
+        int xStart = targetCell.getX() - Math.round(brushSize/2);
+        int yStart = targetCell.getY() - Math.round(brushSize/2);
+        
+        for (int i= xStart, len = (xStart+brushSize); i < len; ++i) {
+            for (int j= yStart, len2 = (yStart+brushSize); j < len2; ++j) {
+                Cell cell = hasBoard.getBoard().getCellAt(i, j);
+                if (cell != null) {
+                    if (terrain != cell.getTerrain()) {
+                        cell.setTerrain(terrain);
+                        Events.get().fireCellChanged(cell);
+                    }
+                }
+            }
+        }
+    }
+    
+    public void onCellChanged(Cell cell) {
+        ModifiableSymbol sym = cell.getCurrentSymbol(null, null);
+        String className = (cell.getTerrain() instanceof TerrainProxy) ? "sc" : "s";
+        String html = Util.renderSymbol(className, sym.getEntity(), sym.getColor(), sym.getBackground());
+        render(tableEl, cell.getX(), cell.getY(), html);
+    }
+    public void onRerender(Cell cell, Piece piece, Symbol symbol) {
+        ModifiableSymbol sym = cell.getCurrentSymbol(piece, symbol);
+        String className = (cell.getTerrain() instanceof TerrainProxy) ? "sc" : "s";
+        String html = Util.renderSymbol(className, sym.getEntity(), sym.getColor(), sym.getBackground());
+        render(tableEl, cell.getX(), cell.getY(), html);
+    }
+}

@@ -1,0 +1,76 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.core;
+
+import com.google.gwt.json.client.JSONObject;
+import com.google.gwt.json.client.JSONParser;
+import com.google.gwt.json.client.JSONValue;
+import java.util.Iterator;
+import us.asciiroth.client.Registry;
+import us.asciiroth.client.ui.InputManager;
+
+public class PlayerReader {
+
+    public static String BAG_KEY            = "bag";
+    public static String EMPTY_HANDED_KEY   = "EmptyHanded";
+    public static String FLAGS_KEY          = "flags";
+    public static String HEALTH_KEY         = "health";
+    public static String NAME_KEY           = "name";
+    public static String BASE_KEY           = "base";
+    public static String URL_KEY            = "url";
+    public static String X_KEY              = "x";
+    public static String Y_KEY              = "y";
+    
+    public Player read(InputManager inputManager, String json) {
+        Player player = new Player(inputManager);
+        
+        JSONValue jsonValue = JSONParser.parse(json);
+        JSONObject object = jsonValue.isObject();
+        if (object != null) {
+            player.setHealth((int)object.get(HEALTH_KEY).isNumber().doubleValue());
+            player.setName(object.get(NAME_KEY).isString().stringValue());
+            player.setScenarioURL(object.get(BASE_KEY).isString().stringValue());
+            player.setBoardID(object.get(URL_KEY).isString().stringValue());
+            int x = (int)object.get(X_KEY).isNumber().doubleValue();
+            int y = (int)object.get(Y_KEY).isNumber().doubleValue();
+            player.setStartXY(x, y);
+            
+            addFlags(player, object);
+            addBagItems(player, object);
+        }
+        return player;
+    }
+    private void addFlags(Player player, JSONObject object) {
+        JSONObject flags = object.get(FLAGS_KEY).isObject();
+        for (Iterator i = flags.keySet().iterator(); i.hasNext();) {
+            String flag = (String)i.next();
+            boolean visible = flags.get(flag).isBoolean().booleanValue();
+            
+            player.getFlags().add(flag, visible);
+        }
+    }
+    private void addBagItems(Player player, JSONObject object) {
+        JSONObject bag = object.get(BAG_KEY).isObject();
+        for (Iterator i = bag.keySet().iterator(); i.hasNext();) {
+            String key = (String)i.next();
+            int count = (int)bag.get(key).isNumber().doubleValue();
+            Item item = (Item)Registry.get().getPiece(key);
+            for (int j=0; j < count; j++) {
+                player.getBag().add(item);
+            }
+        }
+    }
+}

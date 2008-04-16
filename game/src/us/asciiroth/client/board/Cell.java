@@ -1,0 +1,369 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.board;
+
+import java.util.ArrayList;
+import java.util.List;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Animated;
+import us.asciiroth.client.core.Direction;
+import us.asciiroth.client.core.Effect;
+import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.ModifiableSymbol;
+import us.asciiroth.client.core.Piece;
+import us.asciiroth.client.core.Player;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.core.TerrainProxy;
+import us.asciiroth.client.event.Events;
+
+public class Cell {
+    
+    /**
+     * The board.
+     */
+    protected Board board;
+    /**
+     * The terrain for this cell;
+     */
+    protected Terrain terrain;
+    /**
+     * The x/column coordinate of this cell.
+     */
+    protected int x;
+    /**
+     * The y/row coordinate of this cell.
+     */
+    protected int y;
+    /**
+     * Constructor for use of a cell as a map key only, where only
+     * the equals and hashCode methods are used. 
+     * @param x
+     * @param y
+     */
+    Cell(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+    /**
+     * Full constructor. 
+     * @param renderer - a view component that can render this cell.
+     * @param board
+     * @param x
+     * @param y
+     */
+    Cell(Board board, int x, int y) {
+        this.board = board;
+        this.x = x;
+        this.y = y;
+    }
+    
+    /**
+     * 
+     * @return  the board containing this cell
+     */
+    public Board getBoard() {
+        return board;
+    }
+    /**
+     * 
+     * @return  the x/column coordinate of this cell
+     */
+    public int getX() {
+        return x;
+    }
+    /**
+     * 
+     * @return  the y/row coordinate of this cell
+     */
+    public int getY() {
+        return y;
+    }
+    /**
+     * Are there effects (thrown or shot pieces) in this cell. This method will not create 
+     * a bag for the cell as a side effect of the check, and so it preferable to using 
+     * <code>getEffects().isEmpty()</code>.
+     * 
+     * @return  true if there are effects in this cell, false otherwise
+     */
+    public boolean hasNoEffects() {
+        EffectBag effects = (EffectBag)board.effects.get(this);
+        // Not ideal but it cleans up empty bags; this is called when rendering exit cell
+        if (effects != null && effects.isEmpty()) {
+            board.effects.remove(this);
+        }
+        return (effects == null || effects.isEmpty());
+    }
+    /**
+     * The thrown or shot objects currently over this cell.
+     * @return  the effects currently occuping this cell.
+     */
+    public EffectBag getEffects() {
+        EffectBag effects = board.effects.get(this);
+        if (effects == null) {
+            effects = new EffectBag(this);
+            board.effects.add(this, effects);
+        }
+        return effects;
+    }
+    /**
+     * Check to see if there are items in this cell. Does not create a bag for the 
+     * cell as a side effect of the check, and so is preferable to <code>getBag().isEmpty()</code>.
+     * 
+     * @return  true if there are no items in this cell, false otherwise
+     */
+    public boolean isBagEmpty() {
+        ItemBag bag = board.items.get(this);
+        // Not ideal but it cleans up empty bags; this is called when rendering exit cell
+        if (bag != null && bag.isEmpty()) {
+            board.items.remove(this);
+        }
+        return (bag == null || bag.isEmpty());
+    }
+    /**
+     * 
+     * @return  the items lying on the ground in this cell
+     */
+    public ItemBag getBag() {
+        ItemBag bag = board.items.get(this);
+        if (bag == null) {
+            bag = new ItemBag(this);
+            board.items.add(this, bag);
+        }
+        return bag;
+    }
+    /**
+     * 
+     * @return  the agent currently occupying this square, or null if empty
+     */
+    public Agent getAgent() {
+        return board.agents.get(this);
+    }
+    /**
+     * Set the agent occupying this square. To clear the cell of an agent, use
+     * <code>removeAgent</code>. An existing agent on this square will be removed, 
+     * so you must be careful when calling this method. The controller methods 
+     * include logic for pushing agents, and similar behavior, that cannot be 
+     * expressed here. 
+     * 
+     * @param agent
+     * 
+     */
+    public void setAgent(Agent agent) {
+        if (agent == null) {
+            throw new RuntimeException("Can't set agent to null; use removeAgent");
+        }
+        Agent old = board.agents.get(this);
+        removeAgent(old);
+        board.agents.add(this, agent);
+        if (agent instanceof Animated) {
+            board.addAnimated(x, y, (Animated)agent);
+        }
+        if (agent instanceof Player) {
+            board.playerX = x;
+            board.playerY = y;
+        }
+        Events.get().fireCellChanged(this);
+    }
+    /**
+     * Remove the agent current on this square. Safe to use outside of a controller
+     * method method.
+     * 
+     * @param agent
+     */
+    public void removeAgent(Agent agent) {
+        if (agent != null) {
+            if (agent instanceof Animated) {
+                board.removeAnimated(x, y, (Animated)agent);
+            }
+            board.agents.remove(this);
+            Events.get().fireCellChanged(this);
+        }
+    }
+    /**
+     * Move an agent to another cell. This method is more efficient than removing
+     * and then adding the agent to another cell, and should be used for true move
+     * operations.
+     * 
+     * @param next  the cell to move the agent to
+     * @param agent the agent to be moved
+     */
+    public void moveAgentTo(Cell next, Agent agent) {
+        if (agent != null) {
+            board.agents.remove(this);
+            board.agents.add(next, agent);
+            if (agent instanceof Animated) {
+                board.moveAnimated(x, y, agent, next.getX(), next.getY());
+            }
+            if (agent instanceof Player) {
+                board.playerX = next.getX();
+                board.playerY = next.getY();
+            }
+        }
+        Events.get().fireCellChanged(this);
+        Events.get().fireCellChanged(next);
+
+    }
+    
+    public List<Cell> getAdjacentCells(CellFilter filter) {
+        List<Cell> adjCells = new ArrayList<Cell>();
+        for (int i=0, len = Direction.getAdjacentDirections().size(); i < len; ++i) {
+            Direction dir = (Direction)Direction.getAdjacentDirections().get(i);
+            Cell adj = getAdjacentCell(dir);
+            if (adj != null && (filter == null || filter.matches(adj))) {
+                adjCells.add(adj);
+            }
+        }
+        return adjCells;
+    }
+    
+    /**
+     * Get the cell adjacent to the current cell in the indicated direction. Returns null 
+     * if the direction is up or down.
+     * 
+     * @param   direction - the direction in which the adjacent cell is located, 
+     *                  relative to this cell
+     * @return  the adjacent cell, or null if the direction is up or down
+     */
+    public Cell getAdjacentCell(Direction direction) {
+        // 2/28/2008: Added vertical check, which means now up/down = null. 
+        return (direction == null || direction.isVertical()) ? 
+            null : board.getAdjacentCell(getX(), getY(), direction);
+    }
+    /**
+     * Get the terrain of this cell.
+     * @return  the terrain of this cell
+     */
+    public Terrain getTerrain() {
+        return terrain;
+    }
+    
+    /**
+     * Get the terrain of this cell as it appears to the player. Terrain 
+     * behavior is augmented through the use of the Decorator pattern, 
+     * so the terrain returned from getTerrain is not always the terrain
+     * as it is displayed to the user or as it behaves 
+     * 
+     * @return  the terrain for this cell or the proxied terrain, if the 
+     *          terrain implements the TerrainProxy interface.
+     */
+    public Terrain getApparentTerrain() {
+        if (terrain instanceof TerrainProxy) {
+            return ((TerrainProxy)terrain).getProxiedTerrain();
+        }
+        return terrain;
+    }
+    
+    /**
+     * Get the symbol for this terrain, accounting for terrain proxying 
+     * and the ability to show a different symbol when outside. 
+     * @return  the symbol for the cell's terrain
+     */
+    public Symbol getApparentTerrainSymbol() {
+        Terrain terrain = getApparentTerrain();
+        if (terrain == null) {
+            throw new RuntimeException("Terrain is not set at: " + x + ", " + y);
+        }
+        return  terrain.getSymbol();
+    }
+    
+    /**
+     * Set terrain for this cell. There's no events involved with changing 
+     * terrain at this point, it's a simple operation and can't be stopped
+     * if triggered.
+     * 
+     * @param newTerrain
+     */
+    public void setTerrain(Terrain newTerrain) {
+        // Remove terrain or the terrain it wraps, if either is animated.
+        if (terrain instanceof Animated) {
+            board.removeAnimated(x, y, (Animated)terrain);
+        }
+        if (terrain instanceof TerrainProxy) {
+            Terrain inner = ((TerrainProxy)terrain).getProxiedTerrain();
+            if (inner instanceof Animated) {
+                board.removeAnimated(x, y, (Animated)inner);
+            }
+        }
+        // Add either terrain or the terrain it wraps, if either is animated.
+        if (newTerrain instanceof Animated) {
+            board.addAnimated(x, y, (Animated)newTerrain);
+        }
+        if (newTerrain instanceof TerrainProxy) {
+            Terrain inner = ((TerrainProxy)newTerrain).getProxiedTerrain();
+            if (inner instanceof Animated) {
+                board.addAnimated(x, y, (Animated)inner);
+            }
+        }
+        terrain = newTerrain;
+        Events.get().fireCellChanged(this);
+    }
+    
+    
+    /**
+     * Accounting for the layering of pieces on this cell, what would the 
+     * union of the pieces be in a symbol? 
+     * @param piece
+     * @param symbol
+     * @return  a symbol showing the union of all pieces on the cell.
+     */
+    public ModifiableSymbol getCurrentSymbol(Piece piece, Symbol symbol) {
+        ModifiableSymbol sym = new ModifiableSymbol();
+        boolean outside = board.isOutside();
+        
+        if (piece instanceof Terrain) {
+            sym.addSymbol(symbol, outside);
+        } else {
+            sym.addSymbol(getApparentTerrainSymbol(), outside);    
+        }
+        if (piece instanceof Item) {
+            sym.addSymbol(symbol, outside);
+        } else {
+            Item item = (!isBagEmpty()) ? getBag().last() : null;
+            sym.addPiece(item, outside);
+        }
+        if (piece instanceof Effect) {
+            sym.addSymbol(symbol, outside);
+        } else {
+            Effect effect = (!hasNoEffects()) ? getEffects().last() : null;
+            sym.addPiece(effect, outside);
+        }
+        if (piece instanceof Agent) {
+            sym.addSymbol(symbol, outside);
+        } else {
+            Agent agent = getAgent();
+            sym.addPiece(agent, outside);
+        }
+        return sym;
+    }
+    
+    public int hashCode() {
+        int result = 97;
+        result += x;
+        result += y;
+        return result;
+    }
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Cell)) {
+            return false;
+        }
+        Cell that = (Cell)obj;
+        return (that.x == this.x && that.y == this.y);
+    }
+}    
