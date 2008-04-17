@@ -76,7 +76,7 @@ public class EndIf extends Decorator {
             return new EndIf(unescTerrain(args[1]), args[2], args[3]);
         }
         public EndIf example() {
-            return new EndIf(new Wall(), "value", "");
+            return new EndIf(new Wall(), "value", "test.html");
         }
         public String store(EndIf t) {
             return Util.format("EndIf|{0}|{1}|{2}",

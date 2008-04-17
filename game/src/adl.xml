@@ -9,8 +9,8 @@
     <initialWindow>
         <content>dist/app/us.asciiroth.Launch/Launch.html</content>
         <visible>true</visible>
-        <width>720</width>
-        <height>455</height>
+        <width>800</width>
+        <height>465</height>
 		<minimizable>true</minimizable>
 		<maximizable>false</maximizable>
 		<resizable>false</resizable>

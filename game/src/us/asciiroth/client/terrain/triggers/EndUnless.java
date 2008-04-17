@@ -76,7 +76,7 @@ public class EndUnless extends Decorator {
             return new EndUnless(unescTerrain(args[1]), args[2], args[3]);
         }
         public EndUnless example() {
-            return new EndUnless(new Wall(), "value", "");
+            return new EndUnless(new Wall(), "value", "test.html");
         }
         public String store(EndUnless t) {
             return Util.format("EndUnless|{0}|{1}|{2}",

@@ -15,21 +15,19 @@
  */
 package us.asciiroth.client.terrain;
 
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Serializer;
-import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
  * Shallow ocean water.
  *
  */
-public class Surf extends FlatTerrain {
+public class Surf extends ShallowWater {
     
     /** Constructor. */
     public Surf() {
-        super("Surf", new Symbol("&#160;", null, Color.SURF));
+        super("Surf");
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer() {

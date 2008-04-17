@@ -13,27 +13,26 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.    
  */
-package us.asciiroth.client.agents.grasses;
+package us.asciiroth.client.terrain.grasses;
 
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
-import us.asciiroth.client.terrain.FlatTerrain;
 
 /**
- * Tall grass.
+ * Swamp grass.
  *
  */
-public class TallGrass extends FlatTerrain {
+public class SwampGrass extends Grass {
     /** Constructor. */
-    public TallGrass() {
-        super("Tall Grass", new Symbol("&#8230;", Color.BUSHES, Color.GRASS));
+    public SwampGrass() {
+        super("Swamp Grass", new Symbol("&#8230;", Color.GRASS, Color.BUSHES));
     }
     /** Type serializer. */
-    public final static Serializer SERIALIZER = new TypeOnlySerializer<TallGrass>() {
-        public TallGrass create(String[] args) {
-            return new TallGrass();
+    public final static Serializer SERIALIZER = new TypeOnlySerializer<SwampGrass>() {
+        public SwampGrass create(String[] args) {
+            return new SwampGrass();
         }
     };
 }

@@ -27,10 +27,14 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class ShallowWater extends FlatTerrain {
     
+    ShallowWater(String name) {
+        super(name, new Symbol("&#160;", null, Color.SURF));
+    }
     /** Constructor. */
     public ShallowWater() {
-        super("Shallow Water", new Symbol("&#160;", null, Color.SURF));
+        this("Shallow Water");
     }
+    
     /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer() {
         public Piece create(String[] args) {

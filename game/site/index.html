@@ -33,6 +33,8 @@ a { text-decoration: none; color: steelblue; font-weight: bold; }
 .navlist a:hover { color: #FFF; }
 
 em { font-style: normal; color: #FFF; font-weight: bold; text-decoration: underline; }
+
+#status { background-color: lightyellow; border: 1px solid yellow; color: black; padding: .5em 1em; }
 </style>
 
 <script type="text/javascript" src="jquery-1.2.3.min.js"></script>
@@ -70,7 +72,7 @@ $(document).ready(function() {
             <li><a class="secLink" href="#create">Create</a></li>
             <li><a class="secLink" href="#dev">Development</a></li>
             <li><a class="secLink" href="#license">License</a></li>
-            <li><a class="secLink" href="#support">Support</a></li>
+            <!-- <li><a class="secLink" href="#support">Support</a></li> -->
         </ul>
     </div>
 </div>
@@ -81,6 +83,10 @@ $(document).ready(function() {
 
 <img alt="[Screenshot]" src="screenshot.gif" 
     style="border: 1px solid #333; width: 350px; height: 233px" />
+
+<div id="status">
+    <b>Status:</b> You can play this game... but none of the scenarios are done, so you can never finish it. Work on the main scenario is the whole focus right now. Check back later!
+</div>
 
 <p>The Tombs of Asciiroth is a free, open source game you can play right now in your browser. It has arcade, puzzle and exploration-style game play in an extensive world of font-based abstraction. </p> 
 
@@ -138,9 +144,10 @@ $(document).ready(function() {
 <img alt="[Editor Screenshot]" src="screenshot-editor.gif" 
     style="border: 1px solid #333; width: 351px; height: 326px" />
     
-<p>There are two editor flavors: </p>
+<p>The editor currently only comes in one flavor: <!-- There are two editor flavors: --></p>
 
 <table border="0">
+    <!--
     <tr>
         <td class="playType">
             Online
@@ -152,6 +159,7 @@ $(document).ready(function() {
             <div class="playFor">Not recommended, only because the ability to load and save maps is limited via the browser. You'll have to do some cutting-and-pasting, but it's better than creating maps in a text editor. </div>
         </td>
     </tr>
+    -->
     <tr>
         <td class="playType">
             Desktop
@@ -165,9 +173,7 @@ $(document).ready(function() {
     </tr>
 </table>
 
-<p><strong>WARNING:</strong> It's pretty much impossible to work on either the code or the maps without encountering spoilers. You might want to play the game first. </p>
-
-<p>But, when you're ready to spoil everything, the <a href="api/index.html">javadocs</a> are your definitive source of information on the game pieces and what they do. 
+<p><strong>WARNING:</strong> It's impossible to work on either the code or the maps without encountering spoilers. You might want to play the game first. </p>
 
 <p>By 1.0 there will be a way to publish game scenarios so that players can view and play content over the Internet. Right now they have to ship with the game. </p>
 
@@ -209,7 +215,7 @@ $(document).ready(function() {
 </div>
 
 <div class="footer">
-    &copy 2008 <a href="http://purl.org/net/adark">Alx Dark</a>. All Rights Reserved.
+    &copy 2008 <a href="http://purl.org/net/alxdark">Alx Dark</a>. All Rights Reserved.
 </div>
 
 </body>

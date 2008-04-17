@@ -13,27 +13,26 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.    
  */
-package us.asciiroth.client.terrain;
+package us.asciiroth.client.terrain.grasses;
 
 import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * Grass that you can walk on.
+ * Bunch grass.
  *
  */
-public class Grass extends FlatTerrain {
+public class BunchGrass extends Grass {
     /** Constructor. */
-    public Grass() {
-        super("Grass", new Symbol("&#160", null, Color.GRASS));
+    public BunchGrass() {
+        super("Bunch Grass", new Symbol("&#8230;", Color.FOREST, Color.GRASS));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
-            return new Grass();
+    public final static Serializer SERIALIZER = new TypeOnlySerializer<BunchGrass>() {
+        public BunchGrass create(String[] args) {
+            return new BunchGrass();
         }
     };
 }

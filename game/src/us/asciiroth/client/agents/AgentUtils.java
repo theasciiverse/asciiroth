@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.agents;
 
-import com.google.gwt.user.client.Random;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
@@ -23,9 +22,10 @@ import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.effects.InFlightItem;
-import us.asciiroth.client.items.Ammunition;
 import us.asciiroth.client.terrain.Impassable;
 import us.asciiroth.client.util.Util;
+
+import com.google.gwt.user.client.Random;
 
 /**
  * Function library for various behavioral and related algorythms.
@@ -118,17 +118,22 @@ class AgentUtils {
             return false;
         }
         Terrain terrain = cell.getApparentTerrain();
+        // NOTE: Of course, if the player runs into the water, and the agent
+        // doesn't follow, because said agent is being a sissy about getting wet,
+        // that's pretty silly. If *not* following the player, then you wonder 
+        // why the agent is playing in the surf, or whatever.
+        // if (terrain instanceof Impassable || terrain instanceof ShallowWater) {
         if (terrain instanceof Impassable) {
             return false;
         }
         // How well does this work? The cell isn't always occupied by ammunition.
         // But every once in awhile this causes an agent to do something brilliant: 
-        // it will step to the side of the line of fire and attack.
+        // it will step to the side of the line of fire.
         if (!cell.hasNoEffects()) {
             for (int i=0; i < cell.getEffects().size(); i++) {
                 Effect e = cell.getEffects().get(i);
                 if (e instanceof InFlightItem) {
-                    if (((InFlightItem)e).getItem() instanceof Ammunition) {
+                    if (((InFlightItem)e).isTransient()) {
                         return false;
                     }
                 }
