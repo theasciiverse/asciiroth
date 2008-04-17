@@ -9,7 +9,7 @@
     <initialWindow>
         <content>Launch.html</content>
         <visible>true</visible>
-        <width>720</width>
+        <width>800</width>
         <height>633</height>
 		<minimizable>true</minimizable>
 		<maximizable>false</maximizable>
