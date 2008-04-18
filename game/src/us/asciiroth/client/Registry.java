@@ -126,7 +126,10 @@ import us.asciiroth.client.util.Util;
  */
 public class Registry {
 
-    private static final String S = "\\|"; // regexp (S)plitter
+    /** The delimiter used to mark fields in serialized keys. The actual value can be used
+     * as-is in a regular expression to split the key.
+     */
+    public static final String FIELD_DELIMITER = "\\|"; // regexp (S)plitter
     
     private final Map<String, Piece> cache = new HashMap<String, Piece>();
     private final Map<String, Serializer> sers = new HashMap<String, Serializer>();
@@ -352,7 +355,7 @@ public class Registry {
     
     private Piece create(String key) {
         try {
-            String[] args = key.split(S);
+            String[] args = key.split(FIELD_DELIMITER);
             Serializer serializer = (Serializer)sers.get(args[0]);
             if (serializer == null) {
                 throw new RuntimeException("Deserializer cannot be found for key: " + args[0]);
