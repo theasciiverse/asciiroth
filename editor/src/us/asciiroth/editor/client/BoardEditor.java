@@ -47,7 +47,7 @@ public class BoardEditor extends BoardView implements MouseCellListener {
         grid.addMouseCellListener(this);
         // TODO: Ugh. Why is this different than HasBoard, why not HasBrushPalette?
         // It just goes on and on. All of this needs to be rewritten, that's going
-        // to be painful.
+        // to be painful. (Or not. This is just the map editor.)
         brushPalette = Editor.get().getBrushPalette();
     }
     public void onMouseDown(Element td, Cell cell, boolean shifted) {
@@ -94,6 +94,24 @@ public class BoardEditor extends BoardView implements MouseCellListener {
             }
         }
     }
+    public void updatePiece(Piece oldPiece, Piece newPiece) {
+        Editor.get().setDirty(true);
+        Board board = hasBoard.getBoard();
+        for (int y=0; y < Board.ROWS; ++y) {
+            for (int x=0; x < Board.COLUMNS; ++x) {
+                Cell cell = board.getCellAt(x, y);
+                if (oldPiece instanceof Terrain && cell.getTerrain() == oldPiece) {
+                    cell.setTerrain((Terrain)newPiece);
+                } else if (oldPiece instanceof Item && cell.getBag().contains((Item)oldPiece)) {
+                    cell.getBag().remove((Item)oldPiece);
+                    cell.getBag().add((Item)newPiece);
+                } else if (oldPiece instanceof Agent && cell.getAgent() == oldPiece) {
+                    cell.removeAgent((Agent)oldPiece);
+                    cell.setAgent((Agent)newPiece);
+                }
+            }
+        }
+    }
     
     private void showCellEditor(Element td, Cell cell) {
         cellEditor = new CellEditor(cell);
@@ -110,9 +128,11 @@ public class BoardEditor extends BoardView implements MouseCellListener {
     private void paint(Element td, Cell cell, boolean doAll) {
         Editor.get().setDirty(true);
         InstanceEditor editor = Editor.get().getInstancePalette().getSelectedEditor();
+        
         if (editor != null) {
             Piece piece = editor.getPiece();
             if (piece != null) {
+                editor.setLastPaintedPiece();
                 if (piece instanceof Terrain) {
                     paintTerrain(cell, (Terrain)piece);
                 } else if (piece instanceof Item && doAll) {

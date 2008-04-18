@@ -15,7 +15,14 @@
  */
 package us.asciiroth.editor.client;
 
+import us.asciiroth.client.Registry;
+import us.asciiroth.client.core.HasColor;
+import us.asciiroth.client.core.Piece;
+import us.asciiroth.client.util.Util;
+import us.asciiroth.editor.client.ui.InstancePalette;
+
 import com.google.gwt.user.client.DOM;
+import com.google.gwt.user.client.Timer;
 import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.FocusListener;
@@ -27,12 +34,6 @@ import com.google.gwt.user.client.ui.Image;
 import com.google.gwt.user.client.ui.KeyboardListener;
 import com.google.gwt.user.client.ui.TextArea;
 import com.google.gwt.user.client.ui.Widget;
-import us.asciiroth.client.Registry;
-import us.asciiroth.client.core.HasColor;
-import us.asciiroth.client.core.Piece;
-import us.asciiroth.client.ui.Log;
-import us.asciiroth.client.util.Util;
-import us.asciiroth.editor.client.ui.InstancePalette;
 
 /**
  * An editor associated to a piece instance on the board, or available for addition to the board.
@@ -42,6 +43,10 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
 
     private String template;
     private Piece piece;
+    // This is the piece as it was last used on the board; when the editor is updated,
+    // we'll take the current piece and replace every instance of the lastPainted piece
+    // we find on the board.
+    private Piece lastPainted;
     private HTML symbol;
     private HTML color;
     private Image status;
@@ -129,6 +134,15 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
             if (piece instanceof HasColor) {
                 color.setHTML("<span style='font-family: monospace; background-color: "+((HasColor)piece).getColor().toString()+"'>&#160;</span>");    
             }
+            
+            // One serious issue here is if the piece changes type completely... that's
+            // not workable. So we don't update at that point.
+            if (lastPainted != null && Util.getType(lastPainted) == Util.getType(piece)) {
+                BoardEditor boardEditor = Editor.get().getBoardEditor();
+                boardEditor.updatePiece(lastPainted, piece);
+                
+            }
+            lastPainted = piece;
         } catch(Exception e) {
             symbol.setHTML("<span style='font-family: monospace'>&#160;</span>");
             color.setHTML("<span style='font-family: monospace'>&#160;</span>");
@@ -149,6 +163,9 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
     }
     public String getCurrentValue() {
         return field.getText();
+    }
+    public void setLastPaintedPiece() {
+        this.lastPainted = piece;
     }
     public void onClick(Widget sender) {
         palette.setSelectedEditor(this);

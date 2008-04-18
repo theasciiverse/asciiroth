@@ -37,8 +37,6 @@ public class InstancePalette extends VerticalPanel {
         RootPanel.get("instancePaletteHolder").add(this);
     }
     
-    // private Set<String> cache = 
-    
     public void createInstance(String template) {
         for (int i=0; i < getWidgetCount(); i++) {
             InstanceEditor editor = (InstanceEditor)getWidget(i);
