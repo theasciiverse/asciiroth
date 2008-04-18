@@ -10,10 +10,10 @@
         <content>Launch.html</content>
         <visible>true</visible>
         <width>800</width>
-        <height>633</height>
+        <height>683</height>
 		<minimizable>true</minimizable>
 		<maximizable>false</maximizable>
-		<resizable>false</resizable>
+		<resizable>true</resizable>
     </initialWindow>
 	<icon>
 		<image16x16>icons/asciiroth_editor_16.png</image16x16>

@@ -15,12 +15,7 @@
  */
 package us.asciiroth.editor.client;
 
-import us.asciiroth.client.Registry;
-import us.asciiroth.client.core.HasColor;
-import us.asciiroth.client.core.Piece;
-import us.asciiroth.client.util.Util;
-import us.asciiroth.editor.client.ui.InstancePalette;
-
+import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.FocusListener;
@@ -30,9 +25,19 @@ import com.google.gwt.user.client.ui.HorizontalPanel;
 import com.google.gwt.user.client.ui.Hyperlink;
 import com.google.gwt.user.client.ui.Image;
 import com.google.gwt.user.client.ui.KeyboardListener;
-import com.google.gwt.user.client.ui.TextBox;
+import com.google.gwt.user.client.ui.TextArea;
 import com.google.gwt.user.client.ui.Widget;
+import us.asciiroth.client.Registry;
+import us.asciiroth.client.core.HasColor;
+import us.asciiroth.client.core.Piece;
+import us.asciiroth.client.ui.Log;
+import us.asciiroth.client.util.Util;
+import us.asciiroth.editor.client.ui.InstancePalette;
 
+/**
+ * An editor associated to a piece instance on the board, or available for addition to the board.
+ *
+ */
 public class InstanceEditor extends Composite implements ClickListener, FocusListener, KeyboardListener {
 
     private String template;
@@ -42,8 +47,13 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
     private Image status;
     private InstancePalette palette;
     private FocusPanel panel;
-    private TextBox field;
+    private TextArea field;
     
+    /**
+     * Constructor.
+     * @param palette
+     * @param template
+     */
     public InstanceEditor(final InstancePalette palette, String template) {
         this.palette = palette;
         this.template = template;
@@ -71,8 +81,9 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
         status = new Image("icons/bullet_delete.png");
         hpanel.add(status);
         
-        field = new TextBox();
+        field = new TextArea();
         field.setWidth("400px");
+        field.setVisibleLines(1);
         field.setText(template);
         field.addFocusListener(this);
         field.addKeyboardListener(this);
@@ -90,11 +101,27 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
         hpanel.add(hyperlink);
         return hpanel;
     }
+    
+    private boolean adjusted;
+    
+    private void adjustHeight() {
+        int h = DOM.getElementPropertyInt(field.getElement(), "scrollHeight");
+        
+        // Log.get().debug(Integer.toString(h));
+        if (h > 0) {
+            if (!adjusted) {
+                h+=2;
+            }
+            field.setHeight(Integer.toString(h)+"px");    
+        }
+    }
+    
     public void update() {
         String key = field.getText();
         if (key == null || key.length() == 0) {
             return;
         }
+        adjustHeight();
         try {
             piece = Registry.get().getPiece(key);
             status.setUrl("icons/bullet_green.png");
@@ -110,6 +137,9 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
     }
     public void selected(boolean selected) {
         panel.setStyleName(selected ? "n-instanceEditorSelected" : "n-instanceEditor");
+        if (!selected) {
+            field.setHeight("20px");
+        }
     }
     public Piece getPiece() {
         return piece;
@@ -127,8 +157,10 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
     public void onFocus(Widget sender) {
         palette.setSelectedEditor(this);
         field.setFocus(true);
+        adjustHeight();
     }
     public void onLostFocus(Widget sender) {
+        // field.setHeight("20px");
     }
     public void onKeyDown(Widget sender, char keyCode, int modifiers) {
     }
