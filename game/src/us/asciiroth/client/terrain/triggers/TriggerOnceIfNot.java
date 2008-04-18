@@ -20,7 +20,6 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
@@ -29,10 +28,7 @@ import us.asciiroth.client.util.Util;
 
 /**
  * Trigger that will fire one time, unless the player has a specific flag or a specific item.
- * The Unless* triggers differ in an important respect from the other triggers: <em>the 
- * message if it is provided will display if the trigger fails to fire, not if it does 
- * fire.</em> You can thus structure your conditions to show messages either when the 
- * trigger does or does not fire. 
+ * Shows a message as well, if it exists.  
  */
 public class TriggerOnceIfNot extends TriggerOnce {
 
@@ -67,12 +63,8 @@ public class TriggerOnceIfNot extends TriggerOnce {
             if (hasNotHappened(event)) {
                 event.getBoard().trigger(getColor());
                 String message = getMessage();
-                if (message != null && message.length() > 0) {
-                    if (message.endsWith(".html")) {
-                        Game.get().displayDialog(message);
-                    } else {
-                        event.addMessage(to, message);
-                    }
+                if (Util.isNotBlank(message)) {
+                    event.addModalMessage(message);
                 }
             }
         }

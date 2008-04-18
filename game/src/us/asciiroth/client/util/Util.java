@@ -62,6 +62,22 @@ public class Util {
     private static final String S9 = "'>";
     private static final String S10 = "</span>";
     
+    public static boolean isNotBlank(String str) {
+        return !Util.isBlank(str);
+    }
+    
+    public static boolean isBlank(String str) {
+        if (str == null || str.length() == 0) {
+            return true;
+        }
+        for (int i=0, len = str.length(); i < len; ++i) {
+            if (str.charAt(i) != ' ') {
+                return false;
+            }
+        }
+        return true;
+    }
+    
     public static String renderSymbolForTypePalette(Piece piece) {
         Symbol symbol = piece.getSymbol();
         String color = (symbol.getColor(false) != null) ? symbol.getColor(false).toString() : "inherit";

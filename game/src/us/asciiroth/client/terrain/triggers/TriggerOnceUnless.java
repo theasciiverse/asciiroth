@@ -20,7 +20,6 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
@@ -29,10 +28,9 @@ import us.asciiroth.client.util.Util;
 
 /**
  * Trigger that will fire one time, unless the player has a specific flag or a specific item.
- * The Unless* triggers differ in an important respect from the other triggers: <em>the 
- * message if it is provided will display if the trigger fails to fire, not if it does 
- * fire.</em> You can thus structure your conditions to show messages either when the 
- * trigger does or does not fire. 
+ * Otherwise the trigger will show a message, but continue to be active (presumably it makes
+ * no sense to disable the trigger after the message as the message indicates a failure and
+ * the trigger has yet to fire).  
  */
 public class TriggerOnceUnless extends TriggerOnce {
 
@@ -62,19 +60,13 @@ public class TriggerOnceUnless extends TriggerOnce {
     public void onEnterInternal(Event event, Agent agent, Cell from, Cell to) {
         Player player = event.getPlayer();
         if (player.getFlags().not(test) && player.getBag().getByName(test) == null) {
-            // Now only fire if the key for this trigger instance hasn't already
-            // been added as an invisible flag.
             if (hasNotHappened(event)) {
                 event.getBoard().trigger(getColor());
             }
         } else {
             String message = getMessage();
-            if (message != null && message.length() > 0) {
-                if (message.endsWith(".html")) {
-                    Game.get().displayDialog(message);
-                } else {
-                    event.addMessage(to, message);
-                }
+            if (Util.isNotBlank(message)) {
+                event.addModalMessage(message);
             }
         }
     }

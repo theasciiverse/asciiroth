@@ -66,8 +66,6 @@ public class EndIf extends Decorator {
         Player player = event.getPlayer();
         if (player.getFlags().is(test) || player.getBag().getByName(test) != null) {
             Game.get().gameOver(this.url);
-        } else {
-            onEnterInternal(event, agent, from, to);
         }
     }
     /** Type serializer. */

@@ -20,7 +20,6 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
@@ -29,13 +28,9 @@ import us.asciiroth.client.util.Util;
 
 /**
  * Trigger that will fire unless the player has a specific flag or a specific item.
- * The Unless* triggers differ in an important respect from the other triggers: <em>the 
- * message if it is provided will display if the trigger fails to fire, not if it does 
- * fire.</em> You can thus structure your conditions to show messages either when the 
+ * The trigger's message will be displayed if the trigger does <em>not</em> fire. 
+ * Hopefully you can structure your conditions to show messages either when the 
  * trigger does or does not fire. 
- * <p>
- * TODO: This design has not be exhaustively tested... we'll see if these are sufficient, 
- * along with compound terrain types, to model everything.
  */
 public class TriggerUnless extends Trigger {
 
@@ -68,12 +63,8 @@ public class TriggerUnless extends Trigger {
             event.getBoard().trigger(getColor());
         } else {
             String message = getMessage();
-            if (message != null && message.length() > 0) {
-                if (message.endsWith(".html")) {
-                    Game.get().displayDialog(message);
-                } else {
-                    event.addMessage(to, message);
-                }
+            if (Util.isNotBlank(message)) {
+                event.addMessage(to, message);
             }
         }
     }

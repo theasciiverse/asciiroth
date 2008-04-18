@@ -161,9 +161,17 @@ public class Event {
     public ListMatrix getMessages() {
         return messages;
     }
-    
+    /**
+     * Add a message, with the indicated cell as the target of the message, that
+     * should stay until the user dismisses the message.
+     * @param cell
+     * @param message
+     */
     public void addModalMessage(String message) {
-        this.modalMessage = message;
+        if (!forPlayer) {
+            return;
+        }
+        modalMessage = message;
     }
     public String getModalMessage() {
         return modalMessage;

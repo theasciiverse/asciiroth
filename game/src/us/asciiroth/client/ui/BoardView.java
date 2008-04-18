@@ -106,8 +106,18 @@ public class BoardView implements GameListener, CellListener {
         }
         // now modal message, which should lay on the top...
         if (event.getModalMessage() != null) {
-            modalPanel.setMessage(event.getModalMessage());
-            modalPanel.display( grid.getCellFormatter().getElement(from.getY(), from.getX()) );
+            // Moving to the west we want a left-leaning dialog, but at that point, it
+            // is situated relative to the origin (from) cell even through the modal
+            // messages are all about the to cell. This just works... leave it
+            if (event.getDirection().isWesterly()) {
+                modalPanel.isLeft = true;
+                modalPanel.setMessage(event.getModalMessage());
+                modalPanel.display( grid.getCellFormatter().getElement(from.getY(), from.getX()) );
+            } else {
+                modalPanel.isLeft = false;
+                modalPanel.setMessage(event.getModalMessage());
+                modalPanel.display( grid.getCellFormatter().getElement(to.getY(), to.getX()) );
+            }
         }
         // TODO: Then puff anything else...
     }

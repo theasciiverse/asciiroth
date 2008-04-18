@@ -20,7 +20,6 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
@@ -29,8 +28,7 @@ import us.asciiroth.client.util.Util;
 
 /**
  * Trigger that will fire unless the player has a specific flag or a specific item.
- * If it fires, it provides a message (compare to <em>unless</em>, which has a different 
- * behavior basically to support scenarios with different messaging requirements). 
+ * Shows a message if one is provided.  
  */
 public class TriggerIfNot extends Trigger {
 
@@ -62,12 +60,8 @@ public class TriggerIfNot extends Trigger {
         if (player.getFlags().not(test) && player.getBag().getByName(test) == null) {
             event.getBoard().trigger(getColor());
             String message = getMessage();
-            if (message != null && message.length() > 0) {
-                if (message.endsWith(".html")) {
-                    Game.get().displayDialog(message);
-                } else {
-                    event.addMessage(to, message);
-                }
+            if (Util.isNotBlank(message)) {
+                event.addMessage(to, message);
             }
         }
     }

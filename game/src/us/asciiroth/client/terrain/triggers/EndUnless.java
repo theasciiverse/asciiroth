@@ -29,9 +29,7 @@ import us.asciiroth.client.util.Util;
 
 /**
  * A trigger that will end the game unless the player has a specific flag or a specific item. 
- * This trigger must provide an url, not a message, in its key, as the message will 
- * be shown in the game over dialog.  
- *
+ * Unlike the "unless" triggers, there is no ability to show a message on failure here. 
  */
 public class EndUnless extends Decorator {
 
@@ -66,8 +64,6 @@ public class EndUnless extends Decorator {
         Player player = event.getPlayer();
         if (player.getFlags().not(test) && player.getBag().getByName(test) == null) {
             Game.get().gameOver(this.url);
-        } else {
-            onEnterInternal(event, agent, from, to);
         }
     }
     /** Type serializer. */

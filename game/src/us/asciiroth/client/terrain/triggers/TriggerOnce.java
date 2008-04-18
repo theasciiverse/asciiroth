@@ -27,8 +27,8 @@ import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.util.Util;
 
 /**
- * A trigger that will fire a color event on the board one time. 
- * When it fires it will also optionally show a message. 
+ * A trigger that will fire a color event on the board one and only one 
+ * time. When it fires it will also optionally show a message. 
  * <p> 
  * There are many ways we could ensure that the trigger fires one time.
  * A flag is set (the trigger's key); this ensures that the trigger will
@@ -49,7 +49,10 @@ public class TriggerOnce extends Trigger {
     @Override
     public void onEnterInternal(Event event, Agent agent, Cell from, Cell to) {
         if (hasNotHappened(event)) {
-            super.onEnterInternal(event, agent, from, to);
+            event.getBoard().trigger(color);
+            if (Util.isNotBlank(message)) {
+                event.addModalMessage(message);
+            }
         }
     }
     /**
