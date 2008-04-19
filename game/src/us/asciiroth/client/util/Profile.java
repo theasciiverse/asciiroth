@@ -16,19 +16,23 @@
 package us.asciiroth.client.util;
 
 import com.google.gwt.core.client.GWT;
+import com.google.gwt.http.client.URL;
 
 public class Profile {
     
     private boolean fireBugProvided;
     private boolean airProvided;
     private boolean gearsProvided;
-    // private String location;
+    private String testPath;
 
     public Profile() {
         fireBugProvided = detectIsFireBug();
         airProvided = detectIsAir();
         gearsProvided = detectGearsProvided();
-        // location = detectLocation();
+        testPath = detectTestPath();
+        if (testPath != null) {
+            testPath = URL.decode(testPath);
+        }
     }
     public boolean isHosted() {
         return !GWT.isScript();
@@ -50,6 +54,10 @@ public class Profile {
         return location;
     }
     */
+    private native String detectTestPath() /*-{
+        var s = new String(document.location.search);
+        return (s == null || s == "") ? null : s.substring(1);
+    }-*/;
     private native String detectLocation() /*-{
         var loc = new String($wnd.location);
         return loc.substring(0, loc.indexOf("Launch.html"));
