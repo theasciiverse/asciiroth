@@ -15,6 +15,11 @@
  */
 package us.asciiroth.editor.client;
 
+import com.google.gwt.http.client.URL;
+import com.google.gwt.user.client.Command;
+import com.google.gwt.user.client.DOM;
+import com.google.gwt.user.client.Element;
+import com.google.gwt.user.client.Window;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.BoardLoader;
 import us.asciiroth.client.board.BoardReader;
@@ -23,6 +28,7 @@ import us.asciiroth.client.core.HasBoard;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.ui.ErrorDialog;
+import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Profile;
 import us.asciiroth.editor.client.store.AirEditorStore;
 import us.asciiroth.editor.client.store.EditorStore;
@@ -35,10 +41,6 @@ import us.asciiroth.editor.client.ui.InstancePalette;
 import us.asciiroth.editor.client.ui.MetadataDialog;
 import us.asciiroth.editor.client.ui.SaveFirstDialog;
 import us.asciiroth.editor.client.ui.TypePalette;
-
-import com.google.gwt.user.client.Command;
-import com.google.gwt.user.client.DOM;
-import com.google.gwt.user.client.Element;
 
 
 public class Editor implements HasBoard {
@@ -160,20 +162,14 @@ public class Editor implements HasBoard {
         String json = boardWriter.write(board, true);
         store.saveBoard(boardFilePath, json, new Command() {
             public void execute() {
+                // Yeah, copy it in there.
+                String s = "us.asciiroth.Launch/Launch.html?"+URL.encode(boardFilePath);
+                Log.get().debug(s);
                 RESET_PALETTE.execute();
-                doTestBoard(boardFilePath);
+                Window.open(s, "test", "");
             }
         });
     }
-    private native void doTestBoard(String boardFilePath) /*-{
-        var lc = new $wnd.air.LocalConnection();
-        lc.allowDomain("localhost");
-        lc.allowInsecureDomain("localhost");
-        
-        $wnd.air.trace(boardFilePath);
-        
-        lc.send("testSend", "testBoard", boardFilePath);
-    }-*/;
     
     public void newBoard() {
         if (isDirty()) {
