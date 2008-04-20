@@ -22,7 +22,6 @@ import us.asciiroth.client.util.Util;
 import us.asciiroth.editor.client.ui.InstancePalette;
 
 import com.google.gwt.user.client.DOM;
-import com.google.gwt.user.client.Timer;
 import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.FocusListener;
