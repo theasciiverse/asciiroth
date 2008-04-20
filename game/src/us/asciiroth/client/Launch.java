@@ -30,10 +30,14 @@ public class Launch implements EntryPoint {
      */
 	public void onModuleLoad() {
 		GWT.setUncaughtExceptionHandler(Util.UNCAUGHT_EXCEPTION_HANDLER);
-        // Do want to call this outside the constructor because all these views
-        // are not relevant to the editor.
         
-        Game.get().init();
-        Game.get().mainMenu();
+        Game game = Game.get(); 
+        game.init();
+        if (game.getProfile().getTestScenarioURL() != null) {
+            game.testGame();
+        } else {
+            game.mainMenu();    
+        }
+        
 	}
 }

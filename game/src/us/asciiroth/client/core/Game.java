@@ -156,6 +156,14 @@ public class Game implements HasBoard {
         playerWriter = new PlayerWriter();
     }
     
+    /**
+     * Is this game a test run from the map editor? If so, many options
+     * are disabled to discourage "cheating" in this manner.
+     * @return      true if the game was opened from within the map editor.
+     */
+    public boolean isTestGame() {
+        return (profile.getTestScenarioURL() != null || profile.getTestBoardID() != null);
+    }
     public boolean isGamePaused() {
         return (pauseCalls >0);
     }
@@ -229,6 +237,20 @@ public class Game implements HasBoard {
             mainMenu = new MainMenu();    
         }
         mainMenu.display();
+    }
+    public void testGame() {
+        // Becaus the game has not yet been paused, continueGame() will not fire this
+        // event. We need to fire it directly.
+        Events.get().fireGameResumed();
+        gameInProgress = true;
+        player = new Player(inputManager);
+        player.setName("Test Player");
+        player.setScenarioURL("file:///"+profile.getTestScenarioURL());
+        player.setBoardID(profile.getTestBoardID());
+        player.setStartXY(-1, -1);
+        Events.get().firePlayerChanged(player);
+        Events.get().fireInventoryChanged(player.getBag());
+        loadBoard(player, SHOW_LAYOUT_AND_LAND);
     }
     public void newGame(String name, String scenarioUrl) {
         gameInProgress = true;
@@ -311,7 +333,7 @@ public class Game implements HasBoard {
         gameOverDialog.displayHTML(url);        
     }
     public void confirmQuit() {
-        if (gameInProgress) {
+        if (gameInProgress && !isTestGame()) {
             if (confirmQuitDialog == null) {
                 confirmQuitDialog = new ConfirmQuitDialog();
             }

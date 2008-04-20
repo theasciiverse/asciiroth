@@ -16,23 +16,21 @@
 package us.asciiroth.client.util;
 
 import com.google.gwt.core.client.GWT;
-import com.google.gwt.http.client.URL;
 
 public class Profile {
     
     private boolean fireBugProvided;
     private boolean airProvided;
     private boolean gearsProvided;
-    private String testPath;
+    private String testURL;
+    private String testBoardID;
 
     public Profile() {
         fireBugProvided = detectIsFireBug();
         airProvided = detectIsAir();
         gearsProvided = detectGearsProvided();
-        testPath = detectTestPath();
-        if (testPath != null) {
-            testPath = URL.decode(testPath);
-        }
+        testURL = detectTestScenarioURL();
+        testBoardID = detectTestBoardID();
     }
     public boolean isHosted() {
         return !GWT.isScript();
@@ -49,20 +47,37 @@ public class Profile {
     public boolean isPersistenceProvided() {
         return (airProvided || gearsProvided);
     }
-    /*
-    public String getLocation() {
-        return location;
+    public String getTestScenarioURL() { 
+        return testURL;
     }
-    */
-    private native String detectTestPath() /*-{
-        var s = new String(document.location.search);
-        return (s == null || s == "") ? null : s.substring(1);
-    }-*/;
-    private native String detectLocation() /*-{
-        var loc = new String($wnd.location);
-        return loc.substring(0, loc.indexOf("Launch.html"));
-    }-*/;
+    public String getTestBoardID() { 
+        return testBoardID;
+    }
     
+    // As of GWT 1.5 m2, you can get at this with Window.Location...
+    
+    private native String detectTestScenarioURL() /*-{
+        if ($doc.location.search) {
+            var s = unescape($doc.location.search.substring(1));
+            for (var i=s.length-1; i >= 0; i--) {
+              if (s.charAt(i) == "\\" || s.charAt(i) == "/") {
+                return s.substring(0, i+1);
+              }
+            }
+        }
+        return null;
+    }-*/;
+    private native String detectTestBoardID() /*-{
+        if ($doc.location.search) {
+            var s = unescape($doc.location.search.substring(1));
+            for (var i=s.length-1; i >= 0; i--) {
+              if (s.charAt(i) == "\\" || s.charAt(i) == "/") {
+                return s.substring(i+1).split(".js")[0];
+              }
+            }
+        }
+        return null;
+    }-*/;
     private native boolean detectIsFireBug() /*-{
         return (typeof $wnd.console != "undefined" && typeof $wnd.console.firebug != "undefined");
     }-*/;

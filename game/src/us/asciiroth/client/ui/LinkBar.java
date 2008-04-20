@@ -33,51 +33,41 @@ public class LinkBar {
     private static String RETURN_URL = "http://purl.org/net/alxdark";
     
     public LinkBar() {
-        RootPanel linkBar = RootPanel.get("linkBar");
-        if (Game.get().getProfile().isPersistenceProvided()) {
-            Hyperlink saveGame = new Hyperlink("Save", "save");
-            saveGame.addClickListener(new ClickListener() {
-                public void onClick(Widget sender) {
-                    Game.get().saveGame(null);
-                }
-            });
-            linkBar.add(saveGame);
-        } else {
-            Hyperlink installGears = new Hyperlink("Install Google Gears to save game", "gears");
-            installGears.addClickListener(new ClickListener() {
-                public void onClick(Widget sender) {
-                    // Pauses the game included the focus behavior.
-                    Game.get().mainMenu();
-                    Window.open(
-                        Util.format(GEARS_LINK, GEARS_MESSAGE, RETURN_URL),
-                        "installGears", 
-                        "");
-                }
-            });
-            linkBar.add(installGears);
-        }
-        
+        Hyperlink saveGame = new Hyperlink("Save", "save");
+        saveGame.addClickListener(new ClickListener() {
+            public void onClick(Widget sender) {
+                Game.get().saveGame(null);
+            }
+        });
+        Hyperlink installGears = new Hyperlink("Install Google Gears to save game", "gears");
+        installGears.addClickListener(new ClickListener() {
+            public void onClick(Widget sender) {
+                // Pauses the game included the focus behavior.
+                Game.get().mainMenu();
+                Window.open(
+                    Util.format(GEARS_LINK, GEARS_MESSAGE, RETURN_URL),
+                    "installGears", 
+                    "");
+            }
+        });
         Hyperlink mainMenu = new Hyperlink("Game Menu", "menu");
         mainMenu.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
                 Game.get().mainMenu();
             }
         });
-        
         Hyperlink help = new Hyperlink("Help", "help");
         help.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
                 Game.get().displaySystemDialog("400px", "help.html");
             }
         });
-        
         Hyperlink about = new Hyperlink("About", "about");
         about.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
                 Game.get().displaySystemDialog("400px", "about.html");
             }
         });
-        
         Hyperlink quit = new Hyperlink("Quit", "quit");
         quit.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
@@ -85,7 +75,16 @@ public class LinkBar {
             }
         });
         
-        linkBar.add(new Label(" | "));
+        // Create link bar
+        RootPanel linkBar = RootPanel.get("linkBar");
+        if (!Game.get().isTestGame()) {
+            if (Game.get().getProfile().isPersistenceProvided()) {
+                linkBar.add(saveGame);
+            } else {
+                linkBar.add(installGears);
+            }
+            linkBar.add(new Label(" | "));
+        }
         linkBar.add(mainMenu);
         linkBar.add(new Label(" | "));
         linkBar.add(help);

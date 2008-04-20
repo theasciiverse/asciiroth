@@ -50,7 +50,7 @@ button {
     spacing when certain characters are rendered in the cells. Right now IE does not 
     show some of the letters... presume there's a differen font being used. */
 .n-grid td span { display: block; font: 11pt/10.5pt "Liberation Mono", "Courier New", "Courier", monospace;
-	width: 1em; } /* 8pt */
+	width: 1em; cursor: default; } /* 8pt */
 
 #sideViews { width: 200px; vertical-align: top; }
 .paddingTable { padding: 2px 4px; }

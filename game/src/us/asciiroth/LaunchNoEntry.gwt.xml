@@ -3,14 +3,12 @@
 	<inherits name="com.google.gwt.http.HTTP"/>
 	<inherits name="com.google.gwt.i18n.I18N"/>
 	<inherits name="com.google.gwt.json.JSON"/>	
-    <!-- We don't want the game to run when we import this as 
-        part of the editor, and we don't want to create a third
-        project to resolve the dependency, as we is lazy.
-	<entry-point class='us.asciiroth.client.Launch'/>
-    -->
-    
+
+    <public path="public">
+        <include name="asciiroth.css"/>
+        <include name="AIRAliases.js"/>
+    </public>
     <script src="AIRAliases.js"/>
-    <script src="gears_init.js"/>
-    <script src="scenarios/scenarios.js"/>
     <stylesheet src="asciiroth.css"/>
+    
 </module>

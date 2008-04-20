@@ -15,12 +15,8 @@
  */
 package us.asciiroth.client.util;
 
-import com.google.gwt.core.client.JavaScriptObject;
-import com.google.gwt.core.client.GWT.UncaughtExceptionHandler;
-import com.google.gwt.user.client.DOM;
-import com.google.gwt.user.client.Element;
-import com.google.gwt.user.client.Random;
 import java.util.List;
+
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Color;
@@ -35,6 +31,12 @@ import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.terrain.TerrainUtil;
 import us.asciiroth.client.ui.ErrorDialog;
 import us.asciiroth.client.ui.Log;
+
+import com.google.gwt.core.client.JavaScriptObject;
+import com.google.gwt.core.client.GWT.UncaughtExceptionHandler;
+import com.google.gwt.user.client.DOM;
+import com.google.gwt.user.client.Element;
+import com.google.gwt.user.client.Random;
 
 /**
  * Static utility methods for the game.
@@ -174,7 +176,14 @@ public class Util {
      */
     public static final UncaughtExceptionHandler UNCAUGHT_EXCEPTION_HANDLER = new UncaughtExceptionHandler() {
         public void onUncaughtException(Throwable e) {
-            Log.get().debug(e.getClass().getName() + ": " + e.getMessage());
+            Log logger = Log.get();
+            logger.debug(e.getClass().getName() + ": " + e.getMessage());
+            if (e.getStackTrace() != null) {
+                for (int i=0; i < e.getStackTrace().length; i++) {
+                    StackTraceElement ste = e.getStackTrace()[i];
+                    logger.debug(ste.getClassName() + " " + ste.getMethodName() + " " + ste.getLineNumber());
+                }
+            }
         }
     };
     

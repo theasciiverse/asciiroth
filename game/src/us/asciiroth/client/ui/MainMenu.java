@@ -39,7 +39,7 @@ public class MainMenu extends CenteredPopupPanel {
         });
         addComponent(playGame);
         
-        if (Game.get().getProfile().isPersistenceProvided()) {
+        if (Game.get().getProfile().isPersistenceProvided() && !Game.get().isTestGame()) {
             saveGame = new MousyButton("10em", "Save Game", new ClickListener() {
                 public void onClick(Widget sender) {
                     that.hide();
@@ -48,18 +48,18 @@ public class MainMenu extends CenteredPopupPanel {
             });
             addComponent(saveGame);
         }
-        
-        addComponent(new MousyButton("10em", "New Game", new ClickListener() {
-            public void onClick(Widget sender) {
-                that.hide();
-                if (newGameDialog == null) {
-                    newGameDialog = new NewGameDialog();
+        if (!Game.get().isTestGame()) {
+            addComponent(new MousyButton("10em", "New Game", new ClickListener() {
+                public void onClick(Widget sender) {
+                    that.hide();
+                    if (newGameDialog == null) {
+                        newGameDialog = new NewGameDialog();
+                    }
+                    newGameDialog.display();
                 }
-                newGameDialog.display();
-            }
-        }));
-        
-        if (Game.get().getProfile().isPersistenceProvided()) {
+            }));
+        }
+        if (Game.get().getProfile().isPersistenceProvided() && !Game.get().isTestGame()) {
             addComponent(new MousyButton("10em", "Load Game", new ClickListener() {
                 public void onClick(Widget sender) {
                     that.hide();
@@ -70,13 +70,11 @@ public class MainMenu extends CenteredPopupPanel {
                 }
             }));
         }
-        
         addComponent(new MousyButton("10em", "About", new ClickListener() {
             public void onClick(Widget sender) {
                 Game.get().displaySystemDialog("400px", "about.html");
             }
         }));
-        
         if (Game.get().getProfile().isAirProvided()) {
             addComponent(new MousyButton("10em", "Quit", new ClickListener() {
                 public void onClick(Widget sender) {
