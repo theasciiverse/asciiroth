@@ -27,7 +27,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class Spruce extends ImmobileAgent {
     /** Constructor. */
-    public Spruce() {
+    private Spruce() {
         super("Spruce Tree", new Symbol("&#9824;", Color.GRASS));
     }
     /** Type serializer. */

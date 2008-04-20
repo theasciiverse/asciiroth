@@ -54,7 +54,9 @@ import us.asciiroth.client.items.SafetyBullet;
 import us.asciiroth.client.items.Salmon;
 import us.asciiroth.client.terrain.Bushes;
 import us.asciiroth.client.terrain.CaveEntrance;
+import us.asciiroth.client.terrain.Chest;
 import us.asciiroth.client.terrain.Cliff;
+import us.asciiroth.client.terrain.Cloud;
 import us.asciiroth.client.terrain.ColorTransformer;
 import us.asciiroth.client.terrain.Crate;
 import us.asciiroth.client.terrain.Darter;
@@ -261,7 +263,9 @@ public class Registry {
         /* --------------------------------------------------------------------- */
         add(Bushes.class, Bushes.SERIALIZER);
         add(CaveEntrance.class, CaveEntrance.SERIALIZER);
+        add(Chest.class, Chest.SERIALIZER);
         add(Cliff.class, Cliff.SERIALIZER);
+        add(Cloud.class, Cloud.SERIALIZER);
         add(ColorRelay.class, ColorRelay.SERIALIZER);
         add(ColorTransformer.class, ColorTransformer.SERIALIZER);
         add(Crate.class, Crate.SERIALIZER);

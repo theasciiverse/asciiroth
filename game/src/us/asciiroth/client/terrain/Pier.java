@@ -27,7 +27,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Pier extends FlatTerrain {
     
     /** Constructor. */
-    public Pier() {
+    private Pier() {
         super("Pier", new Symbol("&#160", null, Color.PIER));
     }
     /** Type serializer. */

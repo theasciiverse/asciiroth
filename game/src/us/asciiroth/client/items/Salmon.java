@@ -30,7 +30,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class Salmon extends AbstractItem {
 
-    public Salmon() {
+    private Salmon() {
         super("Salmon", new Symbol("&prop;", Color.DARKRED));
     }
     

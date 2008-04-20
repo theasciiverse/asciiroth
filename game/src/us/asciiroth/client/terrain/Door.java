@@ -46,7 +46,7 @@ public class Door extends AbstractTerrain implements HasColor {
      * @param color
      * @param state
      */
-    public Door(Color color, State state) {
+    private Door(Color color, State state) {
         super(color.getName() + " Door", 
             (state == State.ON) ?
             new Symbol("&middot;", color).setOutside(color, Color.BUILDING_FLOOR) :

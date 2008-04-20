@@ -42,7 +42,7 @@ public class KeySwitch extends Impassable implements HasColor {
      * @param color
      * @param state
      */
-    public KeySwitch(Color color, State state) {
+    private KeySwitch(Color color, State state) {
         super("Switch", (state.isOn()) ?
             new Symbol("?", Color.BLACK, color) :
             new Symbol("&#191;", Color.BLACK, color)    

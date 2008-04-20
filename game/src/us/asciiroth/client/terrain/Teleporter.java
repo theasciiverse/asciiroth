@@ -43,7 +43,7 @@ public class Teleporter extends LowImpassableTerrain implements Animated {
      * @param x
      * @param y
      */
-    public Teleporter(String boardID, int x, int y) {
+    private Teleporter(String boardID, int x, int y) {
         super("Teleporter", SYMBOLS[3]);
         this.boardID = boardID;
         this.x = x;

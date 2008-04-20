@@ -43,7 +43,7 @@ public class Mimic extends Decorator implements TerrainProxy, HasColor {
      * @param actual        the terrain this terrain will behave as
      * @param color         the color of this terrain for color events
      */
-    public Mimic(Terrain appearsAs, Terrain actual, Color color) {
+    Mimic(Terrain appearsAs, Terrain actual, Color color) {
         super(actual);
         this.appearsAs = appearsAs;
         this.color = color;

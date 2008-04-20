@@ -44,7 +44,7 @@ public class TriggerOnceUnless extends TriggerOnce {
      * @param color
      * @param message
      */
-    public TriggerOnceUnless(Terrain terrain, String test, Color color, String message) {
+    private TriggerOnceUnless(Terrain terrain, String test, Color color, String message) {
         super(terrain, color, message);
         this.test = test;
     }

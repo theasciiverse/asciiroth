@@ -27,7 +27,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Bushes extends FlatTerrain {
     
     /** Constructor. */
-    public Bushes() {
+    private Bushes() {
         super("Bushes", new Symbol("&#160", null, Color.BUSHES));
     }
     /** Type serializer. */

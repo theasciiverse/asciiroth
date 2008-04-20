@@ -32,7 +32,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class PoisonDart extends AbstractItem implements Ammunition {
 
     /** Constructor. */
-    public PoisonDart() {
+    private PoisonDart() {
         super("Poison Dart", new Symbol("&#39;", Color.SADDLEBROWN));
     }
     @Override

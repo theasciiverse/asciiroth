@@ -26,7 +26,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class TallGrass extends Grass {
     /** Constructor. */
-    public TallGrass() {
+    private TallGrass() {
         super("Tall Grass", new Symbol("&#8230;", Color.BUSHES, Color.GRASS));
     }
     /** Type serializer. */

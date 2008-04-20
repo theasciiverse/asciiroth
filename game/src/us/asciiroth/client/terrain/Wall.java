@@ -28,7 +28,9 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class Wall extends Impassable implements Terrain {
     
-    /** Constructor. */
+    /** Constructor. This constructor is public so that it can be 
+     * used to assembly decorator examples for the map editor.
+     */
     public Wall() {
         super("Wall", new Symbol("&#160;", Color.NONE, Color.NEARBLACK)
             .setOutside(Color.NONE, Color.BUILDING_WALL));

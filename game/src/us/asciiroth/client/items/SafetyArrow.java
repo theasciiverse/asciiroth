@@ -30,7 +30,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class SafetyArrow extends AbstractItem implements Ammunition {
 
     /** Constructor. */
-    public SafetyArrow() {
+    private SafetyArrow() {
         super("SafetyArrow", new Symbol("&#39;", Color.SADDLEBROWN));
     }
     @Override

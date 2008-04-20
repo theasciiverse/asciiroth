@@ -34,7 +34,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Pit extends LowImpassableTerrain implements Terrain {
 
     /** Constructor. */
-    public Pit() {
+    private Pit() {
         super("Pit", new Symbol("&cup;", Color.NEARBLACK, Color.BLACK)
             .setOutside(Color.BLACK, Color.BUILDING_FLOOR));
     }

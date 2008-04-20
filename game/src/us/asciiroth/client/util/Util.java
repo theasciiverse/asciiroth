@@ -176,14 +176,16 @@ public class Util {
      */
     public static final UncaughtExceptionHandler UNCAUGHT_EXCEPTION_HANDLER = new UncaughtExceptionHandler() {
         public void onUncaughtException(Throwable e) {
-            Log logger = Log.get();
-            logger.debug(e.getClass().getName() + ": " + e.getMessage());
+            Log.get().debug(e.getClass().getName() + ": " + e.getMessage());
+            showError(e.getClass().getName() + ":<br>" + e.getMessage());
+            /*
             if (e.getStackTrace() != null) {
                 for (int i=0; i < e.getStackTrace().length; i++) {
                     StackTraceElement ste = e.getStackTrace()[i];
                     logger.debug(ste.getClassName() + " " + ste.getMethodName() + " " + ste.getLineNumber());
                 }
             }
+            */
         }
     };
     

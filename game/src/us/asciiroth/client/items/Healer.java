@@ -29,7 +29,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Healer extends AbstractItem {
     
     /** Constructor. */
-    public Healer() {
+    private Healer() {
         super("Healer", new Symbol("&#9829;", Color.RED));
     }
     @Override

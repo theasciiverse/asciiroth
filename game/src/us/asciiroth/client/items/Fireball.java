@@ -29,7 +29,7 @@ public class Fireball extends AbstractItem implements Ammunition {
     private final Fire fire;
     
     /** Constructor. */
-    public Fireball() {
+    private Fireball() {
         super("Fireball", SYMBOLS[0]);
         this.fire = (Fire)Registry.get().getPiece(Fire.class);
     }

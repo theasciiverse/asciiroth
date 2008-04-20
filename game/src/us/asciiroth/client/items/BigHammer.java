@@ -31,7 +31,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class BigHammer extends AbstractItem {
 
-    public BigHammer() {
+    private BigHammer() {
         super("Big Hammer", new Symbol("T", Color.WHITE).setOutside(Color.BLACK));
     }
 

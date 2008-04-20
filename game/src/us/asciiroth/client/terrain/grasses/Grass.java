@@ -16,7 +16,6 @@
 package us.asciiroth.client.terrain.grasses;
 
 import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -41,8 +40,8 @@ public class Grass extends FlatTerrain {
         super("Grass", new Symbol("&#160", null, Color.GRASS));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<Grass>() {
+        public Grass create(String[] args) {
             return new Grass();
         }
     };

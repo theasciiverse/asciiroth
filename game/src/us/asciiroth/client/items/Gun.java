@@ -32,8 +32,8 @@ public class Gun extends AbstractItem {
     // private Fireball bullet;
     
     /** Constructor. */
-    public Gun() {
-        super("Gun", new Symbol("&#172;", Color.WHITE));
+    private Gun() {
+        super("Gun", new Symbol("&#172;", Color.WHITE).setOutside(Color.BLACK));
         this.bullet = (SafetyBullet)Registry.get().getPiece(SafetyBullet.class);
         // this.bullet = (Fireball)Registry.get().getPiece(Fireball.class);
     }

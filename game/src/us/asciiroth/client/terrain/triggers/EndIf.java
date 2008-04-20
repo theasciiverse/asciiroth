@@ -45,7 +45,7 @@ public class EndIf extends Decorator {
      *                  for this trigger to fire.
      * @param url
      */
-    public EndIf(Terrain terrain, String test, String url) {
+    private EndIf(Terrain terrain, String test, String url) {
         super(terrain);
         this.test = test;
         this.url = url;

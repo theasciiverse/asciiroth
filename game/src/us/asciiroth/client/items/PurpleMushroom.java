@@ -30,7 +30,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class PurpleMushroom extends AbstractItem {
 
     /** Constructor. */
-    public PurpleMushroom() {
+    private PurpleMushroom() {
         super("Purple Mushroom", new Symbol("&#9824;", Color.PURPLE));
     }
     @Override

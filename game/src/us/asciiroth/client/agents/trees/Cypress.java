@@ -26,7 +26,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class Cypress extends ImmobileAgent {
     /** Constructor. */
-    public Cypress() {
+    private Cypress() {
         super("Cypress Tree", new Symbol("&#978;", Color.GRASS));
     }
     /** Type serializer. */

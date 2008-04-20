@@ -15,17 +15,18 @@
  */
 package us.asciiroth.client.ui;
 
-import com.google.gwt.user.client.ui.ClickListener;
-import com.google.gwt.user.client.ui.Label;
-import com.google.gwt.user.client.ui.Widget;
 import us.asciiroth.client.core.Game;
+
+import com.google.gwt.user.client.ui.ClickListener;
+import com.google.gwt.user.client.ui.HTML;
+import com.google.gwt.user.client.ui.Widget;
 
 public class ErrorDialog extends CenteredPopupPanel {
 
     public ErrorDialog(String message) {
         super();
         
-        addComponent(new Label(message));
+        addComponent(new HTML(message));
         
         final ErrorDialog that = this;
         MousyButton okButton = new MousyButton("5em", "Close");

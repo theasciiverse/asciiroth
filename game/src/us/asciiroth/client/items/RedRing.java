@@ -25,7 +25,7 @@ import us.asciiroth.client.terrain.Lava;
 
 public class RedRing extends AbstractItem {
 
-    public RedRing() {
+    private RedRing() {
         super("Red Ring", new Symbol("o", Color.RED));
     }
     

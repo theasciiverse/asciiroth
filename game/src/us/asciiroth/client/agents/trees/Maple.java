@@ -26,7 +26,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class Maple extends ImmobileAgent {
     /** Constructor. */
-    public Maple() {
+    private Maple() {
         super("Maple Tree", new Symbol("&#9827;", Color.GRASS));
     }
     /** Type serializer. */

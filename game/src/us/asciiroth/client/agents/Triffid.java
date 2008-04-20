@@ -40,7 +40,7 @@ import us.asciiroth.client.items.PoisonDart;
 public class Triffid extends AbstractAgent implements Agent, Animated {
 
     /** Constructor. */
-    public Triffid() {
+    private Triffid() {
         super("A Triffid", 80, new Symbol("&#165;", Color.DARKGREEN));
     }
     @Override

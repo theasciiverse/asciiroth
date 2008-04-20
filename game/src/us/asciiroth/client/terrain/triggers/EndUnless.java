@@ -43,7 +43,7 @@ public class EndUnless extends Decorator {
      *                  for this trigger to fire.
      * @param url
      */
-    public EndUnless(Terrain terrain, String test, String url) {
+    private EndUnless(Terrain terrain, String test, String url) {
         super(terrain);
         this.test = test;
         this.url = url;

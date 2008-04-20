@@ -26,7 +26,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class Willow extends ImmobileAgent {
     /** Constructor. */
-    public Willow() {
+    private Willow() {
         super("Willow Tree", new Symbol("&#978;", Color.BUSHES));
     }
     /** Type serializer. */

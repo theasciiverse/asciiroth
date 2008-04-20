@@ -25,15 +25,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
 
 public class Fountain extends Impassable implements Animated {
-    /*
-    private static final Symbol[] SYMBOLS = new Symbol[] {
-        new Symbol("&#183;", Color.OCEAN, Color.SURF),
-        new Symbol("&#8226;", Color.OCEAN, Color.SURF),
-        new Symbol("&#111;", Color.OCEAN, Color.SURF),
-        new Symbol("&#79;", Color.OCEAN, Color.SURF),
-        new Symbol("&#169;", Color.OCEAN, Color.SURF)
-    };
-    */
+
     private static final Symbol[] SYMBOLS = new Symbol[] {
         new Symbol("&#183;", Color.SURF, Color.OCEAN),
         new Symbol("&#8226;", Color.SURF, Color.OCEAN),
@@ -42,7 +34,7 @@ public class Fountain extends Impassable implements Animated {
         new Symbol("&#169;", Color.SURF, Color.OCEAN)
     };
     
-    public Fountain() {
+    private Fountain() {
         super("Fountain", SYMBOLS[4]);
     }
 

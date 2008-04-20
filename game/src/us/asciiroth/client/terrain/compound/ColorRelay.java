@@ -45,12 +45,12 @@ public class ColorRelay extends Decorator implements HasColor {
     private final Color color;
     private final Color relayTo;
     
-    public ColorRelay(Terrain terrain, Color from, Color to) {
+    private ColorRelay(Terrain terrain, Color from, Color to) {
         super(terrain);
         this.color = from;
         this.relayTo = to;
     }
-    public ColorRelay(Color from, Color to) {
+    private ColorRelay(Color from, Color to) {
         super((Terrain)Registry.get().getPiece(Wall.class));
         this.color = from;
         this.relayTo = to;

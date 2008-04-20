@@ -27,8 +27,8 @@ import us.asciiroth.client.core.Item;
 import us.asciiroth.client.util.Util;
 
 /**
- * Works okay unless you want to mouse toward a cell that's currently covered
- * by the info panel.
+ * This panel appears when you mouse over a cell and provides a legend for 
+ * the contents of the cell. 
  *
  */
 public class CellInfoPanel extends PopupPanel implements MouseCellListener {

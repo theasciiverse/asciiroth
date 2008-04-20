@@ -34,7 +34,7 @@ public class ColorTransformer extends AbstractTerrain {
     private final Color fromColor;
     private final Color toColor;
     
-    public ColorTransformer(Color fromColor, Color toColor) {
+    private ColorTransformer(Color fromColor, Color toColor) {
         super(fromColor.getName() + " to " + toColor.getName() + " Transformer", 
             new Symbol("2", fromColor, toColor));
         this.fromColor = fromColor;

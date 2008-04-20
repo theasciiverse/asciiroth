@@ -31,7 +31,7 @@ import us.asciiroth.client.effects.InFlightItem;
 public class HighRocks extends FlatTerrain {
 
     /** Constructor. */
-    public HighRocks() {
+    private HighRocks() {
         super("High Rocks", new Symbol("&#160;", null, Color.HIGH_ROCKS));
     }
     /**

@@ -148,4 +148,5 @@
 
     <!-- Stamp the files before bundling them into AIR app. -->    
     <target name="dist" depends="compile, docs, stamp, air"/>
+
 </project>

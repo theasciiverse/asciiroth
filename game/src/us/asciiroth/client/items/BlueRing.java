@@ -25,7 +25,7 @@ import us.asciiroth.client.terrain.TerrainUtil;
 
 public class BlueRing extends AbstractItem {
 
-    public BlueRing() {
+    private BlueRing() {
         super("Blue Ring", new Symbol("o", Color.BLUE));
     }
     

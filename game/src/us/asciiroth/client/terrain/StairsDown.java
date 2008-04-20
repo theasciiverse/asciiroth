@@ -29,7 +29,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class StairsDown extends FlatTerrain {
     
     /** Constructor. */
-    public StairsDown() {
+    private StairsDown() {
         super("Stairs Down", new Symbol("&gt;", Color.WHITE).setOutside(Color.BLACK, Color.BUILDING_FLOOR));
     }
     @Override

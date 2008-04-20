@@ -32,7 +32,7 @@ public class EuclideanShard extends AbstractItem implements HasColor {
 
     private final Color color;
     
-    public EuclideanShard(Color color) {
+    private EuclideanShard(Color color) {
         super(color.getName() + " Euclidean Shard", new Symbol("&diams;", color));
         this.color = color;
     }

@@ -47,7 +47,7 @@ public class Trigger extends Decorator implements HasColor {
      * @param color
      * @param message
      */
-    public Trigger(Terrain terrain, Color color, String message) {
+    Trigger(Terrain terrain, Color color, String message) {
         super(terrain);
         this.color = color;
         this.message = message;

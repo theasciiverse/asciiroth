@@ -28,7 +28,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class WoodPiling extends Impassable {
     /** Constructor. */
-    public WoodPiling() {
+    private WoodPiling() {
         super("Wood Piling", new Symbol("&#160;", null, Color.WOOD_PILING));
     }
     /** Type serializer. */

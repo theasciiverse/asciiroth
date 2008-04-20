@@ -31,7 +31,7 @@ public class Bow extends AbstractItem {
     private SafetyArrow safetyArrow;
     
     /** Constructor. */
-    public Bow() {
+    private Bow() {
         super("Bow", new Symbol("&#41;", Color.SADDLEBROWN));
         this.safetyArrow = (SafetyArrow)Registry.get().getPiece(SafetyArrow.class);
     }

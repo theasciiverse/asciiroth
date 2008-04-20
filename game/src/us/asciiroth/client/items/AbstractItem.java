@@ -33,7 +33,7 @@ public abstract class AbstractItem extends AbstractPiece implements Item {
      * @param name
      * @param symbol
      */
-    public AbstractItem(String name, Symbol symbol) {
+    AbstractItem(String name, Symbol symbol) {
         super(name, symbol);
     }
     public void onDrop(Event event, Cell cell) {

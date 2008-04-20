@@ -44,7 +44,7 @@ public class TriggerUnless extends Trigger {
      * @param color
      * @param message
      */
-    public TriggerUnless(Terrain terrain, String test, Color color, String message) {
+    private TriggerUnless(Terrain terrain, String test, Color color, String message) {
         super(terrain, color, message);
         this.test = test;
     }

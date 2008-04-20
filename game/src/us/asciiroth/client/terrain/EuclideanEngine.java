@@ -49,7 +49,7 @@ public class EuclideanEngine extends AbstractTerrain implements HasColor, Animat
      * @param color
      * @param state
      */
-    public EuclideanEngine(Color color, State state) {
+    private EuclideanEngine(Color color, State state) {
         // It's really annoying you have to create and toss a symbol here
         super(color.getName() + " Euclidean Engine", new Symbol("&loz;", color)
             .setOutside(color, Color.BUILDING_FLOOR));

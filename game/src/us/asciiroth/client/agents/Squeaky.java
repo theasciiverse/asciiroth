@@ -33,8 +33,8 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Squeaky extends AbstractAgent implements Animated {
     
     /** Constructor. */
-    public Squeaky() {
-        super("Squeaky", 70, new Symbol("&amp;", Color.WHITE));
+    private Squeaky() {
+        super("Squeaky", 70, new Symbol("&amp;", Color.WHITE).setOutside(Color.BLACK));
     }
     @Override
     public void onTouchedBy(Event event, Cell agentLoc, Agent agent) {

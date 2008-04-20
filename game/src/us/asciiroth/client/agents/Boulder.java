@@ -32,7 +32,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Boulder extends AbstractAgent {
 
     /** Constructor. */
-    public Boulder() {
+    private Boulder() {
         super("Boulder", 300, new Symbol("O", Color.DARKGOLDENROD));
     }
     @Override

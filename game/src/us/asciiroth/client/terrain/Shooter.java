@@ -48,7 +48,7 @@ public class Shooter extends Impassable implements Terrain, Animated, HasColor {
      * @param color
      * @param state
      */
-    public Shooter(Direction direction, Color color, State state) {
+    private Shooter(Direction direction, Color color, State state) {
         super("Shooter", new Symbol("&curren;", Color.SALMON, Color.NEARBLACK));
         if (color == null) {
             throw new RuntimeException("Shooter created without a color");

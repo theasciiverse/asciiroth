@@ -26,7 +26,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Surf extends ShallowWater {
     
     /** Constructor. */
-    public Surf() {
+    private Surf() {
         super("Surf");
     }
     /** Type serializer. */

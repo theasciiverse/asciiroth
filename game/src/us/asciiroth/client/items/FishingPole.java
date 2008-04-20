@@ -22,7 +22,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 
 public class FishingPole extends AbstractItem {
 
-    public FishingPole() {
+    private FishingPole() {
         super("Fishing Pole", new Symbol("&rceil;", Color.SADDLEBROWN));
     }
 

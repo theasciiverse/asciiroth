@@ -26,7 +26,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class Fir extends ImmobileAgent {
     /** Constructor. */
-    public Fir() {
+    private Fir() {
         super("Fir Tree", new Symbol("&#9824;", Color.FOREST));
     }
     /** Type serializer. */

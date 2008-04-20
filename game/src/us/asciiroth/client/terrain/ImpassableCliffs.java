@@ -33,7 +33,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class ImpassableCliffs extends Impassable {
 
     /** Constructor. */
-    public ImpassableCliffs() {
+    private ImpassableCliffs() {
         super("Impassable Cliffs", new Symbol("&#160;", null, Color.NONE));
     }
     @Override

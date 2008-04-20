@@ -38,7 +38,7 @@ public class EuclideanTransporter extends AbstractTerrain implements Animated {
      * @param y
      * @param state
      */
-    public EuclideanTransporter(String boardID, int x, int y, State state) {
+    private EuclideanTransporter(String boardID, int x, int y, State state) {
         super("Euclidean Transporter", SYMBOLS[0]);
         this.boardID = boardID;
         this.x = x;

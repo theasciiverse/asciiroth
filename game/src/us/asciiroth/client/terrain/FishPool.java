@@ -57,7 +57,7 @@ public class FishPool extends LowImpassableTerrain implements Animated {
      * @param terrain   the terrain this fishing spot mimics
      * @param state     the state of this instance
      */
-    public FishPool(Terrain terrain, State state) {
+    private FishPool(Terrain terrain, State state) {
         super(
             state.isOn() ?
                 terrain.getName()+" with Fish" : 

@@ -31,7 +31,7 @@ import us.asciiroth.client.util.Util;
 /** Deep, uncrossable terrain. */
 public class Water extends LowImpassableTerrain {
     
-    /** Constructor. */
+    /** Constructor. Public so it can be used in examples. */
     public Water() {
         super("Water", new Symbol("&#160;", null, Color.OCEAN));
     }

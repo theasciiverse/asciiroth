@@ -27,7 +27,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class Sand extends FlatTerrain {
     /** Constructor. */
-    public Sand() {
+    private Sand() {
         super("Sand", new Symbol("&#160;", null, Color.SAND));
     }
     /** Type serializer. */

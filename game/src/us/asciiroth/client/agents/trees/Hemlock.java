@@ -26,7 +26,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class Hemlock extends ImmobileAgent {
     /** Constructor. */
-    public Hemlock() {
+    private Hemlock() {
         super("Hemlock Tree", new Symbol("&#9824;", Color.BUSHES));
     }
     /** Type serializer. */

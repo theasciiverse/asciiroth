@@ -26,7 +26,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class Oak extends ImmobileAgent {
     /** Constructor. */
-    public Oak() {
+    private Oak() {
         super("Oak Tree", new Symbol("&#9827;", Color.FOREST));
     }
     /** Type serializer. */

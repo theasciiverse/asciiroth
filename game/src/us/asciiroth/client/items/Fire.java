@@ -36,7 +36,7 @@ public class Fire extends AbstractPiece implements Animated, Effect {
         new Symbol("&omega;", Color.YELLOW)
     };
     
-    public Fire() {
+    private Fire() {
         super("Fire", SYMBOLS[0]);
     }
     public boolean isTransient() {

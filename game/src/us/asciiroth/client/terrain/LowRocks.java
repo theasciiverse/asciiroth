@@ -31,7 +31,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class LowRocks extends FlatTerrain {
 
     /** Constructor. */
-    public LowRocks() {
+    private LowRocks() {
         super("Low Rocks", new Symbol("&#160;", null, Color.LOW_ROCKS));
     }
     /** Type serializer. */

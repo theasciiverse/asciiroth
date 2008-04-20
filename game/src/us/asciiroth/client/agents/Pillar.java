@@ -27,7 +27,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Pillar extends ImmobileAgent {
     
     /** Constructor. */
-    public Pillar() {
+    private Pillar() {
         super("Pillar", new Symbol("&#182;", Color.SILVER)
             .setOutside(Color.NEARBLACK, Color.BUILDING_FLOOR));
     }

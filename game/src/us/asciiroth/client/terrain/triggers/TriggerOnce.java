@@ -43,7 +43,7 @@ public class TriggerOnce extends Trigger {
      * @param color
      * @param message
      */
-    public TriggerOnce(Terrain terrain, Color color, String message) {
+    TriggerOnce(Terrain terrain, Color color, String message) {
         super(terrain, color, message);
     }
     @Override

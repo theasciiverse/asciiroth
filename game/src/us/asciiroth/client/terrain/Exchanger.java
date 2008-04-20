@@ -36,7 +36,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Exchanger extends Impassable {
 
     /** Constructor. */
-    public Exchanger() {
+    private Exchanger() {
         super("Exchanger", new Symbol("&#247;", Color.LIGHTSLATEGRAY, Color.NEARBLACK));
     }
     @Override

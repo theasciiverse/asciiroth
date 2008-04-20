@@ -23,7 +23,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 
 public class Sky extends LowImpassableTerrain {
 
-    public Sky() {
+    private Sky() {
         super("Sky", new Symbol("&#160", null,  Color.SKYBLUE));
     }
     

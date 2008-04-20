@@ -42,7 +42,7 @@ public class Switch extends Impassable implements HasColor {
      * @param color
      * @param state
      */
-    public Switch(Color color, State state) {
+    private Switch(Color color, State state) {
         super("Switch", (state.isOn()) ?
             new Symbol("!", Color.BLACK, color) :
             (state.isOff()) ? new Symbol("&#161;", Color.BLACK, color) :

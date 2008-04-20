@@ -51,7 +51,7 @@ public class Turnstile extends AbstractPiece implements Animated, HasColor, Terr
      * @param direction
      * @param color
      */
-    public Turnstile(Direction direction, Color color) {
+    private Turnstile(Direction direction, Color color) {
         super("Turnstile", 
             (direction == Direction.WEST) ? 
                 new Symbol("&#171;", Color.WHITE) :

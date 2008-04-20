@@ -43,7 +43,7 @@ public class Cliff extends Decorator {
             return new Cliff(terrain);
         }
         public Cliff example() {
-            return new Cliff(new HighRocks());
+            return new Cliff(new Floor());
         }
         public String store(Cliff cliff) {
             String terrain = esc(cliff.getProxiedTerrain());

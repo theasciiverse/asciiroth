@@ -42,7 +42,7 @@ public class TriggerOnceIfNot extends TriggerOnce {
      * @param color
      * @param message
      */
-    public TriggerOnceIfNot(Terrain terrain, String test, Color color, String message) {
+    private TriggerOnceIfNot(Terrain terrain, String test, Color color, String message) {
         super(terrain, color, message);
         this.test = test;
     }

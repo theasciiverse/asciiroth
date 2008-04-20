@@ -17,7 +17,6 @@ package us.asciiroth.client.terrain.compound;
 
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.terrain.Floor;
@@ -33,7 +32,7 @@ public class SecretPassage extends Mimic {
      * Constructor.
      * @param color
      */
-    public SecretPassage(Color color) {
+    private SecretPassage(Color color) {
         super(
             (Terrain)Registry.get().getPiece(Wall.class),
             (Terrain)Registry.get().getPiece(Floor.class),
@@ -42,20 +41,18 @@ public class SecretPassage extends Mimic {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new Serializer<SecretPassage>() {
+        public SecretPassage create(String[] args) {
             return new SecretPassage(Color.byName(args[1]));
         }
-        public Piece example() {
+        public SecretPassage example() {
             return new SecretPassage(Color.NONE);
         }
-        public String store(Piece piece) {
-            SecretPassage p = (SecretPassage)piece;
+        public String store(SecretPassage p) {
             return Util.format("SecretPassage|{0}", p.getColor().getName());
         }
         public String template(String type) {
             return "SecretPassage|{color}";
         }
-        
     };
 }

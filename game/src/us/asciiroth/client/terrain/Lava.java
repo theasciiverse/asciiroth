@@ -32,7 +32,7 @@ import us.asciiroth.client.util.Util;
 public class Lava extends LowImpassableTerrain {
     
     /** Constructor. */
-    public Lava() {
+    private Lava() {
         super("Lava", new Symbol("&#160;", null, Color.LAVA));
     }
     

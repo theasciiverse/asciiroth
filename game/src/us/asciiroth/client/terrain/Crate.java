@@ -30,15 +30,13 @@ import us.asciiroth.client.items.BigHammer;
 /**
  * A large box that can be broken open with a large hammer, to reveal an item. 
  * This essentially hides items on the board.
- * <p>  
- * TODO: A chest that requires a key to open, and the ability to add multiple pieces.
  * 
  */
 public class Crate extends AbstractTerrain {
 
     private final Item item;
     
-    public Crate(Item item) {
+    private Crate(Item item) {
         super("Crate", new Symbol("x", Color.WHITE)
             .setOutside(Color.BLACK, Color.BUILDING_FLOOR));
         this.item = item;

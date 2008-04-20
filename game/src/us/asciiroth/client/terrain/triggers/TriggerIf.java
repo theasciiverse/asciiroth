@@ -42,7 +42,7 @@ public class TriggerIf extends Trigger {
      * @param color
      * @param message
      */
-    public TriggerIf(Terrain terrain, String test, Color color, String message) {
+    private TriggerIf(Terrain terrain, String test, Color color, String message) {
         super(terrain, color, message);
         this.test = test;
     }

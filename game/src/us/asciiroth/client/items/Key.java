@@ -34,7 +34,7 @@ public class Key extends AbstractItem implements HasColor {
      * Constructor.
      * @param color
      */
-    public Key(Color color) {
+    private Key(Color color) {
         super(color.getName()+" Key", new Symbol("&sim;", color));
         this.color = color;
     }

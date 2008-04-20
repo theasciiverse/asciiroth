@@ -30,7 +30,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Bullet extends AbstractItem implements Ammunition {
 
     /** Constructor. */
-    public Bullet() {
+    Bullet() {
         // In some fonts, the degree symbol seems to have an underline
         // other the circle, not quite what we want.
         // super("Bullet", new Symbol("&#186;", Color.WHITE));

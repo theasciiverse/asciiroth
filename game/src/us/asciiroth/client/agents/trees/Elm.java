@@ -26,7 +26,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class Elm extends ImmobileAgent {
     /** Constructor. */
-    public Elm() {
+    private Elm() {
         super("Elm Tree", new Symbol("&#9827;", Color.BUSHES));
     }
     /** Type serializer. */

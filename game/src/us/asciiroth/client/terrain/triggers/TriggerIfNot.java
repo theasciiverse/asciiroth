@@ -42,7 +42,7 @@ public class TriggerIfNot extends Trigger {
      * @param color
      * @param message
      */
-    public TriggerIfNot(Terrain terrain, String test, Color color, String message) {
+    private TriggerIfNot(Terrain terrain, String test, Color color, String message) {
         super(terrain, color, message);
         this.test = test;
     }

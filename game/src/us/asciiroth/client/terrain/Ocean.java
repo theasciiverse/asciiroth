@@ -30,7 +30,7 @@ import us.asciiroth.client.items.BlueRing;
 public class Ocean extends LowImpassableTerrain {
     
     /** Constructor. */
-    public Ocean() {
+    private Ocean() {
         super("Ocean", new Symbol("&#160;", null, Color.OCEAN));
     }
     

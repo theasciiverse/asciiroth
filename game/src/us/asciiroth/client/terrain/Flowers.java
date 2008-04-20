@@ -24,7 +24,7 @@ public class Flowers extends AbstractTerrain implements HasColor {
 
     private final Color color;
     
-    public Flowers(Color color) {
+    private Flowers(Color color) {
         super("Flowers", new Symbol("&#969;", color, Color.GRASS));
         this.color = color;
     }
