@@ -16,20 +16,21 @@
         <pathelement location="${GWT_HOME}/gwt-user.jar" />
         <pathelement location="${GWT_HOME}/gwt-dev-windows.jar" />
     </path>
+
+    <target name="pre-dist">
+        <!-- Copy the game into the editor for map preview feature. -->
+        <mkdir dir="${app.dir}/${app.entry.class}/us.asciiroth.Launch"/>
+        <copy todir="${app.dir}/${app.entry.class}/us.asciiroth.Launch">
+            <fileset dir="${asciiroth.dir}/${app.dir}/us.asciiroth.Launch"/>
+        </copy>
+    </target>
     
-    <target name="dist" depends="air">
-        <replace dir="${dist.dir}" token="@app.version@" value="${app.version}">
-            <include name="**/*.html"/>
-            <include name="**/*.xml"/>
-        </replace>
-        <replace dir="${dist.dir}" token="@app.date@" value="${app.date}">
-            <include name="**/*.html"/>
-            <include name="**/*.xml"/>
-        </replace>
-        
+    <target name="dist" depends="compile, pre-dist, stamp, air">
+        <!-- Copy over editor-specific site docs to site dist. -->
         <copy todir="${asciiroth.dir}/${dist.dir}">
             <fileset dir="${site.dir}"/>
-        </copy>    
+        </copy>
+        <!-- Now copy the editor code into the site dist. -->
         <copy todir="${asciiroth.dir}/${dist.dir}">
             <fileset dir="${dist.dir}"/>
         </copy>

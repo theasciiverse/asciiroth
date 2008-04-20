@@ -22,13 +22,18 @@ public class MemoryEditorStore implements EditorStore {
         return false;
     }
     public void loadBoard(String path, LoadCallback callback) {
+        callback.execute(path, "");
     }
     public void saveBoard(String path, String json, Command callback) {
+        callback.execute();
     }
     public void saveBoardAs(String json, FilePathCallback callback) {
+        callback.execute("");
     }
     public void selectDirectory(FilePathCallback callback) {
+        callback.execute("");
     }
     public void selectFile(FilePathCallback callback) {
+        callback.execute("");
     }
 }

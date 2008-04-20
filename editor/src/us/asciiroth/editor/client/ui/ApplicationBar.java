@@ -104,7 +104,7 @@ public class ApplicationBar extends HorizontalPanel {
         });
         add(button);
         
-        if (Editor.get().getProfile().isAirProvided()) {
+        // if (Editor.get().getProfile().isAirProvided()) {
             button = new Button("<img src='icons/control_play_blue.png'/>");
             button.setTitle("Play map");
             button.addClickListener(new ClickListener() {
@@ -113,7 +113,7 @@ public class ApplicationBar extends HorizontalPanel {
                 }
             });
             add(button);
-        }
+        // }
         
         button = new Button("<img src='icons/style_add.png'/>");
         button.setTitle("Make up name");
