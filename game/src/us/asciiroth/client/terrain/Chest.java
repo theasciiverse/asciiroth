@@ -39,7 +39,7 @@ public class Chest extends AbstractTerrain implements HasColor {
     private final Color color;
     
     private Chest(Item item, Color color) {
-        super("Crate", new Symbol("x", color).setOutside(color, Color.BUILDING_FLOOR));
+        super(color.getName() + " Chest", new Symbol("x", color).setOutside(color, Color.BUILDING_FLOOR));
         this.item = item;
         this.color = color;
     }

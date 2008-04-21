@@ -17,6 +17,7 @@ package us.asciiroth.client.core;
 
 import java.util.HashMap;
 import java.util.Map;
+
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.ui.InputManager;
@@ -88,7 +89,7 @@ public class Player implements Agent, Animated {
         this.health = health;
         Events.get().firePlayerChanged(this);
     }
-    public int damage(int delta) {
+    public int changeHealth(int delta) {
         if (delta == 0) {
             return health;
         }
@@ -133,12 +134,13 @@ public class Player implements Agent, Animated {
         return new Symbol("@", healthColor);
     }
     public void onHit(Event event, Cell agentLoc, Agent agent) {
-        // If you have a sword, etc. etc.
+        Item item = getBag().getSelected();
+        item.onHit(event, agentLoc, agent);
     }
-    public void onTouchedBy(Event event, Cell agentLoc, Agent agent) {
+    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
         event.cancel();
     }
-    public void onTouchedBy(Event event, Cell itemLoc, Item item) {
+    public void onHitBy(Event event, Cell itemLoc, Item item) {
     }
 
     // Animated

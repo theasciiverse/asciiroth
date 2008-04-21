@@ -25,24 +25,23 @@ import us.asciiroth.client.board.Cell;
  *  
  */
 public interface Agent extends Piece {
-    
+
     /**
-     * For the player, this method indicates an amount of damage to take
-     * and returns the current health of the player after being damaged. For
-     * other agents, the value is an adjustment to the percentage chance that
-     * the agent will survive an attack (it's all or nothing for agents). The
-     * better the weapon, the lower (even into the negatives) the value.
+     * Change health. For the player, this method indicates an amount of change
+     * to health, and returns the current health of the player after being 
+     * changed. For other agents, the value an adjustment to the percentage chance 
+     * that the agent will be hit by an attack. 
      * @param value     the damage to take or the adjustment to the percentage 
-     *                  chance of survival.
+     *                  chance to be hit.
      * @return          returns the current health of the agent, 0 for non-player
      *                  agents when they have been killed.
      */
-    public int damage(int value);
+    public int changeHealth(int value);
     
     /**
      * Fired when this agent collides with the player (although it is 
-     * modeled as any agent, in fact it currently only fires if the agent
-     * is the player, and can safely be assumed to be the player). 
+     * modeled as any agent, it currently only fires if the agent is the 
+     * player, and can safely be assumed to be the player). 
      * 
      * @param event
      * @param agentLoc
@@ -51,26 +50,24 @@ public interface Agent extends Piece {
     public void onHit(Event event, Cell agentLoc, Agent agent);
     
     /**
-     * Called on this agent when another agent collides with it (when an agent 
-     * is touched by an item, the item receives an onTouch event). Typically
-     * the move event will be cancelled in this method, unless this agent 
-     * moves itself out of the way, such as boulders attempt to do. 
+     * Called when this agent is hit by another agent (another agent collides 
+     * with it). Typically the move event will be cancelled in this method, 
+     * unless this agent moves itself out of the way, such as boulders attempt to do. 
      *  
      * @param event
      * @param agentLoc
      * @param agent
      */
-    public void onTouchedBy(Event event, Cell agentLoc, Agent agent);
+    public void onHitBy(Event event, Cell agentLoc, Agent agent);
     
     /**
-     * Called on this agent when another item collides with it by being thrown.
-     * Cancelling the event in this method will cause the item to "bounce back" 
-     * into the cell from which it came, and then land on the ground. If the 
-     * agent never moves, let the item bounce back or it'll effectively disappear
-     * under the agent. Or if the agent just seems "big", like a boulder. 
+     * Called when this agent is hit by another item, either by being thrown, 
+     * or by being wielded by the player.
      * @param event
      * @param itemLoc
      * @param item
      */
-    public void onTouchedBy(Event event, Cell itemLoc, Item item);
+    public void onHitBy(Event event, Cell itemLoc, Item item);
+    
+    // onDie
 }

@@ -27,7 +27,7 @@ public class PlayerWriter extends WriterBase {
         addString(b, PlayerReader.NAME_KEY, player.getName());
         addString(b, PlayerReader.BASE_KEY, player.getScenarioURL());
         addString(b, PlayerReader.URL_KEY, player.getBoardID());
-        addNumber(b, PlayerReader.HEALTH_KEY, player.damage(0));
+        addNumber(b, PlayerReader.HEALTH_KEY, player.changeHealth(0));
         addNumber(b, PlayerReader.X_KEY, x);
         addNumber(b, PlayerReader.Y_KEY, y);
         

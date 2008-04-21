@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.terrain;
 
-import com.google.gwt.user.client.Random;
 import java.util.List;
+
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;
@@ -33,8 +33,16 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.items.BlueRing;
 import us.asciiroth.client.items.FishingPole;
-import us.asciiroth.client.items.Salmon;
+import us.asciiroth.client.items.fish.Bass;
+import us.asciiroth.client.items.fish.Carp;
+import us.asciiroth.client.items.fish.Perch;
+import us.asciiroth.client.items.fish.Pike;
+import us.asciiroth.client.items.fish.Salmon;
+import us.asciiroth.client.items.fish.Sturgeon;
+import us.asciiroth.client.items.fish.Trout;
 import us.asciiroth.client.util.Util;
+
+import com.google.gwt.user.client.Random;
 
 /** 
  * Uncrossable water that can yield a fish, and that evolves the terrain
@@ -80,17 +88,40 @@ public class FishPool extends LowImpassableTerrain implements Animated {
             event.cancel();
             if (state.isOn()) {
                 if (item instanceof FishingPole) {
-                    Item salmon = selectFish();
-                    player.getBag().add(salmon);
-                    event.addMessage(to, "You caught a fish!");
-                    if ((Random.nextInt(100) < chanceToReplenish)) {
-                        turnOff(to);
-                    } else {
-                        to.setTerrain(terrain);
-                    }
+                    catchFish(event, player, to);
                 }
             }
         }
+    }
+    
+    private void catchFish(Event event, Player player, Cell to) {
+        Item fish = selectFish();
+        player.getBag().add(fish);
+        event.addMessage(to, "You caught a "+fish.getName().toLowerCase()+"!");
+        if ((Random.nextInt(100) < chanceToReplenish)) {
+            turnOff(to);
+        } else {
+            to.setTerrain(terrain);
+        }
+    }
+    
+    private Item selectFish() {
+        // TODO: Once you've figured out their capabilities, adjust the probabilities.
+        int roll = Random.nextInt(100);
+        if (roll < 40) {
+            return (Item)Registry.get().getPiece(Carp.class);
+        } else if (roll < 50) {
+            return (Item)Registry.get().getPiece(Trout.class);
+        } else if (roll < 70) {
+            return (Item)Registry.get().getPiece(Bass.class);
+        } else if (roll < 80) {
+            return (Item)Registry.get().getPiece(Perch.class);
+        } else if (roll < 90) {
+            return (Item)Registry.get().getPiece(Pike.class);
+        } else if (roll < 95) {
+            return (Item)Registry.get().getPiece(Sturgeon.class);
+        }
+        return (Item)Registry.get().getPiece(Salmon.class);
     }
     
     @Override
@@ -148,10 +179,6 @@ public class FishPool extends LowImpassableTerrain implements Animated {
         Util.toggleCellState(cell, state);
     }
     
-    private Item selectFish() {
-        return (Item)Registry.get().getPiece(Salmon.class);
-    }
-    
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<FishPool>() {
         public FishPool create(String[] args) {
@@ -162,8 +189,7 @@ public class FishPool extends LowImpassableTerrain implements Animated {
             return new FishPool(new Water(), State.ON);
         }
         public String store(FishPool fp) {
-            String terrain = esc(fp.terrain);
-            return Util.format("FishPool|{0}|{1}", terrain, fp.state.getName());
+            return Util.format("FishPool|{0}|{1}", esc(fp.terrain), fp.state.getName());
         }
         public String template(String type) {
             return "FishPool|{terrain}|{state}";

@@ -17,6 +17,7 @@ package us.asciiroth.client.agents;
 
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Symbol;
@@ -33,21 +34,21 @@ public abstract class ImmobileAgent extends AbstractAgent {
      * @param symbol
      */
     public ImmobileAgent(String name, Symbol symbol) {
-        super(name, 100, symbol);
+        super(name, CombatStats.INDESTRUCTIBLE, symbol);
     }
     /**
      * Cannot be destroyed by default.
      */
     @Override
-    public int damage(int value) {
+    public int changeHealth(int value) {
         return 100;
     }
     @Override
-    public void onTouchedBy(Event event, Cell agentLoc, Agent agent) {
+    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
         event.cancel();
     }
     @Override
-    public void onTouchedBy(Event event, Cell itemLoc, Item item) {
+    public void onHitBy(Event event, Cell itemLoc, Item item) {
         event.cancel();
     }
 }

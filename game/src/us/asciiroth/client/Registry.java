@@ -51,7 +51,14 @@ import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.RedRing;
 import us.asciiroth.client.items.SafetyArrow;
 import us.asciiroth.client.items.SafetyBullet;
-import us.asciiroth.client.items.Salmon;
+import us.asciiroth.client.items.fish.Bass;
+import us.asciiroth.client.items.fish.Carp;
+import us.asciiroth.client.items.fish.Fish;
+import us.asciiroth.client.items.fish.Perch;
+import us.asciiroth.client.items.fish.Pike;
+import us.asciiroth.client.items.fish.Salmon;
+import us.asciiroth.client.items.fish.Sturgeon;
+import us.asciiroth.client.items.fish.Trout;
 import us.asciiroth.client.terrain.Bushes;
 import us.asciiroth.client.terrain.CaveEntrance;
 import us.asciiroth.client.terrain.Chest;
@@ -219,7 +226,8 @@ public class Registry {
             String key = (String)i.next();
             Serializer s = sers.get(key);
             String template = s.template(key);
-            if (!(s.example() instanceof Ammunition))  {
+            // No fish and no ammunition in the map editor...
+            if (!(s.example() instanceof Ammunition) && !(s.example() instanceof Fish))  {
                 templates.put(key, template);    
             }
         }
@@ -256,7 +264,15 @@ public class Registry {
         add(RedRing.class, RedRing.SERIALIZER);
         add(SafetyArrow.class, SafetyArrow.SERIALIZER);
         add(SafetyBullet.class, SafetyBullet.SERIALIZER);
+        
+        // Fish
+        add(Bass.class, Bass.SERIALIZER);
+        add(Carp.class, Carp.SERIALIZER);
+        add(Perch.class, Perch.SERIALIZER);
+        add(Pike.class, Pike.SERIALIZER);
         add(Salmon.class, Salmon.SERIALIZER);
+        add(Sturgeon.class, Sturgeon.SERIALIZER);
+        add(Trout.class, Trout.SERIALIZER);
         
         /* --------------------------------------------------------------------- */
         /* TERRAIN */

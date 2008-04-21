@@ -422,7 +422,7 @@ public class Game implements HasBoard {
             if (next.getAgent() == player) {
                 agent.onHit(event, next, next.getAgent());    
             }
-            next.getAgent().onTouchedBy(event, from, agent);
+            next.getAgent().onHitBy(event, from, agent);
             if (event.isCancelled()) {
                 return;
             }
@@ -466,7 +466,7 @@ public class Game implements HasBoard {
         if (target.getAgent() != null) {
             Agent agent = target.getAgent();
             player.onHit(event, target, agent);
-            agent.onTouchedBy(event, target, player);
+            agent.onHitBy(event, target, player);
             if (event.isCancelled()) {
                 return event;
             }
@@ -489,7 +489,12 @@ public class Game implements HasBoard {
      * @param delta
      */
     public void damage(Cell cell, Agent agent, int delta) {
-        int value = agent.damage(delta);
+        // If striking the player, delta is subtracted; if 
+        // striking any other agent, delta is added to the
+        // chance to hit. This keeps all numbers positive, so
+        // they are easier to use.
+        int value = (player == agent) ? 
+            agent.changeHealth(-delta) : agent.changeHealth(delta);
         if (value == 0) {
             cell.removeAgent(agent);
             cell.getEffects().add(new Hit(agent));

@@ -18,6 +18,7 @@ package us.asciiroth.client.items;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Game;
@@ -36,9 +37,9 @@ public class PoisonDart extends AbstractItem implements Ammunition {
         super("Poison Dart", new Symbol("&#39;", Color.SADDLEBROWN));
     }
     @Override
-    public void onTouch(Event event, Cell agentLoc, Agent agent) {
+    public void onHit(Event event, Cell agentLoc, Agent agent) {
         if (event.getPlayer() == agent) {
-            Game.get().damage(agentLoc, agent, -10);
+            Game.get().damage(agentLoc, agent, CombatStats.DART_DAMAGE);
             event.getPlayer().getFlags().add(Flags.POISONED, true);
         }
     }

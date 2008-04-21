@@ -39,7 +39,15 @@ public interface Item extends Piece {
      * @param cell
      * @param agent
      */
-    public void onTouch(Event event, Cell cell, Agent agent);
+    public void onHit(Event event, Cell cell, Agent agent);
+    /**
+     * Notification that this item, having been thrown, has fallen to the ground
+     * at the indicated cell. If you cancel the event, the item will disappear
+     * from the board.
+     * @param event
+     * @param cell
+     */
+    public void onThrowEnd(Event event, Cell cell);
     /**
      * The player has used the item without indicating any particular direction 
      * for use. Even if the item has no intrinsic use, it's helpful to cancel the
@@ -57,18 +65,13 @@ public interface Item extends Piece {
      */
     public void onDrop(Event event, Cell cell);
     /**
-     * Notification that this item, having been thrown, has fallen to the ground
-     * at the indicated cell. If you cancel the event, the item will disappear
-     * from the board.
-     * @param event
-     * @param cell
-     */
-    public void onFall(Event event, Cell cell);
-    /**
      * Notification that the user is trying to deselect the item. Cancelling
      * the event prevents the item from being deselected.
      * @param event
      * @param cell
      */
     public void onDeselect(Event event, Cell cell);
+    
+    // onPickup
+    // onSelect
 }

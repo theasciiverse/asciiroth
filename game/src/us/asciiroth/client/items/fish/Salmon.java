@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.    
  */
-package us.asciiroth.client.items;
+package us.asciiroth.client.items.fish;
 
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
@@ -28,16 +28,15 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * make impervious to poisoning. cure fear, cure sadness, 
  * cure hunger, etc. 
  */
-public class Salmon extends AbstractItem {
+public class Salmon extends Fish {
 
     private Salmon() {
-        super("Salmon", new Symbol("&prop;", Color.DARKRED));
+        super("Salmon", new Symbol("&prop;", Color.SALMON));
     }
     
     @Override
     public void onUse(Event event) {
-        event.addMessage(event.getBoard().getCurrentCell(), 
-            "Yum!");
+        event.addMessage(event.getBoard().getCurrentCell(), "Yum!");
         event.getPlayer().getBag().remove(this);
     }
     

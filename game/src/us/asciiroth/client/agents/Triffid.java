@@ -20,6 +20,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
@@ -41,15 +42,15 @@ public class Triffid extends AbstractAgent implements Agent, Animated {
 
     /** Constructor. */
     private Triffid() {
-        super("A Triffid", 80, new Symbol("&#165;", Color.DARKGREEN));
+        super("A Triffid", CombatStats.TRIFFID_CTBH, new Symbol("&#165;", Color.DARKGREEN));
     }
     @Override
-    public void onTouchedBy(Event event, Cell agentLoc, Agent agent) {
+    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
         event.cancel();
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
-        Game.get().damage(agentLoc, agent, -20);
+        Game.get().damage(agentLoc, agent, CombatStats.TRIFFID_DAMAGE);
     }
     public void onTick(Cell cell, int tick) {
         if (tick % 10 == 0) {

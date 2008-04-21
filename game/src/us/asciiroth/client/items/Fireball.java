@@ -4,6 +4,7 @@ import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
@@ -38,11 +39,11 @@ public class Fireball extends AbstractItem implements Ammunition {
         return SYMBOLS[Random.nextInt(4)];
     }
     @Override
-    public void onTouch(Event event, Cell agentLoc, Agent agent) {
-        Game.get().damage(agentLoc, agent, -50);
+    public void onHit(Event event, Cell agentLoc, Agent agent) {
+        Game.get().damage(agentLoc, agent, CombatStats.FIREBALL_DAMAGE);
     }
     @Override
-    public void onFall(Event event, Cell cell) {
+    public void onThrowEnd(Event event, Cell cell) {
         event.cancel();
         
         // When the fireball hits the edge of the map, I'd prefer it

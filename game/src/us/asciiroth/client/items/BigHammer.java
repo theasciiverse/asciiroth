@@ -18,11 +18,13 @@ package us.asciiroth.client.items;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
+import us.asciiroth.client.ui.Log;
 
 /**
  * Big hammer, really more like a warhammer, cause you can throw it, to good effect,
@@ -39,10 +41,11 @@ public class BigHammer extends AbstractItem {
      * Does some damage when thrown. Not terribly efficient but hey.
      */
     @Override
-    public void onTouch(Event event, Cell agentLoc, Agent agent) {
+    public void onHit(Event event, Cell agentLoc, Agent agent) {
         event.cancel();
-        if (event.getPlayer() == agent) {
-            Game.get().damage(agentLoc, agent, -10);
+        if (event.getPlayer() != agent) {
+            Log.get().debug("Hammer, thrown, hits agent.");
+            Game.get().damage(agentLoc, agent, CombatStats.BIG_HAMMER_DAMAGE);    
         }
     }
 

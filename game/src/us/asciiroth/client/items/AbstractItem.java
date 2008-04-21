@@ -33,16 +33,16 @@ public abstract class AbstractItem extends AbstractPiece implements Item {
      * @param name
      * @param symbol
      */
-    AbstractItem(String name, Symbol symbol) {
+    public AbstractItem(String name, Symbol symbol) {
         super(name, symbol);
     }
     public void onDrop(Event event, Cell cell) {
     }
-    public void onFall(Event event, Cell cell) {
+    public void onThrowEnd(Event event, Cell cell) {
     }
     public void onThrow(Event event) {
     }
-    public void onTouch(Event event, Cell cell, Agent agent) {
+    public void onHit(Event event, Cell cell, Agent agent) {
     }
     public void onUse(Event event) {
     }

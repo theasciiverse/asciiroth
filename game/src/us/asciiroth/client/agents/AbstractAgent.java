@@ -15,13 +15,15 @@
  */
 package us.asciiroth.client.agents;
 
-import com.google.gwt.user.client.Random;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.ui.Log;
+
+import com.google.gwt.user.client.Random;
 
 /**
  * Handles the whole health thing.
@@ -47,20 +49,15 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
      * 
      * 
      */
-    public int damage(int delta) {
-        if (delta == 0) {
-            return health;
-        }
+    public int changeHealth(int delta) {
         int test = this.health + delta;
-        if (test <= 0) {
-            test = 5;
-        }
-        return (Random.nextInt(100) > test) ? 0 : test;
+        Log.get().debug(name + " = " + test);
+        return (Random.nextInt(100) <= test) ? 0 : test;
     }
     public void onHit(Event event, Cell agentLoc, Agent agent) {
     }
-    public void onTouchedBy(Event event, Cell agentLoc, Agent agent) {
+    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
     }
-    public void onTouchedBy(Event event, Cell itemLoc, Item item) {
+    public void onHitBy(Event event, Cell itemLoc, Item item) {
     }
 }

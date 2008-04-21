@@ -19,6 +19,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
@@ -34,15 +35,15 @@ public class Squeaky extends AbstractAgent implements Animated {
     
     /** Constructor. */
     private Squeaky() {
-        super("Squeaky", 70, new Symbol("&amp;", Color.WHITE).setOutside(Color.BLACK));
+        super("Squeaky", CombatStats.SQUEAKY_CTBH, new Symbol("&amp;", Color.WHITE).setOutside(Color.BLACK));
     }
     @Override
-    public void onTouchedBy(Event event, Cell agentLoc, Agent agent) {
+    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
         event.cancel();
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
-        Game.get().damage(agentLoc, agent, -10);
+        Game.get().damage(agentLoc, agent, CombatStats.SQUEAKY_DAMAGE);
     }    
     public void onTick(Cell cell, int tick) {
         if (tick % 5 == 0) {

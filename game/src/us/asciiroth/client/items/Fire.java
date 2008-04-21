@@ -19,6 +19,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Piece;
@@ -45,7 +46,7 @@ public class Fire extends AbstractPiece implements Animated, Effect {
     public void onTick(Cell cell, int tick) {
         if (tick < 5) {
             if (cell.getAgent() != null) {
-                Game.get().damage(cell, cell.getAgent(), -20);
+                Game.get().damage(cell, cell.getAgent(), CombatStats.FIRE_DAMAGE);
             }
             Events.get().fireRerender(cell, this, SYMBOLS[tick%4]);
         } else {

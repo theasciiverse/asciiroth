@@ -17,6 +17,7 @@ package us.asciiroth.client.items;
 
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
@@ -30,9 +31,9 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class SafetyBullet extends Bullet {
     
     @Override
-    public void onTouch(Event event, Cell agentLoc, Agent agent) {
+    public void onHit(Event event, Cell agentLoc, Agent agent) {
         if (event.getPlayer() != agent) {
-            Game.get().damage(agentLoc, agent, -20);
+            Game.get().damage(agentLoc, agent, CombatStats.BULLET_DAMAGE);
         }
     }
     /** Type serializer. */

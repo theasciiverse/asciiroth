@@ -35,13 +35,13 @@ public class Healer extends AbstractItem {
     @Override
     public void onUse(Event event) {
         Player player = event.getPlayer();
-        int currentValue = player.damage(0);
+        int currentValue = player.changeHealth(0);
         if (player.getFlags().is(Flags.POISONED)) {
             event.cancel("You can't heal, you're poisoned.");
         } else if (currentValue == Player.MAX_HEALTH) {
             event.cancel("You're at full health already; let's skip it.");
         } else {
-            int newValue = player.damage(50);
+            int newValue = player.changeHealth(50);
             event.addMessage(event.getBoard().getCurrentCell(), 
                 "Healed " + (newValue-currentValue) + " points.");
             player.getBag().remove(this);

@@ -77,8 +77,8 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
             // It's okay for now though.
             Agent agent = next.getAgent();
             if (agent != null) {
-                agent.onTouchedBy(event, next, item);
-                item.onTouch(event, next, agent);
+                agent.onHitBy(event, next, item);
+                item.onHit(event, next, agent);
                 event.cancel();
             } else {
                 next.getTerrain().onFlyOver(event, next, this);
@@ -92,7 +92,7 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
             // important as a marker interface as it's how we determine a piece is
             // transient and shouldn't be saved on the board.
             if (isTransient()) {
-                item.onFall(event, cell);
+                item.onThrowEnd(event, cell);
             } else {
                 // Clear cancel and test if the terrain allows a drop here, finally,
                 // execute the item's onFall (which can also cause the item to disappear.
@@ -100,7 +100,7 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
                 event.suppressCancel();
                 cell.getTerrain().onDrop(event, cell, item);
                 if (!event.isCancelled()) {
-                    item.onFall(event, cell);
+                    item.onThrowEnd(event, cell);
                     // Ammunition lands on the ground.
                     if (!event.isCancelled()) {
                         cell.getBag().add(item);
