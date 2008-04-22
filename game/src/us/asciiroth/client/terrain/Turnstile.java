@@ -54,8 +54,8 @@ public class Turnstile extends AbstractPiece implements Animated, HasColor, Terr
     private Turnstile(Direction direction, Color color) {
         super("Turnstile", 
             (direction == Direction.WEST) ? 
-                new Symbol("&#171;", Color.WHITE) :
-                new Symbol("&#187;", Color.WHITE)
+                new Symbol("&#171;", Color.WHITE, Color.BLACK).setOutside(Color.BLACK, Color.BUILDING_FLOOR) :
+                new Symbol("&#187;", Color.WHITE, Color.BLACK).setOutside(Color.BLACK, Color.BUILDING_FLOOR)
         );
         if (direction != Direction.WEST && direction != Direction.EAST) {
             throw new RuntimeException("Turnstiles must specify west/east travel");

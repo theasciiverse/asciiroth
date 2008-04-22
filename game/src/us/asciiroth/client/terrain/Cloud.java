@@ -15,7 +15,10 @@
  */
 package us.asciiroth.client.terrain;
 
+import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -27,6 +30,10 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Cloud extends FlatTerrain {
     private Cloud() {
         super("Cloud", new Symbol("&#160", null, Color.GHOSTWHITE));
+    }
+    @Override
+    public void onDrop(Event event, Cell cell, Item item) {
+        event.cancel("The "+item.getName()+" falls through the clouds...");
     }
     public static final Serializer SERIALIZER = new TypeOnlySerializer<Cloud>() {
         public Cloud create(String[] args) {

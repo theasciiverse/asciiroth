@@ -21,7 +21,7 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
-import us.asciiroth.client.terrain.Lava;
+import us.asciiroth.client.terrain.LavaBase;
 
 public class RedRing extends AbstractItem {
 
@@ -31,14 +31,14 @@ public class RedRing extends AbstractItem {
     
     @Override
     public void onDeselect(Event event, Cell cell) {
-        if (cell.getTerrain() instanceof Lava) {
+        if (cell.getTerrain() instanceof LavaBase) {
             event.cancel("Are you kidding? You'd fry!");
         }
     }
     
     @Override
     public void onDrop(Event event, Cell cell) {
-        if (cell.getTerrain() instanceof Lava) {
+        if (cell.getTerrain() instanceof LavaBase) {
             event.cancel("That would be suicide");
         }
     }

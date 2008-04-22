@@ -31,7 +31,6 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
-import us.asciiroth.client.items.BlueRing;
 import us.asciiroth.client.items.FishingPole;
 import us.asciiroth.client.items.fish.Bass;
 import us.asciiroth.client.items.fish.Carp;
@@ -51,7 +50,7 @@ import com.google.gwt.user.client.Random;
  * LowImpassableTerrain</code>.  
  * 
  */
-public class FishPool extends LowImpassableTerrain implements Animated {
+public class FishPool extends WaterBase implements Animated {
     
     private final Terrain terrain;
     private final State state;
@@ -82,16 +81,12 @@ public class FishPool extends LowImpassableTerrain implements Animated {
     public void onEnter(Event event, Agent agent, Cell from, Cell to) {
         Player player = event.getPlayer();
         Item item = event.getPlayer().getBag().getSelected();
-        if (item instanceof BlueRing) {
-            event.addMessage(to, "Something brushes against you");
-        } else {
-            event.cancel();
-            if (state.isOn()) {
-                if (item instanceof FishingPole) {
-                    catchFish(event, player, to);
-                }
+        if (state.isOn()) {
+            if (item instanceof FishingPole) {
+                catchFish(event, player, to);
             }
         }
+        super.onEnter(event, agent, from, to);
     }
     
     private void catchFish(Event event, Player player, Cell to) {
@@ -122,15 +117,6 @@ public class FishPool extends LowImpassableTerrain implements Animated {
             return (Item)Registry.get().getPiece(Sturgeon.class);
         }
         return (Item)Registry.get().getPiece(Salmon.class);
-    }
-    
-    @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to) {
-        Item item = event.getPlayer().getBag().getSelected();
-        if (item instanceof BlueRing) {
-            return;
-        }
-        super.onExit(event, agent, from, to);
     }
     
     /**

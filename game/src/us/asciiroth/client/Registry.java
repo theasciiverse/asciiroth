@@ -59,6 +59,7 @@ import us.asciiroth.client.items.fish.Pike;
 import us.asciiroth.client.items.fish.Salmon;
 import us.asciiroth.client.items.fish.Sturgeon;
 import us.asciiroth.client.items.fish.Trout;
+import us.asciiroth.client.terrain.BubblingLava;
 import us.asciiroth.client.terrain.Bushes;
 import us.asciiroth.client.terrain.CaveEntrance;
 import us.asciiroth.client.terrain.Chest;
@@ -277,6 +278,7 @@ public class Registry {
         /* --------------------------------------------------------------------- */
         /* TERRAIN */
         /* --------------------------------------------------------------------- */
+        add(BubblingLava.class, BubblingLava.SERIALIZER);
         add(Bushes.class, Bushes.SERIALIZER);
         add(CaveEntrance.class, CaveEntrance.SERIALIZER);
         add(Chest.class, Chest.SERIALIZER);

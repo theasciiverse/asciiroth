@@ -44,6 +44,7 @@ public class AnimationProxy {
         this.tick = (piece instanceof Effect) ? 
             0 : Random.nextInt(100);
     }
+    
     /**
      * Test if this proxy is for a piece instance at the given location.
      * (What if there are multiple instances at the given location?)

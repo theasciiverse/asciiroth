@@ -22,10 +22,6 @@ import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Terrain;
 
 public class TerrainUtil {
-
-    public static boolean isWater(Terrain terrain) {
-        return (terrain instanceof Water || terrain instanceof FishPool);
-    }
     
     public static Terrain getTerrainOtherState(Terrain terrain, State state) {
         String key = Registry.get().getKey(terrain);

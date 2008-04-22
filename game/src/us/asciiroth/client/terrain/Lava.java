@@ -15,49 +15,18 @@
  */
 package us.asciiroth.client.terrain;
 
-import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Piece;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
-import us.asciiroth.client.items.RedRing;
-import us.asciiroth.client.util.Util;
 
 /** Lava. */
-public class Lava extends LowImpassableTerrain {
+public class Lava extends LavaBase {
     
     /** Constructor. */
     private Lava() {
         super("Lava", new Symbol("&#160;", null, Color.LAVA));
-    }
-    
-    @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
-        Player player = event.getPlayer();
-        Item item = event.getPlayer().getBag().getSelected();
-        if (item instanceof RedRing) {
-            String flag = Util.getType(RedRing.class);
-            if (player.getFlags().not(flag)) {
-                player.getFlags().add(flag, false);
-                event.addModalMessage("Ai! Hot! But you can do it! No matter what, don't take that ring off!");
-            }
-            return;
-        }
-        super.onEnter(event, agent, from, to);
-    }
-    
-    @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to) {
-        Item item = event.getPlayer().getBag().getSelected();
-        if (item instanceof RedRing) {
-            return;
-        }
-        super.onExit(event, agent, from, to);
     }
     
     /** Type serializer. */

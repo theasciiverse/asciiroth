@@ -21,7 +21,7 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
-import us.asciiroth.client.terrain.TerrainUtil;
+import us.asciiroth.client.terrain.WaterBase;
 
 public class BlueRing extends AbstractItem {
 
@@ -31,14 +31,14 @@ public class BlueRing extends AbstractItem {
     
     @Override
     public void onDeselect(Event event, Cell cell) {
-        if (TerrainUtil.isWater(cell.getTerrain())) {
+        if (cell.getTerrain() instanceof WaterBase) {
             event.cancel("You can't swim. You've got to keep the ring on.");
         }
     }
     
     @Override
     public void onDrop(Event event, Cell cell) {
-        if (TerrainUtil.isWater(cell.getTerrain())) {
+        if (cell.getTerrain() instanceof WaterBase) {
             event.cancel("You'd drown. Really.");
         }
     }
