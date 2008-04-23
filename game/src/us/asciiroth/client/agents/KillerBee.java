@@ -35,7 +35,7 @@ public class KillerBee extends Flier implements HasColor, Animated {
     }
     public void onTick(Cell cell, int tick) {
         if (tick % 3 == 0) {
-            Direction found = AgentUtils.getPathTowardPlayerOrRandom(cell, 49);
+            Direction found = AgentUtils.getPathTowardPlayerOrRandom(cell, 7);
             Event event = Game.get().createEvent(found, false);
             Game.get().agentMove(event, cell, this);
         }

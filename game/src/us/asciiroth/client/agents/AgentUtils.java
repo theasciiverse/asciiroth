@@ -46,6 +46,7 @@ class AgentUtils {
         );
     }
     static Direction getPathTowardPlayer(Cell agentLoc, double maxDistance) {
+        maxDistance *= maxDistance;
         Direction dir = getDirectionCloserToPlayer(agentLoc, maxDistance);
         if (dir != null) {
             if (isTerrainViable(agentLoc, dir)) {
@@ -78,6 +79,7 @@ class AgentUtils {
      * @return  direction that is closer to the player and navigable by the agent
      */
     static Direction getPathTowardPlayerOrRandom(Cell agentLoc, double maxDistance) {
+        maxDistance *= maxDistance;
         Direction dir = getPathTowardPlayer(agentLoc, maxDistance);
         if (dir == null) {
             // Search for a random direction that's viable... this isn't perfect but gets the

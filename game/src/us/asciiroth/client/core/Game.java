@@ -409,12 +409,10 @@ public class Game implements HasBoard {
     // Cell in one case is the cell of the agent (
     public void agentMove(Event event, Cell from, Agent agent) {
         Cell next = from.getAdjacentCell(event.getDirection());
-        
         from.getTerrain().onExit(event, agent, from, next);
         if (event.isCancelled()) {
             return;
         }
-        
         if (next == null) {
             // Agents can't cross map boundaries. 
             event.cancel();
@@ -424,11 +422,14 @@ public class Game implements HasBoard {
         if (event.isCancelled()) {
             return;
         }
-        if (next.getAgent() != null) {
-            if (next.getAgent() == player) {
-                agent.onHit(event, next, next.getAgent());    
+        // Creating a reference to this agent is necessary when the player
+        // dies in the course of all this, or an NPE is thrown.
+        Agent nextAgent = next.getAgent();
+        if (nextAgent != null) {
+            if (nextAgent == player) {
+                agent.onHit(event, next, nextAgent);    
             }
-            next.getAgent().onHitBy(event, from, agent);
+            nextAgent.onHitBy(event, from, agent);
             if (event.isCancelled()) {
                 return;
             }

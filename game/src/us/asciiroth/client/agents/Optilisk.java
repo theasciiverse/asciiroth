@@ -54,13 +54,13 @@ public class Optilisk extends AbstractAgent implements Agent, Animated {
     }
     public void onTick(Cell cell, int tick) {
         if (tick % 10 == 0) {
-            Direction found = AgentUtils.getPathTowardPlayer(cell, 36);
+            Direction found = AgentUtils.getPathTowardPlayer(cell, 10);
             if (found != null) { // TODO: Triffids...
                 Event event = Game.get().createEvent(found, false);
                 Game.get().shootItem(event, cell, bullet, this);
             }
         } else if (tick % 5 == 0) {
-            Direction found = AgentUtils.getPathTowardPlayerOrRandom(cell, 64);
+            Direction found = AgentUtils.getPathTowardPlayerOrRandom(cell, 14);
             Event event = Game.get().createEvent(found, false);
             Game.get().agentMove(event, cell, this);
         }

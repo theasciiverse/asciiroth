@@ -49,4 +49,5 @@ public class CombatStats {
     public static final int BULLET_DAMAGE =     10;
     public static final int SWORD_DAMAGE =      10;
     public static final int FIREBALL_DAMAGE =   20;
+    public static final int FISH_DAMAGE =       0;
 }

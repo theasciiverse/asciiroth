@@ -20,6 +20,8 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Flags;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -30,7 +32,9 @@ import us.asciiroth.client.terrain.compound.StandIn;
 import com.google.gwt.user.client.Random;
 
 /**
- * A bullet that will paralyze an agent when hit.
+ * A bullet that will paralyze an agent when hit, if the agent isn't resistant
+ * to paralysis. The player can gain this ability, but it has a chance of being
+ * lost every time the player is shot like this.
  */
 public class Parabullet extends AbstractItem implements Ammunition {
 
@@ -46,6 +50,15 @@ public class Parabullet extends AbstractItem implements Ammunition {
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
+        Player player = event.getPlayer();
+        if (agent == player) {
+            if (player.getFlags().is(Flags.PARALYSIS_RESISTANT)) {
+                if (Random.nextInt(100) < 20) {
+                    event.getPlayer().getFlags().remove(Flags.PARALYSIS_RESISTANT);
+                }
+                return;
+            }
+        }
         // TODO: Yeah, this is scary. Do we have to keep track of all the compound 
         // terrain types we might not want to end up endlessly nested?!? We do persist
         // this...

@@ -47,7 +47,7 @@ public class Squeaky extends AbstractAgent implements Animated {
     }    
     public void onTick(Cell cell, int tick) {
         if (tick % 5 == 0) {
-            Direction found = AgentUtils.getPathTowardPlayerOrRandom(cell, 16);
+            Direction found = AgentUtils.getPathTowardPlayerOrRandom(cell, 4);
             Event event = Game.get().createEvent(found, false);
             Game.get().agentMove(event, cell, this);
         }

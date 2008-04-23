@@ -58,12 +58,12 @@ public class Triffid extends AbstractAgent implements Agent, Animated {
     public void onTick(Cell cell, int tick) {
         if (tick % 10 == 0) {
             // Triffid wants to shoot in the general direction of the player.
-            Direction found = AgentUtils.getPathTowardPlayerOrRandom(cell, 36);
+            Direction found = AgentUtils.getPathTowardPlayerOrRandom(cell, 6);
             Event event = Game.get().createEvent(found, false);
             Game.get().shootItem(event, cell, dart, this);
         }
         if (tick % 40 == 0) {
-            Direction found = AgentUtils.getPathTowardPlayerOrRandom(cell, 400);
+            Direction found = AgentUtils.getPathTowardPlayerOrRandom(cell, 20);
             Event event = Game.get().createEvent(found, false);
             Game.get().agentMove(event, cell, this);
         }

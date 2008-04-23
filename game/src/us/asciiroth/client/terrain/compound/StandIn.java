@@ -38,7 +38,7 @@ import us.asciiroth.client.util.Util;
  * other pieces.
  * <p>
  * Implements TerrainProxy so that it is marked as a compound terrain in
- * the map editor.
+ * the map editor (this seems pointless, you can't use it directly).
  * 
  * @see us.asciiroth.client.terrain.compound.DualTerrain
  *

@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.items;
 
+import com.google.gwt.user.client.Random;
+
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
@@ -22,6 +24,7 @@ import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Game;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -39,8 +42,15 @@ public class PoisonDart extends AbstractItem implements Ammunition {
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.DART_DAMAGE);
-        if (event.getPlayer() == agent) {
-            event.getPlayer().getFlags().add(Flags.POISONED, true);
+        Player player = event.getPlayer();
+        if (agent == player) {
+            if (player.getFlags().is(Flags.POISON_RESISTANT)) {
+                if (Random.nextInt(100) < 20) {
+                    event.getPlayer().getFlags().remove(Flags.POISON_RESISTANT);
+                }
+            } else {
+                player.getFlags().add(Flags.POISONED, true);    
+            }
         }
     }
     /** Type serializer. */

@@ -21,14 +21,17 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+
 import us.asciiroth.client.event.Events;
 
 public class Flags {
 
-    public static final String POISONED         = "Poisoned";
-    public static final String EUCLIDEAN_ONE    = "EuclideanOne";
-    public static final String EUCLIDEAN_TWO    = "EuclideanTwo";
-    public static final String EUCLIDEAN_THREE  = "EuclideanThree";
+    public static final String POISON_RESISTANT     = "Poison Resistant";
+    public static final String PARALYSIS_RESISTANT  = "Paralysis Resistant";
+    public static final String POISONED             = "Poisoned";
+    public static final String EUCLIDEAN_ONE        = "EuclideanOne";
+    public static final String EUCLIDEAN_TWO        = "EuclideanTwo";
+    public static final String EUCLIDEAN_THREE      = "EuclideanThree";
     
     private Map<String, Boolean> flags;
     
