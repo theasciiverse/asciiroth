@@ -19,7 +19,7 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
      * @param name
      * @param symbol
      */
-    AbstractTerrain(String name, Symbol symbol) {
+    protected AbstractTerrain(String name, Symbol symbol) {
         super(name, symbol);
     }
     public void onDrop(Event event, Cell cell, Item item) {

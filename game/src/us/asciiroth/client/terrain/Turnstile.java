@@ -100,10 +100,12 @@ public class Turnstile extends AbstractPiece implements Animated, HasColor, Terr
             Events.get().fireRerender(cell, this, coloredSymbol);
         }
     }
+    private boolean canEnter(Event event) {
+        return ((direction == Direction.WEST && event.getDirection() == Direction.WEST) ||
+                (direction == Direction.EAST && event.getDirection() == Direction.EAST));
+    }
     private void testEnter(Event event) {
-        if (direction == Direction.WEST && event.getDirection() != Direction.WEST) {
-            event.cancel();
-        } else if (direction == Direction.EAST && event.getDirection() != Direction.EAST) {
+        if (!canEnter(event)) {
             event.cancel();
         }
     }

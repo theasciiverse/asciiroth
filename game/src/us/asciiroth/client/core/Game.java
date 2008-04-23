@@ -368,13 +368,16 @@ public class Game implements HasBoard {
     /* In-game actions
     /* --------------------------------------------------------------------- */
     
-    public void shootItem(Event event, Cell cell, Item item) {
-        shootItem(event, cell, item, 100);
+    public void shootItem(Event event, Cell cell, Item item, Agent originator) {
+        shootItem(event, cell, item, originator, 100);
     }
     
-    public void shootItem(Event event, Cell cell, Item item, int squares) {
-        InFlightItem flier = new InFlightItem(item, event.getDirection(), squares);
-        cell.getEffects().addInFlightItem(flier);
+    public void shootItem(Event event, Cell cell, Item item, Agent originator, int squares) {
+        InFlightItem flier = new InFlightItem(item, event.getDirection(), originator, squares);
+        cell.getTerrain().onFlyOver(event, cell, flier);
+        if (!event.isCancelled()) {
+            cell.getEffects().addInFlightItem(flier);
+        }
         event.cancel();
     }
     
@@ -388,13 +391,18 @@ public class Game implements HasBoard {
         if (item == PlayerBag.EMPTY_HANDED) {
             return event;
         }
+        Cell current = board.getCurrentCell();
+        InFlightItem flier = new InFlightItem(item, event.getDirection(), player, squares);
+        current.getTerrain().onFlyOver(event, current, flier);
+        if (event.isCancelled()) {
+            return event;
+        }
         item.onThrow(event);
         if (event.isCancelled()) {
             return event;
         }
-        InFlightItem flier = new InFlightItem(item, event.getDirection(), squares);
         player.getBag().remove(item);
-        board.getCurrentCell().getEffects().addInFlightItem(flier);
+        current.getEffects().addInFlightItem(flier);
         return event;
     }
     

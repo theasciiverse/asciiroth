@@ -24,6 +24,7 @@ import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.items.Ammunition;
 
@@ -34,6 +35,7 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
 
     private Item item;
     private Direction direction;
+    private Agent originator;
     private int squares;
     
     /**
@@ -42,10 +44,11 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
      * @param direction
      * @param squares
      */
-    public InFlightItem(Item item, Direction direction, int squares) {
+    public InFlightItem(Item item, Direction direction, Agent originator, int squares) {
         super(item.getName(), item.getSymbol());
         this.item = item;
         this.direction = direction;
+        this.originator = originator;
         this.squares = squares;
     }
     public Item getItem() {
@@ -56,6 +59,9 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
     }
     public Direction getDirection() {
         return direction;
+    }
+    public Agent getOriginator() {
+        return originator;
     }
     public boolean isTransient() {
         return (item instanceof Ammunition);
@@ -77,11 +83,15 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
             // It's okay for now though.
             Agent agent = next.getAgent();
             if (agent != null) {
-                agent.onHitBy(event, next, item);
-                item.onHit(event, next, agent);    
+                Player player = event.getPlayer();
+                // Agent cannot hit self, and non-player agents cannot hit other non-players.
+                if (originator != agent && (player == originator || player == agent)) {
+                    agent.onHitBy(event, next, item);
+                    item.onHit(event, next, agent);    
+                }
                 event.cancel();
             } else {
-                next.getTerrain().onFlyOver(event, next, this);
+                next.getTerrain().onFlyOver(event, next, this);    
             }
         } else {
             event.cancel();

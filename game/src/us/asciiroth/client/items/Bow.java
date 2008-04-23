@@ -37,7 +37,7 @@ public class Bow extends AbstractItem {
     }
     @Override
     public void onThrow(Event event) {
-        Game.get().shootItem(event, event.getBoard().getCurrentCell(), arrow);
+        Game.get().shootItem(event, event.getBoard().getCurrentCell(), arrow, event.getPlayer());
     }
     @Override
     public void onUse(Event event) {

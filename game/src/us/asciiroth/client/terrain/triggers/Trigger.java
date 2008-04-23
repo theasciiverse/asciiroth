@@ -52,6 +52,9 @@ public class Trigger extends Decorator implements HasColor {
         this.color = color;
         this.message = message;
     }
+    Trigger(Terrain terrain, Color color) {
+        this(terrain, color, null);
+    }
     public Color getColor() {
         return color;
     }
@@ -74,20 +77,29 @@ public class Trigger extends Decorator implements HasColor {
         }
     }
     /** Type serializer. */
+    
+    // ICK...
+    
     public static final Serializer SERIALIZER = new BaseSerializer<Trigger>() {
         public Trigger create(String[] args) {
-            return new Trigger(unescTerrain(args[1]), Color.byName(args[2]), args[3]);
+            if (args.length == 4) {
+                return new Trigger(unescTerrain(args[1]), Color.byName(args[2]), args[3]);    
+            } else if (args.length == 3) {
+                return new Trigger(unescTerrain(args[1]), Color.byName(args[2]));
+            }
+            return null;
         }
         public Trigger example() {
             return new Trigger(new Wall(), Color.STEELBLUE, "");
         }
         public String store(Trigger t) {
-            return Util.format("Trigger|{0}|{1}|{2}",
-                esc(t.getProxiedTerrain()), t.getColor().getName(), t.getMessage()
-            );
+            if (t.message != null) {
+                return Util.format("Trigger|{0}|{1}|{2}", esc(t.getProxiedTerrain()), t.getColor().getName(), t.getMessage());
+            }
+            return Util.format("Trigger|{0}|{1}", esc(t.getProxiedTerrain()), t.getColor().getName());
         }
         public String template(String type) {
-            return "Trigger|{terrain}|{color}|{message}";
+            return "Trigger|{terrain}|{color}|{message?}";
         }
     };
 }

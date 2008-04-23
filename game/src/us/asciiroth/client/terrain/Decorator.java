@@ -20,6 +20,7 @@ import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.effects.InFlightItem;
@@ -27,6 +28,9 @@ import us.asciiroth.client.effects.InFlightItem;
 /**
  * A base class for terrain types that can augment the behavior of another terrain, 
  * looking like that terrain but behaving differently.
+ * <p>
+ * TODO: A big problem with this is that the decorator never changes the appearance
+ * of the underlying terrain...
  *  
  */
 public abstract class Decorator extends AbstractPiece implements Terrain, TerrainProxy {
@@ -40,6 +44,18 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      */
     public Decorator(Terrain terrain) {
         super(terrain.getName(), terrain.getSymbol());
+        if (terrain == null) {
+            throw new RuntimeException("Decorator must be created with a terrain");
+        }
+        this.terrain = terrain;
+    }
+    /**
+     * Constructor.
+     * @param terrain
+     * @param symbol
+     */
+    public Decorator(Terrain terrain, Symbol symbol) {
+        super(terrain.getName(), symbol);
         if (terrain == null) {
             throw new RuntimeException("Decorator must be created with a terrain");
         }

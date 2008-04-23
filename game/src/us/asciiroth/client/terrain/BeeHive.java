@@ -1,0 +1,117 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.terrain;
+
+import java.util.List;
+
+import us.asciiroth.client.Registry;
+import us.asciiroth.client.agents.KillerBee;
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.board.CellFilter;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.BaseSerializer;
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.HasColor;
+import us.asciiroth.client.core.Serializer;
+import us.asciiroth.client.core.State;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.effects.InFlightItem;
+import us.asciiroth.client.util.Util;
+
+/**
+ * 
+ *
+ */
+public class BeeHive extends Impassable implements HasColor {
+
+    private final Color color;
+    private final State state;
+    private final KillerBee bee;
+    
+    /**
+     * Constructor.
+     * @param color
+     */
+    public BeeHive(Color color, State state) {
+        super("Bee Hive", new Symbol("&cong;", Color.DARKGOLDENROD, Color.GOLD));
+        this.color = color;
+        this.state = state;
+        this.bee = (KillerBee)Registry.get().getPiece("KillerBee|"+color.getName());
+    }
+    public BeeHive(Color color) {
+        this(color, State.OFF);
+    }
+    public Color getColor() {
+        return color;
+    }
+    @Override
+    public void onTrigger(Cell cell) {
+        if (cell.getAgent() == null) {
+            cell.setAgent(this.bee);
+        }
+    }
+    /**
+     * You really shouldn't walk into a bee hive. These bees fight to the death.
+     */
+    @Override
+    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+        super.onEnter(event, agent, from, to);
+        annoyHive(to);
+    }
+    @Override
+    public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
+        super.onFlyOver(event, cell, flier);
+        annoyHive(cell);
+    }
+    private void annoyHive(Cell to) {
+        if (state.isOn()) {
+            return;
+        }
+        List<Cell> cells = to.getAdjacentCells(new CellFilter() {
+            public boolean matches(Cell cell) {
+                // TODO: And, can enter/exit... for now you just can't put it anywhere
+                return (cell.getAgent() == null);
+            }
+        });
+        for (Cell cell : cells) {
+            cell.setAgent(this.bee);
+        }
+        Util.toggleCellState(to, state);
+    }
+    
+    /**
+     * The bees can get out, however.
+     */
+    @Override
+    public void onExit(Event event, Agent agent, Cell from, Cell to) {
+        
+    }
+    public static final Serializer SERIALIZER = new BaseSerializer<BeeHive>() {
+        public BeeHive create(String[] args) {
+            return new BeeHive(Color.byName(args[1]), State.byName(args[2]));
+        }
+        public BeeHive example() {
+            return new BeeHive(Color.STEELBLUE, State.OFF);
+        }
+        public String store(BeeHive bh) {
+            return Util.format("BeeHive|{0}|{1}", bh.color.getName(), bh.state.getName());
+        }
+        public String template(String type) {
+            return "BeeHive|{color}|{state?}";
+        }
+    };
+}

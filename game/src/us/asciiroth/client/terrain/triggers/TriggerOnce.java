@@ -46,6 +46,9 @@ public class TriggerOnce extends Trigger {
     TriggerOnce(Terrain terrain, Color color, String message) {
         super(terrain, color, message);
     }
+    TriggerOnce(Terrain terrain, Color color) {
+        this(terrain, color, null);
+    }
     @Override
     public void onEnterInternal(Event event, Agent agent, Cell from, Cell to) {
         if (hasNotHappened(event)) {
@@ -75,15 +78,23 @@ public class TriggerOnce extends Trigger {
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<TriggerOnce>() {
         public TriggerOnce create(String[] args) {
-            return new TriggerOnce(unescTerrain(args[1]), Color.byName(args[2]), args[3]);
+            if (args.length == 4) {
+                return new TriggerOnce(unescTerrain(args[1]), Color.byName(args[2]), args[3]);    
+            } else if (args.length == 3) {
+                return new TriggerOnce(unescTerrain(args[1]), Color.byName(args[2]));
+            }
+            return null;
         }
         public TriggerOnce example() {
             return new TriggerOnce(new Wall(), Color.STEELBLUE, "");
         }
         public String store(TriggerOnce t) {
-            return Util.format("TriggerOnce|{0}|{1}|{2}",
-                esc(t.getProxiedTerrain()), t.getColor().getName(), t.getMessage()
-            );
+            if (t.message != null) {
+                return Util.format("TriggerOnce|{0}|{1}|{2}",
+                        esc(t.getProxiedTerrain()), t.getColor().getName(), t.getMessage());
+            }
+            return Util.format("TriggerOnce|{0}|{1}",
+                esc(t.getProxiedTerrain()), t.getColor().getName());
         }
         public String template(String type) {
             return "TriggerOnce|{terrain}|{color}|{message}";

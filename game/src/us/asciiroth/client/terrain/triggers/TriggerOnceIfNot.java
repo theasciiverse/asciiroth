@@ -46,6 +46,9 @@ public class TriggerOnceIfNot extends TriggerOnce {
         super(terrain, color, message);
         this.test = test;
     }
+    private TriggerOnceIfNot(Terrain terrain, String test, Color color) {
+        this(terrain, test, color, null);
+    }
     /**
      * A test value; if this value is present (either as a flag, or as the name of 
      * an item), it will prevent the trigger from firing. 
@@ -72,18 +75,27 @@ public class TriggerOnceIfNot extends TriggerOnce {
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<TriggerOnceIfNot>() {
         public TriggerOnceIfNot create(String[] args) {
-            return new TriggerOnceIfNot(unescTerrain(args[1]), args[2], Color.byName(args[3]), args[4]);
+            if (args.length == 5) {
+                return new TriggerOnceIfNot(unescTerrain(args[1]), args[2], Color.byName(args[3]), args[4]);    
+            } else if (args.length == 4) {
+                return new TriggerOnceIfNot(unescTerrain(args[1]), args[2], Color.byName(args[3]));
+            }
+            return null;
+            
         }
         public TriggerOnceIfNot example() {
             return new TriggerOnceIfNot(new Wall(), "test", Color.STEELBLUE, "");
         }
         public String store(TriggerOnceIfNot t) {
-            return Util.format("TriggerOnceIfNot|{0}|{1}|{2}|{3}",
-                esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName(), t.getMessage()
-            );
+            if (t.message != null) {
+                return Util.format("TriggerOnceIfNot|{0}|{1}|{2}|{3}",
+                        esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName(), t.getMessage());
+            }
+            return Util.format("TriggerOnceIfNot|{0}|{1}|{2}",
+                esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName());
         }
         public String template(String type) {
-            return "TriggerOnceIfNot|{terrain}|{testValue}|{color}|{message}";
+            return "TriggerOnceIfNot|{terrain}|{testValue}|{color}|{message?}";
         }
     };
 }

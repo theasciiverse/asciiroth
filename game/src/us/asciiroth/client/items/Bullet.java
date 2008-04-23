@@ -32,7 +32,7 @@ public class Bullet extends AbstractItem implements Ammunition {
 
     /** Constructor. */
     Bullet() {
-        super("Bullet", new Symbol("&bull;", Color.WHITE));
+        super("Bullet", new Symbol("&bull;", Color.WHITE).setOutside(Color.BLACK));
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {

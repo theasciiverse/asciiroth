@@ -18,8 +18,10 @@ package us.asciiroth.client;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+
 import us.asciiroth.client.agents.Boulder;
 import us.asciiroth.client.agents.KillerBee;
+import us.asciiroth.client.agents.Optilisk;
 import us.asciiroth.client.agents.Pillar;
 import us.asciiroth.client.agents.Squeaky;
 import us.asciiroth.client.agents.Triffid;
@@ -49,6 +51,7 @@ import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.Gun;
 import us.asciiroth.client.items.Healer;
 import us.asciiroth.client.items.Key;
+import us.asciiroth.client.items.Parabullet;
 import us.asciiroth.client.items.PoisonDart;
 import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.RedRing;
@@ -61,6 +64,7 @@ import us.asciiroth.client.items.fish.Pike;
 import us.asciiroth.client.items.fish.Salmon;
 import us.asciiroth.client.items.fish.Sturgeon;
 import us.asciiroth.client.items.fish.Trout;
+import us.asciiroth.client.terrain.BeeHive;
 import us.asciiroth.client.terrain.BubblingLava;
 import us.asciiroth.client.terrain.Bushes;
 import us.asciiroth.client.terrain.CaveEntrance;
@@ -103,9 +107,12 @@ import us.asciiroth.client.terrain.Water;
 import us.asciiroth.client.terrain.WoodPiling;
 import us.asciiroth.client.terrain.compound.AgentCreator;
 import us.asciiroth.client.terrain.compound.ColorRelay;
+import us.asciiroth.client.terrain.compound.DualTerrain;
 import us.asciiroth.client.terrain.compound.ItemCreator;
 import us.asciiroth.client.terrain.compound.Mimic;
+import us.asciiroth.client.terrain.compound.ParalysisCell;
 import us.asciiroth.client.terrain.compound.SecretPassage;
+import us.asciiroth.client.terrain.compound.StandIn;
 import us.asciiroth.client.terrain.grasses.BeachGrass;
 import us.asciiroth.client.terrain.grasses.BunchGrass;
 import us.asciiroth.client.terrain.grasses.Grass;
@@ -233,7 +240,9 @@ public class Registry {
             Serializer s = sers.get(key);
             String template = s.template(key);
             // No fish and no ammunition in the map editor...
-            if (!(s.example() instanceof Ammunition) && !(s.example() instanceof Fish))  {
+            if (!(s.example() instanceof Ammunition) && 
+                !(s.example() instanceof Fish) && 
+                !(s.example() instanceof ParalysisCell))  {
                 templates.put(key, template);    
             }
         }
@@ -267,6 +276,7 @@ public class Registry {
         add(Gun.class, Gun.SERIALIZER);
         add(Healer.class, Healer.SERIALIZER);
         add(Key.class, Key.SERIALIZER);
+        add(Parabullet.class, Parabullet.SERIALIZER);
         add(PoisonDart.class, PoisonDart.SERIALIZER);
         add(PurpleMushroom.class, PurpleMushroom.SERIALIZER);
         add(RedRing.class, RedRing.SERIALIZER);
@@ -284,6 +294,7 @@ public class Registry {
         /* --------------------------------------------------------------------- */
         /* TERRAIN */
         /* --------------------------------------------------------------------- */
+        add(BeeHive.class, BeeHive.SERIALIZER);
         add(BubblingLava.class, BubblingLava.SERIALIZER);
         add(Bushes.class, Bushes.SERIALIZER);
         add(CaveEntrance.class, CaveEntrance.SERIALIZER);
@@ -295,6 +306,7 @@ public class Registry {
         add(Crate.class, Crate.SERIALIZER);
         add(Darter.class, Darter.SERIALIZER);
         add(Door.class, Door.SERIALIZER);
+        add(DualTerrain.class, DualTerrain.SERIALIZER);
         add(EndIf.class, EndIf.SERIALIZER);
         add(EndUnless.class, EndUnless.SERIALIZER);
         add(EuclideanEngine.class, EuclideanEngine.SERIALIZER);
@@ -313,6 +325,7 @@ public class Registry {
         add(LowRocks.class, LowRocks.SERIALIZER);
         add(Mud.class, Mud.SERIALIZER);
         add(Ocean.class, Ocean.SERIALIZER);
+        add(ParalysisCell.class, ParalysisCell.SERIALIZER);
         add(Pier.class, Pier.SERIALIZER);
         add(Pit.class, Pit.SERIALIZER);
         add(Sand.class, Sand.SERIALIZER);
@@ -321,6 +334,7 @@ public class Registry {
         add(Sky.class, Sky.SERIALIZER);
         add(StairsDown.class, StairsDown.SERIALIZER);
         add(StairsUp.class, StairsUp.SERIALIZER);
+        add(StandIn.class, StandIn.SERIALIZER);
         add(Surf.class, Surf.SERIALIZER);
         add(Switch.class, Switch.SERIALIZER);
         add(Teleporter.class, Teleporter.SERIALIZER);
@@ -334,6 +348,7 @@ public class Registry {
         /* --------------------------------------------------------------------- */
         add(Boulder.class, Boulder.SERIALIZER);
         add(KillerBee.class, KillerBee.SERIALIZER);
+        add(Optilisk.class, Optilisk.SERIALIZER);
         add(Pillar.class, Pillar.SERIALIZER);
         add(Squeaky.class, Squeaky.SERIALIZER);
         add(Triffid.class, Triffid.SERIALIZER);

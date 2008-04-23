@@ -43,7 +43,10 @@ public class State {
     
     private State(String name) {
         this.name = name;
-        byName.put(name, this);
+        String lower = name.toLowerCase();
+        String caps = name.substring(0,1).toUpperCase() + name.substring(1);
+        byName.put(lower, this);
+        byName.put(caps, this);
     }
     /**
      * Get the name of the current state

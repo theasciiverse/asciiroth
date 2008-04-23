@@ -1,0 +1,152 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.terrain.compound;
+
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.BaseSerializer;
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.HasColor;
+import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Serializer;
+import us.asciiroth.client.core.State;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.core.TerrainProxy;
+import us.asciiroth.client.effects.InFlightItem;
+import us.asciiroth.client.terrain.TerrainUtil;
+import us.asciiroth.client.terrain.Wall;
+import us.asciiroth.client.util.Util;
+
+/**
+ * Dual terrain is a composite terrain that holds two other terrains,
+ * only one of which is active at any given time. It is not a decorator,
+ * insofar as it doesn't change the behavior of either terrain (except for 
+ * the onTrigger event, which fires the active terrain's behavior but then 
+ * also switches the terrains).  The inactive terrain is simply ignored, 
+ * but knowledge of its presence at the given cell continues to exist. 
+ * The DualTerrain exposes a method, switchTerrains(), that will change 
+ * the current terrain, and the onTrigger() method will do this as well.
+ * <p>
+ * DualTerrain does implement TerrainProxy so that in the map editor, it is
+ * correctly marked as a compound-style terrain (otherwise it would be 
+ * indistinguishable from its active terrain).
+ * <p>
+ * TODO: Untested. Created to do the paralysis cell, but it became evident
+ * that none of the functionality was really in common. 
+ * 
+ * @see us.asciiroth.client.terrain.compound.StandIn
+ *
+ */
+public class DualTerrain implements TerrainProxy, Terrain, HasColor {
+
+    protected final Terrain terrain1;
+    protected final Terrain terrain2;
+    protected final State state;
+    protected final Color color;
+    
+    /**
+     * 
+     * @param terrain1  the first terrain added is the terrain that is active when 
+     *                  the state is on
+     * @param terrain2  the second terrain added is the terrain that is active when
+     *                  the state is off 
+     * @param color
+     */
+    protected DualTerrain(Terrain terrain1, Terrain terrain2, State state, Color color) {
+        this.terrain1 = terrain1;
+        this.terrain2 = terrain2;
+        this.state = state;
+        this.color = color;
+    }
+    public Color getColor() {
+        return color;
+    }
+    public Terrain getProxiedTerrain() {
+        return (state.isOn()) ? terrain1 : terrain2;
+    }
+    public void onDrop(Event event, Cell cell, Item item) {
+        if (state.isOn()) {
+            terrain1.onDrop(event, cell, item);
+        } else {
+            terrain2.onDrop(event, cell, item);
+        }
+    }
+    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+        if (state.isOn()) {
+            terrain1.onEnter(event, agent, from, to);
+        } else {
+            terrain2.onEnter(event, agent, from, to);
+        }
+    }
+    public void onExit(Event event, Agent agent, Cell from, Cell to) {
+        if (state.isOn()) {
+            terrain1.onExit(event, agent, from, to);
+        } else {
+            terrain2.onExit(event, agent, from, to);
+        }
+    }
+    public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
+        if (state.isOn()) {
+            terrain1.onFlyOver(event, cell, flier);
+        } else {
+            terrain2.onFlyOver(event, cell, flier);
+        }
+    }
+    public void onTrigger(Cell cell) {
+        // First, trigger the current cell, then flip them
+        if (state.isOn()) {
+            terrain1.onTrigger(cell);
+        } else {
+            terrain2.onTrigger(cell);
+        }
+        switchTerrains(cell);
+    }
+    public void switchTerrains(Cell cell) {
+        Terrain flippedDualTerrain = TerrainUtil.getTerrainOtherState(this, state);
+        cell.setTerrain(flippedDualTerrain);
+    }
+    public String getName() {
+        if (state.isOn()) {
+            return terrain1.getName();
+        }
+        return terrain2.getName();
+    }
+    public Symbol getSymbol() {
+        if (state.isOn()) {
+            return terrain1.getSymbol();
+        }
+        return terrain2.getSymbol();
+    }
+    /** Type serializer. */
+    public static final Serializer SERIALIZER = new BaseSerializer<DualTerrain>() {
+        public DualTerrain create(String[] args) {
+            return new DualTerrain(unescTerrain(args[1]), unescTerrain(args[2]),
+                State.byName(args[3]), Color.byName(args[4]));
+        }
+        public DualTerrain example() {
+            return new DualTerrain(new Wall(), new Wall(), State.ON, Color.STEELBLUE);
+        }
+        public String store(DualTerrain dt) {
+            return Util.format("DualTerrain|{terrain}|{terrain}|{state}|{color}",
+                esc(dt.terrain1), esc(dt.terrain2), dt.state.getName(), dt.color.getName());
+        }
+        public String template(String type) {
+            return "DualTerrain|{terrain}|{terrain}|{state}|{color}";
+        }
+    };
+}

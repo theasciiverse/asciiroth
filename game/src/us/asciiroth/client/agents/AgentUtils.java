@@ -45,19 +45,6 @@ class AgentUtils {
             Random.nextInt(Direction.getAdjacentDirections().size())
         );
     }
-    
-    /**
-     * If the agent can't move directly at the player, it will try moving to the left
-     * and to the right up to a couple of spaces. This gets agents around corners, 
-     * quite nicely. It also includes a check for all the common reasons a cell would
-     * be unpassable, and avoids those cells in its calculation, making the move much
-     * more effective. This approach isn't perfect; being able to execute Terrain.onEnter() 
-     * and examine the resulting event would be better (but there can be side effects), but 
-     * it's easy given the current system, and it seems both efficient and effective.
-     * @param agentLoc          the starting cell, where the agent is located
-     * @param maxDistance       the maximum distance to look for the player
-     * @return  direction that is closer to the player and navigable by the agent
-     */
     static Direction getPathTowardPlayer(Cell agentLoc, double maxDistance) {
         Direction dir = getDirectionCloserToPlayer(agentLoc, maxDistance);
         if (dir != null) {
@@ -72,13 +59,35 @@ class AgentUtils {
                 }
             }
         }
-        // Search for a random direction that's viable... this isn't perfect but gets the
-        // job done. This number could be set by the agent, but it's not terribly 
-        // interesting to do so
-        for (int i=0; i < 4; i++) {
-            dir = Util.getRandomDirection(Direction.getAdjacentDirections());
-            if (isTerrainViable(agentLoc, dir)) {
-                return dir;
+        // Hmm.
+        if (dir != null && !isTerrainViable(agentLoc, dir)) {
+            return null;
+        }
+        return dir;
+    }
+    /**
+     * If the agent can't move directly at the player, it will try moving to the left
+     * and to the right up to a couple of spaces. This gets agents around corners, 
+     * quite nicely. It also includes a check for all the common reasons a cell would
+     * be unpassable, and avoids those cells in its calculation, making the move much
+     * more effective. This approach isn't perfect; being able to execute Terrain.onEnter() 
+     * and examine the resulting event would be better (but there can be side effects), but 
+     * it's easy given the current system, and it seems both efficient and effective.
+     * @param agentLoc          the starting cell, where the agent is located
+     * @param maxDistance       the maximum distance to look for the player
+     * @return  direction that is closer to the player and navigable by the agent
+     */
+    static Direction getPathTowardPlayerOrRandom(Cell agentLoc, double maxDistance) {
+        Direction dir = getPathTowardPlayer(agentLoc, maxDistance);
+        if (dir == null) {
+            // Search for a random direction that's viable... this isn't perfect but gets the
+            // job done. This number could be set by the agent, but it's not terribly 
+            // interesting to do so
+            for (int i=0; i < 4; i++) {
+                dir = Util.getRandomDirection(Direction.getAdjacentDirections());
+                if (isTerrainViable(agentLoc, dir)) {
+                    return dir;
+                }
             }
         }
         // Just return what you've got at this point.

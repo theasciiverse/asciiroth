@@ -23,7 +23,7 @@ public class KillerBee extends Flier implements HasColor, Animated {
     private final Color color;
 
     private KillerBee() {
-        super("Killer Bee", 10, new Symbol("a", Color.GOLD));
+        super("Killer Bee", 10, new Symbol("a", Color.GOLD).setOutside(Color.DARKGOLDENROD));
         this.color = Color.NONE;
     }
     private KillerBee(Color color) {
@@ -35,7 +35,7 @@ public class KillerBee extends Flier implements HasColor, Animated {
     }
     public void onTick(Cell cell, int tick) {
         if (tick % 3 == 0) {
-            Direction found = AgentUtils.getPathTowardPlayer(cell, 49);
+            Direction found = AgentUtils.getPathTowardPlayerOrRandom(cell, 49);
             Event event = Game.get().createEvent(found, false);
             Game.get().agentMove(event, cell, this);
         }

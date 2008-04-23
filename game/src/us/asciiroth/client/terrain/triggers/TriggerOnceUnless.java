@@ -48,6 +48,9 @@ public class TriggerOnceUnless extends TriggerOnce {
         super(terrain, color, message);
         this.test = test;
     }
+    private TriggerOnceUnless(Terrain terrain, String test, Color color) {
+        this(terrain, test, color, null);
+    }
     /**
      * A test value; if this value is present (either as a flag, or as the name of 
      * an item), it will prevent the trigger from firing. 
@@ -73,18 +76,26 @@ public class TriggerOnceUnless extends TriggerOnce {
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<TriggerOnceUnless>() {
         public TriggerOnceUnless create(String[] args) {
-            return new TriggerOnceUnless(unescTerrain(args[1]), args[2], Color.byName(args[3]), args[4]);
+            if (args.length == 5) {
+                return new TriggerOnceUnless(unescTerrain(args[1]), args[2], Color.byName(args[3]), args[4]);    
+            } else if (args.length == 4){
+                return new TriggerOnceUnless(unescTerrain(args[1]), args[2], Color.byName(args[3]));
+            }
+            return null;
         }
         public TriggerOnceUnless example() {
             return new TriggerOnceUnless(new Wall(), "test", Color.STEELBLUE, "");
         }
         public String store(TriggerOnceUnless t) {
-            return Util.format("TriggerOnceUnless|{0}|{1}|{2}|{3}",
-                esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName(), t.getMessage()
-            );
+            if (t.message != null) {
+                return Util.format("TriggerOnceUnless|{0}|{1}|{2}|{3}",
+                        esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName(), t.getMessage());
+            }
+            return Util.format("TriggerOnceUnless|{0}|{1}|{2}",
+                esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName());
         }
         public String template(String type) {
-            return "TriggerOnceUnless|{terrain}|{testValue}|{color}|{message}";
+            return "TriggerOnceUnless|{terrain}|{testValue}|{color}|{message?}";
         }
     };
 }

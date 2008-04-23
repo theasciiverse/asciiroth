@@ -15,8 +15,6 @@
  */
 package us.asciiroth.client.ui;
 
-import us.asciiroth.client.core.Game;
-
 import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.HTML;
 import com.google.gwt.user.client.ui.Widget;
@@ -41,6 +39,5 @@ public class ErrorDialog extends CenteredPopupPanel {
     @Override
     protected void cancel() {
         hide();  
-        Game.get().mainMenu();
     }
 }

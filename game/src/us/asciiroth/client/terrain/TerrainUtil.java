@@ -20,8 +20,23 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.terrain.compound.StandIn;
 
 public class TerrainUtil {
+
+    /**
+     * Not very swift, creates a stand-in piece in order to cache it. 
+     * @param cell
+     * @param newTerrain
+     * @param duration
+     * @return
+     */
+    public static StandIn getStandInTerrain(Cell cell, Terrain newTerrain, int duration) {
+        StandIn si = new StandIn(newTerrain, cell.getTerrain(), duration);
+        String s = StandIn.SERIALIZER.store(si);
+        si = (StandIn)Registry.get().getPiece(s);
+        return si;
+    }
     
     public static Terrain getTerrainOtherState(Terrain terrain, State state) {
         String key = Registry.get().getKey(terrain);

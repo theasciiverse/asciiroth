@@ -23,10 +23,12 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.HasColor;
+import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.items.PoisonDart;
 import us.asciiroth.client.util.Util;
 
@@ -73,6 +75,17 @@ public class Darter extends Impassable implements Terrain, Animated, HasColor {
         return color;
     }
     @Override
+    public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
+        // Allow this so darts can leave.
+        if (flier.getItem() != dart) {
+            event.cancel();
+        }
+    }
+    @Override
+    public void onDrop(Event event, Cell cell, Item item) {
+        event.cancel();
+    }
+    @Override
     public void onTrigger(Cell cell) {
         Util.toggleCellState(cell, state);
     }
@@ -81,7 +94,7 @@ public class Darter extends Impassable implements Terrain, Animated, HasColor {
             Event event = Game.get().createEvent((direction == null) ? 
                 Util.getRandomDirection(Direction.getAdjacentDirections()) : direction,
                 false);
-            Game.get().shootItem(event, cell, this.dart);
+            Game.get().shootItem(event, cell, this.dart, null);
         }
     }
     /** Type serializer. */

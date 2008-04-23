@@ -33,7 +33,7 @@ public abstract class Impassable extends AbstractTerrain {
      * @param name
      * @param symbol
      */
-    Impassable(String name, Symbol symbol) {
+    protected Impassable(String name, Symbol symbol) {
         super(name, symbol);
     }
     @Override

@@ -32,16 +32,18 @@ package us.asciiroth.client.core;
 public class CombatStats {
     public static final int INDESTRUCTIBLE =    -500;
 
+    public static final int OPTILISK_CTBH =     30;
     public static final int TRIFFID_CTBH =      20;
     public static final int SQUEAKY_CTBH =      30;
     
     public static final int KILLER_BEE_DAMAGE = 10;
     public static final int SQUEAKY_DAMAGE =    30;
     public static final int TRIFFID_DAMAGE =    20;
+    public static final int OPTILISK_DAMAGE =   40;
 
     // I think a big hammer ought to do more than this...
     public static final int BIG_HAMMER_DAMAGE = 0;
-    public static final int FIRE_DAMAGE =       5;
+    public static final int FIRE_DAMAGE =       50;
     public static final int DART_DAMAGE =       5;
     public static final int ARROW_DAMAGE =      10;
     public static final int BULLET_DAMAGE =     10;

@@ -49,7 +49,10 @@ public class Direction {
 		this.xDelta = xDelta;
 		this.yDelta = yDelta;
         this.reverseName = reverseName;
-        byName.put(name, this);
+        String lower = name.toLowerCase();
+        String caps = name.substring(0,1).toUpperCase() + name.substring(1);
+        byName.put(lower, this);
+        byName.put(caps, this);
 	}
     /**
      * @return  the name of this direction

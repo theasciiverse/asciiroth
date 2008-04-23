@@ -48,7 +48,10 @@ public class Color {
             this.green =    Integer.parseInt(color.substring(3,5), 16);
             this.blue =     Integer.parseInt(color.substring(5,7), 16);
         }
-        byName.put(name, this);
+        String lower = name.toLowerCase();
+        String caps = name.substring(0,1).toUpperCase() + name.substring(1);
+        byName.put(lower, this);
+        byName.put(caps, this);
     }
     public Color(int red, int green, int blue) {
         this.name =     "<Unknown>";

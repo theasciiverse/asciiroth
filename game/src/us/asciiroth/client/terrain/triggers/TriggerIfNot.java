@@ -46,6 +46,9 @@ public class TriggerIfNot extends Trigger {
         super(terrain, color, message);
         this.test = test;
     }
+    private TriggerIfNot(Terrain terrain, String test, Color color) {
+        this(terrain, test, color, null);
+    }
     /**
      * A test value; if this value is present (either as a flag, or as the name of 
      * an item), it will prevent the trigger from firing. 
@@ -68,18 +71,27 @@ public class TriggerIfNot extends Trigger {
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<TriggerIfNot>() {
         public TriggerIfNot create(String[] args) {
-            return new TriggerIfNot(unescTerrain(args[1]), args[2], Color.byName(args[3]), args[4]);
+            if (args.length == 5) {
+                return new TriggerIfNot(unescTerrain(args[1]), args[2], Color.byName(args[3]), args[4]);    
+            } else if (args.length == 4) {
+                return new TriggerIfNot(unescTerrain(args[1]), args[2], Color.byName(args[3]));
+            }
+            return null;
+            
         }
         public TriggerIfNot example() {
             return new TriggerIfNot(new Wall(), "test", Color.STEELBLUE, "");
         }
         public String store(TriggerIfNot t) {
-            return Util.format("TriggerIfNot|{0}|{1}|{2}|{3}",
-                esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName(), t.getMessage()
-            );
+            if (t.message != null) {
+                return Util.format("TriggerIfNot|{0}|{1}|{2}|{3}",
+                        esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName(), t.getMessage());
+            }
+            return Util.format("TriggerIfNot|{0}|{1}|{2}",
+                    esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName());
         }
         public String template(String type) {
-            return "TriggerIfNot|{terrain}|{testValue}|{color}|{message}";
+            return "TriggerIfNot|{terrain}|{testValue}|{color}|{message?}";
         }
     };
 }

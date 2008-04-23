@@ -23,10 +23,12 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.HasColor;
+import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.items.Bullet;
 import us.asciiroth.client.util.Util;
 
@@ -73,6 +75,17 @@ public class Shooter extends Impassable implements Terrain, Animated, HasColor {
         return color;
     }
     @Override
+    public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
+        // Allow this so bullets can leave.
+        if (flier.getItem() != bullet) {
+            event.cancel();
+        }
+    }
+    @Override
+    public void onDrop(Event event, Cell cell, Item item) {
+        event.cancel();
+    }
+    @Override
     public void onTrigger(Cell cell) {
         Util.toggleCellState(cell, state);
     }
@@ -81,20 +94,24 @@ public class Shooter extends Impassable implements Terrain, Animated, HasColor {
             Event event = Game.get().createEvent((direction == null) ? 
                 Util.getRandomDirection(Direction.getAdjacentDirections()) : direction,
                 false);
-            Game.get().shootItem(event, cell, this.bullet);
+            Game.get().shootItem(event, cell, this.bullet, null);
         }
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new Serializer <Shooter>() {
         public Shooter create(String[] args) {
-            return (args.length == 4) ?
-                new Shooter(Direction.byName(args[1]), Color.byName(args[2]), State.byName(args[3])) :
-                new Shooter(Color.byName(args[1]), State.byName(args[2]));
+            if (args.length == 4) {
+                return new Shooter(Direction.byName(args[1]), Color.byName(args[2]), State.byName(args[3]));
+            } else if (args.length == 3) {
+                return new Shooter(Color.byName(args[1]), State.byName(args[2]));
+            }
+            return null;
         }
         public String store(Shooter s) {
-            return (s.direction == null) ?
-                Util.format("Shooter|{0}|{1}", s.color.getName(), s.state.getName()) :
-                Util.format("Shooter|{0}|{1}|{2}", s.direction.getName(), s.color.getName(), s.state.getName());
+            if (s.direction == null) {
+                return Util.format("Shooter|{0}|{1}", s.color.getName(), s.state.getName());
+            }
+            return Util.format("Shooter|{0}|{1}|{2}", s.direction.getName(), s.color.getName(), s.state.getName());
         }
         public Shooter example() {
             return new Shooter(Color.STEELBLUE, State.ON);

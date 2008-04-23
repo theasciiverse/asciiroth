@@ -46,6 +46,9 @@ public class TriggerOnceIf extends TriggerOnce {
         super(terrain, color, message);
         this.test = test;
     }
+    private TriggerOnceIf(Terrain terrain, String test, Color color) {
+        this(terrain, test, color, null);
+    }
     /**
      * A test value; there must be a flag or an item by this name in order for 
      * the trigger to fire.
@@ -64,18 +67,27 @@ public class TriggerOnceIf extends TriggerOnce {
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<TriggerOnceIf>() {
         public TriggerOnceIf create(String[] args) {
-            return new TriggerOnceIf(unescTerrain(args[1]), args[2], Color.byName(args[3]), args[4]);
+            if (args.length == 5) {
+                return new TriggerOnceIf(unescTerrain(args[1]), args[2], Color.byName(args[3]), args[4]);    
+            } else if (args.length == 4) {
+                return new TriggerOnceIf(unescTerrain(args[1]), args[2], Color.byName(args[3]));
+            }
+            return null;
+            
         }
         public TriggerOnceIf example() {
             return new TriggerOnceIf(new Wall(), "value", Color.STEELBLUE, "");
         }
         public String store(TriggerOnceIf t) {
-            return Util.format("TriggerOnceIf|{0}|{1}|{2}|{3}",
-                esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName(), t.getMessage()
-            );
+            if (t.message != null) {
+                return Util.format("TriggerOnceIf|{0}|{1}|{2}|{3}",
+                        esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName(), t.getMessage());
+            }
+            return Util.format("TriggerOnceIf|{0}|{1}|{2}",
+                esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName());
         }
         public String template(String type) {
-            return "TriggerOnceIf|{terrain}|{testValue}|{color}|{message}";
+            return "TriggerOnceIf|{terrain}|{testValue}|{color}|{message?}";
         }
     };
 
