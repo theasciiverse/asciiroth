@@ -31,17 +31,17 @@ import com.google.gwt.user.client.Random;
  */
 public abstract class AbstractAgent extends AbstractPiece implements Agent {
 
-    private int health;
+    private int chanceToHit;
     
     /**
      * Constructor.
      * @param name
-     * @param health
+     * @param chanceToHit
      * @param symbol
      */
-    public AbstractAgent(String name, int health, Symbol symbol) {
+    public AbstractAgent(String name, int chanceToHit, Symbol symbol) {
         super(name, symbol);
-        this.health = health;
+        this.chanceToHit = chanceToHit;
     }
     /**
      * For agents, "health" is the chance of destroying an agent. The 
@@ -50,7 +50,7 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
      * 
      */
     public int changeHealth(int delta) {
-        int test = this.health + delta;
+        int test = this.chanceToHit + delta;
         Log.get().debug(name + " = " + test);
         return (Random.nextInt(100) <= test) ? 0 : test;
     }
@@ -59,5 +59,7 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
     public void onHitBy(Event event, Cell agentLoc, Agent agent) {
     }
     public void onHitBy(Event event, Cell itemLoc, Item item) {
+    }
+    public void onDie(Event event, Cell agentLoc) {
     }
 }

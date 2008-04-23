@@ -142,6 +142,9 @@ public class Player implements Agent, Animated {
     }
     public void onHitBy(Event event, Cell itemLoc, Item item) {
     }
+    public void onDie(Event event, Cell agentLoc) {
+        // TODO: game over should be called from here.
+    }
 
     // Animated
     public void onTick(Cell cell, int tick) {

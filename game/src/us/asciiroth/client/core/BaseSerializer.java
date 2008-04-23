@@ -59,4 +59,13 @@ public abstract class BaseSerializer<T extends Piece> implements Serializer<T> {
         return (Item)Registry.get().getPiece(key);
     }
     
+    /**
+     * unescape an agent. 
+     * @param key
+     * @return  the agent represented by this escaped key
+     */
+    protected Agent unescAgent(String key) {
+        key = key.replaceAll("\\^","|");
+        return (Agent)Registry.get().getPiece(key);
+    }
 }

@@ -32,16 +32,11 @@ public class Bullet extends AbstractItem implements Ammunition {
 
     /** Constructor. */
     Bullet() {
-        // In some fonts, the degree symbol seems to have an underline
-        // other the circle, not quite what we want.
-        // super("Bullet", new Symbol("&#186;", Color.WHITE));
         super("Bullet", new Symbol("&bull;", Color.WHITE));
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
-        if (event.getPlayer() == agent) {
-            Game.get().damage(agentLoc, agent, CombatStats.BULLET_DAMAGE);
-        }
+        Game.get().damage(agentLoc, agent, CombatStats.BULLET_DAMAGE);
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<Bullet>() {

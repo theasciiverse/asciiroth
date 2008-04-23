@@ -29,6 +29,13 @@ import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.util.Util;
 
+/**
+ * When the player traverses this terrain type, any items in inventory 
+ * that have the "from" color, are converted into items with the "to" 
+ * color. So blue items are converted to orange items, for example. This 
+ * is true even if the items are thrown across this terrain type.   
+ *
+ */
 public class ColorTransformer extends AbstractTerrain {
 
     private final Color fromColor;
@@ -71,6 +78,7 @@ public class ColorTransformer extends AbstractTerrain {
         super.onFlyOver(event, cell, flier);
     }
     
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new Serializer() {
         public Piece create(String[] args) {
             return new ColorTransformer(Color.byName(args[1]), Color.byName(args[2]));

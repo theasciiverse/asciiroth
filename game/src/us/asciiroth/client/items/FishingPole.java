@@ -20,12 +20,22 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
+/**
+ * A fishing pole can be used to catch fish if you stand at the water's edge
+ * and move at a fish when it is next to the shore. There are a number of kinds
+ * of fish, each with a special ability or utility to the player. 
+ * 
+ * @see us.asciiroth.client.terrain.FishPool
+ *
+ */
 public class FishingPole extends AbstractItem {
 
+    /** Constructor. */
     private FishingPole() {
         super("Fishing Pole", new Symbol("&rceil;", Color.SADDLEBROWN));
     }
 
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<FishingPole>() {
         public FishingPole create(String[] args) {
             return new FishingPole();

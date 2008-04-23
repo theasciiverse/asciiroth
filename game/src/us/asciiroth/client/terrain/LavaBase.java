@@ -30,7 +30,11 @@ import us.asciiroth.client.util.Util;
  */
 public class LavaBase extends LowImpassableTerrain {
     
-    /** Constructor. */
+    /**
+     * Constructor.
+     * @param name
+     * @param symbol
+     */
     protected LavaBase(String name, Symbol symbol) {
         super(name, symbol);
     }

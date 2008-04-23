@@ -61,7 +61,7 @@ public class Crate extends AbstractTerrain {
             }
         }
     }
-
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<Crate>() {
         public Crate create(String[] args) {
             if (args.length == 1) {

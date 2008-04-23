@@ -40,6 +40,7 @@ public class EuclideanShard extends AbstractItem implements HasColor {
         return this.color;
     }
 
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new Serializer() {
         public Piece create(String[] args) {
             return new EuclideanShard(Color.byName(args[1]));

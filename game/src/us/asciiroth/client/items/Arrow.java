@@ -26,24 +26,22 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * An arrow. Probably should
+ * An arrow.
  */
-public class SafetyArrow extends AbstractItem implements Ammunition {
+public class Arrow extends AbstractItem implements Ammunition {
 
     /** Constructor. */
-    private SafetyArrow() {
-        super("SafetyArrow", new Symbol("&#39;", Color.SADDLEBROWN));
+    Arrow() {
+        super("Arrow", new Symbol("&#39;", Color.SADDLEBROWN));
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
-        if (event.getPlayer() != agent) {
-            Game.get().damage(agentLoc, agent, CombatStats.ARROW_DAMAGE);
-        }
+        Game.get().damage(agentLoc, agent, CombatStats.ARROW_DAMAGE);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<SafetyArrow>() {
-        public SafetyArrow create(String[] args) {
-            return new SafetyArrow();
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<Arrow>() {
+        public Arrow create(String[] args) {
+            return new Arrow();
         }
     };
 }

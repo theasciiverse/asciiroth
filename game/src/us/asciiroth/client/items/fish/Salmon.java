@@ -39,7 +39,7 @@ public class Salmon extends Fish {
         event.addMessage(event.getBoard().getCurrentCell(), "Yum!");
         event.getPlayer().getBag().remove(this);
     }
-    
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<Salmon>() {
         public Salmon create(String[] args) {
             return new Salmon();

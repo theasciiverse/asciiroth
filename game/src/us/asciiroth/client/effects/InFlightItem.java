@@ -78,7 +78,7 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
             Agent agent = next.getAgent();
             if (agent != null) {
                 agent.onHitBy(event, next, item);
-                item.onHit(event, next, agent);
+                item.onHit(event, next, agent);    
                 event.cancel();
             } else {
                 next.getTerrain().onFlyOver(event, next, this);

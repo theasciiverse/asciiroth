@@ -18,12 +18,13 @@ package us.asciiroth.client;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
-
 import us.asciiroth.client.agents.Boulder;
+import us.asciiroth.client.agents.KillerBee;
 import us.asciiroth.client.agents.Pillar;
 import us.asciiroth.client.agents.Squeaky;
 import us.asciiroth.client.agents.Triffid;
 import us.asciiroth.client.agents.trees.Alder;
+import us.asciiroth.client.agents.trees.Cactus;
 import us.asciiroth.client.agents.trees.Cypress;
 import us.asciiroth.client.agents.trees.Elm;
 import us.asciiroth.client.agents.trees.Fir;
@@ -35,6 +36,7 @@ import us.asciiroth.client.agents.trees.Willow;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.items.Ammunition;
+import us.asciiroth.client.items.Arrow;
 import us.asciiroth.client.items.BigHammer;
 import us.asciiroth.client.items.BlueRing;
 import us.asciiroth.client.items.Bow;
@@ -43,14 +45,14 @@ import us.asciiroth.client.items.EuclideanShard;
 import us.asciiroth.client.items.Fire;
 import us.asciiroth.client.items.Fireball;
 import us.asciiroth.client.items.FishingPole;
+import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.Gun;
 import us.asciiroth.client.items.Healer;
 import us.asciiroth.client.items.Key;
 import us.asciiroth.client.items.PoisonDart;
 import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.RedRing;
-import us.asciiroth.client.items.SafetyArrow;
-import us.asciiroth.client.items.SafetyBullet;
+import us.asciiroth.client.items.Sword;
 import us.asciiroth.client.items.fish.Bass;
 import us.asciiroth.client.items.fish.Carp;
 import us.asciiroth.client.items.fish.Fish;
@@ -82,6 +84,7 @@ import us.asciiroth.client.terrain.ImpassableCliffs;
 import us.asciiroth.client.terrain.KeySwitch;
 import us.asciiroth.client.terrain.Lava;
 import us.asciiroth.client.terrain.LowRocks;
+import us.asciiroth.client.terrain.Mud;
 import us.asciiroth.client.terrain.Ocean;
 import us.asciiroth.client.terrain.Pier;
 import us.asciiroth.client.terrain.Pit;
@@ -98,7 +101,9 @@ import us.asciiroth.client.terrain.Turnstile;
 import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.terrain.Water;
 import us.asciiroth.client.terrain.WoodPiling;
+import us.asciiroth.client.terrain.compound.AgentCreator;
 import us.asciiroth.client.terrain.compound.ColorRelay;
+import us.asciiroth.client.terrain.compound.ItemCreator;
 import us.asciiroth.client.terrain.compound.Mimic;
 import us.asciiroth.client.terrain.compound.SecretPassage;
 import us.asciiroth.client.terrain.grasses.BeachGrass;
@@ -250,6 +255,7 @@ public class Registry {
         /* --------------------------------------------------------------------- */
         /* ITEMS */
         /* --------------------------------------------------------------------- */
+        add(Arrow.class, Arrow.SERIALIZER);
         add(BigHammer.class, BigHammer.SERIALIZER);
         add(BlueRing.class, BlueRing.SERIALIZER);
         add(Bow.class, Bow.SERIALIZER);
@@ -257,14 +263,14 @@ public class Registry {
         add(EuclideanShard.class, EuclideanShard.SERIALIZER);
         add(Fireball.class, Fireball.SERIALIZER);
         add(FishingPole.class, FishingPole.SERIALIZER);
+        add(Grenade.class, Grenade.SERIALIZER);
         add(Gun.class, Gun.SERIALIZER);
         add(Healer.class, Healer.SERIALIZER);
         add(Key.class, Key.SERIALIZER);
         add(PoisonDart.class, PoisonDart.SERIALIZER);
         add(PurpleMushroom.class, PurpleMushroom.SERIALIZER);
         add(RedRing.class, RedRing.SERIALIZER);
-        add(SafetyArrow.class, SafetyArrow.SERIALIZER);
-        add(SafetyBullet.class, SafetyBullet.SERIALIZER);
+        add(Sword.class, Sword.SERIALIZER);
         
         // Fish
         add(Bass.class, Bass.SERIALIZER);
@@ -305,6 +311,7 @@ public class Registry {
         add(KeySwitch.class, KeySwitch.SERIALIZER);
         add(Lava.class, Lava.SERIALIZER);
         add(LowRocks.class, LowRocks.SERIALIZER);
+        add(Mud.class, Mud.SERIALIZER);
         add(Ocean.class, Ocean.SERIALIZER);
         add(Pier.class, Pier.SERIALIZER);
         add(Pit.class, Pit.SERIALIZER);
@@ -326,6 +333,7 @@ public class Registry {
         /* AGENTS */
         /* --------------------------------------------------------------------- */
         add(Boulder.class, Boulder.SERIALIZER);
+        add(KillerBee.class, KillerBee.SERIALIZER);
         add(Pillar.class, Pillar.SERIALIZER);
         add(Squeaky.class, Squeaky.SERIALIZER);
         add(Triffid.class, Triffid.SERIALIZER);
@@ -334,6 +342,7 @@ public class Registry {
         /* TREES */
         /* --------------------------------------------------------------------- */
         add(Alder.class, Alder.SERIALIZER);
+        add(Cactus.class, Cactus.SERIALIZER);
         add(Cypress.class, Cypress.SERIALIZER);
         add(Elm.class, Elm.SERIALIZER);
         add(Fir.class, Fir.SERIALIZER);
@@ -362,6 +371,9 @@ public class Registry {
         add(TriggerOnceIf.class, TriggerOnceIf.SERIALIZER);
         add(TriggerOnceUnless.class, TriggerOnceUnless.SERIALIZER);
         add(TriggerOnceIfNot.class, TriggerOnceIfNot.SERIALIZER);
+        
+        add(AgentCreator.class, AgentCreator.SERIALIZER);
+        add(ItemCreator.class, ItemCreator.SERIALIZER);
         
         /* --------------------------------------------------------------------- */
         /* COMPOUND TERRAIN */

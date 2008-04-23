@@ -23,6 +23,12 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.terrain.WaterBase;
 
+/**
+ * When the blue ring is worn, the player can move through water (although
+ * not ocean... you can use this to bound the region the player can traverse).
+ * However, the player cannot take the ring off while doing this.
+ *
+ */
 public class BlueRing extends AbstractItem {
 
     private BlueRing() {
@@ -48,6 +54,7 @@ public class BlueRing extends AbstractItem {
         event.cancel("To wear the ring, just keep it selected");
     }
 
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<BlueRing>() {
         public BlueRing create(String[] args) {
             return new BlueRing();

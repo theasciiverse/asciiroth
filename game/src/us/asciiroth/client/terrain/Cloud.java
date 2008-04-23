@@ -35,6 +35,7 @@ public class Cloud extends FlatTerrain {
     public void onDrop(Event event, Cell cell, Item item) {
         event.cancel("The "+item.getName()+" falls through the clouds...");
     }
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<Cloud>() {
         public Cloud create(String[] args) {
             return new Cloud();

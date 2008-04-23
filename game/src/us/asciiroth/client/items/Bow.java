@@ -24,24 +24,24 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /** 
- * A gun that shoots bullets.
+ * A bow that shoots arrows. 
  */
 public class Bow extends AbstractItem {
 
-    private SafetyArrow safetyArrow;
+    private Arrow arrow;
     
-    /** Constructor. */
-    private Bow() {
+    /** Constructor. Public so it can be used in example pieces. */
+    public Bow() {
         super("Bow", new Symbol("&#41;", Color.SADDLEBROWN));
-        this.safetyArrow = (SafetyArrow)Registry.get().getPiece(SafetyArrow.class);
+        this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
     }
     @Override
     public void onThrow(Event event) {
-        Game.get().shootItem(event, event.getBoard().getCurrentCell(), safetyArrow);
+        Game.get().shootItem(event, event.getBoard().getCurrentCell(), arrow);
     }
     @Override
     public void onUse(Event event) {
-        event.cancel("Use shift-direction to shoot at something");
+        event.cancel("Use shift-direction to aim at something");
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<Bow>() {

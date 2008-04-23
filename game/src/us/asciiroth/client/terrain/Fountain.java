@@ -24,6 +24,11 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
 
+/**
+ * A mostly visual piece to spice up water features, this looks like a fountain
+ * spouting water.
+ *
+ */
 public class Fountain extends Impassable implements Animated {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
@@ -43,7 +48,7 @@ public class Fountain extends Impassable implements Animated {
             Events.get().fireRerender(cell, this, SYMBOLS[(tick %15)/3]);    
         }
     }
-
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer() {
         public Piece create(String[] args) {
             return new Fountain();

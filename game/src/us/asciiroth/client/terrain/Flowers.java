@@ -20,6 +20,11 @@ import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 
+/**
+ * For my daughter, a purely decorative terrain indicating flowers. 
+ * They can be created in many colors. 
+ *
+ */
 public class Flowers extends AbstractTerrain implements HasColor {
 
     private final Color color;
@@ -31,7 +36,7 @@ public class Flowers extends AbstractTerrain implements HasColor {
     public Color getColor() {
         return color;
     }
-
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new Serializer<Flowers>() {
         public Flowers create(String[] args) {
             return new Flowers(Color.byName(args[1]));

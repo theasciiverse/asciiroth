@@ -21,12 +21,16 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
+/**
+ * Blue sky.
+ *
+ */
 public class Sky extends LowImpassableTerrain {
 
     private Sky() {
         super("Sky", new Symbol("&#160", null,  Color.SKYBLUE));
     }
-    
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer() {
         public Piece create(String[] args) {
             return new Sky();

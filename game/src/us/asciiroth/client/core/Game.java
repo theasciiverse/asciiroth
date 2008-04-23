@@ -15,10 +15,13 @@
  */
 package us.asciiroth.client.core;
 
+import com.google.gwt.user.client.Command;
+import com.google.gwt.user.client.DOM;
+import com.google.gwt.user.client.Element;
+import com.google.gwt.user.client.Timer;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.BoardLoader;
 import us.asciiroth.client.board.BoardReader;
@@ -45,11 +48,6 @@ import us.asciiroth.client.ui.MainMenu;
 import us.asciiroth.client.ui.PlayerPalette;
 import us.asciiroth.client.util.Profile;
 import us.asciiroth.client.util.Util;
-
-import com.google.gwt.user.client.Command;
-import com.google.gwt.user.client.DOM;
-import com.google.gwt.user.client.Element;
-import com.google.gwt.user.client.Timer;
 
 /**
  * Central controller for the game. 
@@ -496,6 +494,13 @@ public class Game implements HasBoard {
         int value = (player == agent) ? 
             agent.changeHealth(-delta) : agent.changeHealth(delta);
         if (value == 0) {
+            die(cell, agent);
+        }
+    }
+    public void die(Cell cell, Agent agent) {
+        Event event = createEvent(null, agent == player);
+        agent.onDie(event, cell);
+        if (!event.isCancelled()) {
             cell.removeAgent(agent);
             cell.getEffects().add(new Hit(agent));
         }

@@ -33,7 +33,7 @@ public class Sturgeon extends Fish {
         event.addMessage(event.getBoard().getCurrentCell(), "Yum!");
         event.getPlayer().getBag().remove(this);
     }
-    
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<Sturgeon>() {
         public Sturgeon create(String[] args) {
             return new Sturgeon();

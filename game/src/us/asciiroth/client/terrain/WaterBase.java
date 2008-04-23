@@ -27,7 +27,11 @@ import us.asciiroth.client.util.Util;
 /** Base class for water terrains. */
 public class WaterBase extends LowImpassableTerrain {
     
-    /** Constructor. Public so it can be used in examples. */
+    /**
+     * Constructor. 
+     * @param name
+     * @param symbol
+     */
     protected WaterBase(String name, Symbol symbol) {
         super(name, symbol);
     }

@@ -24,11 +24,10 @@ import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
-import us.asciiroth.client.ui.Log;
 
 /**
- * Big hammer, really more like a warhammer, cause you can throw it, to good effect,
- * but it's also useful for breaking open crates. 
+ * Big hammer, really more like a warhammer, a useful weapon but also able to 
+ * break open crates.  
  *
  */
 public class BigHammer extends AbstractItem {
@@ -37,18 +36,12 @@ public class BigHammer extends AbstractItem {
         super("Big Hammer", new Symbol("T", Color.WHITE).setOutside(Color.BLACK));
     }
 
-    /**
-     * Does some damage when thrown. Not terribly efficient but hey.
-     */
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
-        event.cancel();
-        if (event.getPlayer() != agent) {
-            Log.get().debug("Hammer, thrown, hits agent.");
-            Game.get().damage(agentLoc, agent, CombatStats.BIG_HAMMER_DAMAGE);    
-        }
+        Game.get().damage(agentLoc, agent, CombatStats.BIG_HAMMER_DAMAGE);
     }
 
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<BigHammer>() {
         public BigHammer create(String[] args) {
             return new BigHammer();

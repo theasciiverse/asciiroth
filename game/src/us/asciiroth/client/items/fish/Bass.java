@@ -33,7 +33,7 @@ public class Bass extends Fish {
         event.addMessage(event.getBoard().getCurrentCell(), "Yum!");
         event.getPlayer().getBag().remove(this);
     }
-    
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<Bass>() {
         public Bass create(String[] args) {
             return new Bass();

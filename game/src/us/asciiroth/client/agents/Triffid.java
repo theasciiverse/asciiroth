@@ -40,9 +40,12 @@ import us.asciiroth.client.items.PoisonDart;
  */
 public class Triffid extends AbstractAgent implements Agent, Animated {
 
-    /** Constructor. */
-    private Triffid() {
+    private final PoisonDart dart;
+    
+    /** Constructor. Public access so it can be used in example pieces. */
+    public Triffid() {
         super("A Triffid", CombatStats.TRIFFID_CTBH, new Symbol("&#165;", Color.DARKGREEN));
+        this.dart = (PoisonDart)Registry.get().getPiece(PoisonDart.class);
     }
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent) {
@@ -57,7 +60,6 @@ public class Triffid extends AbstractAgent implements Agent, Animated {
             // Triffid wants to shoot in the general direction of the player.
             Direction found = AgentUtils.getPathTowardPlayer(cell, 36);
             Event event = Game.get().createEvent(found, false);
-            PoisonDart dart = (PoisonDart)Registry.get().getPiece(PoisonDart.class);
             Game.get().shootItem(event, cell, dart);
         }
         if (tick % 40 == 0) {

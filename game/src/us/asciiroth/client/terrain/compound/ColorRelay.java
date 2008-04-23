@@ -63,7 +63,7 @@ public class ColorRelay extends Decorator implements HasColor {
     public void onTriggerInternal(Cell cell) {
         cell.getBoard().trigger(relayTo);
     }
-    
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<ColorRelay>() {
         public ColorRelay create(String[] args) {
             if (args.length == 4) { // type, terrain, color1, color2

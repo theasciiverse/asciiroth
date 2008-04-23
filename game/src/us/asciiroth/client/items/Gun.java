@@ -28,13 +28,13 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class Gun extends AbstractItem {
 
-    private SafetyBullet bullet;
+    private Bullet bullet;
     // private Fireball bullet;
     
     /** Constructor. */
     private Gun() {
         super("Gun", new Symbol("&#172;", Color.WHITE).setOutside(Color.BLACK));
-        this.bullet = (SafetyBullet)Registry.get().getPiece(SafetyBullet.class);
+        this.bullet = (Bullet)Registry.get().getPiece(Bullet.class);
         // this.bullet = (Fireball)Registry.get().getPiece(Fireball.class);
     }
     @Override

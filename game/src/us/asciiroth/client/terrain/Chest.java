@@ -71,6 +71,7 @@ public class Chest extends AbstractTerrain implements HasColor {
         }
     }
 
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<Chest>() {
         public Chest create(String[] args) {
             if (args.length == 2) {

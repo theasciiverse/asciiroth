@@ -23,6 +23,11 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.terrain.LavaBase;
 
+/**
+ * When this ring is worn, the player can move through lava. However, 
+ * the player cannot take the ring off while in the lava. That would
+ * just be foolish. 
+ */
 public class RedRing extends AbstractItem {
 
     private RedRing() {
@@ -47,7 +52,8 @@ public class RedRing extends AbstractItem {
     public void onUse(Event event) {
         event.cancel("To wear the ring, just keep it selected");
     }
-    
+
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<RedRing>() {
         public RedRing create(String[] args) {
             return new RedRing();

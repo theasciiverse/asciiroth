@@ -27,8 +27,8 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * A poison dart that poisons the player, as well as damaging the player, 
- * when hit.
+ * If this dart hits the player, the player is poisoned, and cannot heal
+ * until the poisoning is removed. 
  */
 public class PoisonDart extends AbstractItem implements Ammunition {
 
@@ -38,8 +38,8 @@ public class PoisonDart extends AbstractItem implements Ammunition {
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
+        Game.get().damage(agentLoc, agent, CombatStats.DART_DAMAGE);
         if (event.getPlayer() == agent) {
-            Game.get().damage(agentLoc, agent, CombatStats.DART_DAMAGE);
             event.getPlayer().getFlags().add(Flags.POISONED, true);
         }
     }

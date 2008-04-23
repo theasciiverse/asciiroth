@@ -33,7 +33,7 @@ public class Trout extends Fish {
         event.addMessage(event.getBoard().getCurrentCell(), "Yum!");
         event.getPlayer().getBag().remove(this);
     }
-    
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<Trout>() {
         public Trout create(String[] args) {
             return new Trout();

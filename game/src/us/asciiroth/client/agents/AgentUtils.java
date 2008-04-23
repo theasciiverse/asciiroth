@@ -122,7 +122,9 @@ class AgentUtils {
         // doesn't follow, because said agent is being a sissy about getting wet,
         // that's pretty silly. If *not* following the player, then you wonder 
         // why the agent is playing in the surf, or whatever.
-        // if (terrain instanceof Impassable || terrain instanceof ShallowWater) {
+        
+        // TODO: Another good one is that fliers should be able to go right over water,
+        // which this doesn't allow for. The only sure fix is to augment canEnter/canExit.
         if (terrain instanceof Impassable) {
             return false;
         }

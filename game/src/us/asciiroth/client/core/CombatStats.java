@@ -35,7 +35,8 @@ public class CombatStats {
     public static final int TRIFFID_CTBH =      20;
     public static final int SQUEAKY_CTBH =      30;
     
-    public static final int SQUEAKY_DAMAGE =    10;
+    public static final int KILLER_BEE_DAMAGE = 10;
+    public static final int SQUEAKY_DAMAGE =    30;
     public static final int TRIFFID_DAMAGE =    20;
 
     // I think a big hammer ought to do more than this...
@@ -44,5 +45,6 @@ public class CombatStats {
     public static final int DART_DAMAGE =       5;
     public static final int ARROW_DAMAGE =      10;
     public static final int BULLET_DAMAGE =     10;
+    public static final int SWORD_DAMAGE =      10;
     public static final int FIREBALL_DAMAGE =   20;
 }

@@ -1,0 +1,36 @@
+package us.asciiroth.client.terrain;
+
+import com.google.gwt.user.client.Random;
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Serializer;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.core.TypeOnlySerializer;
+
+/**
+ * Mud. Agents get caught in it sometimes when trying to move out.
+ */
+public class Mud extends FlatTerrain {
+
+    private Mud() {
+        super("Mud", new Symbol("&#160", null, Color.MUD));
+    }
+
+    @Override
+    public void onExit(Event event, Agent agent, Cell from, Cell to) {
+        super.onExit(event, agent, from, to);
+        // It's more likely you'll get stuck in the middle of the mud...
+        int chanceToExit = (to.getApparentTerrain() instanceof Mud) ? 70 : 30;
+        if (Random.nextInt(100) < chanceToExit) {
+            event.cancel("You're stuck in the mud");
+        }
+    }
+    /** Type serializer. */
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<Mud>() {
+        public Mud create(String[] args) {
+            return new Mud();
+        }
+    };
+}

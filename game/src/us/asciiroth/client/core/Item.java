@@ -32,9 +32,9 @@ public interface Item extends Piece {
      */
     public void onThrow(Event event);
     /**
-     * Item has touched an agent as a result of being thrown. This automatically
-     * stops the item from flying any further, so cancelling the event at this 
-     * point has no effect. 
+     * Item has touched an agent either as a result of being thrown against the 
+     * agent, or as a result of the player walking into the agent while holding
+     * the item. Cancelling the event within this method has no effect. 
      * @param event
      * @param cell
      * @param agent

@@ -15,7 +15,9 @@
  */
 package us.asciiroth.client.terrain;
 
+import us.asciiroth.client.agents.Flier;
 import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.InFlightItem;
@@ -38,5 +40,19 @@ public abstract class LowImpassableTerrain extends Impassable {
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
         // No event cancel.
+    }
+    @Override
+    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+        // Fliers can go over low impassable terrain, others cannot.
+        if (!(agent instanceof Flier)) {
+            super.onEnter(event, agent, from, to);    
+        }
+    }
+    @Override
+    public void onExit(Event event, Agent agent, Cell from, Cell to) {
+        // Fliers can go over low impassable terrain, others cannot.
+        if (!(agent instanceof Flier)) {
+            super.onExit(event, agent, from, to);    
+        }
     }
 }

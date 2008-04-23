@@ -33,7 +33,7 @@ public class Perch extends Fish {
         event.addMessage(event.getBoard().getCurrentCell(), "Yum!");
         event.getPlayer().getBag().remove(this);
     }
-    
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<Perch>() {
         public Perch create(String[] args) {
             return new Perch();

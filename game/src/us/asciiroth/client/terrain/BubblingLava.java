@@ -27,7 +27,8 @@ import us.asciiroth.client.event.Events;
 import us.asciiroth.client.util.Util;
 
 /** 
- * Animated lava that spouts, well, lava.
+ * A decorative terrain to spice up lava, that hopefully makes it look
+ * like the lava is "spouting". 
  * 
  */
 public class BubblingLava extends LavaBase implements Animated {
@@ -79,7 +80,10 @@ public class BubblingLava extends LavaBase implements Animated {
         }
         return null;
     }
-    
+    /** Bubbling lava is not transient, it should be saved as part of the board.
+     * 
+     * @return  true
+     */
     public boolean isTransient() {
         return false;
     }
