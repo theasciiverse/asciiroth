@@ -24,7 +24,7 @@ import com.google.gwt.core.client.GWT;
 public class Launch implements EntryPoint {
 
     public void onModuleLoad() {
-        GWT.setUncaughtExceptionHandler(Util.UNCAUGHT_EXCEPTION_HANDLER);
+        // GWT.setUncaughtExceptionHandler(Util.UNCAUGHT_EXCEPTION_HANDLER);
         
         Editor.get().init();
         Editor.get().newBoard();
