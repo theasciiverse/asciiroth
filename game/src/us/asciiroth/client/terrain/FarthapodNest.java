@@ -1,0 +1,83 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.terrain;
+
+import us.asciiroth.client.Registry;
+import us.asciiroth.client.agents.Farthapod;
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.BaseSerializer;
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.HasColor;
+import us.asciiroth.client.core.Serializer;
+import us.asciiroth.client.core.State;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.util.Util;
+
+/**
+ * 
+ *
+ */
+public class FarthapodNest extends Impassable implements HasColor {
+
+    private final Color color;
+    private final Farthapod farthapod;
+    
+    /**
+     * Constructor.
+     * @param color
+     * @param state
+     */
+    public FarthapodNest(Color color) {
+        // It looks like it's on grass, damn it. This is a recurring problem... what
+        // if you want to go to the bushes.
+        super("Farthapod Nest", new Symbol("&equiv;", Color.LIGHTSTEELBLUE, Color.BLACK)
+            .setOutside(Color.DARKSLATEBLUE, Color.GRASS));
+        this.color = color;
+        this.farthapod = (Farthapod)Registry.get().getPiece("Farthapod|"+color.getName());
+    }
+    public Color getColor() {
+        return color;
+    }
+    @Override
+    public void onTrigger(Cell cell) {
+        if (cell.getAgent() == null) {
+            cell.setAgent(this.farthapod);
+        }
+    }
+    /**
+     * The bees can get out, however.
+     */
+    @Override
+    public void onExit(Event event, Agent agent, Cell from, Cell to) {
+        
+    }
+    public static final Serializer SERIALIZER = new BaseSerializer<FarthapodNest>() {
+        public FarthapodNest create(String[] args) {
+            return new FarthapodNest(Color.byName(args[1]));
+        }
+        public FarthapodNest example() {
+            return new FarthapodNest(Color.STEELBLUE);
+        }
+        public String store(FarthapodNest fn) {
+            return Util.format("FarthapodNest|{0}", fn.color.getName());
+        }
+        public String template(String type) {
+            return "FarthapodNest|{color}";
+        }
+    };
+}

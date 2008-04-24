@@ -30,8 +30,7 @@ public class Trout extends Fish {
 
     @Override
     public void onUse(Event event) {
-        event.addMessage(event.getBoard().getCurrentCell(), "Yum!");
-        event.getPlayer().getBag().remove(this);
+        super.onUse(event);
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<Trout>() {

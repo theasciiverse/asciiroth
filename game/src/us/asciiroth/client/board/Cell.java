@@ -223,7 +223,7 @@ public class Cell {
         for (int i=0, len = Direction.getAdjacentDirections().size(); i < len; ++i) {
             Direction dir = (Direction)Direction.getAdjacentDirections().get(i);
             Cell adj = getAdjacentCell(dir);
-            if (adj != null && (filter == null || filter.matches(adj))) {
+            if (adj != null && (filter == null || filter.matches(adj, dir))) {
                 adjCells.add(adj);
             }
         }

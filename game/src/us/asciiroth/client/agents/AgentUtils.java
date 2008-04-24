@@ -29,9 +29,12 @@ import com.google.gwt.user.client.Random;
 
 /**
  * Function library for various behavioral and related algorythms.
+ * <p>
+ * TODO: Want to remove public access, but need isTerrainViable until
+ * canEnter/canExit are implemented. Also reduce visibility of isTerrainViable.
  *
  */
-class AgentUtils {
+public class AgentUtils {
     
     private static int[] leftFirst = new int[] {-1, 1, -2, 2};
     private static int[] rightFirst = new int[] {1, -1, 2, -2};
@@ -120,7 +123,7 @@ class AgentUtils {
         int disY = y1 - y2;
         return ((disX * disX) + (disY * disY));
     }
-    private static boolean isTerrainViable(Cell location, Direction dir) {
+    public static boolean isTerrainViable(Cell location, Direction dir) {
         Cell cell = location.getAdjacentCell(dir);
         if (cell == null) {
             return false;

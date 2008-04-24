@@ -32,10 +32,13 @@ package us.asciiroth.client.core;
 public class CombatStats {
     public static final int INDESTRUCTIBLE =    -500;
 
+    public static final int KILLER_BEE_CTBH =   10;
+    public static final int FARTHAPOD_CTBH =    20;
     public static final int OPTILISK_CTBH =     30;
     public static final int TRIFFID_CTBH =      20;
     public static final int SQUEAKY_CTBH =      30;
     
+    public static final int FARTHAPOD_DAMAGE =  5;
     public static final int KILLER_BEE_DAMAGE = 10;
     public static final int SQUEAKY_DAMAGE =    30;
     public static final int TRIFFID_DAMAGE =    20;

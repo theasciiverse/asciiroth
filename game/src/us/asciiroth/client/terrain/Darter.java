@@ -51,7 +51,7 @@ public class Darter extends Impassable implements Terrain, Animated, HasColor {
      * @param state
      */
     private Darter(Direction direction, Color color, State state) {
-        super("Darter", new Symbol("&curren;", Color.SALMON, Color.NEARBLACK)
+        super("Darter", new Symbol("&alefsym;", Color.SALMON, Color.NEARBLACK)
             .setOutside(Color.SALMON, Color.BUILDING_WALL));
         if (color == null) {
             throw new RuntimeException("Darter created without a color");

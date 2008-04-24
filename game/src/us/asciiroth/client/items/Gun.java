@@ -29,15 +29,11 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Gun extends AbstractItem {
 
     private Bullet bullet;
-    // private Fireball bullet;
-    // private Parabullet bullet;
     
     /** Constructor. */
     private Gun() {
-        super("Gun", new Symbol("&#172;", Color.WHITE).setOutside(Color.BLACK));
-        // this.bullet = (Parabullet)Registry.get().getPiece(Parabullet.class);
+        super("Gun", new Symbol("&not;", Color.WHITE).setOutside(Color.BLACK));
         this.bullet = (Bullet)Registry.get().getPiece(Bullet.class);
-        // this.bullet = (Fireball)Registry.get().getPiece(Fireball.class);
     }
     @Override
     public void onThrow(Event event) {

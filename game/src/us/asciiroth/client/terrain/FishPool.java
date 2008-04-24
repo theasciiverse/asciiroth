@@ -24,6 +24,7 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
@@ -143,7 +144,7 @@ public class FishPool extends WaterBase implements Animated {
     private void turnOff(Cell cell) {
         // Turning off, the piece also moves.
         List<Cell> cells = cell.getAdjacentCells(new CellFilter() {
-            public boolean matches(Cell cell) {
+            public boolean matches(Cell cell, Direction dir) {
                 // We want the real terrain here, not the perceived terrain, because FishPool
                 // destroys the terrain when it turns off, and that would delete any decorator
                 // on the terrain itself.

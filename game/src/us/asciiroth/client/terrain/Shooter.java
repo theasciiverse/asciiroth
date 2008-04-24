@@ -51,7 +51,7 @@ public class Shooter extends Impassable implements Terrain, Animated, HasColor {
      * @param state
      */
     private Shooter(Direction direction, Color color, State state) {
-        super("Shooter", new Symbol("&curren;", Color.SALMON, Color.NEARBLACK)
+        super("Shooter", new Symbol("&alefsym;", Color.SALMON, Color.NEARBLACK)
             .setOutside(Color.SALMON, Color.BUILDING_WALL));
         if (color == null) {
             throw new RuntimeException("Shooter created without a color");

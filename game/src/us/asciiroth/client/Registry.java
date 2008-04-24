@@ -20,6 +20,7 @@ import java.util.Iterator;
 import java.util.Map;
 
 import us.asciiroth.client.agents.Boulder;
+import us.asciiroth.client.agents.Farthapod;
 import us.asciiroth.client.agents.KillerBee;
 import us.asciiroth.client.agents.Optilisk;
 import us.asciiroth.client.agents.Pillar;
@@ -52,13 +53,16 @@ import us.asciiroth.client.items.Gun;
 import us.asciiroth.client.items.Healer;
 import us.asciiroth.client.items.Key;
 import us.asciiroth.client.items.Parabullet;
+import us.asciiroth.client.items.Paralyzer;
 import us.asciiroth.client.items.PoisonDart;
 import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.RedRing;
+import us.asciiroth.client.items.Scroll;
 import us.asciiroth.client.items.Sword;
 import us.asciiroth.client.items.fish.Bass;
 import us.asciiroth.client.items.fish.Carp;
 import us.asciiroth.client.items.fish.Fish;
+import us.asciiroth.client.items.fish.Mackerel;
 import us.asciiroth.client.items.fish.Perch;
 import us.asciiroth.client.items.fish.Pike;
 import us.asciiroth.client.items.fish.Salmon;
@@ -78,6 +82,7 @@ import us.asciiroth.client.terrain.Door;
 import us.asciiroth.client.terrain.EuclideanEngine;
 import us.asciiroth.client.terrain.EuclideanTransporter;
 import us.asciiroth.client.terrain.Exchanger;
+import us.asciiroth.client.terrain.FarthapodNest;
 import us.asciiroth.client.terrain.FishPool;
 import us.asciiroth.client.terrain.Floor;
 import us.asciiroth.client.terrain.Flowers;
@@ -270,6 +275,7 @@ public class Registry {
         add(Bow.class, Bow.SERIALIZER);
         add(Bullet.class, Bullet.SERIALIZER);
         add(EuclideanShard.class, EuclideanShard.SERIALIZER);
+        add(Farthapod.class, Farthapod.SERIALIZER);
         add(Fireball.class, Fireball.SERIALIZER);
         add(FishingPole.class, FishingPole.SERIALIZER);
         add(Grenade.class, Grenade.SERIALIZER);
@@ -277,14 +283,17 @@ public class Registry {
         add(Healer.class, Healer.SERIALIZER);
         add(Key.class, Key.SERIALIZER);
         add(Parabullet.class, Parabullet.SERIALIZER);
+        add(Paralyzer.class, Paralyzer.SERIALIZER);
         add(PoisonDart.class, PoisonDart.SERIALIZER);
         add(PurpleMushroom.class, PurpleMushroom.SERIALIZER);
         add(RedRing.class, RedRing.SERIALIZER);
+        add(Scroll.class, Scroll.SERIALIZER);
         add(Sword.class, Sword.SERIALIZER);
         
         // Fish
         add(Bass.class, Bass.SERIALIZER);
         add(Carp.class, Carp.SERIALIZER);
+        add(Mackerel.class, Mackerel.SERIALIZER);
         add(Perch.class, Perch.SERIALIZER);
         add(Pike.class, Pike.SERIALIZER);
         add(Salmon.class, Salmon.SERIALIZER);
@@ -312,6 +321,7 @@ public class Registry {
         add(EuclideanEngine.class, EuclideanEngine.SERIALIZER);
         add(EuclideanTransporter.class, EuclideanTransporter.SERIALIZER);
         add(Exchanger.class, Exchanger.SERIALIZER);
+        add(FarthapodNest.class, FarthapodNest.SERIALIZER);
         add(FishPool.class, FishPool.SERIALIZER);
         add(Floor.class, Floor.SERIALIZER);
         add(Flowers.class, Flowers.SERIALIZER);

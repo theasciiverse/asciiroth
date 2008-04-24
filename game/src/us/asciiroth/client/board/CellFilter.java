@@ -15,10 +15,12 @@
  */
 package us.asciiroth.client.board;
 
+import us.asciiroth.client.core.Direction;
+
 /**
  * An interface for selecting cells.
  *
  */
 public interface CellFilter {
-    public boolean matches(Cell cell);
+    public boolean matches(Cell cell, Direction from);
 }

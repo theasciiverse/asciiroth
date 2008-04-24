@@ -46,8 +46,9 @@ import us.asciiroth.client.util.Util;
  * correctly marked as a compound-style terrain (otherwise it would be 
  * indistinguishable from its active terrain).
  * <p>
- * TODO: Untested. Created to do the paralysis cell, but it became evident
- * that none of the functionality was really in common. 
+ * TODO: There are issues with this type of terrain, in particular, if one
+ * of the included terrains transforms a cell, it will actually wipe out the
+ * DualTerrain. This terrain is not tested.
  * 
  * @see us.asciiroth.client.terrain.compound.StandIn
  *
@@ -142,7 +143,7 @@ public class DualTerrain implements TerrainProxy, Terrain, HasColor {
             return new DualTerrain(new Wall(), new Wall(), State.ON, Color.STEELBLUE);
         }
         public String store(DualTerrain dt) {
-            return Util.format("DualTerrain|{terrain}|{terrain}|{state}|{color}",
+            return Util.format("DualTerrain|{0}|{1}|{1}|{2}",
                 esc(dt.terrain1), esc(dt.terrain2), dt.state.getName(), dt.color.getName());
         }
         public String template(String type) {

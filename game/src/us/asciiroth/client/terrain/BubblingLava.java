@@ -20,6 +20,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -35,7 +36,7 @@ public class BubblingLava extends LavaBase implements Animated {
     
     private Lava lava;
     private CellFilter filter = new CellFilter() {
-        public boolean matches(Cell cell) {
+        public boolean matches(Cell cell, Direction dir) {
             // Use real terrain, or we could destroy a trigger
             return (cell.getTerrain() == lava);
         }

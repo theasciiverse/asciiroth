@@ -23,11 +23,10 @@ public class KillerBee extends Flier implements HasColor, Animated {
     private final Color color;
 
     private KillerBee() {
-        super("Killer Bee", 10, new Symbol("a", Color.GOLD).setOutside(Color.DARKGOLDENROD));
-        this.color = Color.NONE;
+        this(Color.NONE);
     }
     private KillerBee(Color color) {
-        super("Killer Bee", 10, new Symbol("a", Color.GOLD));
+        super("Killer Bee", CombatStats.KILLER_BEE_CTBH, new Symbol("a", Color.GOLD));
         this.color = color;
     }
     public Color getColor() {

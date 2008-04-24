@@ -18,12 +18,14 @@ package us.asciiroth.client.terrain;
 import java.util.List;
 
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.agents.KillerBee;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Serializer;
@@ -77,14 +79,14 @@ public class BeeHive extends Impassable implements HasColor {
         super.onFlyOver(event, cell, flier);
         annoyHive(cell);
     }
-    private void annoyHive(Cell to) {
+    private void annoyHive(final Cell to) {
         if (state.isOn()) {
             return;
         }
         List<Cell> cells = to.getAdjacentCells(new CellFilter() {
-            public boolean matches(Cell cell) {
+            public boolean matches(Cell cell, Direction dir) {
                 // TODO: And, can enter/exit... for now you just can't put it anywhere
-                return (cell.getAgent() == null);
+                return (cell.getAgent() == null && AgentUtils.isTerrainViable(to, dir));
             }
         });
         for (Cell cell : cells) {
@@ -102,7 +104,9 @@ public class BeeHive extends Impassable implements HasColor {
     }
     public static final Serializer SERIALIZER = new BaseSerializer<BeeHive>() {
         public BeeHive create(String[] args) {
-            return new BeeHive(Color.byName(args[1]), State.byName(args[2]));
+            return (args.length == 3) ?
+                new BeeHive(Color.byName(args[1]), State.byName(args[2])) :
+                new BeeHive(Color.byName(args[1]));
         }
         public BeeHive example() {
             return new BeeHive(Color.STEELBLUE, State.OFF);
@@ -111,7 +115,7 @@ public class BeeHive extends Impassable implements HasColor {
             return Util.format("BeeHive|{0}|{1}", bh.color.getName(), bh.state.getName());
         }
         public String template(String type) {
-            return "BeeHive|{color}|{state?}";
+            return "BeeHive|{color}";
         }
     };
 }
