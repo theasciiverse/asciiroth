@@ -15,10 +15,11 @@
  */
 package us.asciiroth.client.store;
 
-import com.google.gwt.user.client.Command;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+
+import com.google.gwt.user.client.Command;
 
 /**
  * It's nothing fancy and in particular, the lack off transactionality

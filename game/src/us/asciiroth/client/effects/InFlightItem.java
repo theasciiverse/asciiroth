@@ -60,6 +60,9 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
     public Direction getDirection() {
         return direction;
     }
+    public void setDirection(Direction direction) {
+        this.direction = direction;
+    }
     public Agent getOriginator() {
         return originator;
     }
@@ -72,6 +75,8 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
     public void onTick(Cell cell, int tick) {
         if (tick <= squares) {
             inFlight(Game.get().createEvent(direction, false), cell);    
+        } else {
+            endFlight(Game.get().createEvent(direction, false), cell);
         }
     }
     private void inFlight(Event event, Cell cell) {
@@ -97,6 +102,8 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
             event.cancel();
         }
         if (event.isCancelled()) {
+            endFlight(event, cell);
+            /*
             cell.getEffects().remove(this);
             // TODO: item.onFall() is similar to Ammunition... but Ammunition is 
             // important as a marker interface as it's how we determine a piece is
@@ -117,8 +124,32 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
                     }
                 }
             }
+            */
         } else {
             cell.getEffects().moveEffectTo(next, this);
+        }
+    }
+    
+    protected void endFlight(Event event, Cell cell) {
+        cell.getEffects().remove(this);
+        // TODO: item.onFall() is similar to Ammunition... but Ammunition is 
+        // important as a marker interface as it's how we determine a piece is
+        // transient and shouldn't be saved on the board.
+        if (isTransient()) {
+            item.onThrowEnd(event, cell);
+        } else {
+            // Clear cancel and test if the terrain allows a drop here, finally,
+            // execute the item's onFall (which can also cause the item to disappear.
+            // This gets into ammunition territory.
+            event.suppressCancel();
+            cell.getTerrain().onDrop(event, cell, item);
+            if (!event.isCancelled()) {
+                item.onThrowEnd(event, cell);
+                // Ammunition lands on the ground.
+                if (!event.isCancelled()) {
+                    cell.getBag().add(item);
+                }
+            }
         }
     }
 }

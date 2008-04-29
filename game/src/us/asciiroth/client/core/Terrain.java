@@ -19,10 +19,43 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.effects.InFlightItem;
 
 /**
- * Events related to terrain. 
+ * Terrain is a piece type that describes the behavior and appearnce of 
+ * a cell on the board. There is only one terrain piece per cell, although 
+ * some terrain types nest other terrain pieces (actually this nesting can 
+ * go several levels deep). Items and agents can be placed on terrain, 
+ * and must move through terrain. 
  *
  */
 public interface Terrain extends Piece {
+    /**
+     * Can the agent enter this terrain? Without regard to side effects, 
+     * this method should determine if the agent can actually move into 
+     * the cell. Error on the side of caution and return false if the answer
+     * is ambiguous. 
+     * @param agent
+     * @param direction
+     * @param from
+     * @param to
+     * @return  true if the agent can enter the terrain moving between the 
+     *          two cells using the indicated direction
+     * @see us.asciiroth.client.board.Cell#canEnter(Cell, Agent, boolean)
+     */
+    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to);
+    /**
+     * Can the agent exit this terrain? Without regard to side effects, 
+     * this method should determine if the agent can actually move into 
+     * the cell. Error on the side of caution and return false if the answer
+     * is ambiguous. 
+     * @param agent
+     * @param direction
+     * @param from
+     * @param to
+     * @return  true if the agent can leave this cell going in the indicated 
+     *          direction
+     * @see us.asciiroth.client.board.Cell#canEnter(Cell, Agent, boolean)
+     */
+    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to);
+    
     /**
      * Agent attempting to leave the <code>from</code> cell, heading 
      * toward the <code>to</code> cell. If the event is cancelled at 

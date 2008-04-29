@@ -15,11 +15,13 @@
  */
 package us.asciiroth.client.core;
 
-import com.google.gwt.json.client.JSONObject;
 import java.util.Iterator;
+
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.WriterBase;
 import us.asciiroth.client.items.EmptyHanded;
+
+import com.google.gwt.json.client.JSONObject;
 
 public class PlayerWriter extends WriterBase {
     public String write(Player player, int x, int y) {

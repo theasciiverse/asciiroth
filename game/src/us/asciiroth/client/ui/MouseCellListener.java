@@ -15,8 +15,9 @@
  */
 package us.asciiroth.client.ui;
 
-import com.google.gwt.user.client.Element;
 import us.asciiroth.client.board.Cell;
+
+import com.google.gwt.user.client.Element;
 
 public interface MouseCellListener {
     public void onMouseDown(Element td, Cell cell, boolean shifted);

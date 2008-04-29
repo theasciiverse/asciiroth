@@ -17,6 +17,7 @@ package us.asciiroth.client.util;
 
 import java.util.ArrayList;
 import java.util.List;
+
 import us.asciiroth.client.board.Cell;
 
 /**

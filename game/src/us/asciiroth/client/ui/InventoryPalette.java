@@ -15,15 +15,17 @@
  */
 package us.asciiroth.client.ui;
 
-import com.google.gwt.user.client.ui.HTML;
-import com.google.gwt.user.client.ui.RootPanel;
-import com.google.gwt.user.client.ui.VerticalPanel;
 import java.util.List;
+
 import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.PlayerBag;
 import us.asciiroth.client.event.InventoryListener;
 import us.asciiroth.client.util.Util;
+
+import com.google.gwt.user.client.ui.HTML;
+import com.google.gwt.user.client.ui.RootPanel;
+import com.google.gwt.user.client.ui.VerticalPanel;
 
 /**
  * Would like to rationalize this so that there's an intervening

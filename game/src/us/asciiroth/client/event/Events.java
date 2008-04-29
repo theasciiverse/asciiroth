@@ -17,6 +17,7 @@ package us.asciiroth.client.event;
 
 import java.util.ArrayList;
 import java.util.List;
+
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Piece;

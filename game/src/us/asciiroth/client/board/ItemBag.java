@@ -61,4 +61,23 @@ public class ItemBag extends Bag<Item> {
         }
         Events.get().fireCellChanged(cell);
     }
+    /** An optimization to avoid creating animation proxies for items, and to keep
+     * their timelines intact while moving
+     * 
+     * @param next
+     * @param item
+     */
+    /* Not sure we can use this: currently items can't be moved except by the player,
+     * because there are no lifecycle hooks to figure out where they can go.
+    public void moveItemTo(Cell next, Item item) {
+        cell.getBoard().moveAnimated(cell.x, cell.y, item, next.x, next.y);
+        super.remove(item);
+        next.getBag().quietlyAdd(item);
+        Events.get().fireCellChanged(cell);
+        Events.get().fireCellChanged(next);
+    }
+    private void quietlyAdd(Item item) {
+        super.add(item);
+    }
+    */
 }

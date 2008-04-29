@@ -19,6 +19,7 @@ import us.asciiroth.client.agents.Boulder;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Item;
@@ -32,9 +33,9 @@ import us.asciiroth.client.items.Key;
 import us.asciiroth.client.util.Util;
 
 /**
- * My god this got complicated... it's just a stupid door. You know, 
- * one that locks whenever it's closed that requires a key of the same
- * color in order to open, just like your average household front door. 
+ * A door that can be open (unlocked) or closed (locked). In the latter case,
+ * it can only be opened by a color event for the color of the door, or by 
+ * the use of a key of the same color as the door. 
  */
 public class Door extends AbstractTerrain implements HasColor {
     
@@ -64,6 +65,12 @@ public class Door extends AbstractTerrain implements HasColor {
      */
     public State getState() {
         return state;
+    }
+    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+        return (state.isOn() & !direction.isDiagonal() && !direction.isVertical());
+    }
+    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+        return (!direction.isDiagonal() && !direction.isVertical());
     }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to) {
@@ -98,7 +105,7 @@ public class Door extends AbstractTerrain implements HasColor {
     }
     @Override
     public void onTrigger(Cell cell) {
-        Util.toggleCellState(cell, state);
+        TerrainUtils.toggleCellState(cell, state);
     }
     private void enterOpenDoor(Event event, Cell to, PlayerBag bag, Item item) {
         if (item instanceof Key && ((HasColor)item).getColor() == color) {

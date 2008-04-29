@@ -40,7 +40,12 @@ public class RedRing extends AbstractItem {
             event.cancel("Are you kidding? You'd fry!");
         }
     }
-    
+    @Override
+    public void onThrow(Event event, Cell cell) {
+        if (cell.getTerrain() instanceof LavaBase) {
+            event.cancel("That would be suicide");
+        }
+    }
     @Override
     public void onDrop(Event event, Cell cell) {
         if (cell.getTerrain() instanceof LavaBase) {

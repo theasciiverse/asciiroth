@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.ui;
 
+import us.asciiroth.client.core.Game;
+
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Event;
 
@@ -35,6 +37,7 @@ public class CellMessageModalPanel extends CellPanel {
     }
     @Override
     public void show() {
+        Game.get().pauseGame();
         DOM.addEventPreview(this);
         super.show();
     }
@@ -42,6 +45,7 @@ public class CellMessageModalPanel extends CellPanel {
     public void hide() {
         DOM.removeEventPreview(this);
         super.hide();
+        Game.get().continueGame();
     }
     @Override
     public boolean onEventPreview(Event event) {

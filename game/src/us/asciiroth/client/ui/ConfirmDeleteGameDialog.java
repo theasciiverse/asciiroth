@@ -15,11 +15,12 @@
  */
 package us.asciiroth.client.ui;
 
+import us.asciiroth.client.core.Game;
+
 import com.google.gwt.user.client.Command;
 import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.Widget;
-import us.asciiroth.client.core.Game;
 
 public class ConfirmDeleteGameDialog extends CenteredPopupPanel {
     public ConfirmDeleteGameDialog(final LoadGameDialog dialog, final String gameName) {

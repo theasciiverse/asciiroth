@@ -17,6 +17,8 @@ package us.asciiroth.client.items.fish;
 
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Flags;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -31,6 +33,15 @@ public class Sturgeon extends Fish {
     @Override
     public void onUse(Event event) {
         super.onUse(event);
+        Player player = event.getPlayer();
+        if (player.getFlags().is(Flags.PARALYSIS_RESISTANT)) {
+            event.addMessage(event.getBoard().getCurrentCell(), 
+                "(You can already resist paralysis)");
+        } else {
+            player.getFlags().add(Flags.PARALYSIS_RESISTANT, true);
+            event.addMessage(event.getBoard().getCurrentCell(),
+                "You feel unstoppable...");
+        }
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<Sturgeon>() {

@@ -15,12 +15,13 @@
  */
 package us.asciiroth.client.store;
 
-import com.google.gwt.user.client.Command;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import com.google.gwt.user.client.Command;
 
 /**
  * A simple in-memory implementation of a store for testing purposes. 

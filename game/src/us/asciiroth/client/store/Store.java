@@ -15,9 +15,10 @@
  */
 package us.asciiroth.client.store;
 
-import com.google.gwt.user.client.Command;
 import java.util.List;
 import java.util.Map;
+
+import com.google.gwt.user.client.Command;
 
 /**
  * An interface describing a persistence provider for the game. There are three providers

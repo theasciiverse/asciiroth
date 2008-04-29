@@ -36,6 +36,11 @@ public class Grenade extends AbstractItem {
         this.fire = (Fire)Registry.get().getPiece(Fire.class);
     }
     @Override
+    public void onUse(Event event) {
+        event.addMessage(event.getBoard().getCurrentCell(), 
+            "Just throw a grenade to use it, but stand back");
+    }
+    @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.FIREBALL_DAMAGE);
     }

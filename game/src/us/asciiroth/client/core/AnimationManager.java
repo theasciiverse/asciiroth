@@ -15,16 +15,20 @@
  */
 package us.asciiroth.client.core;
 
-import com.google.gwt.user.client.Timer;
 import java.util.Date;
 import java.util.List;
+
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.event.GameListener;
 
+import com.google.gwt.user.client.Timer;
+
 /**
- * The class that executes the animation timeline, hopefully adjusting 
- * for the speed of different computers by examining each tick against
- * the real passage of time... this is not my forte though.
+ * The class that executes the animation timeline, using an AnimationProxy 
+ * to bridge between the immutable nature of game pieces (all instances of 
+ * a piece on the board are the same piece) and their occurrence at specific 
+ * places and at different moments on the animation timeline (each instance 
+ * has unique animation-based state in the proxy). 
  *
  */
 public class AnimationManager extends Timer implements GameListener {
@@ -43,14 +47,21 @@ public class AnimationManager extends Timer implements GameListener {
         this.hasBoard = hasBoard;
         this.lastTime = new Date().getTime();
     }
-    
+    /**
+     * The game has been paused. Pausess animation.
+     */
     public void onGamePaused() {
         cancel();
     }
+    /**
+     * The game has been resumed. Resumes animation.
+     */
     public void onGameResumed() {
         scheduleRepeating(5);
     }
-    
+    /**
+     * Main animation loop.
+     */
     public void run() {
         Board board = hasBoard.getBoard();
         if (board == null) {

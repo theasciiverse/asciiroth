@@ -15,10 +15,9 @@
  */
 package us.asciiroth.client.items;
 
+import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Flags;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -34,18 +33,7 @@ public class Healer extends AbstractItem {
     }
     @Override
     public void onUse(Event event) {
-        Player player = event.getPlayer();
-        int currentValue = player.changeHealth(0);
-        if (player.getFlags().is(Flags.POISONED)) {
-            event.cancel("You can't heal, you're poisoned.");
-        } else if (currentValue == Player.MAX_HEALTH) {
-            event.cancel("You're at full health already; let's skip it.");
-        } else {
-            int newValue = player.changeHealth(50);
-            event.addMessage(event.getBoard().getCurrentCell(), 
-                "Healed " + (newValue-currentValue) + " points.");
-            player.getBag().remove(this);
-        }
+        AgentUtils.heal(event, this, 50);
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<Healer>() {

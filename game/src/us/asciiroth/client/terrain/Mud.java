@@ -1,6 +1,5 @@
 package us.asciiroth.client.terrain;
 
-import com.google.gwt.user.client.Random;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
@@ -8,6 +7,8 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
+
+import com.google.gwt.user.client.Random;
 
 /**
  * Mud. Agents get caught in it sometimes when trying to move out.

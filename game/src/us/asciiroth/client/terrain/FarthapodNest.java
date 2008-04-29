@@ -24,7 +24,6 @@ import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Serializer;
-import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.util.Util;
 
@@ -40,7 +39,6 @@ public class FarthapodNest extends Impassable implements HasColor {
     /**
      * Constructor.
      * @param color
-     * @param state
      */
     public FarthapodNest(Color color) {
         // It looks like it's on grass, damn it. This is a recurring problem... what

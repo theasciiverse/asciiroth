@@ -18,6 +18,7 @@ package us.asciiroth.client.util;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+
 import us.asciiroth.client.board.Cell;
 
 /**

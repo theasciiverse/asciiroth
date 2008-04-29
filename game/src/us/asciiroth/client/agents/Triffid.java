@@ -21,7 +21,6 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
-import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
@@ -39,7 +38,16 @@ import us.asciiroth.client.items.PoisonDart;
  *
  */
 public class Triffid extends AbstractAgent implements Agent, Animated {
+    
+    private static final Targeting dartTargeting = new Targeting()
+        .setAttackPlayer(true)
+        .setRange(10);
 
+    private static final Targeting moveTargeting = new Targeting()
+        .setAttackPlayer(true)
+        .setRange(20)
+        .setDoRandom(true);
+    
     private final PoisonDart dart;
     
     /** Constructor. Public access so it can be used in example pieces. */
@@ -57,15 +65,10 @@ public class Triffid extends AbstractAgent implements Agent, Animated {
     }
     public void onTick(Cell cell, int tick) {
         if (tick % 10 == 0) {
-            // Triffid wants to shoot in the general direction of the player.
-            Direction found = AgentUtils.getPathTowardPlayerOrRandom(cell, 6);
-            Event event = Game.get().createEvent(found, false);
-            Game.get().shootItem(event, cell, dart, this);
+            Game.get().shootItem(cell, this, dart, dartTargeting);
         }
         if (tick % 40 == 0) {
-            Direction found = AgentUtils.getPathTowardPlayerOrRandom(cell, 20);
-            Event event = Game.get().createEvent(found, false);
-            Game.get().agentMove(event, cell, this);
+            Game.get().agentMove(cell, this, moveTargeting);
         }
     }
     

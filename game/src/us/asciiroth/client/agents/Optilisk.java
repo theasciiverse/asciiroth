@@ -21,7 +21,6 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
-import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
@@ -37,6 +36,15 @@ import us.asciiroth.client.items.Parabullet;
  */
 public class Optilisk extends AbstractAgent implements Agent, Animated {
 
+    private static final Targeting shootTargeting = new Targeting()
+        .setAttackPlayer(true)
+        .setRange(10);
+    private static final Targeting moveTargeting = new Targeting()
+        .setRange(14)
+        .setAttackPlayer(true)
+        .setDoRandom(true)
+        .setDoVisited(true);
+    
     private final Parabullet bullet;
     
     /** Constructor. Public access so it can be used in example pieces. */
@@ -54,15 +62,9 @@ public class Optilisk extends AbstractAgent implements Agent, Animated {
     }
     public void onTick(Cell cell, int tick) {
         if (tick % 10 == 0) {
-            Direction found = AgentUtils.getPathTowardPlayer(cell, 10);
-            if (found != null) { // TODO: Triffids...
-                Event event = Game.get().createEvent(found, false);
-                Game.get().shootItem(event, cell, bullet, this);
-            }
+            Game.get().shootItem(cell, this, bullet, shootTargeting);
         } else if (tick % 5 == 0) {
-            Direction found = AgentUtils.getPathTowardPlayerOrRandom(cell, 14);
-            Event event = Game.get().createEvent(found, false);
-            Game.get().agentMove(event, cell, this);
+            Game.get().agentMove(cell, this, moveTargeting);
         }
     }
     

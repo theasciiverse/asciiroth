@@ -25,7 +25,6 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.util.Util;
 
 /** 
  * A decorative terrain to spice up lava, that hopefully makes it look
@@ -77,7 +76,7 @@ public class BubblingLava extends LavaBase implements Animated {
     
     private Cell findAdjacentLava(Cell cell) {
         if (cell != null) {
-            return Util.getRandomCell(cell.getAdjacentCells(filter));
+            return TerrainUtils.getRandomCell(cell.getAdjacentCells(filter));
         }
         return null;
     }

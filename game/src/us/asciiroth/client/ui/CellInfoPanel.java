@@ -15,16 +15,17 @@
  */
 package us.asciiroth.client.ui;
 
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Game;
+import us.asciiroth.client.core.Item;
+import us.asciiroth.client.util.Util;
+
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.Timer;
 import com.google.gwt.user.client.ui.HTML;
 import com.google.gwt.user.client.ui.PopupPanel;
-import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Game;
-import us.asciiroth.client.core.Item;
-import us.asciiroth.client.util.Util;
 
 /**
  * This panel appears when you mouse over a cell and provides a legend for 

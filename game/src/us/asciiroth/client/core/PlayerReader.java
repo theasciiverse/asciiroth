@@ -15,12 +15,14 @@
  */
 package us.asciiroth.client.core;
 
+import java.util.Iterator;
+
+import us.asciiroth.client.Registry;
+import us.asciiroth.client.ui.InputManager;
+
 import com.google.gwt.json.client.JSONObject;
 import com.google.gwt.json.client.JSONParser;
 import com.google.gwt.json.client.JSONValue;
-import java.util.Iterator;
-import us.asciiroth.client.Registry;
-import us.asciiroth.client.ui.InputManager;
 
 public class PlayerReader {
 

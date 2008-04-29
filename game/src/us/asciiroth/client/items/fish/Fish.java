@@ -32,9 +32,9 @@ import com.google.gwt.user.client.Random;
 public abstract class Fish extends AbstractItem {
 
     private static final String[] RESPONSES = new String[] {
-        "Yum!", "Nice... nice and raw", "Floppy, but satisfying", "You know, it's not so bad"
+        "You eat it. Yum! ", "You eat it. It's... raw. ", "You eat it. Floppy, but satisfying. ", 
+        "You eat it. You know, it's not so bad! "
     };
-    
     Fish(String name, Symbol symbol) {
         super(name, symbol);
     }

@@ -18,7 +18,6 @@ package us.asciiroth.client.terrain;
 import java.util.List;
 
 import us.asciiroth.client.Registry;
-import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.agents.KillerBee;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;
@@ -85,14 +84,13 @@ public class BeeHive extends Impassable implements HasColor {
         }
         List<Cell> cells = to.getAdjacentCells(new CellFilter() {
             public boolean matches(Cell cell, Direction dir) {
-                // TODO: And, can enter/exit... for now you just can't put it anywhere
-                return (cell.getAgent() == null && AgentUtils.isTerrainViable(to, dir));
+                return cell.canEnter(to, bee, false);
             }
         });
         for (Cell cell : cells) {
             cell.setAgent(this.bee);
         }
-        Util.toggleCellState(to, state);
+        TerrainUtils.toggleCellState(to, state);
     }
     
     /**

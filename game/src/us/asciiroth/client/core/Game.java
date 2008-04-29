@@ -15,13 +15,12 @@
  */
 package us.asciiroth.client.core;
 
-import com.google.gwt.user.client.Command;
-import com.google.gwt.user.client.DOM;
-import com.google.gwt.user.client.Element;
-import com.google.gwt.user.client.Timer;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import us.asciiroth.client.agents.AgentUtils;
+import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.BoardLoader;
 import us.asciiroth.client.board.BoardReader;
@@ -48,6 +47,11 @@ import us.asciiroth.client.ui.MainMenu;
 import us.asciiroth.client.ui.PlayerPalette;
 import us.asciiroth.client.util.Profile;
 import us.asciiroth.client.util.Util;
+
+import com.google.gwt.user.client.Command;
+import com.google.gwt.user.client.DOM;
+import com.google.gwt.user.client.Element;
+import com.google.gwt.user.client.Timer;
 
 /**
  * Central controller for the game. 
@@ -368,10 +372,22 @@ public class Game implements HasBoard {
     /* In-game actions
     /* --------------------------------------------------------------------- */
     
+    public Event setToShoot() {
+        Event event = createEvent(null, true);
+        event.addMessage(board.getCurrentCell(), "Throw in what direction?");
+        return event;
+    }
+    
+    public void shootItem(Cell agentLoc, Agent agent, Item item, Targeting targeting) {
+        Direction found = AgentUtils.findPathToTarget(agentLoc, agent, targeting);
+        if (found != null) {
+            Event event = createEvent(found, (player == agent));
+            shootItem(event, agentLoc, item, agent, 100);
+        }
+    }
     public void shootItem(Event event, Cell cell, Item item, Agent originator) {
         shootItem(event, cell, item, originator, 100);
     }
-    
     public void shootItem(Event event, Cell cell, Item item, Agent originator, int squares) {
         InFlightItem flier = new InFlightItem(item, event.getDirection(), originator, squares);
         cell.getTerrain().onFlyOver(event, cell, flier);
@@ -385,6 +401,8 @@ public class Game implements HasBoard {
         return throwItem(direction, 100);
     }
     
+    // Currently nothing directly uses this, but it's on my plate to consider limiting
+    // how far the player can throw things. But that might happen within this method.
     public Event throwItem(Direction direction, int squares) {
         Event event = createEvent(direction, true);
         Item item = player.getBag().getSelected();
@@ -397,7 +415,7 @@ public class Game implements HasBoard {
         if (event.isCancelled()) {
             return event;
         }
-        item.onThrow(event);
+        item.onThrow(event, current);
         if (event.isCancelled()) {
             return event;
         }
@@ -406,10 +424,25 @@ public class Game implements HasBoard {
         return event;
     }
     
-    // Cell in one case is the cell of the agent (
-    public void agentMove(Event event, Cell from, Agent agent) {
-        Cell next = from.getAdjacentCell(event.getDirection());
-        from.getTerrain().onExit(event, agent, from, next);
+    public Event fireItem(Direction direction) {
+        Event event = createEvent(direction, true);
+        Item item = player.getBag().getSelected();
+        Cell current = board.getCurrentCell();
+        item.onFire(event, current);
+        return event;
+    }
+    
+    public void agentMove(Cell agentLoc, Agent agent, Targeting targeting) {
+        Direction direction = AgentUtils.findPathToTarget(agentLoc, agent, targeting);
+        if (direction != null) {
+            Event event = createEvent(direction, false);
+            agentMove(event, agentLoc, agent);
+        }
+    }
+    
+    public void agentMove(Event event, Cell agentLoc, Agent agent) {
+        Cell next = agentLoc.getAdjacentCell(event.getDirection());
+        agentLoc.getTerrain().onExit(event, agent, agentLoc, next);
         if (event.isCancelled()) {
             return;
         }
@@ -418,7 +451,7 @@ public class Game implements HasBoard {
             event.cancel();
             return;
         }
-        next.getTerrain().onEnter(event, agent, from, next);
+        next.getTerrain().onEnter(event, agent, agentLoc, next);
         if (event.isCancelled()) {
             return;
         }
@@ -429,12 +462,12 @@ public class Game implements HasBoard {
             if (nextAgent == player) {
                 agent.onHit(event, next, nextAgent);    
             }
-            nextAgent.onHitBy(event, from, agent);
+            nextAgent.onHitBy(event, agentLoc, agent);
             if (event.isCancelled()) {
                 return;
             }
         }
-        from.moveAgentTo(next, from.getAgent());
+        agentLoc.moveAgentTo(next, agentLoc.getAgent());
     }
     /**
      * This fires a terrain enter event to generate any trigger or item 

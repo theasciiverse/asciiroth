@@ -43,13 +43,13 @@ public class Exchanger extends Impassable {
     public void onEnter(Event event, Agent agent, Cell from, Cell to) {
         event.cancel();
         if (event.getPlayer() == agent) {
-            if (event.getPlayer().getBag().getSelected() != PlayerBag.EMPTY_HANDED) {
-                Cell otherSide = to.getAdjacentCell(event.getDirection());
-                Item otherItem = (Item)otherSide.getBag().last();
+            Cell otherSide = to.getAdjacentCell(event.getDirection());
+            Item otherItem = (Item)otherSide.getBag().last();
+            Item selected = event.getPlayer().getBag().getSelected();
+            if (selected != PlayerBag.EMPTY_HANDED && otherItem != null) {
                 otherSide.getBag().remove(otherItem);
-
-                Item selected = event.getPlayer().getBag().exchange(otherItem);
-                otherSide.getBag().add(selected);    
+                otherSide.getBag().add(selected);
+                event.getPlayer().getBag().exchange(otherItem);
             }
         }
     }

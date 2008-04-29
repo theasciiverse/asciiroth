@@ -3,6 +3,7 @@ package us.asciiroth.client.terrain;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
@@ -22,6 +23,22 @@ public class Cliff extends Decorator {
      */
     public Cliff(Terrain terrain) {
         super(terrain);
+    }
+    @Override
+    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+        boolean b = super.canEnter(agent, direction, from, to);
+        if (b) {
+            b = (from.getApparentTerrain() != this.terrain);
+        }
+        return b;
+    }
+    @Override
+    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+        boolean b = super.canExit(agent, direction, from, to);
+        if (b) {
+            b = (from.getApparentTerrain() != this.terrain);
+        }
+        return b;
     }
     @Override
     public void onEnterInternal(Event event, Agent agent, Cell from, Cell to) {

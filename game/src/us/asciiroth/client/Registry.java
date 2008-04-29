@@ -21,11 +21,14 @@ import java.util.Map;
 
 import us.asciiroth.client.agents.Boulder;
 import us.asciiroth.client.agents.Farthapod;
+import us.asciiroth.client.agents.GreatOldOne;
 import us.asciiroth.client.agents.KillerBee;
 import us.asciiroth.client.agents.Optilisk;
 import us.asciiroth.client.agents.Pillar;
 import us.asciiroth.client.agents.Squeaky;
+import us.asciiroth.client.agents.Thermadon;
 import us.asciiroth.client.agents.Triffid;
+import us.asciiroth.client.agents.Tumbleweed;
 import us.asciiroth.client.agents.trees.Alder;
 import us.asciiroth.client.agents.trees.Cactus;
 import us.asciiroth.client.agents.trees.Cypress;
@@ -36,6 +39,7 @@ import us.asciiroth.client.agents.trees.Maple;
 import us.asciiroth.client.agents.trees.Oak;
 import us.asciiroth.client.agents.trees.Spruce;
 import us.asciiroth.client.agents.trees.Willow;
+import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.items.Ammunition;
@@ -44,6 +48,7 @@ import us.asciiroth.client.items.BigHammer;
 import us.asciiroth.client.items.BlueRing;
 import us.asciiroth.client.items.Bow;
 import us.asciiroth.client.items.Bullet;
+import us.asciiroth.client.items.Chalk;
 import us.asciiroth.client.items.EuclideanShard;
 import us.asciiroth.client.items.Fire;
 import us.asciiroth.client.items.Fireball;
@@ -72,6 +77,7 @@ import us.asciiroth.client.terrain.BeeHive;
 import us.asciiroth.client.terrain.BubblingLava;
 import us.asciiroth.client.terrain.Bushes;
 import us.asciiroth.client.terrain.CaveEntrance;
+import us.asciiroth.client.terrain.ChalkedFloor;
 import us.asciiroth.client.terrain.Chest;
 import us.asciiroth.client.terrain.Cliff;
 import us.asciiroth.client.terrain.Cloud;
@@ -86,6 +92,7 @@ import us.asciiroth.client.terrain.FarthapodNest;
 import us.asciiroth.client.terrain.FishPool;
 import us.asciiroth.client.terrain.Floor;
 import us.asciiroth.client.terrain.Flowers;
+import us.asciiroth.client.terrain.ForceField;
 import us.asciiroth.client.terrain.Forest;
 import us.asciiroth.client.terrain.Fountain;
 import us.asciiroth.client.terrain.HighRocks;
@@ -97,6 +104,7 @@ import us.asciiroth.client.terrain.Mud;
 import us.asciiroth.client.terrain.Ocean;
 import us.asciiroth.client.terrain.Pier;
 import us.asciiroth.client.terrain.Pit;
+import us.asciiroth.client.terrain.Reflector;
 import us.asciiroth.client.terrain.Sand;
 import us.asciiroth.client.terrain.ShallowWater;
 import us.asciiroth.client.terrain.Shooter;
@@ -111,6 +119,7 @@ import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.terrain.Water;
 import us.asciiroth.client.terrain.WoodPiling;
 import us.asciiroth.client.terrain.compound.AgentCreator;
+import us.asciiroth.client.terrain.compound.AgentGate;
 import us.asciiroth.client.terrain.compound.ColorRelay;
 import us.asciiroth.client.terrain.compound.DualTerrain;
 import us.asciiroth.client.terrain.compound.ItemCreator;
@@ -247,7 +256,8 @@ public class Registry {
             // No fish and no ammunition in the map editor...
             if (!(s.example() instanceof Ammunition) && 
                 !(s.example() instanceof Fish) && 
-                !(s.example() instanceof ParalysisCell))  {
+                !(s.example() instanceof ParalysisCell) &&
+                !(s.example() instanceof Effect))  {
                 templates.put(key, template);    
             }
         }
@@ -274,6 +284,7 @@ public class Registry {
         add(BlueRing.class, BlueRing.SERIALIZER);
         add(Bow.class, Bow.SERIALIZER);
         add(Bullet.class, Bullet.SERIALIZER);
+        add(Chalk.class, Chalk.SERIALIZER);
         add(EuclideanShard.class, EuclideanShard.SERIALIZER);
         add(Farthapod.class, Farthapod.SERIALIZER);
         add(Fireball.class, Fireball.SERIALIZER);
@@ -303,10 +314,12 @@ public class Registry {
         /* --------------------------------------------------------------------- */
         /* TERRAIN */
         /* --------------------------------------------------------------------- */
+        add(AgentGate.class, AgentGate.SERIALIZER);
         add(BeeHive.class, BeeHive.SERIALIZER);
         add(BubblingLava.class, BubblingLava.SERIALIZER);
         add(Bushes.class, Bushes.SERIALIZER);
         add(CaveEntrance.class, CaveEntrance.SERIALIZER);
+        add(ChalkedFloor.class, ChalkedFloor.SERIALIZER);
         add(Chest.class, Chest.SERIALIZER);
         add(Cliff.class, Cliff.SERIALIZER);
         add(Cloud.class, Cloud.SERIALIZER);
@@ -326,6 +339,7 @@ public class Registry {
         add(Floor.class, Floor.SERIALIZER);
         add(Flowers.class, Flowers.SERIALIZER);
         add(Fountain.class, Fountain.SERIALIZER);
+        add(ForceField.class, ForceField.SERIALIZER);
         add(Forest.class, Forest.SERIALIZER);
         add(Grass.class, Grass.SERIALIZER);
         add(HighRocks.class, HighRocks.SERIALIZER);
@@ -338,6 +352,7 @@ public class Registry {
         add(ParalysisCell.class, ParalysisCell.SERIALIZER);
         add(Pier.class, Pier.SERIALIZER);
         add(Pit.class, Pit.SERIALIZER);
+        add(Reflector.class, Reflector.SERIALIZER);
         add(Sand.class, Sand.SERIALIZER);
         add(ShallowWater.class, ShallowWater.SERIALIZER);
         add(Shooter.class, Shooter.SERIALIZER);
@@ -348,6 +363,7 @@ public class Registry {
         add(Surf.class, Surf.SERIALIZER);
         add(Switch.class, Switch.SERIALIZER);
         add(Teleporter.class, Teleporter.SERIALIZER);
+        add(Tumbleweed.class, Tumbleweed.SERIALIZER);
         add(Turnstile.class, Turnstile.SERIALIZER);
         add(Wall.class, Wall.SERIALIZER);
         add(Water.class, Water.SERIALIZER);
@@ -357,10 +373,12 @@ public class Registry {
         /* AGENTS */
         /* --------------------------------------------------------------------- */
         add(Boulder.class, Boulder.SERIALIZER);
+        add(GreatOldOne.class, GreatOldOne.SERIALIZER);
         add(KillerBee.class, KillerBee.SERIALIZER);
         add(Optilisk.class, Optilisk.SERIALIZER);
         add(Pillar.class, Pillar.SERIALIZER);
         add(Squeaky.class, Squeaky.SERIALIZER);
+        add(Thermadon.class, Thermadon.SERIALIZER);
         add(Triffid.class, Triffid.SERIALIZER);
         
         /* --------------------------------------------------------------------- */

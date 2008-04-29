@@ -78,6 +78,7 @@ public class Direction {
     public Direction getReverseDirection() {
         return byName.get(reverseName);
     }
+    
     /** 
      *  A diagonal direction: northeast, northwest, southeast or southwest.
      *  @return true if diagonal  

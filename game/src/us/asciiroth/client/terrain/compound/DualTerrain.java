@@ -19,6 +19,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Item;
@@ -28,7 +29,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.effects.InFlightItem;
-import us.asciiroth.client.terrain.TerrainUtil;
+import us.asciiroth.client.terrain.TerrainUtils;
 import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.util.Util;
 
@@ -80,6 +81,18 @@ public class DualTerrain implements TerrainProxy, Terrain, HasColor {
     public Terrain getProxiedTerrain() {
         return (state.isOn()) ? terrain1 : terrain2;
     }
+    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+        if (state.isOn()) {
+            return terrain1.canEnter(agent, direction, from, to);
+        }
+        return terrain2.canEnter(agent, direction, from, to);
+    }
+    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+        if (state.isOn()) {
+            return terrain1.canExit(agent, direction, from, to);
+        }
+        return terrain2.canExit(agent, direction, from, to);
+    }
     public void onDrop(Event event, Cell cell, Item item) {
         if (state.isOn()) {
             terrain1.onDrop(event, cell, item);
@@ -118,7 +131,7 @@ public class DualTerrain implements TerrainProxy, Terrain, HasColor {
         switchTerrains(cell);
     }
     public void switchTerrains(Cell cell) {
-        Terrain flippedDualTerrain = TerrainUtil.getTerrainOtherState(this, state);
+        Terrain flippedDualTerrain = TerrainUtils.getTerrainOtherState(this, state);
         cell.setTerrain(flippedDualTerrain);
     }
     public String getName() {

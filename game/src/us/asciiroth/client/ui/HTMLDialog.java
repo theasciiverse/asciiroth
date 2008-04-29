@@ -15,6 +15,9 @@
  */
 package us.asciiroth.client.ui;
 
+import us.asciiroth.client.core.Game;
+import us.asciiroth.client.util.Util;
+
 import com.google.gwt.http.client.Request;
 import com.google.gwt.http.client.RequestBuilder;
 import com.google.gwt.http.client.RequestCallback;
@@ -24,8 +27,6 @@ import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.HTML;
 import com.google.gwt.user.client.ui.ScrollPanel;
 import com.google.gwt.user.client.ui.Widget;
-import us.asciiroth.client.core.Game;
-import us.asciiroth.client.util.Util;
 
 /**
  * A reusable dialog that loads an HTML URL into a scroll panel. Used at 

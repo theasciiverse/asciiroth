@@ -17,6 +17,10 @@ package us.asciiroth.client.core;
 
 import us.asciiroth.client.board.Board;
 
+/**
+ * A model element that can provide access to the current game board.
+ *
+ */
 public interface HasBoard {
     public Board getBoard();
 }

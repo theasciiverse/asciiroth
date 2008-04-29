@@ -15,8 +15,6 @@
  */
 package us.asciiroth.client.items;
 
-import com.google.gwt.user.client.Random;
-
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
@@ -28,6 +26,8 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
+
+import com.google.gwt.user.client.Random;
 
 /**
  * If this dart hits the player, the player is poisoned, and cannot heal

@@ -20,7 +20,6 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
-import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
@@ -32,6 +31,12 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  *
  */
 public class Squeaky extends AbstractAgent implements Animated {
+    
+    private static final Targeting targeting = new Targeting()
+        .setAttackPlayer(true)
+        .setDoRandom(true)
+        .setDoVisited(true)
+        .setRange(6);
     
     /** Constructor. */
     private Squeaky() {
@@ -47,9 +52,7 @@ public class Squeaky extends AbstractAgent implements Animated {
     }    
     public void onTick(Cell cell, int tick) {
         if (tick % 5 == 0) {
-            Direction found = AgentUtils.getPathTowardPlayerOrRandom(cell, 4);
-            Event event = Game.get().createEvent(found, false);
-            Game.get().agentMove(event, cell, this);
+            Game.get().agentMove(cell, this, targeting);
         }
     }
     

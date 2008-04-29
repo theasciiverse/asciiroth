@@ -15,7 +15,10 @@
  */
 package us.asciiroth.client.terrain;
 
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -25,7 +28,7 @@ import us.asciiroth.client.core.Symbol;
  * They can be created in many colors. 
  *
  */
-public class Flowers extends AbstractTerrain implements HasColor {
+public class Flowers extends FlatTerrain implements HasColor {
 
     private final Color color;
     
@@ -35,6 +38,12 @@ public class Flowers extends AbstractTerrain implements HasColor {
     }
     public Color getColor() {
         return color;
+    }
+    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+        return true;
+    }
+    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+        return true;
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new Serializer<Flowers>() {

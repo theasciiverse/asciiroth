@@ -18,6 +18,7 @@ package us.asciiroth.client.terrain;
 import us.asciiroth.client.agents.Flier;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.InFlightItem;
@@ -36,6 +37,14 @@ public abstract class LowImpassableTerrain extends Impassable {
      */
     LowImpassableTerrain(String name, Symbol symbol) {
         super(name, symbol);
+    }
+    @Override
+    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+        return (agent instanceof Flier);
+    }
+    @Override
+    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+        return (agent instanceof Flier);
     }
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {

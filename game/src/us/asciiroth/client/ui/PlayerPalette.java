@@ -15,14 +15,15 @@
  */
 package us.asciiroth.client.ui;
 
-import com.google.gwt.user.client.ui.FlowPanel;
-import com.google.gwt.user.client.ui.HTML;
-import com.google.gwt.user.client.ui.Image;
-import com.google.gwt.user.client.ui.RootPanel;
 import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.event.FlagsListener;
 import us.asciiroth.client.event.PlayerListener;
+
+import com.google.gwt.user.client.ui.FlowPanel;
+import com.google.gwt.user.client.ui.HTML;
+import com.google.gwt.user.client.ui.Image;
+import com.google.gwt.user.client.ui.RootPanel;
 
 public class PlayerPalette extends AttributesPalette implements PlayerListener, FlagsListener {
 

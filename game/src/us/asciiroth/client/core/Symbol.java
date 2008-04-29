@@ -18,9 +18,11 @@ package us.asciiroth.client.core;
 import us.asciiroth.client.util.Util;
 
 /**
- * The representation of a piece in the game. Although immutable, a symbol can 
- * describe a piece in two sets of colors, one for an "outside" map and one for
- * underground (in the game, these are often inverse colors to one another).
+ * An immutable, visual representation of a piece in the game. Game boards are 
+ * marked as either outside or not (underground), which indicates that the 
+ * board is either lit by sunlight (and thus more naturally colored), or not. 
+ * In the latter case, the color scheme is the same kind of inverse white-on-black
+ * colors you see in a terminal and that is the stuff of rouguelike games.
  * <p>
  * Symbols are layered, currently with terrain on the bottom, followed by items, 
  * then effects, and then the agent if present. The highest entity, color or 

@@ -17,6 +17,7 @@ package us.asciiroth.client.core;
 
 import java.util.HashMap;
 import java.util.Map;
+
 import us.asciiroth.client.util.Util;
 
 /**
@@ -87,7 +88,7 @@ public class Color {
      * color, but don't use it, helps to circumvent examining the entire board for 
      * a color that is known to be a no-op. 
      */
-    public static final Color NONE                  = new Color("None", "");
+    public static final Color NONE                  = new Color("None", "#000000");
     
     public static final Color VERYBLACK             = new Color("Very Black", "#111111");
     public static final Color NEARBLACK             = new Color("Near Black", "#333333");

@@ -25,7 +25,7 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
-import us.asciiroth.client.terrain.TerrainUtil;
+import us.asciiroth.client.terrain.TerrainUtils;
 import us.asciiroth.client.terrain.compound.ParalysisCell;
 import us.asciiroth.client.terrain.compound.StandIn;
 
@@ -64,7 +64,7 @@ public class Parabullet extends AbstractItem implements Ammunition {
         // this...
         if (!(agentLoc.getTerrain() instanceof StandIn)) {
             ParalysisCell pc = (ParalysisCell)Registry.get().getPiece(ParalysisCell.class);
-            StandIn standIn = TerrainUtil.getStandInTerrain(agentLoc, pc, 40);
+            StandIn standIn = TerrainUtils.getStandInTerrain(agentLoc, pc, 40);
             agentLoc.setTerrain(standIn);
         }
     }

@@ -17,9 +17,16 @@ package us.asciiroth.client.core;
 
 
 /**
- * A kind of piece that exists on the board above items
- * and terrain, used to handle animation of various kinds
- * like thrown items
+ * A kind of piece that exists on the board above items and terrain, 
+ * used to handle animation like the throwing of items. It has two 
+ * important consequences for animated pieces. First the animation 
+ * timeline (tick count) of an effect always starts at zero, and not at a
+ * randomly seeded starting tick. Second, effects are not saved on 
+ * the board. Instead, the game will wait to save until all non-transient
+ * effects have played out on the board. This is important with thrown 
+ * items, for example, since their flight must end to accurately decide
+ * what will happen to them on the board. Other effects, like bullets, are
+ * not saved with the board.  
  *
  */
 public interface Effect extends Piece {

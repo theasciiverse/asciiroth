@@ -1,0 +1,155 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.terrain;
+
+import java.util.List;
+
+import us.asciiroth.client.Registry;
+import us.asciiroth.client.board.Board;
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Direction;
+import us.asciiroth.client.core.State;
+import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.terrain.compound.StandIn;
+
+import com.google.gwt.user.client.Random;
+
+public class TerrainUtils {
+
+    /**
+     * Creates and caches a stand-in piece at the indicated cell, of the indicated terrain
+     * and for the indicated duration. This method does not change the board
+     * @param cell          location of new piece
+     * @param newTerrain    the terrain to temporarily show at this cell
+     * @param duration      the length (in ticks) to show this different terrain
+     * @return              the new stand-in piece to accomplish the temporary board change
+     */
+    public static StandIn getStandInTerrain(Cell cell, Terrain newTerrain, int duration) {
+        StandIn si = new StandIn(newTerrain, cell.getTerrain(), duration);
+        String s = StandIn.SERIALIZER.store(si);
+        si = (StandIn)Registry.get().getPiece(s);
+        return si;
+    }
+    
+    /**
+     * Get this terrain piece but with its state toggled.If a piece is supplied that
+     * does not have state, it will simply be returned by this method. The new terrain 
+     * piece is cached by the Registry, but this method does not change the board.
+     * <p>
+     * TODO: This would be more straightforward if there was a HasState interface...
+     * @param terrain
+     * @param state
+     * @return      the new terrain piece with its state toggled on/off
+     */
+    public static Terrain getTerrainOtherState(Terrain terrain, State state) {
+        String key = Registry.get().getKey(terrain);
+        if (state.isOn()) {
+            key = key.replaceAll("\\bon\\b", "off");
+        } else {
+            key = key.replaceAll("\\boff\\b", "on");
+        }
+        return (Terrain)Registry.get().getPiece(key);
+    }
+    /**
+     * Given a cell with a terrain that has a direction, and the current 
+     * direction of that terrain, this method creates and caches a terrain
+     * piece with an opposite direction. It does not change the board. 
+     * <p>
+     * TODO: This would be more straightforward if there were a HasDirection 
+     * interface, although I'm not sure I want to create one of these for every
+     * bit of state that terrain can have.
+     * <p>
+     * @param cell  the target cell
+     * @param dir   the current direction of the terrain
+     * @return      the new terrain piece with its direction reversed
+     */
+    public static Terrain getTerrainWithReverseDirection(Cell cell, Direction dir) {
+        String key = Registry.get().getKey(cell.getTerrain());
+        String[] parts = key.split(dir.getName());
+        key = parts[0] + dir.getReverseDirection().getName() + parts[1];
+        return (Terrain)Registry.get().getPiece(key);
+    }
+    
+    /**
+     * To support animated pieces that loop around the board, this method returns
+     * the approximate cell located on the opposite side of the board. It's 
+     * approximate because there are many edge cases that aren't worth considering
+     * in this method.
+     * @param cell
+     * @param direction
+     * @return  approximate cell on the opposite side of the board
+     */
+    public static Cell getCellOnOppositeSide(Cell cell, Direction direction) {
+        // Top or bottom of map, preference north/south
+        if (cell.getY() == 0 || cell.getY() == (Board.ROWS-1)) {
+            if (direction.isNortherly()) {
+                return cell.getBoard().getCellAt(cell.getX(), Board.ROWS-1);
+            } else if (direction.isSoutherly()) {
+                return cell.getBoard().getCellAt(cell.getX(), 0);
+            } else if (direction.isEasterly()) {
+                return cell.getBoard().getCellAt(0, cell.getY());
+            } else if (direction.isWesterly()) {
+                return cell.getBoard().getCellAt(Board.COLUMNS-1, cell.getY());
+            }
+        }
+        // left or right of map, preference east/west
+        else {
+            if (direction.isEasterly()) {
+                return cell.getBoard().getCellAt(0, cell.getY());
+            } else if (direction.isWesterly()) {
+                return cell.getBoard().getCellAt(Board.COLUMNS-1, cell.getY());
+            } else if (direction.isNortherly()) {
+                return cell.getBoard().getCellAt(cell.getX(), Board.ROWS-1);
+            } else if (direction.isSoutherly()) {
+                return cell.getBoard().getCellAt(cell.getX(), 0);
+            } 
+        }
+        return null;
+    }
+    
+    /**
+     * Given a list of directions, choose one at random.
+     * @param directions
+     * @return  a randomly chosen direction taken from the list of directions
+     */
+    public static Direction getRandomDirection(List<Direction> directions) {
+        return (directions.isEmpty()) ? 
+            null : (Direction)directions.get(Random.nextInt(directions.size()));
+    }
+    
+    /**
+     * Give a list of cells, choose one at random.
+     * @param cells
+     * @return  a randomly chosen cell taken from the list of cells
+     */
+    public static Cell getRandomCell(List<Cell> cells) {
+        return (cells.isEmpty()) ?
+            null : (Cell)cells.get(Random.nextInt(cells.size()));
+    }
+    
+    /**
+     * Assuming the indicated cell has a terrain type with  state, this method
+     * toggles the state on/off and then changes the terrain for that cell. 
+     * This method does change the board.
+     * @param cell
+     * @param state
+     */
+    public static void toggleCellState(Cell cell, State state) {
+        Terrain other = getTerrainOtherState(cell.getTerrain(), state);
+        cell.setTerrain(other);
+    }
+    
+}

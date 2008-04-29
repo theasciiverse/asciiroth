@@ -19,6 +19,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
@@ -64,6 +65,12 @@ public class StandIn implements TerrainProxy, Terrain, Animated, Effect {
     }
     public Terrain getProxiedTerrain() {
         return active;
+    }
+    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+        return active.canEnter(agent, direction, from, to);
+    }
+    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+        return active.canExit(agent, direction, from, to);
     }
     public void onDrop(Event event, Cell cell, Item item) {
         active.onDrop(event, cell, item);

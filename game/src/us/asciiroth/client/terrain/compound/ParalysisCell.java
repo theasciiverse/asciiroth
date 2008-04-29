@@ -18,6 +18,7 @@ package us.asciiroth.client.terrain.compound;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -33,15 +34,19 @@ public class ParalysisCell extends AbstractTerrain {
     ParalysisCell() {
         super("Paralysis Field", new Symbol("&#160;", null, Color.DARKVIOLET));
     }
-
-    // Cannot use Impassable, because on the outside you want agents to recognize this as 
-    // a cell that can be entered and thus, attacked.  
-    
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<ParalysisCell>() {
-        public ParalysisCell create(String[] args) {
-            return new ParalysisCell();
+    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+        return true;
+    }
+    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+        return false;
+    }
+    @Override
+    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+        // Only attack-style moves are allowed into a paralysis cell.
+        if (to.getAgent() == null) {
+            event.cancel();
         }
-    };
+    }
     @Override
     public void onExit(Event event, Agent agent, Cell from, Cell to) {
         event.cancel(from, "You cannot move!");
@@ -52,4 +57,13 @@ public class ParalysisCell extends AbstractTerrain {
             event.cancel("You can't shoot, it'll ricochet!");
         }
     }
+
+    // Cannot use Impassable, because on the outside you want agents to recognize this as 
+    // a cell that can be entered and thus, attacked.  
+    
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<ParalysisCell>() {
+        public ParalysisCell create(String[] args) {
+            return new ParalysisCell();
+        }
+    };
 }

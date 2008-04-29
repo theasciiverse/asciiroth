@@ -15,14 +15,16 @@
  */
 package us.asciiroth.client.ui;
 
+import java.util.List;
+
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Game;
+import us.asciiroth.client.core.Player;
+
 import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.ListBox;
 import com.google.gwt.user.client.ui.Widget;
-import java.util.List;
-import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Game;
-import us.asciiroth.client.core.Player;
 
 public class LoadGameDialog extends CenteredPopupPanel {
 

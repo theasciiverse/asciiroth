@@ -87,12 +87,12 @@ public class Shooter extends Impassable implements Terrain, Animated, HasColor {
     }
     @Override
     public void onTrigger(Cell cell) {
-        Util.toggleCellState(cell, state);
+        TerrainUtils.toggleCellState(cell, state);
     }
     public void onTick(Cell cell, int tick) {
         if (tick % 5 == 0 && state.isOn()) {
             Event event = Game.get().createEvent((direction == null) ? 
-                Util.getRandomDirection(Direction.getAdjacentDirections()) : direction,
+                TerrainUtils.getRandomDirection(Direction.getAdjacentDirections()) : direction,
                 false);
             Game.get().shootItem(event, cell, this.bullet, null);
         }

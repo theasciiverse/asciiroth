@@ -19,6 +19,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Item;
@@ -36,7 +37,7 @@ import us.asciiroth.client.util.Util;
  * is true even if the items are thrown across this terrain type.   
  *
  */
-public class ColorTransformer extends AbstractTerrain {
+public class ColorTransformer extends FlatTerrain {
 
     private final Color fromColor;
     private final Color toColor;
@@ -46,6 +47,12 @@ public class ColorTransformer extends AbstractTerrain {
             new Symbol("2", fromColor, toColor));
         this.fromColor = fromColor;
         this.toColor = toColor;
+    }
+    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+        return true;
+    }
+    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+        return true;
     }
     
     @Override

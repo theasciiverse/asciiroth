@@ -15,6 +15,14 @@
  */
 package us.asciiroth.client.board;
 
+import us.asciiroth.client.Registry;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Direction;
+import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Piece;
+import us.asciiroth.client.core.Player;
+import us.asciiroth.client.core.Terrain;
+
 import com.google.gwt.json.client.JSONArray;
 import com.google.gwt.json.client.JSONBoolean;
 import com.google.gwt.json.client.JSONNumber;
@@ -23,13 +31,6 @@ import com.google.gwt.json.client.JSONParser;
 import com.google.gwt.json.client.JSONString;
 import com.google.gwt.json.client.JSONValue;
 import com.google.gwt.user.client.Command;
-import us.asciiroth.client.Registry;
-import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Direction;
-import us.asciiroth.client.core.Item;
-import us.asciiroth.client.core.Piece;
-import us.asciiroth.client.core.Player;
-import us.asciiroth.client.core.Terrain;
 
 /**
  * The board reader is used by the editor which does not need the player
@@ -136,6 +137,8 @@ public class BoardReader {
         String token, key = null;
         Cell cell = null;
         JSONValue value = null;
+        // We don't recreate cells, after the first go, we just reinit them
+        boolean exists = (board.cells[0][0] != null);
         
         for (int mapY=0; mapY < Board.ROWS; mapY++) {
             String row = diagram.get(mapY).isString().stringValue();
@@ -148,7 +151,8 @@ public class BoardReader {
                 }
                 
                 // This is the only place that a cell should ever be created.
-                cell = board.cells[mapX][mapY] = new Cell(board, mapX, mapY);
+                cell = board.cells[mapX][mapY] = (exists) ?
+                    cell.init(board) : new Cell(board, mapX, mapY);
                 
                 // Find token, retrieve keys from legend. If one (String) it has to 
                 // be a terrain. If it's an array, then it represents stuff/agent/

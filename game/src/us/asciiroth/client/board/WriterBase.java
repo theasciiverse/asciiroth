@@ -15,12 +15,13 @@
  */
 package us.asciiroth.client.board;
 
+import java.util.List;
+
 import com.google.gwt.json.client.JSONArray;
 import com.google.gwt.json.client.JSONBoolean;
 import com.google.gwt.json.client.JSONNumber;
 import com.google.gwt.json.client.JSONObject;
 import com.google.gwt.json.client.JSONString;
-import java.util.List;
 
 /**
  * Base class for serializers.

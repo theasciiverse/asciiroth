@@ -78,6 +78,13 @@ public class Event {
         return direction;
     }
     /**
+     * Set a new direction.
+     * @param direction
+     */
+    public void setDirection(Direction direction) {
+        this.direction = direction;
+    }
+    /**
      * Cancel this event. Usually this means the originally intended action is prevented,
      * but it can mean in certain circumstances that the normal flow of the event is 
      * changed. See the documentation for individual callback methods for details on what
@@ -164,7 +171,6 @@ public class Event {
     /**
      * Add a message, with the indicated cell as the target of the message, that
      * should stay until the user dismisses the message.
-     * @param cell
      * @param message
      */
     public void addModalMessage(String message) {

@@ -17,6 +17,7 @@ package us.asciiroth.client.terrain;
 
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Symbol;
 
@@ -32,6 +33,12 @@ public abstract class FlatTerrain extends AbstractTerrain {
      */
     public FlatTerrain(String name, Symbol symbol) {
         super(name, symbol);
+    }
+    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+        return (!direction.isVertical());
+    }
+    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+        return (!direction.isVertical());
     }
     @Override
     public void onExit(Event event, Agent agent, Cell from, Cell to) {

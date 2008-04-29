@@ -15,8 +15,9 @@
  */
 package us.asciiroth.client.ui;
 
-import com.google.gwt.core.client.GWT;
 import us.asciiroth.client.util.Profile;
+
+import com.google.gwt.core.client.GWT;
 
 /** Simple logging class. */
 public class Log {

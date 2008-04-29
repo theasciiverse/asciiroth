@@ -20,6 +20,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
@@ -41,7 +42,12 @@ public class Crate extends AbstractTerrain {
             .setOutside(Color.BLACK, Color.BUILDING_FLOOR));
         this.item = item;
     }
-    
+    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+        return false;
+    }
+    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+        return false;
+    }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to) {
         event.cancel();

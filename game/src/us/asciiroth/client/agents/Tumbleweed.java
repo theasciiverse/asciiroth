@@ -1,0 +1,120 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.agents;
+
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Animated;
+import us.asciiroth.client.core.BaseSerializer;
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.CombatStats;
+import us.asciiroth.client.core.Direction;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Game;
+import us.asciiroth.client.core.Serializer;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.terrain.TerrainUtils;
+import us.asciiroth.client.ui.Log;
+
+/**
+ * A tumbleweed tumbles, in whatever direction, slowly. The coloration assumes 
+ * it'll be used in the desert. It doesn't really do anything but add local
+ * color.
+ *
+ */
+public class Tumbleweed extends AbstractAgent implements Animated {
+    
+    private static Targeting targeting = new Targeting().setRange(1);
+    
+    private final Direction direction;
+    
+    public Tumbleweed(Direction direction) {
+        super("Tumbleweed", CombatStats.INDESTRUCTIBLE, new Symbol("*", Color.SADDLEBROWN));
+        this.direction = direction;
+    }
+    @Override
+    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
+        Direction dir = AgentUtils.findPathInDirection(agentLoc, agent, event.getDirection(), targeting);
+        if (dir != null) {
+            // Can't use the targeting version, it doesn't work.
+            Event e = Game.get().createEvent(dir, false);
+            Game.get().agentMove(e, agentLoc, agent);
+        } else {
+            event.cancel();
+        }
+    }
+    
+    public void onTick(Cell cell, int tick) {
+        if (tick%20==0) {
+            // Need to test this first becauese findPathInDirection will automatically try and
+            // compensate for the board edge by finding a direction going sideways along it, 
+            // and that's not how we want to adjust in this situation.
+            Cell next = cell.getAdjacentCell(direction);
+            if (next != null) {
+                // Now allow normal pathfinding around obstacles to occur.
+                Direction dir = AgentUtils.findPathInDirection(cell, this, direction, targeting);
+                next = cell.getAdjacentCell(dir);
+                if (next != null) {
+                    if (next.canEnter(cell, this, false)) {
+                        Event event = Game.get().createEvent(dir, false);
+                        Game.get().agentMove(event, cell, this);
+                    }
+                }
+            } else {
+                next = TerrainUtils.getCellOnOppositeSide(cell, direction);
+                if (next.canEnter(cell, this, false)) {
+                    cell.removeAgent(this);
+                    next.setAgent(this);
+                    return;
+                }
+                // I don't understand this... I guess it forces a lateral move -2 or 2 
+                // directions from head on? I don't believe this will work anymore.
+                
+                // Now in theory, this method will move the piece laterally, because it can 
+                // tell that the direction in question leads to a null cell... in fact it 
+                // doesn't seem to work.
+                Direction dir = AgentUtils.findPathInDirection(cell, this, direction, targeting);
+                // Then use that direction to move the tumbleweed...
+                next = cell.getAdjacentCell(dir);
+                // And use that position to find hopefully unblocked position on board
+                next = TerrainUtils.getCellOnOppositeSide(next, direction);
+                if (next.canEnter(cell, this, false)) {
+                    cell.removeAgent(this);
+                    next.setAgent(this);
+                    return;
+                }
+                // but if that remains untrue, remove the tumbleweed from the board. it looks
+                // funny traveling on the edge of the board to find an opening.
+                cell.removeAgent(this);
+            }
+        }
+    }
+    
+    public static final Serializer SERIALIZER = new BaseSerializer<Tumbleweed>() {
+        public Tumbleweed create(String[] args) {
+            return new Tumbleweed(Direction.byName(args[1]));
+        }
+        public Tumbleweed example() {
+            return new Tumbleweed(Direction.WEST);
+        }
+        public String store(Tumbleweed t) {
+            return "Tumbleweed|"+t.direction.getName();
+        }
+        public String template(String type) {
+            return "Tumbleweed|{direction}";
+        }
+    };
+}

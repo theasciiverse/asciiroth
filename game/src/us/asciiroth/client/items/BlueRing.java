@@ -21,6 +21,7 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
+import us.asciiroth.client.terrain.LavaBase;
 import us.asciiroth.client.terrain.WaterBase;
 
 /**
@@ -30,18 +31,21 @@ import us.asciiroth.client.terrain.WaterBase;
  *
  */
 public class BlueRing extends AbstractItem {
-
     private BlueRing() {
         super("Blue Ring", new Symbol("o", Color.BLUE));
     }
-    
+    @Override
+    public void onThrow(Event event, Cell cell) {
+        if (cell.getTerrain() instanceof LavaBase) {
+            event.cancel("That would be suicide");
+        }
+    }
     @Override
     public void onDeselect(Event event, Cell cell) {
         if (cell.getTerrain() instanceof WaterBase) {
             event.cancel("You can't swim. You've got to keep the ring on.");
         }
     }
-    
     @Override
     public void onDrop(Event event, Cell cell) {
         if (cell.getTerrain() instanceof WaterBase) {
@@ -53,12 +57,10 @@ public class BlueRing extends AbstractItem {
     public void onUse(Event event) {
         event.cancel("To wear the ring, just keep it selected");
     }
-
     /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<BlueRing>() {
         public BlueRing create(String[] args) {
             return new BlueRing();
         }
     };
-    
 }

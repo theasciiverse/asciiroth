@@ -6,7 +6,6 @@ import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
-import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.HasColor;
@@ -20,6 +19,11 @@ import us.asciiroth.client.core.Symbol;
  */
 public class KillerBee extends Flier implements HasColor, Animated {
 
+    private static final Targeting targeting = new Targeting()
+        .setRange(7)
+        .setDoRandom(true)
+        .setAttackPlayer(true);
+    
     private final Color color;
 
     private KillerBee() {
@@ -34,9 +38,7 @@ public class KillerBee extends Flier implements HasColor, Animated {
     }
     public void onTick(Cell cell, int tick) {
         if (tick % 3 == 0) {
-            Direction found = AgentUtils.getPathTowardPlayerOrRandom(cell, 7);
-            Event event = Game.get().createEvent(found, false);
-            Game.get().agentMove(event, cell, this);
+            Game.get().agentMove(cell, this, targeting);
         }
     }
     @Override

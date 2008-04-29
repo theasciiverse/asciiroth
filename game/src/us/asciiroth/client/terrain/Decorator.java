@@ -18,6 +18,7 @@ package us.asciiroth.client.terrain;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Symbol;
@@ -63,6 +64,12 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
     }
     public Terrain getProxiedTerrain() {
         return terrain;
+    }
+    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+        return terrain.canEnter(agent, direction, from, to);
+    }
+    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+        return terrain.canExit(agent, direction, from, to);
     }
     public void onEnter(Event event, Agent agent, Cell from, Cell to) {
         terrain.onEnter(event, agent, from, to);

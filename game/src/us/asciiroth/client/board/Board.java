@@ -218,12 +218,54 @@ public class Board {
      * Visit every cell on the board, for whatever reason.
      * @param visitor
      */
-    public void visit(BoardVisitor visitor) {
+    public Cell visit(BoardVisitor visitor) {
+        Cell cell = null;
         for (int y=0; y < Board.ROWS; ++y) {
             for (int x=0; x < Board.COLUMNS; ++x) {
-                visitor.visit( cells[x][y] );
+                if (visitor.visit( cells[x][y], -1 )) {
+                    return cell;
+                }
             }
         }
+        return cell;
+    }
+    
+    /**
+     * This searches a square of the board, centered on the range, from the
+     * closest to the most distant squares, up and including the range of 
+     * cells (so a range of 3 searches up to 3 cells away). It passes each 
+     * cell to the visitor, if the visitor returns a cell, it is immediately 
+     * returned, otherwise, all cells are traversed.
+     */
+    public Cell visitRange(Cell center, int range, BoardVisitor visitor) {
+        int startX = center.getX();
+        int startY = center.getY();
+        
+        Cell cell = null;
+        for (int dist = 1; dist < range; dist++) {
+            for (int y = -dist; y <= dist; y++) {
+                if (y == -dist|| y == dist) {
+                    // At top and bottom, get every cell along x axis
+                    for (int x = -dist; x <= dist; x++) {
+                        cell = getCellAt(startX+x,startY+y);
+                        if (cell != null && visitor.visit(cell, dist)) {
+                            return cell;
+                        }
+                    }
+                } else {
+                    // Just the edges
+                    cell = getCellAt(startX+dist,startY+y);
+                    if (cell != null && visitor.visit(cell, dist)) {
+                        return cell;
+                    }
+                    cell = getCellAt(startX-dist,startY+y);
+                    if (cell != null && visitor.visit(cell, dist)) {
+                        return cell;
+                    }
+                }
+            }
+        }
+        return null;
     }
     
     public Cell find(BoardSelector selector) {

@@ -15,12 +15,13 @@
  */
 package us.asciiroth.client.ui;
 
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.HasBoard;
+
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.ui.Grid;
-import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.HasBoard;
 
 /**
  * It's a complete bastardization of the SourcesMouseEvents interface.

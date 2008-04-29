@@ -18,8 +18,9 @@ package us.asciiroth.client.core;
 import us.asciiroth.client.board.Cell;
 
 /**
- * A piece that is animated. Can range (hopefully) from visual 
- * effects to things like bullets.
+ * A piece that is animated. The piece receives notification once per
+ * frame in the animation timeline, and can move itself, create an 
+ * event to be re-rerendered, or perform any other time-based activity.
  *
  */
 public interface Animated {

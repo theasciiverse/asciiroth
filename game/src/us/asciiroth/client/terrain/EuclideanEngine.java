@@ -20,6 +20,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.HasColor;
@@ -66,7 +67,12 @@ public class EuclideanEngine extends AbstractTerrain implements HasColor, Animat
     public Color getColor() {
         return this.color;
     }
-
+    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+        return false;
+    }
+    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+        return false;
+    }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to) {
         event.cancel();
@@ -75,7 +81,7 @@ public class EuclideanEngine extends AbstractTerrain implements HasColor, Animat
             if (item instanceof EuclideanShard) {
                 if (((HasColor)item).getColor() == color) {
                     event.getPlayer().getBag().remove(item);
-                    Util.toggleCellState(to, state);
+                    TerrainUtils.toggleCellState(to, state);
                     powerEuclideanTransporter(event, to);
                 } else {
                     event.addMessage(to, "The shard is not the right color for this engine");
@@ -102,7 +108,7 @@ public class EuclideanEngine extends AbstractTerrain implements HasColor, Animat
             });
             event.addMessage(lastActivated, 
                 "As the last engine starts, the Euclidean Transporter also powers up.");
-            Util.toggleCellState(cell, State.OFF);
+            TerrainUtils.toggleCellState(cell, State.OFF);
         } else if (flags.is(Flags.EUCLIDEAN_TWO)) {
             flags.add(Flags.EUCLIDEAN_THREE, false);
         } else if (flags.is(Flags.EUCLIDEAN_ONE)) {

@@ -16,10 +16,8 @@
 package us.asciiroth.client;
 
 import us.asciiroth.client.core.Game;
-import us.asciiroth.client.util.Util;
 
 import com.google.gwt.core.client.EntryPoint;
-import com.google.gwt.core.client.GWT;
 
 /**
  * Entry point for the application.

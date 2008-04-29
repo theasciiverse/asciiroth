@@ -1,6 +1,5 @@
 package us.asciiroth.client.terrain;
 
-import com.google.gwt.user.client.Command;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -12,6 +11,8 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.Fade;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.util.Util;
+
+import com.google.gwt.user.client.Command;
 
 /**
  * When the player enters this terrain, he or she is teleported to the indicated 

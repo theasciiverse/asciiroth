@@ -35,6 +35,7 @@ import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.items.FishingPole;
 import us.asciiroth.client.items.fish.Bass;
 import us.asciiroth.client.items.fish.Carp;
+import us.asciiroth.client.items.fish.Mackerel;
 import us.asciiroth.client.items.fish.Perch;
 import us.asciiroth.client.items.fish.Pike;
 import us.asciiroth.client.items.fish.Salmon;
@@ -102,22 +103,33 @@ public class FishPool extends WaterBase implements Animated {
     }
     
     private Item selectFish() {
-        // TODO: Once you've figured out their capabilities, adjust the probabilities.
-        int roll = Random.nextInt(100);
-        if (roll < 40) {
+        /*
+            Carp        heal little             20
+            Perch       heal a lot              20
+            Pike        cure poison             15
+            Mackerel    weapon(sword)           15
+            Salmon      grenade                 15
+            Bass        poison resistance       5
+            Sturgeon    paralysis resistance    5
+            Trout       theft resistance        5
+         */
+        int roll = Random.nextInt(100); // really should be R100+1
+        if (roll < 20) {
             return (Item)Registry.get().getPiece(Carp.class);
-        } else if (roll < 50) {
-            return (Item)Registry.get().getPiece(Trout.class);
-        } else if (roll < 70) {
-            return (Item)Registry.get().getPiece(Bass.class);
-        } else if (roll < 80) {
+        } else if (roll < 40) {
             return (Item)Registry.get().getPiece(Perch.class);
-        } else if (roll < 90) {
+        } else if (roll < 55) {
             return (Item)Registry.get().getPiece(Pike.class);
-        } else if (roll < 95) {
+        } else if (roll < 70) {
+            return (Item)Registry.get().getPiece(Mackerel.class);
+        } else if (roll < 85) {
+            return (Item)Registry.get().getPiece(Salmon.class);
+        } else if (roll < 90) {
+            return (Item)Registry.get().getPiece(Bass.class);
+        } else if (roll < 55) {
             return (Item)Registry.get().getPiece(Sturgeon.class);
         }
-        return (Item)Registry.get().getPiece(Salmon.class);
+        return (Item)Registry.get().getPiece(Trout.class);
     }
     
     /**
@@ -151,19 +163,19 @@ public class FishPool extends WaterBase implements Animated {
                 return (cell.getTerrain() == terrain);
             }
         });
-        Cell to = Util.getRandomCell(cells);
+        Cell to = TerrainUtils.getRandomCell(cells);
         if (to != null) {
             // Turn this cell into water or ocean. 
             cell.setTerrain(terrain);
             
             // TODO: If we had HasState, we wouldn't have to pass in state.
-            Terrain off = TerrainUtil.getTerrainOtherState(this, state);
+            Terrain off = TerrainUtils.getTerrainOtherState(this, state);
             to.setTerrain(off);
         }
     }
     
     private void turnOn(Cell cell) {
-        Util.toggleCellState(cell, state);
+        TerrainUtils.toggleCellState(cell, state);
     }
     
     /** Type serializer. */

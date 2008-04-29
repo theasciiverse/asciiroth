@@ -15,6 +15,9 @@
  */
 package us.asciiroth.client.ui;
 
+import us.asciiroth.client.core.Game;
+import us.asciiroth.client.util.Util;
+
 import com.google.gwt.user.client.Window;
 import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.HTML;
@@ -22,8 +25,6 @@ import com.google.gwt.user.client.ui.Hyperlink;
 import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.RootPanel;
 import com.google.gwt.user.client.ui.Widget;
-import us.asciiroth.client.core.Game;
-import us.asciiroth.client.util.Util;
 
 public class LinkBar {
 

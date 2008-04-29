@@ -16,6 +16,7 @@
 package us.asciiroth.client.items;
 
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
@@ -36,7 +37,7 @@ public class Gun extends AbstractItem {
         this.bullet = (Bullet)Registry.get().getPiece(Bullet.class);
     }
     @Override
-    public void onThrow(Event event) {
+    public void onFire(Event event, Cell cell) {
         Game.get().shootItem(event, event.getBoard().getCurrentCell(), bullet, event.getPlayer());
     }
     @Override

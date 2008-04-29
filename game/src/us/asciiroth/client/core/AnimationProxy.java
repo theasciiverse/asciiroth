@@ -15,9 +15,10 @@
  */
 package us.asciiroth.client.core;
 
-import com.google.gwt.user.client.Random;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.Cell;
+
+import com.google.gwt.user.client.Random;
 
 /**
  * A proxy for a piece at a given position, which introduces the state 

@@ -18,8 +18,8 @@ package us.asciiroth.client.core;
 import us.asciiroth.client.board.Cell;
 
 /**
- * A piece that lays on the terrain. It doesn't block movement into a cell, 
- * and it can be picked up, used and thrown by the player. 
+ * Items are objects that can be picked up, moved, thrown and/or used by 
+ * the player. They do not block movement into a cell.  
  *
  */
 public interface Item extends Piece {
@@ -29,8 +29,20 @@ public interface Item extends Piece {
      * in the possession of the agent. 
      * 
      * @param event
+     * @param cell
      */
-    public void onThrow(Event event);
+    public void onThrow(Event event, Cell cell);
+    
+    /**
+     * Notification that the item is being fired. This method should simply
+     * do nothing if this isn't relevant. There isn't much point cancelling
+     * the event since the event must implement firing itself.
+     * <p>
+     * TODO: Return an ammunition instance, and let the engine do the rest.
+     * @param event
+     * @param cell
+     */
+    public void onFire(Event event, Cell cell);
     /**
      * Item has touched an agent either as a result of being thrown against the 
      * agent, or as a result of the player walking into the agent while holding

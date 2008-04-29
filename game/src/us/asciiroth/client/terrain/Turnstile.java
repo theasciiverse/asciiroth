@@ -34,10 +34,11 @@ import us.asciiroth.client.util.Util;
 
 /**
  * Creates a one-way passage to either the west or the east. Agent must enter 
- * straight on, like a door, like a door, but once inside, you must move east 
- * or west, and you can't go back the way you came. Pushables can be pushed 
- * through a turnstile, but they follow the same rules. Flashes its trigger
- * color.
+ * straight on, like a door, but once inside, you must move east or west, and 
+ * you can't go back the way you came. Pushables can be pushed through a 
+ * turnstile, but they follow the same rules. Flashes its trigger color.
+ * <p>
+ * TODO: Should subclass AbstractTerrain
  *
  */
 public class Turnstile extends AbstractPiece implements Animated, HasColor, Terrain {
@@ -77,41 +78,39 @@ public class Turnstile extends AbstractPiece implements Animated, HasColor, Terr
     public Direction getDirection() {
         return direction;
     }
+    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+        return ((this.direction == Direction.WEST && direction == Direction.WEST) ||
+                (this.direction == Direction.EAST && direction == Direction.EAST));
+    }
+    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+        return (direction == Direction.WEST || direction == Direction.EAST);
+    }
     public void onEnter(Event event, Agent agent, Cell from, Cell to) {
-        testEnter(event);
+        if (!canEnter(agent, event.getDirection(), from, to)) {
+            event.cancel();
+        }
     }
     public void onExit(Event event, Agent agent, Cell from, Cell to) {
-        testExit(event);
+        if (!canExit(agent, event.getDirection(), from, to)) {
+            event.cancel();
+        }
     }
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
-        // things only fly in one direction, so if this is true, 
-        // it entered the same way, and all is good.
-        testEnter(event);
+        if (!canEnter(null, event.getDirection(), null, null)) {
+            event.cancel();
+        }
     }
     public void onDrop(Event event, Cell cell, Item item) {
     }
     public void onTrigger(Cell cell) {
-        TerrainUtil.reverseTerrainDirection(cell, direction);
+        Terrain newTerrain = TerrainUtils.getTerrainWithReverseDirection(cell, direction);
+        cell.setTerrain(newTerrain);
     }
     public void onTick(Cell cell, int tick) {
         if (tick % 30 == 0) {
             Events.get().fireRerender(cell, this, symbol);
         } else if (tick % 15 == 0) {
             Events.get().fireRerender(cell, this, coloredSymbol);
-        }
-    }
-    private boolean canEnter(Event event) {
-        return ((direction == Direction.WEST && event.getDirection() == Direction.WEST) ||
-                (direction == Direction.EAST && event.getDirection() == Direction.EAST));
-    }
-    private void testEnter(Event event) {
-        if (!canEnter(event)) {
-            event.cancel();
-        }
-    }
-    private void testExit(Event event) {
-        if (event.getDirection() != Direction.WEST && event.getDirection() != Direction.EAST) {
-            event.cancel();
         }
     }
     /** Type serializer. */

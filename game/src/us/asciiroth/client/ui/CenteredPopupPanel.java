@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.ui;
 
+import us.asciiroth.client.core.Game;
+
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.Window;
@@ -22,7 +24,6 @@ import com.google.gwt.user.client.ui.HorizontalPanel;
 import com.google.gwt.user.client.ui.PopupPanel;
 import com.google.gwt.user.client.ui.VerticalPanel;
 import com.google.gwt.user.client.ui.Widget;
-import us.asciiroth.client.core.Game;
 
 /**
  * Support for centering dialogs (they are all centered in this game).

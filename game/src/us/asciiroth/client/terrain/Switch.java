@@ -70,7 +70,7 @@ public class Switch extends Impassable implements HasColor {
             event.addMessage(to, "You must use it square on");
             return;
         }
-        Util.toggleCellState(to, state);
+        TerrainUtils.toggleCellState(to, state);
         event.getBoard().trigger(color);
     }
     /**
@@ -84,7 +84,7 @@ public class Switch extends Impassable implements HasColor {
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
         super.onFlyOver(event, cell, flier);
         if (!flier.isTransient()) {
-            Util.toggleCellState(cell, state);
+            TerrainUtils.toggleCellState(cell, state);
             event.getBoard().trigger(color);
         }
     }

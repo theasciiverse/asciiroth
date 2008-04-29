@@ -15,9 +15,11 @@
  */
 package us.asciiroth.client.ui;
 
-import com.google.gwt.user.client.Element;
 import java.util.ArrayList;
+
 import us.asciiroth.client.board.Cell;
+
+import com.google.gwt.user.client.Element;
 
 public class MouseCellListenerCollection extends ArrayList<MouseCellListener> {
     private static final long serialVersionUID = 1L;

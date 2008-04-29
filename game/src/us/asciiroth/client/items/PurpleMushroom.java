@@ -15,10 +15,9 @@
  */
 package us.asciiroth.client.items;
 
+import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Flags;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -35,14 +34,7 @@ public class PurpleMushroom extends AbstractItem {
     }
     @Override
     public void onUse(Event event) {
-        Player player = event.getPlayer();
-        if (player.getFlags().not(Flags.POISONED)) {
-            event.cancel("Let's not eat strange fungus until we're really desperate, shall we?");
-        } else {
-            player.getFlags().remove(Flags.POISONED);
-            event.addMessage(event.getBoard().getCurrentCell(), "The sick feeling goes away. ");
-            player.getBag().remove(this);
-        }
+        AgentUtils.curePoison(event, this);
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<PurpleMushroom>() {

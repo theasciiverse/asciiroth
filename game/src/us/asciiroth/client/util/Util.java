@@ -15,20 +15,13 @@
  */
 package us.asciiroth.client.util;
 
-import java.util.List;
-
 import us.asciiroth.client.Registry;
-import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Piece;
-import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TerrainProxy;
-import us.asciiroth.client.terrain.TerrainUtil;
 import us.asciiroth.client.ui.ErrorDialog;
 import us.asciiroth.client.ui.Log;
 
@@ -36,7 +29,6 @@ import com.google.gwt.core.client.JavaScriptObject;
 import com.google.gwt.core.client.GWT.UncaughtExceptionHandler;
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;
-import com.google.gwt.user.client.Random;
 
 /**
  * Static utility methods for the game.
@@ -215,41 +207,6 @@ public class Util {
         }
         DOM.setStyleAttribute(el, "opacity", Double.toString(opacity));
     }    
-    
-    /**
-     * Given a list of directions, choose one at random.
-     * 
-     * @param directions
-     * @return  a randomly chosen direction taken from the list of directions
-     */
-    public static Direction getRandomDirection(List<Direction> directions) {
-        return (directions.isEmpty()) ? 
-            null : (Direction)directions.get(Random.nextInt(directions.size()));
-    }
-    
-    /**
-     * Give a list of cells, choose one at random.
-     * 
-     * @param cells
-     * @return  a randomly chosen cell taken from the list of cells
-     */
-    public static Cell getRandomCell(List<Cell> cells) {
-        return (cells.isEmpty()) ?
-            null : (Cell)cells.get(Random.nextInt(cells.size()));
-    }
-    
-    /**
-     * Expecting the cell to contain a terrain type that has on/off state, 
-     * this function gets the key for the terrain instance, flips the state,
-     * and changes the terrain. 
-     *
-     * @param cell
-     * @param state
-     */
-    public static void toggleCellState(Cell cell, State state) {
-        Terrain other = TerrainUtil.getTerrainOtherState(cell.getTerrain(), state);
-        cell.setTerrain(other);
-    }
     
     /**
      * Get an item of a similar type, but change it to the specified color.

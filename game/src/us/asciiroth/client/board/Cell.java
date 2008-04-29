@@ -16,7 +16,10 @@
 package us.asciiroth.client.board;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+
+import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Direction;
@@ -49,6 +52,11 @@ public class Cell {
      */
     protected int y;
     /**
+     * When was this cell last visited by the player, in millis
+     * since the epoch? Used for breacrumb pathfinding.
+     */
+    protected long visited;
+    /**
      * Constructor for use of a cell as a map key only, where only
      * the equals and hashCode methods are used. 
      * @param x
@@ -71,6 +79,12 @@ public class Cell {
         this.y = y;
     }
     
+    public Cell init(Board board) {
+        this.board = board;
+        this.visited = 0;
+        return this;
+    }
+    
     /**
      * 
      * @return  the board containing this cell
@@ -91,6 +105,17 @@ public class Cell {
      */
     public int getY() {
         return y;
+    }
+    /**
+     * The timestamp of the last time the player visited this 
+     * cell, during the current occupation of the board by the
+     * player (the information is wiped out when the player 
+     * leaves the board).
+     * @return  the time in millis since the epoch (the higher
+     *          the number, the more recently visited)
+     */
+    public long getVisited() {
+        return visited;
     }
     /**
      * Are there effects (thrown or shot pieces) in this cell. This method will not create 
@@ -172,9 +197,12 @@ public class Cell {
         if (agent instanceof Animated) {
             board.addAnimated(x, y, (Animated)agent);
         }
+        // This only happens once, when the board is loaded, after that, moveAgentTo
+        // is used.
         if (agent instanceof Player) {
             board.playerX = x;
             board.playerY = y;
+            visited = new Date().getTime();
         }
         Events.get().fireCellChanged(this);
     }
@@ -211,11 +239,11 @@ public class Cell {
             if (agent instanceof Player) {
                 board.playerX = next.getX();
                 board.playerY = next.getY();
+                next.visited = new Date().getTime();
             }
         }
         Events.get().fireCellChanged(this);
         Events.get().fireCellChanged(next);
-
     }
     
     public List<Cell> getAdjacentCells(CellFilter filter) {
@@ -312,6 +340,24 @@ public class Cell {
         Events.get().fireCellChanged(this);
     }
     
+    /**
+     * Can the agent enter this cell, accounting both for the terrain type and the presence
+     * of other agents, as well as the intent of the agent (attack player vs. just move 
+     * while avoiding all other agents). This isn't absolutely perfect, but should account
+     * for most situations. 
+     * @param agentLoc
+     * @param agent
+     * @param targetPlayer
+     * @return      true if the agent can move to the indicated cell
+     */
+    public boolean canEnter(Cell agentLoc, Agent agent, boolean targetPlayer) {
+        Direction dir = AgentUtils.getDirectionTowardTarget(agentLoc, this);
+        // This was originally "apparent" terrain, but that's not how it should work. Any
+        // decorator of a terrain should handle canEnter/canExit intelligently.
+        boolean passable = terrain.canEnter(agent, dir, agentLoc, this);
+        boolean empty = (getAgent() == null || ((getAgent() instanceof Player) && targetPlayer));
+        return (passable && empty);
+    }
     
     /**
      * Accounting for the layering of pieces on this cell, what would the 

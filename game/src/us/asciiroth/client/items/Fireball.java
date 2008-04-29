@@ -1,10 +1,11 @@
 package us.asciiroth.client.items;
 
-import com.google.gwt.user.client.Random;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
+
+import com.google.gwt.user.client.Random;
 
 /**
  * A good old exploding fireball that does massive amounts of damage.

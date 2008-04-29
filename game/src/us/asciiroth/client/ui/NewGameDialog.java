@@ -15,6 +15,10 @@
  */
 package us.asciiroth.client.ui;
 
+import java.util.Iterator;
+
+import us.asciiroth.client.core.Game;
+
 import com.google.gwt.i18n.client.Dictionary;
 import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.KeyboardListenerAdapter;
@@ -22,8 +26,6 @@ import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.ListBox;
 import com.google.gwt.user.client.ui.TextBox;
 import com.google.gwt.user.client.ui.Widget;
-import java.util.Iterator;
-import us.asciiroth.client.core.Game;
 
 public class NewGameDialog extends CenteredPopupPanel {
     

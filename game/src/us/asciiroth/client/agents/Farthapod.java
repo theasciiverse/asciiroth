@@ -6,7 +6,6 @@ import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
-import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.HasColor;
@@ -20,6 +19,12 @@ import us.asciiroth.client.core.Symbol;
  */
 public class Farthapod extends AbstractAgent implements HasColor, Animated {
 
+    private static final Targeting targeting = new Targeting()
+        .setRange(7)
+        .setAttackPlayer(true)
+        .setDoRandom(true)
+        .setDoVisited(false);
+    
     private final Color color;
 
     private Farthapod() {
@@ -35,9 +40,7 @@ public class Farthapod extends AbstractAgent implements HasColor, Animated {
     }
     public void onTick(Cell cell, int tick) {
         if (tick % 5 == 0) {
-            Direction found = AgentUtils.getPathTowardPlayerOrRandom(cell, 7);
-            Event event = Game.get().createEvent(found, false);
-            Game.get().agentMove(event, cell, this);
+            Game.get().agentMove(cell, this, targeting);
         }
     }
     @Override
