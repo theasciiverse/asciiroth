@@ -20,9 +20,9 @@ import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Serializer;
@@ -41,7 +41,7 @@ import us.asciiroth.client.util.Util;
  * TODO: Should subclass AbstractTerrain
  *
  */
-public class Turnstile extends AbstractPiece implements Animated, HasColor, Terrain {
+public class Turnstile extends AbstractPiece implements Animated, ColorListener, Terrain {
 
     private final Direction direction;
     private final Color color;
@@ -69,6 +69,10 @@ public class Turnstile extends AbstractPiece implements Animated, HasColor, Terr
     }
     public Color getColor() {
         return color;
+    }
+    public void colorEvent(Cell cell) {
+        Terrain newTerrain = TerrainUtils.getTerrainWithReverseDirection(cell, direction);
+        cell.setTerrain(newTerrain);
     }
     /**
      * Get the direction this turnstile allows an agent to move (east or west), 
@@ -101,10 +105,6 @@ public class Turnstile extends AbstractPiece implements Animated, HasColor, Terr
         }
     }
     public void onDrop(Event event, Cell cell, Item item) {
-    }
-    public void onTrigger(Cell cell) {
-        Terrain newTerrain = TerrainUtils.getTerrainWithReverseDirection(cell, direction);
-        cell.setTerrain(newTerrain);
     }
     public void onTick(Cell cell, int tick) {
         if (tick % 30 == 0) {

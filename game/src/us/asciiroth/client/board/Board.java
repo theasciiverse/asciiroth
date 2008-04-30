@@ -313,7 +313,7 @@ public class Board {
      * onTrigger</code> method fired. Each terrain type can have behavior 
      * under these circumstances. Triggers set up conditions for when such 
      * an event can occur.
-     * @param color     the color of the event; <code>onTrigger</code> will 
+     * @param color     the color of the event; <code>colorEvent</code> will 
      *                  be called on all terrain of this color
      */
     public void trigger(Color color) {

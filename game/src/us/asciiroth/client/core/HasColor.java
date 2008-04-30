@@ -18,6 +18,9 @@ package us.asciiroth.client.core;
 /** 
  * A piece that has color. Color is sometimes reflected in the visual 
  * appearance of a piece (e.g. keys and doors), but it does not have to be.
+ * <p>
+ * This interface is <em>almost</em> unnecessary... but see <code>ColorConverter</code>, 
+ * which does need to differentiate such pieces. 
  */
 public interface HasColor {
     /** The color of this piece. 

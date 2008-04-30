@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain.compound;
 
+import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -31,6 +32,7 @@ import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.terrain.TerrainUtils;
 import us.asciiroth.client.terrain.Wall;
+import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
 /**
@@ -160,7 +162,7 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
             return new DualTerrain(new Wall(), new Wall(), State.ON, Color.STEELBLUE);
         }
         public String store(DualTerrain dt) {
-            return Util.format("DualTerrain|{0}|{1}|{1}|{2}",
+            return Util.format("DualTerrain|{0}|{1}|{2}|{3}",
                 esc(dt.terrain1), esc(dt.terrain2), dt.state.getName(), dt.color.getName());
         }
         public String template(String type) {
