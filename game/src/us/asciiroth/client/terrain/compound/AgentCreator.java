@@ -5,7 +5,6 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.terrain.Decorator;
@@ -18,9 +17,8 @@ import us.asciiroth.client.util.Util;
  * on the given cell.
  *
  */
-public class AgentCreator extends Decorator implements HasColor {
+public class AgentCreator extends Decorator {
 
-    private final Color color;
     private final Agent agent;
     
     /**
@@ -30,15 +28,11 @@ public class AgentCreator extends Decorator implements HasColor {
      * @param agent
      */
     public AgentCreator(Terrain terrain, Color color, Agent agent) {
-        super(terrain);
-        this.color = color;
+        super(terrain, color);
         this.agent = agent;
     }
-    public Color getColor() {
-        return color;
-    }
     @Override
-    public void onTriggerInternal(Cell cell) {
+    public void colorEventInternal(Cell cell) {
         if (cell.getAgent() == null) {
             cell.setAgent(this.agent);
         }

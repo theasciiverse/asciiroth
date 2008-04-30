@@ -19,6 +19,7 @@ import us.asciiroth.client.agents.Boulder;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.HasColor;
@@ -37,7 +38,7 @@ import us.asciiroth.client.util.Util;
  * it can only be opened by a color event for the color of the door, or by 
  * the use of a key of the same color as the door. 
  */
-public class Door extends AbstractTerrain implements HasColor {
+public class Door extends AbstractTerrain implements ColorListener {
     
     private final Color color;
     private final State state;
@@ -58,6 +59,9 @@ public class Door extends AbstractTerrain implements HasColor {
     }
     public Color getColor() {
         return color;
+    }
+    public void colorEvent(Cell cell) {
+        TerrainUtils.toggleCellState(cell, state);
     }
     /** Get state of door
      * 
@@ -103,20 +107,16 @@ public class Door extends AbstractTerrain implements HasColor {
             event.cancel();
         }
     }
-    @Override
-    public void onTrigger(Cell cell) {
-        TerrainUtils.toggleCellState(cell, state);
-    }
     private void enterOpenDoor(Event event, Cell to, PlayerBag bag, Item item) {
         if (item instanceof Key && ((HasColor)item).getColor() == color) {
-            onTrigger(to);
+            colorEvent(to);
             bag.selectEmptyHanded();
             event.cancel(to, "You lock the door.");
         }
     }
     private void enterClosedDoor(Event event, Cell to, PlayerBag bag, Item item) {
         if (item instanceof Key && ((HasColor)item).getColor() == color) {
-            onTrigger(to);
+            colorEvent(to);
             bag.selectEmptyHanded();
             event.cancel(to, "Door unlocks.");
         } else {

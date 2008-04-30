@@ -24,9 +24,9 @@ import us.asciiroth.client.board.CellFilter;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
@@ -37,7 +37,7 @@ import us.asciiroth.client.util.Util;
  * 
  *
  */
-public class BeeHive extends Impassable implements HasColor {
+public class BeeHive extends Impassable implements ColorListener {
 
     private final Color color;
     private final State state;
@@ -59,8 +59,7 @@ public class BeeHive extends Impassable implements HasColor {
     public Color getColor() {
         return color;
     }
-    @Override
-    public void onTrigger(Cell cell) {
+    public void colorEvent(Cell cell) {
         if (cell.getAgent() == null) {
             cell.setAgent(this.bee);
         }

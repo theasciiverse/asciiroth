@@ -30,6 +30,4 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
     }
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
     }
-    public void onTrigger(Cell cell) {
-    }
 }

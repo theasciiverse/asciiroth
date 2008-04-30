@@ -18,6 +18,8 @@ package us.asciiroth.client.terrain;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
@@ -28,39 +30,43 @@ import us.asciiroth.client.effects.InFlightItem;
 
 /**
  * A base class for terrain types that can augment the behavior of another terrain, 
- * looking like that terrain but behaving differently.
- * <p>
- * TODO: A big problem with this is that the decorator never changes the appearance
- * of the underlying terrain...
+ * looking like that terrain but behaving differently. Decorators receive color events, 
+ * and if the wrapped terrain implements <code>ColorListener</code>, the wrapped piece 
+ * will receive the color event as well.
  *  
  */
-public abstract class Decorator extends AbstractPiece implements Terrain, TerrainProxy {
+public abstract class Decorator extends AbstractPiece implements Terrain, TerrainProxy, ColorListener {
     
     /** The terrain that is decorated. */
     protected final Terrain terrain;
+    protected final Color color;
     
-    /**
-     * Constructor.
-     * @param terrain
-     */
-    public Decorator(Terrain terrain) {
-        super(terrain.getName(), terrain.getSymbol());
-        if (terrain == null) {
-            throw new RuntimeException("Decorator must be created with a terrain");
-        }
-        this.terrain = terrain;
-    }
-    /**
-     * Constructor.
-     * @param terrain
-     * @param symbol
-     */
-    public Decorator(Terrain terrain, Symbol symbol) {
+    public Decorator(Terrain terrain, Color color, Symbol symbol) {
         super(terrain.getName(), symbol);
         if (terrain == null) {
             throw new RuntimeException("Decorator must be created with a terrain");
         }
         this.terrain = terrain;
+        this.color = color;
+    }
+    public Decorator(Terrain terrain, Symbol symbol) {
+        this(terrain, Color.NONE, terrain.getSymbol());
+    }
+    public Decorator(Terrain terrain, Color color) {
+        this(terrain, color, terrain.getSymbol());
+    }
+    public Decorator(Terrain terrain) {
+        this(terrain, Color.NONE, terrain.getSymbol());
+    }
+    
+    public Color getColor() {
+        return color;
+    }
+    public void colorEvent(Cell cell) {
+        if (terrain instanceof ColorListener) {
+            ((ColorListener)terrain).colorEvent(cell);
+        }
+        colorEventInternal(cell);
     }
     public Terrain getProxiedTerrain() {
         return terrain;
@@ -86,10 +92,6 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
     public void onDrop(Event event, Cell cell, Item item) {
         terrain.onDrop(event, cell, item);
         onDropInternal(event, cell, item);
-    }
-    public void onTrigger(Cell cell) {
-        terrain.onTrigger(cell);
-        onTriggerInternal(cell);
     }
     /**
      * Override this method in subclasses in order to augment the onEnter 
@@ -134,6 +136,6 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      * behavior of the decorated terrain.
      * @param cell
      */
-    public void onTriggerInternal(Cell cell) {
+    public void colorEventInternal(Cell cell) {
     }
 }

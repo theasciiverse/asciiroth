@@ -18,6 +18,7 @@ package us.asciiroth.client;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+
 import us.asciiroth.client.agents.Boulder;
 import us.asciiroth.client.agents.Farthapod;
 import us.asciiroth.client.agents.GreatOldOne;
@@ -124,9 +125,7 @@ import us.asciiroth.client.terrain.compound.ColorRelay;
 import us.asciiroth.client.terrain.compound.DualTerrain;
 import us.asciiroth.client.terrain.compound.ItemCreator;
 import us.asciiroth.client.terrain.compound.Mimic;
-import us.asciiroth.client.terrain.compound.ParalysisCell;
 import us.asciiroth.client.terrain.compound.SecretPassage;
-import us.asciiroth.client.terrain.compound.StandIn;
 import us.asciiroth.client.terrain.grasses.BeachGrass;
 import us.asciiroth.client.terrain.grasses.BunchGrass;
 import us.asciiroth.client.terrain.grasses.Grass;
@@ -256,7 +255,6 @@ public class Registry {
             // No fish and no ammunition in the map editor...
             if (!(s.example() instanceof Ammunition) && 
                 !(s.example() instanceof Fish) && 
-                !(s.example() instanceof ParalysisCell) &&
                 !(s.example() instanceof Effect))  {
                 templates.put(key, template);    
             }
@@ -349,7 +347,6 @@ public class Registry {
         add(LowRocks.class, LowRocks.SERIALIZER);
         add(Mud.class, Mud.SERIALIZER);
         add(Ocean.class, Ocean.SERIALIZER);
-        add(ParalysisCell.class, ParalysisCell.SERIALIZER);
         add(Pier.class, Pier.SERIALIZER);
         add(Pit.class, Pit.SERIALIZER);
         add(Reflector.class, Reflector.SERIALIZER);
@@ -359,7 +356,6 @@ public class Registry {
         add(Sky.class, Sky.SERIALIZER);
         add(StairsDown.class, StairsDown.SERIALIZER);
         add(StairsUp.class, StairsUp.SERIALIZER);
-        add(StandIn.class, StandIn.SERIALIZER);
         add(Surf.class, Surf.SERIALIZER);
         add(Switch.class, Switch.SERIALIZER);
         add(Teleporter.class, Teleporter.SERIALIZER);

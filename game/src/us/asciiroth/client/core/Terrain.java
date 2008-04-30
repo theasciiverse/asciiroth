@@ -97,12 +97,4 @@ public interface Terrain extends Piece {
      * @param item
      */
     public void onDrop(Event event, Cell cell, Item item);
-    /**
-     * Terrain has received a trigger event, probably related to the 
-     * firing of a color event on the board. Different terrain behave
-     * differently when triggered, most flip between a set of states. 
-     * @param cell
-     */
-    public void onTrigger(Cell cell);
-    
 }

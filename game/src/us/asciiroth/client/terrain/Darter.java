@@ -19,10 +19,10 @@ import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
@@ -37,7 +37,7 @@ import us.asciiroth.client.util.Util;
  * no direction is specified. 
  *
  */
-public class Darter extends Impassable implements Terrain, Animated, HasColor {
+public class Darter extends Impassable implements Terrain, Animated, ColorListener {
 
     private final Direction direction;
     private final Color color;
@@ -74,6 +74,9 @@ public class Darter extends Impassable implements Terrain, Animated, HasColor {
     public Color getColor() {
         return color;
     }
+    public void colorEvent(Cell cell) {
+        TerrainUtils.toggleCellState(cell, state);
+    }
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
         // Allow this so darts can leave.
@@ -84,10 +87,6 @@ public class Darter extends Impassable implements Terrain, Animated, HasColor {
     @Override
     public void onDrop(Event event, Cell cell, Item item) {
         event.cancel();
-    }
-    @Override
-    public void onTrigger(Cell cell) {
-        TerrainUtils.toggleCellState(cell, state);
     }
     public void onTick(Cell cell, int tick) {
         if (tick % 5 == 0 && state.isOn()) {

@@ -21,9 +21,9 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.PlayerBag;
 import us.asciiroth.client.core.Serializer;
@@ -35,7 +35,7 @@ import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.EmptyHanded;
 import us.asciiroth.client.util.Util;
 
-public class ForceField extends AbstractTerrain implements HasColor, Animated {
+public class ForceField extends AbstractTerrain implements ColorListener, Animated {
 
     private static final Symbol[] NORTH_SYMBOLS = new Symbol[] {
         new Symbol("|", Color.RED),
@@ -64,6 +64,9 @@ public class ForceField extends AbstractTerrain implements HasColor, Animated {
     }
     public Color getColor() {
         return color;
+    }
+    public void colorEvent(Cell cell) {
+        TerrainUtils.toggleCellState(cell, state);
     }
     public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
         return true;
@@ -109,10 +112,6 @@ public class ForceField extends AbstractTerrain implements HasColor, Animated {
             return;
         }
         event.cancel();
-    }
-    @Override
-    public void onTrigger(Cell cell) {
-        TerrainUtils.toggleCellState(cell, state);
     }
     
     /** Type serializer. */

@@ -28,7 +28,6 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.terrain.LavaBase;
-import us.asciiroth.client.ui.Log;
 
 /**
  * An agent that lives and fights in lava (it should not be placed outside

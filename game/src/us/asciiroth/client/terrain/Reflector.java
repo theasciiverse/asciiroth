@@ -23,15 +23,15 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.util.Util;
 
-public class Reflector extends AbstractTerrain implements HasColor {
+public class Reflector extends AbstractTerrain implements ColorListener {
 
     private static final List<Direction> directions = new ArrayList<Direction>();
     static {
@@ -61,6 +61,9 @@ public class Reflector extends AbstractTerrain implements HasColor {
     public Color getColor() {
         return color;
     }
+    public void colorEvent(Cell cell) {
+        rotate(cell);
+    }
     public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
         return false;
     }
@@ -73,10 +76,6 @@ public class Reflector extends AbstractTerrain implements HasColor {
         if (agent == event.getPlayer()) {
             rotate(to);
         }
-    }
-    @Override
-    public void onTrigger(Cell cell) {
-        rotate(cell);
     }
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {

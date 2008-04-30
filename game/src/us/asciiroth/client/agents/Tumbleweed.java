@@ -27,7 +27,6 @@ import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.terrain.TerrainUtils;
-import us.asciiroth.client.ui.Log;
 
 /**
  * A tumbleweed tumbles, in whatever direction, slowly. The coloration assumes 

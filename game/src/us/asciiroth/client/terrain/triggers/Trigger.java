@@ -34,7 +34,6 @@ import us.asciiroth.client.util.Util;
  * trigger is a "Once" trigger than the message will be modal and require
  * dismissal from the user, otherwise, the message simply displays each
  * time the trigger is fired.  
- *
  */
 public class Trigger extends Decorator implements HasColor {
 

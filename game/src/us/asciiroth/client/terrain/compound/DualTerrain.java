@@ -19,9 +19,9 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
@@ -37,11 +37,13 @@ import us.asciiroth.client.util.Util;
  * Dual terrain is a composite terrain that holds two other terrains,
  * only one of which is active at any given time. It is not a decorator,
  * insofar as it doesn't change the behavior of either terrain (except for 
- * the onTrigger event, which fires the active terrain's behavior but then 
- * also switches the terrains).  The inactive terrain is simply ignored, 
- * but knowledge of its presence at the given cell continues to exist. 
- * The DualTerrain exposes a method, switchTerrains(), that will change 
- * the current terrain, and the onTrigger() method will do this as well.
+ * the <code>ColorListener</code> interface which it implements: color events
+ * will switch the dual terrain, and if the newly activated terrain implements 
+ * the <code>ColorListener</code> inteface, it will fire that as well. The 
+ * inactive terrain is simply ignored, but knowledge of its presence at the 
+ * given cell continues to exist. The DualTerrain exposes a method, 
+ * switchTerrains(), that will change the current terrain, and the onTrigger() 
+ * method will do this as well.
  * <p>
  * DualTerrain does implement TerrainProxy so that in the map editor, it is
  * correctly marked as a compound-style terrain (otherwise it would be 
@@ -50,11 +52,9 @@ import us.asciiroth.client.util.Util;
  * TODO: There are issues with this type of terrain, in particular, if one
  * of the included terrains transforms a cell, it will actually wipe out the
  * DualTerrain. This terrain is not tested.
- * 
- * @see us.asciiroth.client.terrain.compound.StandIn
  *
  */
-public class DualTerrain implements TerrainProxy, Terrain, HasColor {
+public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
 
     protected final Terrain terrain1;
     protected final Terrain terrain2;
@@ -77,6 +77,19 @@ public class DualTerrain implements TerrainProxy, Terrain, HasColor {
     }
     public Color getColor() {
         return color;
+    }
+    public void colorEvent(Cell cell) {
+        // First, trigger the current cell, then flip them
+        switchTerrains(cell);
+        if (state.isOn()) {
+            if (terrain1 instanceof ColorListener) {
+                ((ColorListener)terrain1).colorEvent(cell);
+            }
+        } else {
+            if (terrain2 instanceof ColorListener) {
+                ((ColorListener)terrain2).colorEvent(cell);
+            }
+        }
     }
     public Terrain getProxiedTerrain() {
         return (state.isOn()) ? terrain1 : terrain2;
@@ -120,15 +133,6 @@ public class DualTerrain implements TerrainProxy, Terrain, HasColor {
         } else {
             terrain2.onFlyOver(event, cell, flier);
         }
-    }
-    public void onTrigger(Cell cell) {
-        // First, trigger the current cell, then flip them
-        if (state.isOn()) {
-            terrain1.onTrigger(cell);
-        } else {
-            terrain2.onTrigger(cell);
-        }
-        switchTerrains(cell);
     }
     public void switchTerrains(Cell cell) {
         Terrain flippedDualTerrain = TerrainUtils.getTerrainOtherState(this, state);

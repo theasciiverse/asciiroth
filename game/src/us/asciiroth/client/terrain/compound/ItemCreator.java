@@ -3,7 +3,6 @@ package us.asciiroth.client.terrain.compound;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
@@ -19,9 +18,8 @@ import us.asciiroth.client.util.Util;
  * the event using a "once" type trigger). 
  *
  */
-public class ItemCreator extends Decorator implements HasColor {
+public class ItemCreator extends Decorator {
 
-    private final Color color;
     private final Item item;
     
     /**
@@ -31,15 +29,11 @@ public class ItemCreator extends Decorator implements HasColor {
      * @param item
      */
     public ItemCreator(Terrain terrain, Color color, Item item) {
-        super(terrain);
-        this.color = color;
+        super(terrain, color);
         this.item = item;
     }
-    public Color getColor() {
-        return color;
-    }
     @Override
-    public void onTriggerInternal(Cell cell) {
+    public void colorEventInternal(Cell cell) {
         cell.getBag().add(this.item);
     }
     /** Type serializer. */

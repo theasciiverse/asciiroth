@@ -16,17 +16,8 @@
 package us.asciiroth.client.core;
 
 /** 
- * A piece that has color and that will either create or consume color events.
- * For example, all triggers fire a color event, and all pieces on the board 
- * of the same color will have their <code>onTrigger</code> method called 
- * when this happens.
- * <p>
- * Color is sometimes reflected in the visual appearance of a piece (e.g. keys 
- * and doors), but it does not have to be.
- * <p> 
- * NOTE: It would be most correct for this interface to only be implemented by
- * pieces that consume color events; there is no reason to mark classes that
- * generate such events.
+ * A piece that has color. Color is sometimes reflected in the visual 
+ * appearance of a piece (e.g. keys and doors), but it does not have to be.
  */
 public interface HasColor {
     /** The color of this piece. 

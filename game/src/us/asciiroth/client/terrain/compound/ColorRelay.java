@@ -19,7 +19,6 @@ import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.terrain.Decorator;
@@ -40,27 +39,20 @@ import us.asciiroth.client.util.Util;
  * an orange key can open six blue doors via the orange key switch.
  *
  */
-public class ColorRelay extends Decorator implements HasColor {
+public class ColorRelay extends Decorator {
 
-    private final Color color;
     private final Color relayTo;
     
-    private ColorRelay(Terrain terrain, Color from, Color to) {
-        super(terrain);
-        this.color = from;
+    private ColorRelay(Terrain terrain, Color color, Color to) {
+        super(terrain, color);
         this.relayTo = to;
     }
-    private ColorRelay(Color from, Color to) {
-        super((Terrain)Registry.get().getPiece(Wall.class));
-        this.color = from;
+    private ColorRelay(Color color, Color to) {
+        super((Terrain)Registry.get().getPiece(Wall.class), color);
         this.relayTo = to;
     }
-    public Color getColor() {
-        return color;
-    }
-    
     @Override
-    public void onTriggerInternal(Cell cell) {
+    public void colorEventInternal(Cell cell) {
         cell.getBoard().trigger(relayTo);
     }
     /** Type serializer. */

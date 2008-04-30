@@ -26,9 +26,9 @@ import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.AnimationProxy;
 import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.util.Matrix;
@@ -326,11 +326,10 @@ public class Board {
             for (int x=0; x < Board.COLUMNS; ++x) {
                 cell = getCellAt(x,y);
                 terrain = cell.getTerrain();
-                if (terrain instanceof HasColor) {
-                    if (((HasColor)terrain).getColor() == color) {
-                        // TODO: Really, why does trigger take an event? It causes
-                        // a lot of issues.
-                        terrain.onTrigger(cell);
+                if (terrain instanceof ColorListener) {
+                    ColorListener cl = (ColorListener)terrain;
+                    if (cl.getColor() == color) {
+                        cl.colorEvent(cell);
                     }
                 }
             }

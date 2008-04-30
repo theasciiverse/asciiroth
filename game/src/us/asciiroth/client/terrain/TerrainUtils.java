@@ -23,26 +23,10 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Terrain;
-import us.asciiroth.client.terrain.compound.StandIn;
 
 import com.google.gwt.user.client.Random;
 
 public class TerrainUtils {
-
-    /**
-     * Creates and caches a stand-in piece at the indicated cell, of the indicated terrain
-     * and for the indicated duration. This method does not change the board
-     * @param cell          location of new piece
-     * @param newTerrain    the terrain to temporarily show at this cell
-     * @param duration      the length (in ticks) to show this different terrain
-     * @return              the new stand-in piece to accomplish the temporary board change
-     */
-    public static StandIn getStandInTerrain(Cell cell, Terrain newTerrain, int duration) {
-        StandIn si = new StandIn(newTerrain, cell.getTerrain(), duration);
-        String s = StandIn.SERIALIZER.store(si);
-        si = (StandIn)Registry.get().getPiece(s);
-        return si;
-    }
     
     /**
      * Get this terrain piece but with its state toggled.If a piece is supplied that
