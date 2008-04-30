@@ -18,9 +18,11 @@ package us.asciiroth.client.agents;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
@@ -46,13 +48,14 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
     /**
      * For agents, "health" is the chance of destroying an agent. The 
      * higher the number, the harder to kill.
-     * 
-     * 
      */
     public int changeHealth(int delta) {
         int test = this.chanceToHit + delta;
         Log.get().debug(name + " = " + test);
         return (Random.nextInt(100) <= test) ? 0 : test;
+    }
+    public boolean canEnter(Terrain terrain, Direction direction, Cell from, Cell to) {
+        return true;
     }
     public void onHit(Event event, Cell agentLoc, Agent agent) {
     }

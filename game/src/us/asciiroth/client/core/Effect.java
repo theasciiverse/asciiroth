@@ -26,7 +26,7 @@ package us.asciiroth.client.core;
  * effects have played out on the board. This is important with thrown 
  * items, for example, since their flight must end to accurately decide
  * what will happen to them on the board. Other effects, like bullets, are
- * not saved with the board.  
+ * not saved with the board.
  *
  */
 public interface Effect extends Piece {

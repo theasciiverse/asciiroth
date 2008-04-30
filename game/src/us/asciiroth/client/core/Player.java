@@ -133,6 +133,9 @@ public class Player implements Agent, Animated {
         }
         return new Symbol("@", healthColor);
     }
+    public boolean canEnter(Terrain terrain, Direction direction, Cell from, Cell to) {
+        return true;
+    }
     public void onHit(Event event, Cell agentLoc, Agent agent) {
         Item item = getBag().getSelected();
         item.onHit(event, agentLoc, agent);

@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
+import com.google.gwt.user.client.Random;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
@@ -26,8 +27,6 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.fish.Fish;
-
-import com.google.gwt.user.client.Random;
 
 /**
  * Function library for various behavioral and related algorythms.
@@ -119,6 +118,15 @@ public class AgentUtils {
         return null;
     }
     
+    /**
+     * Given targeting information and a desired direction to move in, return a direction that is the 
+     * closes the agent can get to moving in the desired direction. 
+     * @param agentLoc
+     * @param agent
+     * @param direction
+     * @param targeting
+     * @return          the closest direction to the indicated direction that the agent is able to move 
+     */
     public static Direction findPathInDirection(Cell agentLoc, Agent agent, Direction direction, Targeting targeting) {
         if (isMoveViable(agentLoc, direction, agent, targeting.attackPlayer())) {
             return direction;

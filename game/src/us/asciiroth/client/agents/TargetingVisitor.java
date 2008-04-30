@@ -32,15 +32,15 @@ class TargetingVisitor implements BoardVisitor {
     private Cell targeted;
     private Targeting targeting;
     
-    public void init(Targeting targeting) {
+    void init(Targeting targeting) {
         this.targeted = null;
         this.mostRecentlyVisited = null;
         this.targeting = targeting;
     }
-    public Cell getTargetedCell() {
+    Cell getTargetedCell() {
         return this.targeted;
     }
-    public Cell getMostRecentlyVisitedCell() {
+    Cell getMostRecentlyVisitedCell() {
         return this.mostRecentlyVisited;
     }
     public boolean visit(Cell cell, int range) {

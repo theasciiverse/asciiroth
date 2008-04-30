@@ -61,6 +61,7 @@ public class ParalysisCell extends AbstractTerrain {
     // Cannot use Impassable, because on the outside you want agents to recognize this as 
     // a cell that can be entered and thus, attacked.  
     
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<ParalysisCell>() {
         public ParalysisCell create(String[] args) {
             return new ParalysisCell();

@@ -1,0 +1,65 @@
+package us.asciiroth.client.agents;
+
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Animated;
+import us.asciiroth.client.core.Direction;
+import us.asciiroth.client.core.Effect;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.core.Terrain;
+
+/**
+ * An agent decorator that can be subclassed to alter the behavior or appearance
+ * of an agent, usually for a period of time (hence the implementation of the 
+ * <code>Animated</code> interface).
+ * <p>
+ * TODO: We don't really want an effect here. As elsewhere, we're declaring 
+ * effect mostly to get the tick count to start at zero so we can reliably time
+ * how long paralyzed is active for. This stand in will actually get serialized
+ * because it's an agent.
+ *
+ */
+public abstract class StandIn implements Agent, Animated, Effect {
+
+    /** The agent being wrapped. */
+    protected final Agent agent;
+
+    /**
+     * Constructor.
+     * @param agent
+     */
+    public StandIn(Agent agent) {
+        this.agent = agent;
+    }
+    public String getName() {
+        return agent.getName();
+    }
+    public Symbol getSymbol() {
+        return agent.getSymbol();
+    }
+    public boolean canEnter(Terrain terrain, Direction direction, Cell from, Cell to) {
+        return agent.canEnter(terrain, direction, from, to);
+    }
+    public int changeHealth(int value) {
+        return agent.changeHealth(value);
+    }
+    public void onDie(Event event, Cell agentLoc) {
+        agent.onDie(event, agentLoc);
+    }
+    public void onHit(Event event, Cell agentLoc, Agent agent) {
+        agent.onHit(event, agentLoc, agent);
+    }
+    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
+        agent.onHitBy(event, agentLoc, agent);
+    }
+    public void onHitBy(Event event, Cell itemLoc, Item item) {
+        agent.onHitBy(event, itemLoc, item);
+    }
+    public void onTick(Cell cell, int tick) {
+        if (agent instanceof Animated) {
+            ((Animated)agent).onTick(cell, tick);
+        }
+    }
+}

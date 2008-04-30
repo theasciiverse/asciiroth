@@ -10,6 +10,7 @@ body, td { background-color: black; color: white; font: 9pt Tahoma, sans-serif; 
 h1 { font: 13pt Tahoma, sans-serif; margin: 0px; }
 h2 { font: 9pt Tahoma, sans-serif; margin: 0px; margin-bottom: 25px; }
 td { vertical-align: top; padding: 1px 2px; }
+li { margin-bottom: 1em; }
 /* .header { background: black url('banner.png') repeat-x; } */
 .version { font-size: smaller; }
 table, img { margin-top: 1.5em; margin-bottom: 1.5em; }
@@ -33,7 +34,7 @@ a { text-decoration: none; color: steelblue; font-weight: bold; }
 .navlist a:hover { color: #FFF; }
 
 em { font-style: normal; color: #FFF; font-weight: bold; text-decoration: underline; }
-
+h3 { border-bottom: 1px solid #333; }
 #status { background-color: lightyellow; border: 1px solid yellow; color: black; padding: .5em 1em; }
 </style>
 
@@ -181,11 +182,39 @@ $(document).ready(function() {
 
 <div class="section" id="dev">
 
-<h3>Issues</h3>
+<p>This section is very TBD. </p>
+
+<h3>Latest Builds</h3>
+
+<p>If a more recent build exists than the release build, it will be available here: </p>
+
+<table>
+    <tr>
+        <td class="playType"><b>Game</b></td>
+        <td>
+            <a href="dev/app/us.asciiroth.Launch/Launch.html">Web Version</a><br/>
+            <a href="dev/app/asciiroth.air">Adobe AIR Version</a>
+        </td>
+    </tr>
+    <tr>
+        <td class="playType"><b>Editor</b></td>
+        <td>
+            <a href="dev/app/asciiroth-editor.air">Adobe AIR Version</a>
+        </td>
+    </tr>
+</table>
+
+<h3>Design  Notes</h3>
 
 <ul>
+<li>A current limitation of the modal dialogs is that they must center on the player's location and cannot be generated from code that executes off the animation timeline. That's because there's no event object for those calls (and the event object is the context object that provides access to the messaging API). I can think of workarounds for most situations where this comes up, for example, you can't show a message upon killing an agent... but you could devise a map to work around this.</li>
+
+<li>Triggers and other functionality that augments a terrain type, has been implemented using the decorator pattern. This works well, but will not work when these decorators nest deeply, as they will (e.g. a square with a trigger, where an agent gets paralyzed... that's probably a floor terrain, nested in a trigger, nested in a paralyzed terrain type). At that point the code probably works, but the serialization format will not. This needs to be fixed and tested. </li>  
+
 <li>Firefox 3 beta 5 rejects all requests to load the maps, incorrectly saying that it looks like a cross-domain request... hopefully this is because XHR support was disabled for this beta (https://bugzilla.mozilla.org/show_bug.cgi?id=424923), and this functionality will work again before 3 is released. Asciiroth worked in earlier betas. </li>
 </ul>
+
+<h3>References</h3>
 
 <p>Two helpful sites for designing the visual appearance of pieces: </p>
 <ul>

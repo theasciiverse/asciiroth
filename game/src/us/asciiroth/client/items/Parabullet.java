@@ -15,7 +15,9 @@
  */
 package us.asciiroth.client.items;
 
-import us.asciiroth.client.Registry;
+import com.google.gwt.user.client.Random;
+import us.asciiroth.client.agents.Paralyzed;
+import us.asciiroth.client.agents.StandIn;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
@@ -25,11 +27,6 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
-import us.asciiroth.client.terrain.TerrainUtils;
-import us.asciiroth.client.terrain.compound.ParalysisCell;
-import us.asciiroth.client.terrain.compound.StandIn;
-
-import com.google.gwt.user.client.Random;
 
 /**
  * A bullet that will paralyze an agent when hit, if the agent isn't resistant
@@ -59,13 +56,10 @@ public class Parabullet extends AbstractItem implements Ammunition {
                 return;
             }
         }
-        // TODO: Yeah, this is scary. Do we have to keep track of all the compound 
-        // terrain types we might not want to end up endlessly nested?!? We do persist
-        // this...
-        if (!(agentLoc.getTerrain() instanceof StandIn)) {
-            ParalysisCell pc = (ParalysisCell)Registry.get().getPiece(ParalysisCell.class);
-            StandIn standIn = TerrainUtils.getStandInTerrain(agentLoc, pc, 40);
-            agentLoc.setTerrain(standIn);
+        if (!(agent instanceof StandIn)) {
+            // TODO: What about caching?
+            Paralyzed p = new Paralyzed(agent);
+            agentLoc.setAgent(p);
         }
     }
     @Override

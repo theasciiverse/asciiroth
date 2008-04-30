@@ -20,8 +20,15 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
+/**
+ * Chalk converts the floor piece to the chalked floor piece. Players can use it
+ * to mark the board to solve mazes, etc. It might also have a use along the lines
+ * of "Elbereth".
+ *
+ */
 public class ChalkedFloor extends FlatTerrain {
 
+    /** Constructor. */
     public ChalkedFloor() {
         super("Chalked Floor", new Symbol("&#183;", Color.WHITE, Color.BLACK)
             .setOutside(Color.BLACK, Color.BUILDING_FLOOR));

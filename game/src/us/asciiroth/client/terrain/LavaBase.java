@@ -15,8 +15,10 @@
  */
 package us.asciiroth.client.terrain;
 
+import us.asciiroth.client.agents.LavaWorm;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
@@ -40,26 +42,46 @@ public class LavaBase extends LowImpassableTerrain {
     }
     
     @Override
+    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+        return (agent instanceof LavaWorm);
+    }
+    
+    @Override
+    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+        return (agent instanceof LavaWorm);
+    }
+    
+    @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to) {
         Player player = event.getPlayer();
-        Item item = event.getPlayer().getBag().getSelected();
-        if (item instanceof RedRing) {
-            String flag = Util.getType(RedRing.class);
-            if (player.getFlags().not(flag)) {
-                player.getFlags().add(flag, false);
-                event.addModalMessage("Ai! Hot! But you can do it! No matter what, don't take that ring off!");
+        if (agent == player) {
+            Item item = event.getPlayer().getBag().getSelected();
+            if (item instanceof RedRing) {
+                String flag = Util.getType(RedRing.class);
+                if (player.getFlags().not(flag)) {
+                    player.getFlags().add(flag, false);
+                    event.addModalMessage("Ai! Hot! No matter what, don't take that red ring off!");
+                }
+                return;
+            } else {
+                super.onEnter(event, agent, from, to);
             }
-            return;
+        } else if (!(agent instanceof LavaWorm)) {
+            super.onEnter(event, agent, from, to);    
         }
-        super.onEnter(event, agent, from, to);
     }
     
     @Override
     public void onExit(Event event, Agent agent, Cell from, Cell to) {
-        Item item = event.getPlayer().getBag().getSelected();
-        if (item instanceof RedRing) {
-            return;
+        if (agent == event.getPlayer()) {
+            Item item = event.getPlayer().getBag().getSelected();
+            if (item instanceof RedRing) {
+                return;
+            } else {
+                super.onExit(event, agent, from, to);
+            }
+        } else if (!(agent instanceof LavaWorm)) {
+            super.onExit(event, agent, from, to);    
         }
-        super.onExit(event, agent, from, to);
     }
 }

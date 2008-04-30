@@ -25,7 +25,8 @@ import us.asciiroth.client.board.Cell;
  */
 public interface Animated {
     /**
-     * Animation being advanced by one frame.
+     * Animation callback, executed once each frame for each piece 
+     * animated on the board.
      * @param cell
      * @param tick
      */

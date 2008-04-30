@@ -18,11 +18,11 @@ package us.asciiroth.client;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
-
 import us.asciiroth.client.agents.Boulder;
 import us.asciiroth.client.agents.Farthapod;
 import us.asciiroth.client.agents.GreatOldOne;
 import us.asciiroth.client.agents.KillerBee;
+import us.asciiroth.client.agents.LavaWorm;
 import us.asciiroth.client.agents.Optilisk;
 import us.asciiroth.client.agents.Pillar;
 import us.asciiroth.client.agents.Squeaky;
@@ -375,6 +375,7 @@ public class Registry {
         add(Boulder.class, Boulder.SERIALIZER);
         add(GreatOldOne.class, GreatOldOne.SERIALIZER);
         add(KillerBee.class, KillerBee.SERIALIZER);
+        add(LavaWorm.class, LavaWorm.SERIALIZER);
         add(Optilisk.class, Optilisk.SERIALIZER);
         add(Pillar.class, Pillar.SERIALIZER);
         add(Squeaky.class, Squeaky.SERIALIZER);

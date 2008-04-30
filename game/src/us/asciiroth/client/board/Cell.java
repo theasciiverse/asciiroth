@@ -351,12 +351,14 @@ public class Cell {
      * @return      true if the agent can move to the indicated cell
      */
     public boolean canEnter(Cell agentLoc, Agent agent, boolean targetPlayer) {
+        // TODO: This can be rewritten to reduce the time spent in method.
         Direction dir = AgentUtils.getDirectionTowardTarget(agentLoc, this);
         // This was originally "apparent" terrain, but that's not how it should work. Any
         // decorator of a terrain should handle canEnter/canExit intelligently.
+        boolean allowable = agent.canEnter(terrain, dir, agentLoc, this);
         boolean passable = terrain.canEnter(agent, dir, agentLoc, this);
         boolean empty = (getAgent() == null || ((getAgent() instanceof Player) && targetPlayer));
-        return (passable && empty);
+        return (allowable && passable && empty);
     }
     
     /**

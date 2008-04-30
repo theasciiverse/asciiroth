@@ -38,6 +38,10 @@ import us.asciiroth.client.terrain.Wall;
  */
 public class AgentGate extends Decorator {
 
+    /**
+     * Constructor.
+     * @param terrain
+     */
     public AgentGate(Terrain terrain) {
         super(terrain);
     }
@@ -57,20 +61,6 @@ public class AgentGate extends Decorator {
         }
         return super.canExit(agent, direction, from, to);
     }
-    /*
-    @Override
-    public void onEnterInternal(Event event, Agent agent, Cell from, Cell to) {
-        if (!(agent instanceof Player)) {
-            event.cancel();
-        }
-    }
-    @Override
-    public void onExitInternal(Event event, Agent agent, Cell from, Cell to) {
-        if (!(agent instanceof Player)) {
-            event.cancel();
-        }
-    }
-    */
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<AgentGate>() {
         public AgentGate create(String[] args) {

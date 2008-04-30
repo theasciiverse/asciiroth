@@ -39,6 +39,21 @@ public interface Agent extends Piece {
     public int changeHealth(int value);
     
     /**
+     * Can the agent enter this terrain? This method mirrors the same method in Terrain, 
+     * and both most return true for the agent to be able to move. You can put the logic
+     * for preventing agent movement in either place, depending on where it makes sense
+     * in order to centralize it. NOTE: There is currently no <code>canExit</code> method
+     * for agents, but it can be added if any piece ever needs it.  
+     * @param terrain
+     * @param direction
+     * @param from
+     * @param to
+     * @return  true if the agent can enter the terrain moving between the 
+     *          two cells using the indicated direction
+     * @see us.asciiroth.client.core.Terrain#canEnter(Agent, Direction, Cell, Cell)
+     */
+    public boolean canEnter(Terrain terrain, Direction direction, Cell from, Cell to);
+    /**
      * Fired when this agent collides with the player (although it is 
      * modeled as any agent, it currently only fires if the agent is the 
      * player, and can safely be assumed to be the player). 
