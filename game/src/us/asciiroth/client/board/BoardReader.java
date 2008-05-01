@@ -22,6 +22,7 @@ import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.ui.BoardView;
 
 import com.google.gwt.json.client.JSONArray;
 import com.google.gwt.json.client.JSONBoolean;
@@ -107,7 +108,7 @@ public class BoardReader {
 	 * @param json     the json to deserialize convert to the board
 	 * @param command  an optional callback command to execute when deserialization is done
 	 */
-    public void read(Player player, Board board, String json, Command command) {
+    public void read(BoardView view, Player player, Board board, String json, Command command) {
         JSONValue jsonValue = JSONParser.parse(json);
         if (jsonValue == null) {
             throw new RuntimeException("Could not load map (json was null)");
@@ -118,14 +119,14 @@ public class BoardReader {
         }
         parseOutside(board, object);
         parseAdjacentMaps(board, object);
-        parseDiagram(board, object);
+        parseDiagram(view, board, object);
         parsePieces(board, object);
         parseStartPosition(player, board, object);
         if (command != null) {
             command.execute();
         }
 	}
-    private void parseDiagram(Board board, JSONObject object) {
+    private void parseDiagram(BoardView view, Board board, JSONObject object) {
         JSONArray diagram = (JSONArray)object.get(DIAGRAM_KEY);
         if (diagram == null) {
             throw new RuntimeException("Map contains no diagram.");
@@ -152,7 +153,7 @@ public class BoardReader {
                 
                 // This is the only place that a cell should ever be created.
                 cell = board.cells[mapX][mapY] = (exists) ?
-                    cell.init(board) : new Cell(board, mapX, mapY);
+                    cell.init(board) : new Cell(board, view.getCellAt(mapX, mapY), mapX, mapY);
                 
                 // Find token, retrieve keys from legend. If one (String) it has to 
                 // be a terrain. If it's an array, then it represents stuff/agent/

@@ -112,23 +112,6 @@ public class BoardView implements GameListener, CellListener {
             modalPanel.isLeft = (event.getDirection() != null && event.getDirection().isWesterly());
             modalPanel.setMessage(event.getModalMessage());
             modalPanel.display( grid.getCellFormatter().getElement(from.getY(), from.getX()) );
-            
-            /*
-            if (event.getDirection() != null && event.getDirection().isWesterly()) {
-                modalPanel.isLeft = true;
-                modalPanel.setMessage(event.getModalMessage());
-                modalPanel.display( grid.getCellFormatter().getElement(from.getY(), from.getX()) );
-            } else {
-                // This calls into question the whole design of modal messages. Maybe they
-                // are always about the from cell. 
-                if (to == null) {
-                    to = from;
-                }
-                modalPanel.isLeft = false;
-                modalPanel.setMessage(event.getModalMessage());
-                modalPanel.display( grid.getCellFormatter().getElement(to.getY(), to.getX()) );
-            }
-            */
         }
         // TODO: Then puff anything else...
     }
@@ -146,24 +129,36 @@ public class BoardView implements GameListener, CellListener {
     public void onCellChanged(Cell cell) {
         ModifiableSymbol sym = cell.getCurrentSymbol(null, null);
         String html = Util.renderSymbol(sym.getEntity(), sym.getColor(), sym.getBackground());
-        render(tableEl, cell.getX(), cell.getY(), html);
+        render(cell.getTd(), html);
+        // render(tableEl, cell.getX(), cell.getY(), html);
     }
     public void onRerender(Cell cell, Piece piece, Symbol symbol) {
         ModifiableSymbol sym = cell.getCurrentSymbol(piece, symbol);
         String html = Util.renderSymbol(sym.getEntity(), sym.getColor(), sym.getBackground());
-        render(tableEl, cell.getX(), cell.getY(), html);
+        render(cell.getTd(), html);
+        // render(tableEl, cell.getX(), cell.getY(), html);
     }
     
     // This is faster in firefox, by a smidgeon. But does really seem slower in AIR to me.
     protected native void render2(Element table, int x, int y, String color, String bgcolor, String entity) /*-{
         table.rows[y].cells[x].style.color = color;
         table.rows[y].cells[x].style.backgroundColor = bgcolor;
-        table.rows[y].cells[x].style.innerHTML = entity;
+        table.rows[y].cells[x].innerHTML = entity;
     }-*/;
     
     // TODO: 46% of the time of the test.js page is spent here, rendering. There's not 
     // really anything I can do about, either... I don't believe the code gets any more efficient.
-    protected native void render(Element table, int x, int y, String html) /*-{
+    protected native void render3(Element table, int x, int y, String html) /*-{
         table.rows[y].cells[x].innerHTML = html;
     }-*/;
+    
+    // TODO: I don't have a lot of proof this is faster, because GWT compiles the app very differently
+    // depending on which render method you use. It feels a little less jerky.
+    protected native void render(Element td, String html) /*-{
+        td.innerHTML = html;
+    }-*/;
+
+    public Element getCellAt(int mapX, int mapY) {
+        return grid.getCellFormatter().getElement(mapY, mapX);
+    }
 }

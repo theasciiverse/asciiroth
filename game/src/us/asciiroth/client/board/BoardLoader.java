@@ -16,6 +16,7 @@
 package us.asciiroth.client.board;
 
 import us.asciiroth.client.core.Player;
+import us.asciiroth.client.ui.BoardView;
 import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
@@ -33,7 +34,7 @@ public class BoardLoader {
 	public BoardLoader(BoardReader reader) {
         this.reader = reader;
 	}
-    public void load(final Player player, final Board board, final Command command) {
+    public void load(final BoardView view, final Player player, final Board board, final Command command) {
         try {
             // Must be an absolute URL, or FF3b5 will not load it.
             /*
@@ -48,7 +49,7 @@ public class BoardLoader {
                     Util.showError(e.getMessage());
                 }
                 public void onResponseReceived(Request request, Response response) {
-                    reader.read(player, board, response.getText(), command);
+                    reader.read(view, player, board, response.getText(), command);
                 }
             });
         } catch(RequestException e) {

@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.terrain.compound;
 
-import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -32,7 +31,6 @@ import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.terrain.TerrainUtils;
 import us.asciiroth.client.terrain.Wall;
-import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
 /**

@@ -33,6 +33,8 @@ import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.event.Events;
 
+import com.google.gwt.user.client.Element;
+
 public class Cell {
     
     /**
@@ -56,6 +58,9 @@ public class Cell {
      * since the epoch? Used for breacrumb pathfinding.
      */
     protected long visited;
+    
+    
+    private Element td;
     /**
      * Constructor for use of a cell as a map key only, where only
      * the equals and hashCode methods are used. 
@@ -73,8 +78,9 @@ public class Cell {
      * @param x
      * @param y
      */
-    Cell(Board board, int x, int y) {
+    Cell(Board board, Element td, int x, int y) {
         this.board = board;
+        this.td = td;
         this.x = x;
         this.y = y;
     }
@@ -83,6 +89,10 @@ public class Cell {
         this.board = board;
         this.visited = 0;
         return this;
+    }
+    
+    public Element getTd() {
+        return td;
     }
     
     /**

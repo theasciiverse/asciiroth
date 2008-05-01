@@ -304,14 +304,14 @@ public class Game implements HasBoard {
         board = new Board();
         String unsavedMap = (String)player.getUnsavedMaps().get(player.getBoardID());
         if (unsavedMap != null) {
-            boardReader.read(player, board, unsavedMap, command);
+            boardReader.read(boardView, player, board, unsavedMap, command);
         } else {
             store.loadBoard(player.getName(), player.getBoardID(), new StoreLoadCallback() {
                 public void load(String json) {
                     if (json != null) {
-                        boardReader.read(player, board, json, command);
+                        boardReader.read(boardView, player, board, json, command);
                     } else {
-                        boardLoader.load(player, board, command);
+                        boardLoader.load(boardView, player, board, command);
                     }
                 }
             });
