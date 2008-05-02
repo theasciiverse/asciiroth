@@ -171,17 +171,18 @@ public class BoardEditor extends BoardView implements MouseCellListener {
             }
         }
     }
-    
+    @Override
     public void onCellChanged(Cell cell) {
         ModifiableSymbol sym = cell.getCurrentSymbol(null, null);
         String className = (cell.getTerrain() instanceof TerrainProxy) ? "sc" : "s";
         String html = Util.renderSymbol(className, sym.getEntity(), sym.getColor(), sym.getBackground());
-        render(tableEl, cell.getX(), cell.getY(), html);
+        renderWithoutCache(tableEl, cell.getX(), cell.getY(), html);
     }
+    @Override
     public void onRerender(Cell cell, Piece piece, Symbol symbol) {
         ModifiableSymbol sym = cell.getCurrentSymbol(piece, symbol);
         String className = (cell.getTerrain() instanceof TerrainProxy) ? "sc" : "s";
         String html = Util.renderSymbol(className, sym.getEntity(), sym.getColor(), sym.getBackground());
-        render(tableEl, cell.getX(), cell.getY(), html);
+        renderWithoutCache(tableEl, cell.getX(), cell.getY(), html);
     }
 }

@@ -15,10 +15,7 @@
  */
 package us.asciiroth.editor.client;
 
-import us.asciiroth.client.util.Util;
-
 import com.google.gwt.core.client.EntryPoint;
-import com.google.gwt.core.client.GWT;
 
 /** Entry point for the application. */
 public class Launch implements EntryPoint {

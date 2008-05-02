@@ -16,7 +16,7 @@
 package us.asciiroth.editor.client;
 
 import us.asciiroth.client.Registry;
-import us.asciiroth.client.core.HasColor;
+import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.util.Util;
 import us.asciiroth.editor.client.ui.InstancePalette;
@@ -130,8 +130,8 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
             piece = Registry.get().getPiece(key);
             status.setUrl("icons/bullet_green.png");
             symbol.setHTML(Util.renderSymbolForInstancePalette(piece));
-            if (piece instanceof HasColor) {
-                color.setHTML("<span style='font-family: monospace; background-color: "+((HasColor)piece).getColor().toString()+"'>&#160;</span>");    
+            if (piece instanceof ColorListener) {
+                color.setHTML("<span style='font-family: monospace; background-color: "+(piece.getColor().toString())+"'>&#160;</span>");    
             }
             
             // One serious issue here is if the piece changes type completely... that's

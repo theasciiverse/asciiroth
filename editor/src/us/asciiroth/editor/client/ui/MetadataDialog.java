@@ -117,7 +117,7 @@ public class MetadataDialog extends CenteredPopupPanel {
             return -1;
         }
     }
-    
+    @Override
     public void display() {
         Board board = Editor.get().getBoard();
         if (board.isOutside()) {
