@@ -43,6 +43,7 @@ public class NewGameDialog extends CenteredPopupPanel {
         name = new TextBox();
         name.setWidth("200px");
         name.addKeyboardListener(new KeyboardListenerAdapter() {
+            @Override
             public void onKeyUp(Widget sender, char keyCode, int modifiers) {
                 nameTakenError.setVisible(false);
             }
@@ -93,7 +94,7 @@ public class NewGameDialog extends CenteredPopupPanel {
         hide();
         Game.get().mainMenu();
     }
-    
+    @Override
     public void display() {
         name.setText("");
         nameTakenError.setVisible(false);

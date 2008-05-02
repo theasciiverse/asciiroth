@@ -20,7 +20,6 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.terrain.Decorator;
@@ -35,9 +34,8 @@ import us.asciiroth.client.util.Util;
  * dismissal from the user, otherwise, the message simply displays each
  * time the trigger is fired.  
  */
-public class Trigger extends Decorator implements HasColor {
+public class Trigger extends Decorator {
 
-    protected final Color color;
     protected final String message;
     
     /**
@@ -47,15 +45,11 @@ public class Trigger extends Decorator implements HasColor {
      * @param message
      */
     Trigger(Terrain terrain, Color color, String message) {
-        super(terrain);
-        this.color = color;
+        super(terrain, color);
         this.message = message;
     }
     Trigger(Terrain terrain, Color color) {
         this(terrain, color, null);
-    }
-    public Color getColor() {
-        return color;
     }
     /** 
      * Get the message or URL for this trigger. Can either be the text itself 
@@ -93,9 +87,9 @@ public class Trigger extends Decorator implements HasColor {
         }
         public String store(Trigger t) {
             if (t.message != null) {
-                return Util.format("Trigger|{0}|{1}|{2}", esc(t.getProxiedTerrain()), t.getColor().getName(), t.getMessage());
+                return Util.format("Trigger|{0}|{1}|{2}", esc(t.terrain), t.color.getName(), t.getMessage());
             }
-            return Util.format("Trigger|{0}|{1}", esc(t.getProxiedTerrain()), t.getColor().getName());
+            return Util.format("Trigger|{0}|{1}", esc(t.terrain), t.color.getName());
         }
         public String template(String type) {
             return "Trigger|{terrain}|{color}|{message?}";

@@ -31,6 +31,7 @@ public class Pillar extends ImmobileAgent {
         super("Pillar", new Symbol("&#182;", Color.SILVER)
             .setOutside(Color.NEARBLACK, Color.BUILDING_FLOOR));
     }
+    @Override
     public Symbol getSymbol() {
         return symbol;
     }

@@ -77,12 +77,14 @@ public class AnimationProxy {
         piece.onTick(cell, tick);
         tick++;
     }
+    @Override
     public int hashCode() {
         int result = piece.hashCode();
         result += (x*100);
         result += y;
         return result;
     }
+    @Override
     public boolean equals(Object obj) {
         if (obj == this) {
             return true;

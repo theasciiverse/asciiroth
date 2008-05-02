@@ -181,8 +181,7 @@ public class FishPool extends WaterBase implements Animated {
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<FishPool>() {
         public FishPool create(String[] args) {
-            Terrain appearsAs = unescTerrain(args[1]);
-            return new FishPool(appearsAs, State.byName(args[2]));
+            return new FishPool(unescTerrain(args[1]), State.byName(args[2]));
         }
         public FishPool example() {
             return new FishPool(new Water(), State.ON);

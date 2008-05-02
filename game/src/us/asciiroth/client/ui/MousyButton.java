@@ -40,6 +40,7 @@ public class MousyButton extends Button {
         setWidth(width);
         sinkEvents(Event.ONMOUSEOVER | Event.ONMOUSEOUT);
     }
+    @Override
     public void onBrowserEvent(Event event) {
         if (DOM.eventGetType(event) == Event.ONMOUSEOVER) {
             setStyleName("n-hover");
@@ -50,6 +51,7 @@ public class MousyButton extends Button {
         }
         super.onBrowserEvent(event);
     }
+    @Override
     public void setHTML(String html) {
         super.setHTML(html.replaceAll(" ", "&#160;"));
     }

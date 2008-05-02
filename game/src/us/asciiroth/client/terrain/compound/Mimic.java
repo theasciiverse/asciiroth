@@ -17,7 +17,6 @@ package us.asciiroth.client.terrain.compound;
 
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
@@ -32,9 +31,8 @@ import us.asciiroth.client.util.Util;
  * of terrain in behavior. Hidden passageways fall into this category.
  *
  */
-public class Mimic extends Decorator implements TerrainProxy, HasColor {
+public class Mimic extends Decorator implements TerrainProxy {
 
-    private final Color color;
     private final Terrain appearsAs;
     
     /**
@@ -44,16 +42,14 @@ public class Mimic extends Decorator implements TerrainProxy, HasColor {
      * @param color         the color of this terrain for color events
      */
     Mimic(Terrain appearsAs, Terrain actual, Color color) {
-        super(actual);
+        super(actual, color);
         this.appearsAs = appearsAs;
-        this.color = color;
     }
-    public Color getColor() {
-        return color;
-    }
+    @Override
     public Terrain getProxiedTerrain() {
         return appearsAs;
     }
+    @Override
     public Symbol getSymbol() {
         return appearsAs.getSymbol();
     }

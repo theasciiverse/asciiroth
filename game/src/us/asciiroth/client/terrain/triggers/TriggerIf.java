@@ -80,10 +80,10 @@ public class TriggerIf extends Trigger {
         public String store(TriggerIf t) {
             if (t.message != null) {
                 return Util.format("TriggerIf|{0}|{1}|{2}|{3}",
-                        esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName(), t.getMessage());
+                    esc(t.terrain), t.test, t.color.getName(), t.getMessage());
             }
             return Util.format("TriggerIf|{0}|{1}|{2}",
-                esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName());
+                esc(t.terrain), t.test, t.color.getName());
         }
         public String template(String type) {
             return "TriggerIf|{terrain}|{testValue}|{color}|{message?}";

@@ -77,9 +77,7 @@ public class EndIf extends Decorator {
             return new EndIf(new Wall(), "value", "test.html");
         }
         public String store(EndIf t) {
-            return Util.format("EndIf|{0}|{1}|{2}",
-                esc(t.getProxiedTerrain()), t.getTest(), t.url
-            );
+            return Util.format("EndIf|{0}|{1}|{2}", esc(t.terrain), t.test, t.url);
         }
         public String template(String type) {
             return "EndIf|{terrain}|{testValue}|{url}";

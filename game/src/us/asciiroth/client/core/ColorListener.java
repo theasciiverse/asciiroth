@@ -24,11 +24,6 @@ import us.asciiroth.client.board.Cell;
  *
  */
 public interface ColorListener {
-    /** 
-     * The color of this piece. 
-     * @return a Color instance for the piece's color 
-     */
-    public Color getColor();
     /**
      * Terrain has received a color event, probably related to the 
      * firing of a color event on the board. Different terrain behave

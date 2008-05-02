@@ -18,6 +18,7 @@ package us.asciiroth.client.agents;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
@@ -35,6 +36,16 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
 
     private int chanceToHit;
     
+    /**
+     * Constructor.
+     * @param name
+     * @param chanceToHit
+     * @param symbol
+     */
+    public AbstractAgent(String name, Color color, int chanceToHit, Symbol symbol) {
+        super(name, color, symbol);
+        this.chanceToHit = chanceToHit;
+    }
     /**
      * Constructor.
      * @param name

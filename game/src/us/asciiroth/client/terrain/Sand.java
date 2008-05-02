@@ -31,8 +31,8 @@ public class Sand extends FlatTerrain {
         super("Sand", new Symbol("&#160;", null, Color.SAND));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<Sand>() {
+        public Sand create(String[] args) {
             return new Sand();
         }
     };

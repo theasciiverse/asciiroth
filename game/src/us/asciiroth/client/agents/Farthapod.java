@@ -8,7 +8,6 @@ import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 
@@ -17,26 +16,20 @@ import us.asciiroth.client.core.Symbol;
  * attention span, very annoying.
  *
  */
-public class Farthapod extends AbstractAgent implements HasColor, Animated {
+public class Farthapod extends AbstractAgent implements Animated {
 
     private static final Targeting targeting = new Targeting()
         .setRange(7)
         .setAttackPlayer(true)
         .setDoRandom(true)
         .setDoVisited(false);
-    
-    private final Color color;
 
     private Farthapod() {
         this(Color.NONE);
     }
     private Farthapod(Color color) {
-        super("Farthapod", CombatStats.FARTHAPOD_CTBH, 
+        super("Farthapod", color, CombatStats.FARTHAPOD_CTBH, 
             new Symbol("&curren;", Color.SILVER).setOutside(Color.DARKSLATEBLUE));
-        this.color = color;
-    }
-    public Color getColor() {
-        return color;
     }
     public void onTick(Cell cell, int tick) {
         if (tick % 5 == 0) {

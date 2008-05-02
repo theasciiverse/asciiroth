@@ -56,7 +56,7 @@ public class MousyGrid extends Grid implements SourcesMouseCellEvents {
     public native void addSpan(Element table, int x, int y) /*-{
         table.rows[y].cells[x].innerHTML = "<span>&#160;</span>";
     }-*/;
-    
+    @Override
     public void onBrowserEvent(Event event) {
         DOM.eventPreventDefault(event);
         super.onBrowserEvent(event);

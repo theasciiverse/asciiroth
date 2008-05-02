@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.agents;
 
-import com.google.gwt.user.client.Random;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
@@ -27,6 +26,9 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.fish.Fish;
+import us.asciiroth.client.ui.Log;
+
+import com.google.gwt.user.client.Random;
 
 /**
  * Function library for various behavioral and related algorythms.
@@ -172,7 +174,7 @@ public class AgentUtils {
         if (!from.getTerrain().canExit(agent, dir, from, next)) {
             return false;
         }
-        if (!next.canEnter(next, agent, targetPlayer)) {
+        if (!next.canEnter(next, agent, dir, targetPlayer)) {
             return false;
         }
         // How well does this work? The cell isn't always occupied by ammunition.
@@ -228,6 +230,8 @@ public class AgentUtils {
         
         int x2 = target.getX();
         int y2 = target.getY();
+        
+        // Log.get().debug("x1: " + x1 + ", y1: " +y1+"; x2: " + x2+", y2: " +y2);
 
         if (x1 == x2 && y1 < y2) {
             return Direction.SOUTH;

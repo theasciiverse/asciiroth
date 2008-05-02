@@ -36,8 +36,8 @@ public class Wall extends Impassable implements Terrain {
             .setOutside(Color.NONE, Color.BUILDING_WALL));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<Wall>() {
+        public Wall create(String[] args) {
             return new Wall();
         }
     };

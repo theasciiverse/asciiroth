@@ -30,8 +30,8 @@ public class Water extends WaterBase {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<Water>() {
+        public Water create(String[] args) {
             return new Water();
         }
     };

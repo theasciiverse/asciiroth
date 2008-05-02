@@ -106,6 +106,7 @@ public class InputManager extends FocusPanel implements GameListener {
         super();
         final InputManager that = this;
         timer = new Timer() {
+            @Override
             public void run() {
                 that.setFocus(true);
             }
@@ -126,7 +127,7 @@ public class InputManager extends FocusPanel implements GameListener {
     public void onGameResumed() {
         timer.scheduleRepeating(1000);
     }
-    
+    @Override
 	public void onBrowserEvent(com.google.gwt.user.client.Event event) {
         DOM.eventPreventDefault(event);
         if (com.google.gwt.user.client.Event.ONKEYDOWN == DOM.eventGetType(event)) {

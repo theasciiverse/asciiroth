@@ -19,7 +19,6 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 
@@ -28,20 +27,16 @@ import us.asciiroth.client.core.Symbol;
  * They can be created in many colors. 
  *
  */
-public class Flowers extends FlatTerrain implements HasColor {
+public class Flowers extends FlatTerrain {
 
-    private final Color color;
-    
     private Flowers(Color color) {
-        super("Flowers", new Symbol("&#969;", color, Color.GRASS));
-        this.color = color;
+        super("Flowers", color, new Symbol("&#969;", color, Color.GRASS));
     }
-    public Color getColor() {
-        return color;
-    }
+    @Override
     public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
         return true;
     }
+    @Override
     public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
         return true;
     }

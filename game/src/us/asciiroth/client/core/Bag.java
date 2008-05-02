@@ -182,7 +182,8 @@ public class Bag<T extends Piece> {
         public int getCount() { return count; }
         private void add() { count++; }
         private void remove() { count--; }
-        
+
+        @Override
         public String toString() {
             return piece.getName() + ((count > 1) ? " x"+count : "");
         }

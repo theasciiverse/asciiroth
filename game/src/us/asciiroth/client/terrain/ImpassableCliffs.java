@@ -41,8 +41,8 @@ public class ImpassableCliffs extends Impassable {
         event.cancel(to, "The rocks are just too steep to climb here.");
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<ImpassableCliffs>() {
+        public ImpassableCliffs create(String[] args) {
             return new ImpassableCliffs();
         }
     };

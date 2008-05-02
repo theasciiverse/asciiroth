@@ -21,9 +21,7 @@ import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Item;
-import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.InFlightItem;
@@ -48,9 +46,11 @@ public class ColorTransformer extends FlatTerrain {
         this.fromColor = fromColor;
         this.toColor = toColor;
     }
+    @Override
     public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
         return true;
     }
+    @Override
     public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
         return true;
     }
@@ -61,10 +61,10 @@ public class ColorTransformer extends FlatTerrain {
             StringBuffer sb = new StringBuffer();
             for (Bag<Item>.Entry<Item> entry : event.getPlayer().getBag().asEntryList()) {
                 Item item = entry.getPiece();
-                if (item instanceof HasColor && ((HasColor)item).getColor() == fromColor) {
+                if (item.getColor() == fromColor) {
                     sb.append(item.getName() + " changes to the color " + toColor.getName()+ "<br>");
                     // We have toColor do this in place.
-                    item = Util.getItemOtherColor((HasColor)item, toColor);
+                    item = Util.getItemOtherColor(item, toColor);
                     entry.setPiece(item);
                     Events.get().fireInventoryChanged(event.getPlayer().getBag());
                 }
@@ -78,23 +78,22 @@ public class ColorTransformer extends FlatTerrain {
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
         Item item = flier.getItem();
-        if (item instanceof HasColor && ((HasColor)item).getColor() == fromColor) {
-            item = Util.getItemOtherColor((HasColor)item, toColor);
+        if (item.getColor() == fromColor) {
+            item = Util.getItemOtherColor(item, toColor);
             flier.setItem(item);
         }
         super.onFlyOver(event, cell, flier);
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new Serializer<ColorTransformer>() {
+        public ColorTransformer create(String[] args) {
             return new ColorTransformer(Color.byName(args[1]), Color.byName(args[2]));
         }
-        public Piece example() {
+        public ColorTransformer example() {
             return new ColorTransformer(Color.STEELBLUE, Color.ORANGE);
         }
-        public String store(Piece piece) {
-            ColorTransformer ct = (ColorTransformer)piece;
+        public String store(ColorTransformer ct) {
             return Util.format("ColorTransformer|{0}|{1}", ct.fromColor.getName(), ct.toColor.getName());
         }
         public String template(String type) {

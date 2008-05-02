@@ -48,6 +48,9 @@ public class Fade implements Animated, Effect {
         this.symbol = event.getPlayer().getSymbol();
         this.command = command;
     }
+    public Color getColor() {
+        return Color.NONE;
+    }
     public boolean isTransient() {
         return true;
     }
@@ -66,6 +69,7 @@ public class Fade implements Animated, Effect {
         } else {
             cell.getEffects().remove(this);
             Timer timer = new Timer() {
+                @Override
                 public void run() {
                     command.execute();        
                 }

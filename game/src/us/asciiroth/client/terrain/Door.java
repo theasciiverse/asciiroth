@@ -22,9 +22,7 @@ import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Item;
-import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.PlayerBag;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
@@ -40,7 +38,6 @@ import us.asciiroth.client.util.Util;
  */
 public class Door extends AbstractTerrain implements ColorListener {
     
-    private final Color color;
     private final State state;
     
     /**
@@ -49,16 +46,12 @@ public class Door extends AbstractTerrain implements ColorListener {
      * @param state
      */
     private Door(Color color, State state) {
-        super(color.getName() + " Door", 
+        super(color.getName() + " Door", color, 
             (state == State.ON) ?
             new Symbol("&middot;", color).setOutside(color, Color.BUILDING_FLOOR) :
             new Symbol("&middot;", Color.WHITE, color).setOutside(Color.BUILDING_FLOOR, color)
         );
-        this.color = color;
         this.state = state;
-    }
-    public Color getColor() {
-        return color;
     }
     public void colorEvent(Cell cell) {
         TerrainUtils.toggleCellState(cell, state);
@@ -108,14 +101,14 @@ public class Door extends AbstractTerrain implements ColorListener {
         }
     }
     private void enterOpenDoor(Event event, Cell to, PlayerBag bag, Item item) {
-        if (item instanceof Key && ((HasColor)item).getColor() == color) {
+        if (item instanceof Key && item.getColor() == color) {
             colorEvent(to);
             bag.selectEmptyHanded();
             event.cancel(to, "You lock the door.");
         }
     }
     private void enterClosedDoor(Event event, Cell to, PlayerBag bag, Item item) {
-        if (item instanceof Key && ((HasColor)item).getColor() == color) {
+        if (item instanceof Key && item.getColor() == color) {
             colorEvent(to);
             bag.selectEmptyHanded();
             event.cancel(to, "Door unlocks.");
@@ -124,15 +117,14 @@ public class Door extends AbstractTerrain implements ColorListener {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new Serializer<Door>() {
+        public Door create(String[] args) {
             return new Door(Color.byName(args[1]), State.byName(args[2]));
         }
-        public String store(Piece piece) {
-            Door d = (Door)piece;
+        public String store(Door d) {
             return Util.format("Door|{0}|{1}", d.color.getName(), d.state.getName());
         }
-        public Piece example() {
+        public Door example() {
             return new Door(Color.STEELBLUE, State.OFF);
         }
         public String template(String key) {

@@ -75,9 +75,7 @@ public class EndUnless extends Decorator {
             return new EndUnless(new Wall(), "value", "test.html");
         }
         public String store(EndUnless t) {
-            return Util.format("EndUnless|{0}|{1}|{2}",
-                esc(t.getProxiedTerrain()), t.getTest(), t.url
-            );
+            return Util.format("EndUnless|{0}|{1}|{2}", esc(t.terrain), t.test, t.url);
         }
         public String template(String type) {
             return "EndUnless|{terrain}|{testValue}|{url}";

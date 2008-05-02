@@ -56,9 +56,6 @@ public class BeeHive extends Impassable implements ColorListener {
     public BeeHive(Color color) {
         this(color, State.OFF);
     }
-    public Color getColor() {
-        return color;
-    }
     public void colorEvent(Cell cell) {
         if (cell.getAgent() == null) {
             cell.setAgent(this.bee);
@@ -83,7 +80,7 @@ public class BeeHive extends Impassable implements ColorListener {
         }
         List<Cell> cells = to.getAdjacentCells(new CellFilter() {
             public boolean matches(Cell cell, Direction dir) {
-                return cell.canEnter(to, bee, false);
+                return cell.canEnter(to, bee, dir, false);
             }
         });
         for (Cell cell : cells) {

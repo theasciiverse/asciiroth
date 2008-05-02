@@ -67,14 +67,14 @@ public class Tumbleweed extends AbstractAgent implements Animated {
                 Direction dir = AgentUtils.findPathInDirection(cell, this, direction, targeting);
                 next = cell.getAdjacentCell(dir);
                 if (next != null) {
-                    if (next.canEnter(cell, this, false)) {
+                    if (next.canEnter(cell, this, dir, false)) {
                         Event event = Game.get().createEvent(dir, false);
                         Game.get().agentMove(event, cell, this);
                     }
                 }
             } else {
                 next = TerrainUtils.getCellOnOppositeSide(cell, direction);
-                if (next.canEnter(cell, this, false)) {
+                if (next.canEnter(cell, this, direction, false)) {
                     cell.removeAgent(this);
                     next.setAgent(this);
                     return;
@@ -90,7 +90,7 @@ public class Tumbleweed extends AbstractAgent implements Animated {
                 next = cell.getAdjacentCell(dir);
                 // And use that position to find hopefully unblocked position on board
                 next = TerrainUtils.getCellOnOppositeSide(next, direction);
-                if (next.canEnter(cell, this, false)) {
+                if (next.canEnter(cell, this, direction, false)) {
                     cell.removeAgent(this);
                     next.setAgent(this);
                     return;

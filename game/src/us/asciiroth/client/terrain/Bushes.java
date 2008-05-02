@@ -31,8 +31,8 @@ public class Bushes extends FlatTerrain {
         super("Bushes", new Symbol("&#160", null, Color.BUSHES));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<Bushes>() {
+        public Bushes create(String[] args) {
             return new Bushes();
         }
     };

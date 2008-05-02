@@ -64,7 +64,7 @@ public class TriggerOnceUnless extends TriggerOnce {
         Player player = event.getPlayer();
         if (player.getFlags().not(test) && player.getBag().getByName(test) == null) {
             if (hasNotHappened(event)) {
-                event.getBoard().trigger(getColor());
+                event.getBoard().trigger(color);
             }
         } else {
             String message = getMessage();
@@ -89,10 +89,10 @@ public class TriggerOnceUnless extends TriggerOnce {
         public String store(TriggerOnceUnless t) {
             if (t.message != null) {
                 return Util.format("TriggerOnceUnless|{0}|{1}|{2}|{3}",
-                        esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName(), t.getMessage());
+                    esc(t.terrain), t.test, t.color.getName(), t.message);
             }
             return Util.format("TriggerOnceUnless|{0}|{1}|{2}",
-                esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName());
+                esc(t.terrain), t.test, t.color.getName());
         }
         public String template(String type) {
             return "TriggerOnceUnless|{terrain}|{testValue}|{color}|{message?}";

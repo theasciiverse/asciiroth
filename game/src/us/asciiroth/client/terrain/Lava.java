@@ -30,8 +30,8 @@ public class Lava extends LavaBase {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<Lava>() {
+        public Lava create(String[] args) {
             return new Lava();
         }
     };

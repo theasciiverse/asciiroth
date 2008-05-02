@@ -56,15 +56,13 @@ public class Cliff extends Decorator {
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<Cliff>() {
         public Cliff create(String[] args) {
-            Terrain terrain = unescTerrain(args[1]);
-            return new Cliff(terrain);
+            return new Cliff(unescTerrain(args[1]));
         }
         public Cliff example() {
             return new Cliff(new Floor());
         }
         public String store(Cliff cliff) {
-            String terrain = esc(cliff.getProxiedTerrain());
-            return Util.format("Cliff|{0}", terrain);
+            return Util.format("Cliff|{0}", esc(cliff.getProxiedTerrain()));
         }
         public String template(String type) {
             return "Cliff|{terrain}";

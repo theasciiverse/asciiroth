@@ -18,6 +18,7 @@ package us.asciiroth.client.items;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Symbol;
@@ -35,6 +36,15 @@ public abstract class AbstractItem extends AbstractPiece implements Item {
      */
     public AbstractItem(String name, Symbol symbol) {
         super(name, symbol);
+    }
+    /**
+     * Constructor
+     * @param name
+     * @param color
+     * @param symbol
+     */
+    public AbstractItem(String name, Color color, Symbol symbol) {
+        super(name, color, symbol);
     }
     public void onDrop(Event event, Cell cell) {
     }

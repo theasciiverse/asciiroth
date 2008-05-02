@@ -3,6 +3,7 @@ package us.asciiroth.client.agents;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
+import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
@@ -35,6 +36,9 @@ public abstract class StandIn implements Agent, Animated, Effect {
     }
     public String getName() {
         return agent.getName();
+    }
+    public Color getColor() {
+        return agent.getColor();
     }
     public Symbol getSymbol() {
         return agent.getSymbol();

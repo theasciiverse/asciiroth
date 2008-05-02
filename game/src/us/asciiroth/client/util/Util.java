@@ -17,7 +17,6 @@ package us.asciiroth.client.util;
 
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Symbol;
@@ -214,7 +213,7 @@ public class Util {
      * @param color     the new color for the new item created
      * @return          the item with a new color.
      */
-    public static Item getItemOtherColor(HasColor item, Color color) {
+    public static Item getItemOtherColor(Item item, Color color) {
         String key = Registry.get().getKey((Item)item);
         key = key.replaceAll("\\b"+item.getColor().getName()+"\\b", color.getName());
         return (Item)Registry.get().getPiece(key);

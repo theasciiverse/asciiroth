@@ -139,16 +139,9 @@ public class BoardView implements GameListener, CellListener {
         // render(tableEl, cell.getX(), cell.getY(), html);
     }
     
-    // This is faster in firefox, by a smidgeon. But does really seem slower in AIR to me.
-    protected native void render2(Element table, int x, int y, String color, String bgcolor, String entity) /*-{
-        table.rows[y].cells[x].style.color = color;
-        table.rows[y].cells[x].style.backgroundColor = bgcolor;
-        table.rows[y].cells[x].innerHTML = entity;
-    }-*/;
-    
     // TODO: 46% of the time of the test.js page is spent here, rendering. There's not 
     // really anything I can do about, either... I don't believe the code gets any more efficient.
-    protected native void render3(Element table, int x, int y, String html) /*-{
+    protected native void renderWithoutCache(Element table, int x, int y, String html) /*-{
         table.rows[y].cells[x].innerHTML = html;
     }-*/;
     

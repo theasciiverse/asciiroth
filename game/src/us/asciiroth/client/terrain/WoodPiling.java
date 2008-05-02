@@ -32,8 +32,8 @@ public class WoodPiling extends Impassable {
         super("Wood Piling", new Symbol("&#160;", null, Color.WOOD_PILING));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<WoodPiling>() {
+        public WoodPiling create(String[] args) {
             return new WoodPiling();
         }
     };

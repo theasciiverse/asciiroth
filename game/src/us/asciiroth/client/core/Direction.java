@@ -136,6 +136,7 @@ public class Direction {
     public boolean isEasterly() {
         return (this == Direction.NORTHEAST || this == Direction.EAST || this == Direction.SOUTHEAST);
     }
+    @Override
     public String toString() {
         return name;
     }

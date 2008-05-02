@@ -66,6 +66,7 @@ public class CenteredPopupPanel extends PopupPanel {
         DOM.addEventPreview(this);
         displayInternal();
     }
+    @Override
     public void hide() {
         super.hide();
         DOM.removeEventPreview(this);

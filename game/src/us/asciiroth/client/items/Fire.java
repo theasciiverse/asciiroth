@@ -61,8 +61,8 @@ public class Fire extends AbstractPiece implements Animated, Effect {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<Fire>() {
+        public Fire create(String[] args) {
             return new Fire();
         }
     };

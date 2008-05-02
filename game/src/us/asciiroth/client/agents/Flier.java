@@ -1,5 +1,6 @@
 package us.asciiroth.client.agents;
 
+import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Symbol;
 
 /**
@@ -18,5 +19,14 @@ public abstract class Flier extends AbstractAgent {
     protected Flier(String name, int chanceToHit, Symbol symbol) {
         super(name, chanceToHit, symbol);
     }
-    
+    /**
+     * Constuctor.
+     * @param name
+     * @param color
+     * @param chanceToHit
+     * @param symbol
+     */
+    protected Flier(String name, Color color, int chanceToHit, Symbol symbol) {
+        super(name, color, chanceToHit, symbol);
+    }
 }

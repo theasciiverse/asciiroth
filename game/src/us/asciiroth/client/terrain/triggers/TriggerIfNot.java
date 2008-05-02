@@ -61,7 +61,7 @@ public class TriggerIfNot extends Trigger {
     public void onEnterInternal(Event event, Agent agent, Cell from, Cell to) {
         Player player = event.getPlayer();
         if (player.getFlags().not(test) && player.getBag().getByName(test) == null) {
-            event.getBoard().trigger(getColor());
+            event.getBoard().trigger(color);
             String message = getMessage();
             if (Util.isNotBlank(message)) {
                 event.addMessage(to, message);
@@ -77,7 +77,6 @@ public class TriggerIfNot extends Trigger {
                 return new TriggerIfNot(unescTerrain(args[1]), args[2], Color.byName(args[3]));
             }
             return null;
-            
         }
         public TriggerIfNot example() {
             return new TriggerIfNot(new Wall(), "test", Color.STEELBLUE, "");
@@ -85,10 +84,10 @@ public class TriggerIfNot extends Trigger {
         public String store(TriggerIfNot t) {
             if (t.message != null) {
                 return Util.format("TriggerIfNot|{0}|{1}|{2}|{3}",
-                        esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName(), t.getMessage());
+                    esc(t.terrain), t.test, t.color.getName(), t.message);
             }
             return Util.format("TriggerIfNot|{0}|{1}|{2}",
-                    esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName());
+                    esc(t.terrain), t.test, t.color.getName());
         }
         public String template(String type) {
             return "TriggerIfNot|{terrain}|{testValue}|{color}|{message?}";

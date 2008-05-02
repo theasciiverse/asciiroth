@@ -30,8 +30,8 @@ public class Surf extends ShallowWater {
         super("Surf");
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<Surf>() {
+        public Surf create(String[] args) {
             return new Surf();
         }
     };

@@ -193,13 +193,13 @@ public class Board {
     }
     /**
      * If the board is serialized (player leaves board or saves) while there are 
-     * effects in the air that are not transient (ie. not ammunition), this is an 
-     * issue. You don't want these items to hang in the air until the player returns, 
-     * or disappear, and they can't drop to the ground because some terrain would 
-     * destroy the item and that would have to be tested. So instead, these actions 
-     * occur on a timer that checks until there are no such effects, allowing them 
-     * to all resolve their movement before the board is serialized.
-     * @return  true if there are any non-Ammunition items currently in flight on the board.
+     * effects that are not transient, then saving will be delayed until these 
+     * effects are played out. For example, you cannot save thrown items because 
+     * when the player returns, they will appear to have hung in mid air the whole 
+     * time. So instead, saving occurs on a timer that checks until there are no 
+     * such effects, allowing them to all resolve their movement before the board 
+     * is finall serialized.
+     * @return  true if there are any non transient effects currently in effect on the board.
      */
     public boolean hasNonTransientEffect() {
         for (Iterator i = effects.values().iterator(); i.hasNext();) {
@@ -327,8 +327,8 @@ public class Board {
                 cell = getCellAt(x,y);
                 terrain = cell.getTerrain();
                 if (terrain instanceof ColorListener) {
-                    ColorListener cl = (ColorListener)terrain;
-                    if (cl.getColor() == color) {
+                    if (terrain.getColor() == color) {
+                        ColorListener cl = (ColorListener)terrain;
                         cl.colorEvent(cell);
                     }
                 }

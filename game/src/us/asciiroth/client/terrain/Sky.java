@@ -31,8 +31,8 @@ public class Sky extends LowImpassableTerrain {
         super("Sky", new Symbol("&#160", null,  Color.SKYBLUE));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<Sky>() {
+        public Sky create(String[] args) {
             return new Sky();
         }
     };

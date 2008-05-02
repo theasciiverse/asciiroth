@@ -35,8 +35,8 @@ public class LowRocks extends FlatTerrain {
         super("Low Rocks", new Symbol("&#160;", null, Color.LOW_ROCKS));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<LowRocks>() {
+        public LowRocks create(String[] args) {
             return new LowRocks();
         }
     };

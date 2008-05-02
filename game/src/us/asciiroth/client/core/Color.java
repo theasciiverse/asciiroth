@@ -78,7 +78,7 @@ public class Color {
     public int getBlue() {
         return blue;
     }
-    
+    @Override
     public String toString() {
         return color;
     }

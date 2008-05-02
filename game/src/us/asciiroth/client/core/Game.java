@@ -269,6 +269,7 @@ public class Game implements HasBoard {
     public void saveGame(final Command callback) {
         // See Board.hasNonAmmunitionFliers() for details.
         Timer timer = new Timer() {
+            @Override
             public void run() {
                 if (!board.hasNonTransientEffect()) {
                     this.cancel();
@@ -662,6 +663,7 @@ public class Game implements HasBoard {
     public void teleport(final String boardID, final int x, final int y) {
         boardView.clearMessages();
         Timer timer = new Timer() {
+            @Override
             public void run() {
                 if (!board.hasNonTransientEffect()) {
                     this.cancel();
@@ -691,6 +693,7 @@ public class Game implements HasBoard {
         } else {
             // See Board.hasNonAmmunitionFliers() for details.
             Timer timer = new Timer() {
+                @Override
                 public void run() {
                     if (!board.hasNonTransientEffect()) {
                         this.cancel();

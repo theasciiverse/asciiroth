@@ -44,8 +44,8 @@ public class Ocean extends LowImpassableTerrain {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<Ocean>() {
+        public Ocean create(String[] args) {
             return new Ocean();
         }
     };

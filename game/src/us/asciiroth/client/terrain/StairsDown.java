@@ -39,8 +39,8 @@ public class StairsDown extends FlatTerrain {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<StairsDown>() {
+        public StairsDown create(String[] args) {
             return new StairsDown();
         }
     };

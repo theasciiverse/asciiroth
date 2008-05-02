@@ -63,7 +63,7 @@ public class TriggerUnless extends Trigger {
     public void onEnterInternal(Event event, Agent agent, Cell from, Cell to) {
         Player player = event.getPlayer();
         if (player.getFlags().not(test) && player.getBag().getByName(test) == null) {
-            event.getBoard().trigger(getColor());
+            event.getBoard().trigger(color);
         } else {
             String message = getMessage();
             if (Util.isNotBlank(message)) {
@@ -80,7 +80,6 @@ public class TriggerUnless extends Trigger {
                 return new TriggerUnless(unescTerrain(args[1]), args[2], Color.byName(args[3]));
             }
             return null;
-            
         }
         public TriggerUnless example() {
             return new TriggerUnless(new Wall(), "test", Color.STEELBLUE, "");
@@ -88,10 +87,10 @@ public class TriggerUnless extends Trigger {
         public String store(TriggerUnless t) {
             if (t.message != null) {
                 return Util.format("TriggerUnless|{0}|{1}|{2}|{3}",
-                    esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName(), t.getMessage());
+                    esc(t.terrain), t.test, t.color.getName(), t.getMessage());
             }
             return Util.format("TriggerUnless|{0}|{1}|{2}",
-                esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName());
+                esc(t.terrain), t.test, t.color.getName());
         }
         public String template(String type) {
             return "TriggerUnless|{terrain}|{testValue}|{color}|{message?}";

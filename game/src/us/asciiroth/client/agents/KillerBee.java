@@ -8,7 +8,6 @@ import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 
@@ -17,24 +16,18 @@ import us.asciiroth.client.core.Symbol;
  * But, they should come with a hive to replenish them endlessly. :-) 
  *
  */
-public class KillerBee extends Flier implements HasColor, Animated {
+public class KillerBee extends Flier implements Animated {
 
     private static final Targeting targeting = new Targeting()
         .setRange(7)
         .setDoRandom(true)
         .setAttackPlayer(true);
     
-    private final Color color;
-
     private KillerBee() {
         this(Color.NONE);
     }
     private KillerBee(Color color) {
-        super("Killer Bee", CombatStats.KILLER_BEE_CTBH, new Symbol("a", Color.GOLD));
-        this.color = color;
-    }
-    public Color getColor() {
-        return color;
+        super("Killer Bee", color, CombatStats.KILLER_BEE_CTBH, new Symbol("a", Color.GOLD));
     }
     public void onTick(Cell cell, int tick) {
         if (tick % 3 == 0) {

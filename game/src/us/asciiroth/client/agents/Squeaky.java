@@ -40,7 +40,8 @@ public class Squeaky extends AbstractAgent implements Animated {
     
     /** Constructor. */
     private Squeaky() {
-        super("Squeaky", CombatStats.SQUEAKY_CTBH, new Symbol("&amp;", Color.WHITE).setOutside(Color.BLACK));
+        super("Squeaky", CombatStats.SQUEAKY_CTBH, new Symbol("&amp;", Color.WHITE)
+            .setOutside(Color.BLACK));
     }
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent) {

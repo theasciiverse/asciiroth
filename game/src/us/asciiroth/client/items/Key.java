@@ -17,8 +17,6 @@ package us.asciiroth.client.items;
 
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.HasColor;
-import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.util.Util;
@@ -26,34 +24,28 @@ import us.asciiroth.client.util.Util;
 /**
  * A door key. 
  */
-public class Key extends AbstractItem implements HasColor {
-    
-    private final Color color;
+public class Key extends AbstractItem {
     
     /**
      * Constructor.
      * @param color
      */
     private Key(Color color) {
-        super(color.getName()+" Key", new Symbol("&sim;", color));
-        this.color = color;
-    }
-    public Color getColor() {
-        return color;
+        super(color.getName()+" Key", color, new Symbol("&sim;", color));
     }
     @Override
     public void onUse(Event event) {
         event.cancel("Try walking toward a door while holding the key.");
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new Serializer<Key>() {
+        public Key create(String[] args) {
             return new Key(Color.byName(args[1]));
         }
-        public String store(Piece piece) {
-            return Util.format("Key|{0}", ((HasColor)piece).getColor().getName());
+        public String store(Key k) {
+            return Util.format("Key|{0}", k.color.getName());
         }
-        public Piece example() {
+        public Key example() {
             return new Key(Color.STEELBLUE);
         }
         public String template(String key) {

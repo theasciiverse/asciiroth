@@ -19,8 +19,6 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.HasColor;
-import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
@@ -32,9 +30,8 @@ import us.asciiroth.client.util.Util;
  * on the board, matching the switch's color.
  *
  */
-public class Switch extends Impassable implements HasColor {
+public class Switch extends Impassable {
 
-    private final Color color;
     private final State state;
     
     /**
@@ -43,16 +40,12 @@ public class Switch extends Impassable implements HasColor {
      * @param state
      */
     private Switch(Color color, State state) {
-        super("Switch", (state.isOn()) ?
+        super("Switch", color, (state.isOn()) ?
             new Symbol("!", Color.BLACK, color) :
             (state.isOff()) ? new Symbol("&#161;", Color.BLACK, color) :
             null
         );
-        this.color = color;
         this.state = state;
-    }
-    public Color getColor() {
-        return color;
     }
     /**
      * Get the state of this switch. On/off doesn't really matter so much 
@@ -89,15 +82,14 @@ public class Switch extends Impassable implements HasColor {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new Serializer<Switch>() {
+        public Switch create(String[] args) {
             return new Switch(Color.byName(args[1]), State.byName(args[2]));
         }
-        public String store(Piece piece) {
-            Switch s = (Switch)piece;
+        public String store(Switch s) {
             return Util.format("Switch|{0}|{1}", s.color.getName(), s.state.getName());
         }
-        public Piece example() {
+        public Switch example() {
             return new Switch(Color.STEELBLUE, State.ON);
         }
         public String template(String key) {

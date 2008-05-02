@@ -43,8 +43,8 @@ public class HighRocks extends FlatTerrain {
         event.cancel();
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<HighRocks>() {
+        public HighRocks create(String[] args) {
             return new HighRocks();
         }
     };

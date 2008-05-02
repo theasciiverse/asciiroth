@@ -44,6 +44,7 @@ public class Palette extends Composite {
         panel.add(content);
         initWidget(panel);
     }
+    @Override
     public void setTitle(String titleStr) {
         title.clear();
         title.add(new Label(titleStr));

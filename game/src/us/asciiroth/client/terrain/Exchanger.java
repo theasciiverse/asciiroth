@@ -54,8 +54,8 @@ public class Exchanger extends Impassable {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<Exchanger>() {
+        public Exchanger create(String[] args) {
             return new Exchanger();
         }
     };

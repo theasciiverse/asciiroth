@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Direction;
@@ -360,15 +359,18 @@ public class Cell {
      * @param targetPlayer
      * @return      true if the agent can move to the indicated cell
      */
-    public boolean canEnter(Cell agentLoc, Agent agent, boolean targetPlayer) {
-        // TODO: This can be rewritten to reduce the time spent in method.
-        Direction dir = AgentUtils.getDirectionTowardTarget(agentLoc, this);
-        // This was originally "apparent" terrain, but that's not how it should work. Any
-        // decorator of a terrain should handle canEnter/canExit intelligently.
-        boolean allowable = agent.canEnter(terrain, dir, agentLoc, this);
-        boolean passable = terrain.canEnter(agent, dir, agentLoc, this);
-        boolean empty = (getAgent() == null || ((getAgent() instanceof Player) && targetPlayer));
-        return (allowable && passable && empty);
+    public boolean canEnter(Cell agentLoc, Agent agent, Direction dir, boolean targetPlayer) {
+        // Failing as fast as possible here...
+        if (!agent.canEnter(terrain, dir, agentLoc, this)) {
+            return false;
+        }
+        if (!(getAgent() == null || ((getAgent() instanceof Player) && targetPlayer))) {
+            return false;
+        }
+        if (!terrain.canEnter(agent, dir, agentLoc, this)) {
+            return false;
+        }
+        return true;
     }
     
     /**
@@ -407,13 +409,14 @@ public class Cell {
         }
         return sym;
     }
-    
+    @Override
     public int hashCode() {
         int result = 97;
         result += x;
         result += y;
         return result;
     }
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;

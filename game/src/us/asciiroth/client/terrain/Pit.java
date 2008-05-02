@@ -50,8 +50,8 @@ public class Pit extends LowImpassableTerrain implements Terrain {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<Pit>() {
+        public Pit create(String[] args) {
             return new Pit();
         }
     };

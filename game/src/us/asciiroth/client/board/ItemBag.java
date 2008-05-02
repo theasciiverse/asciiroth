@@ -40,6 +40,7 @@ public class ItemBag extends Bag<Item> {
         }
         this.cell = cell;
     }
+    @Override
     public void add(int index, Item item) {
         super.add(index, item);
         if (item instanceof Animated) {
@@ -47,6 +48,7 @@ public class ItemBag extends Bag<Item> {
         }
         Events.get().fireCellChanged(cell);
     }
+    @Override
     public void add(Item item) {
         super.add(item);
         if (item instanceof Animated) {
@@ -54,6 +56,7 @@ public class ItemBag extends Bag<Item> {
         }
         Events.get().fireCellChanged(cell);
     }
+    @Override
     public void remove(Item item) {
         super.remove(item);
         if (item instanceof Animated) {

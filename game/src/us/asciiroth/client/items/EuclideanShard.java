@@ -16,8 +16,6 @@
 package us.asciiroth.client.items;
 
 import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.HasColor;
-import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 
@@ -28,28 +26,21 @@ import us.asciiroth.client.core.Symbol;
  * and the focus of the TOA scenario.
  *
  */
-public class EuclideanShard extends AbstractItem implements HasColor {
+public class EuclideanShard extends AbstractItem {
 
-    private final Color color;
-    
     private EuclideanShard(Color color) {
-        super(color.getName() + " Euclidean Shard", new Symbol("&diams;", color));
-        this.color = color;
-    }
-    public Color getColor() {
-        return this.color;
+        super(color.getName() + " Euclidean Shard", color, new Symbol("&diams;", color));
     }
 
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new Serializer<EuclideanShard>() {
+        public EuclideanShard create(String[] args) {
             return new EuclideanShard(Color.byName(args[1]));
         }
-        public Piece example() {
+        public EuclideanShard example() {
             return new EuclideanShard(Color.STEELBLUE);
         }
-        public String store(Piece piece) {
-            EuclideanShard es = (EuclideanShard)piece;
+        public String store(EuclideanShard es) {
             return "EuclideanShard|"+es.color.getName();
         }
         public String template(String type) {

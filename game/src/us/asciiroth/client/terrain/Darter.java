@@ -71,9 +71,6 @@ public class Darter extends Impassable implements Terrain, Animated, ColorListen
     public Darter(Color color, State state) {
         this(null, color, state);
     }
-    public Color getColor() {
-        return color;
-    }
     public void colorEvent(Cell cell) {
         TerrainUtils.toggleCellState(cell, state);
     }

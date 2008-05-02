@@ -23,9 +23,7 @@ import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Flags;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Item;
-import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
@@ -39,9 +37,8 @@ import us.asciiroth.client.util.Util;
  * use of the Euclidean Transporter, a difficult-to-activate piece that is 
  * the endgame for the TOA scenario.
  */
-public class EuclideanEngine extends AbstractTerrain implements HasColor, Animated {
+public class EuclideanEngine extends AbstractTerrain implements Animated {
     
-    private final Color color;
     private final State state;
     private Symbol[] SYMBOLS; // not created until activated
     
@@ -52,9 +49,8 @@ public class EuclideanEngine extends AbstractTerrain implements HasColor, Animat
      */
     private EuclideanEngine(Color color, State state) {
         // It's really annoying you have to create and toss a symbol here
-        super(color.getName() + " Euclidean Engine", new Symbol("&loz;", color)
+        super(color.getName() + " Euclidean Engine", color, new Symbol("&loz;", color)
             .setOutside(color, Color.BUILDING_FLOOR));
-        this.color = color;
         this.state = state;
         if (state.isOn()) {
             SYMBOLS = new Symbol[] {
@@ -63,9 +59,6 @@ public class EuclideanEngine extends AbstractTerrain implements HasColor, Animat
                 new Symbol("&diams;", color).setOutside(color, Color.BUILDING_FLOOR)
             };
         }
-    }
-    public Color getColor() {
-        return this.color;
     }
     public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
         return false;
@@ -79,7 +72,7 @@ public class EuclideanEngine extends AbstractTerrain implements HasColor, Animat
         if (state.isOff()) {
             Item item = event.getPlayer().getBag().getSelected();
             if (item instanceof EuclideanShard) {
-                if (((HasColor)item).getColor() == color) {
+                if (item.getColor() == color) {
                     event.getPlayer().getBag().remove(item);
                     TerrainUtils.toggleCellState(to, state);
                     powerEuclideanTransporter(event, to);
@@ -119,15 +112,14 @@ public class EuclideanEngine extends AbstractTerrain implements HasColor, Animat
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new Serializer<EuclideanEngine>() {
+        public EuclideanEngine create(String[] args) {
             return new EuclideanEngine(Color.byName(args[1]), State.byName(args[2]));
         }
-        public Piece example() {
+        public EuclideanEngine example() {
             return new EuclideanEngine(Color.STEELBLUE, State.OFF);
         }
-        public String store(Piece piece) {
-            EuclideanEngine ee = (EuclideanEngine)piece;
+        public String store(EuclideanEngine ee) {
             return Util.format("EuclideanEngine|{0}|{1}", ee.color.getName(), ee.state.getName());
         }
         public String template(String type) {

@@ -42,6 +42,7 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
         super(true, false);
         sinkEvents(Event.ONMOUSEOVER);
         cellInfo = new Timer() {
+            @Override
             public void run() {
                 hide();
             }
@@ -50,6 +51,7 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
         content.setStyleName("n-info");
         add(content);
     }
+    @Override
     public void onBrowserEvent(com.google.gwt.user.client.Event event) {
         super.onBrowserEvent(event);
         if (DOM.eventGetType(event) == Event.ONMOUSEOVER) {

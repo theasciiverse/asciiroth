@@ -30,8 +30,8 @@ public class Floor extends FlatTerrain {
             .setOutside(Color.BUILDING_FLOOR, Color.BUILDING_FLOOR));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<Floor>() {
+        public Floor create(String[] args) {
             return new Floor();
         }
     };

@@ -64,7 +64,7 @@ public class TriggerOnceIfNot extends TriggerOnce {
             // Now only fire if the key for this trigger instance hasn't already
             // been added as an invisible flag.
             if (hasNotHappened(event)) {
-                event.getBoard().trigger(getColor());
+                event.getBoard().trigger(color);
                 String message = getMessage();
                 if (Util.isNotBlank(message)) {
                     event.addModalMessage(message);
@@ -81,7 +81,6 @@ public class TriggerOnceIfNot extends TriggerOnce {
                 return new TriggerOnceIfNot(unescTerrain(args[1]), args[2], Color.byName(args[3]));
             }
             return null;
-            
         }
         public TriggerOnceIfNot example() {
             return new TriggerOnceIfNot(new Wall(), "test", Color.STEELBLUE, "");
@@ -89,10 +88,10 @@ public class TriggerOnceIfNot extends TriggerOnce {
         public String store(TriggerOnceIfNot t) {
             if (t.message != null) {
                 return Util.format("TriggerOnceIfNot|{0}|{1}|{2}|{3}",
-                        esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName(), t.getMessage());
+                    esc(t.terrain), t.test, t.color.getName(), t.message);
             }
             return Util.format("TriggerOnceIfNot|{0}|{1}|{2}",
-                esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName());
+                esc(t.terrain), t.test, t.color.getName());
         }
         public String template(String type) {
             return "TriggerOnceIfNot|{terrain}|{testValue}|{color}|{message?}";

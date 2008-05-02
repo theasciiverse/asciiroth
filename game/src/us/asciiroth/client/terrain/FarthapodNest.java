@@ -48,9 +48,6 @@ public class FarthapodNest extends Impassable implements ColorListener {
         this.color = color;
         this.farthapod = (Farthapod)Registry.get().getPiece("Farthapod|"+color.getName());
     }
-    public Color getColor() {
-        return color;
-    }
     public void colorEvent(Cell cell) {
         if (cell.getAgent() == null) {
             cell.setAgent(this.farthapod);

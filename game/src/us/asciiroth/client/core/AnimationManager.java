@@ -62,6 +62,7 @@ public class AnimationManager extends Timer implements GameListener {
     /**
      * Main animation loop.
      */
+    @Override
     public void run() {
         Board board = hasBoard.getBoard();
         if (board == null) {

@@ -40,8 +40,8 @@ public class StairsUp extends FlatTerrain {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<StairsUp>() {
+        public StairsUp create(String[] args) {
             return new StairsUp();
         }
     };

@@ -16,22 +16,28 @@
 package us.asciiroth.client.core;
 
 /**
- * An element of the game board. The contractual obligations of pieces:
+ * An element of the game board. There are four kinds of pieces in the game: Terrain, 
+ * Items, Agents, and effects. The first three are immutable and declared in the 
+ * JSON-based map files. The fourth time, effects, are an extension of the implementation 
+ * of animation in the game and they implement certain game features like thrown or 
+ * shot items. They have state, they are created in the code, and effect are not actually
+ * saved. They are either allowed to play out before a save occurs, or they are just ignored, 
+ * depending on what makes sense.
  * <p>
- * 1. Piece instances are immutable (items, agents and terrain). Represent state by
- * changing between them, not by changing internal state.
+ * All pieces are immutable. Their state is passed in via their constructor, their member 
+ * fields are final, and they transform the board by replacing themselves with other 
+ * pieces with different state. So all floor instances are the same instance, for example. 
+ * All pieces are cached in the Registry and retrieved via their key. 
  * <p>
- * 2. Implement a public, static, final String variable named <code>KEY</code> that 
- * provides a short name for the type.
+ * All pieces should have a public member field named SERIALIZER that implemens a Serializer
+ * for the piece (a class that can convert it back and forth from a string that is 
+ * embedded in the board JSON). The Serializer should be added to the Registry, see the 
+ * code in that class.
  * <p>
- * 3. A <code>Serializer</code> must be provided for each piece type, that reflects 
- * the state that is passed in to that piece's constructor (this is essentially the 
- * extent to which the piece can be parameterized).   
+ * All pieces have color, even if the color is None. Color is a key attribute that can be 
+ * used to tie pieces together via a color event. 
  * <p>
- * 4. The serializer must be registered with the <code>Registry</code> singleton, 
- * which acts as a caching piece factory. This reuse of pieces, given how frequently
- * many of the pieces reappear on the board, is critical to the performance of the 
- * application.
+ * There is a parallel set of abstract classes that implement the piece type hierarchy. 
  *
  */
 public interface Piece {
@@ -46,5 +52,11 @@ public interface Piece {
      * @return  the symbol for this piece
      */
     public Symbol getSymbol();
-    
+    /**
+     * What is the color of this piece? While many piece types are permanently
+     * of color "None", many more can be parameterized with a color in order 
+     * to tie them together through color-based events. 
+     * @return  the Color of this piece
+     */
+    public Color getColor();
 }

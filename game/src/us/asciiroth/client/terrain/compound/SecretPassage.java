@@ -49,7 +49,7 @@ public class SecretPassage extends Mimic {
             return new SecretPassage(Color.NONE);
         }
         public String store(SecretPassage p) {
-            return Util.format("SecretPassage|{0}", p.getColor().getName());
+            return Util.format("SecretPassage|{0}", p.color.getName());
         }
         public String template(String type) {
             return "SecretPassage|{color}";

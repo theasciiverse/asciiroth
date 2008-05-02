@@ -86,10 +86,12 @@ public class PlayerBag extends Bag<Item> {
         }
         return null;
     }
+    @Override
     public void add(Item item) {
         super.add(item);
         Events.get().fireInventoryChanged(this);
     }
+    @Override
     public void remove(Item item) {
         if (item != PlayerBag.EMPTY_HANDED) {
             if (selected != null && selected.getPiece() == item && selected.getCount() <= 1) {

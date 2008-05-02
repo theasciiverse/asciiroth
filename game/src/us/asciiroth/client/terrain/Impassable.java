@@ -17,6 +17,7 @@ package us.asciiroth.client.terrain;
 
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
@@ -36,6 +37,15 @@ public abstract class Impassable extends AbstractTerrain {
      */
     protected Impassable(String name, Symbol symbol) {
         super(name, symbol);
+    }
+    /**
+     * 
+     * @param name
+     * @param color
+     * @param symbol
+     */
+    protected Impassable(String name, Color color, Symbol symbol) {
+        super(name, color, symbol);
     }
     public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
         return false;

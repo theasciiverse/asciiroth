@@ -61,6 +61,9 @@ public class Player implements Agent, Animated {
     public void setName(String name) {
         this.name = name;
     }
+    public Color getColor() {
+        return Color.NONE;
+    }
     public String getBoardID() {
         return boardID;
     }

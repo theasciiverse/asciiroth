@@ -72,7 +72,7 @@ public class LoadGameDialog extends CenteredPopupPanel {
         hide();
         Game.get().mainMenu();
     }
-    
+    @Override
     public void display() {
         updateSavedGamesList();
         super.display();

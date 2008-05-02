@@ -19,9 +19,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.HasColor;
 import us.asciiroth.client.core.Item;
-import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
@@ -32,9 +30,8 @@ import us.asciiroth.client.util.Util;
  * A kind of switch that can only be flipped through the use of 
  * a key that matches the <code>KeySwitch</code>'s color.
  */
-public class KeySwitch extends Impassable implements HasColor {
+public class KeySwitch extends Impassable {
     
-    private final Color color;
     private final State state;
     
     /**
@@ -43,15 +40,11 @@ public class KeySwitch extends Impassable implements HasColor {
      * @param state
      */
     private KeySwitch(Color color, State state) {
-        super("Switch", (state.isOn()) ?
+        super("Switch", color, (state.isOn()) ?
             new Symbol("?", Color.BLACK, color) :
             new Symbol("&#191;", Color.BLACK, color)    
         );
-        this.color = color;
         this.state = state;
-    }
-    public Color getColor() {
-        return color;
     }
     /**
      * Get the state of this key switch. Moving from one state to the
@@ -70,7 +63,7 @@ public class KeySwitch extends Impassable implements HasColor {
         }
         Item item = event.getPlayer().getBag().getSelected();
         if (item instanceof Key) {
-            if (((HasColor)item).getColor() == color) {
+            if (item.getColor() == color) {
                 TerrainUtils.toggleCellState(to, state);
                 event.getBoard().trigger(color);
             } else {
@@ -81,15 +74,14 @@ public class KeySwitch extends Impassable implements HasColor {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new Serializer<KeySwitch>() {
+        public KeySwitch create(String[] args) {
             return new KeySwitch(Color.byName(args[1]), State.byName(args[2]));
         }
-        public String store(Piece piece) {
-            KeySwitch s = (KeySwitch)piece;
+        public String store(KeySwitch s) {
             return Util.format("KeySwitch|{0}|{1}", s.color.getName(), s.state.getName());
         }
-        public Piece example() {
+        public KeySwitch example() {
             return new KeySwitch(Color.STEELBLUE, State.ON);
         }
         public String template(String key) {

@@ -30,24 +30,38 @@ public abstract class AbstractPiece implements Piece {
      * displays of the piece due to animation or outside rendering, etc. 
      */
     protected final Symbol symbol;
+    /**
+     * The color of this piece.
+     */
+    protected final Color color;
     
     /**
      * Constructor.
      * @param name
      * @param symbol
      */
-    public AbstractPiece(String name, Symbol symbol) {
+    public AbstractPiece(String name, Color color, Symbol symbol) {
         if (name == null || name.length() == 0) {
             throw new RuntimeException("Piece must have name");
         }
         if (symbol == null) {
             throw new RuntimeException("Piece must have symbol");
         }
+        if (color == null) {
+            throw new RuntimeException("Piece must have color");
+        }
         this.name = name;
         this.symbol = symbol;
+        this.color = color;
+    }
+    public AbstractPiece(String name, Symbol symbol) {
+        this(name, Color.NONE, symbol);
     }
     public String getName() {
         return name;
+    }
+    public Color getColor() {
+        return color;
     }
     /**
      * AbstractPiece does not support different rendering outside

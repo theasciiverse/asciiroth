@@ -38,7 +38,7 @@ public interface Terrain extends Piece {
      * @param to
      * @return  true if the agent can enter the terrain moving between the 
      *          two cells using the indicated direction
-     * @see us.asciiroth.client.board.Cell#canEnter(Cell, Agent, boolean)
+     * @see us.asciiroth.client.board.Cell#canEnter(Cell, Agent, Direction, boolean)
      */
     public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to);
     /**
@@ -52,7 +52,7 @@ public interface Terrain extends Piece {
      * @param to
      * @return  true if the agent can leave this cell going in the indicated 
      *          direction
-     * @see us.asciiroth.client.board.Cell#canEnter(Cell, Agent, boolean)
+     * @see us.asciiroth.client.board.Cell#canEnter(Cell, Agent, Direction, boolean)
      */
     public boolean canExit(Agent agent, Direction direction, Cell from, Cell to);
     

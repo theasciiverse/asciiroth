@@ -3,6 +3,7 @@ package us.asciiroth.client.terrain;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Symbol;
@@ -21,6 +22,15 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
      */
     protected AbstractTerrain(String name, Symbol symbol) {
         super(name, symbol);
+    }
+    /**
+     * Constructor.
+     * @param name
+     * @param color
+     * @param symbol
+     */
+    protected AbstractTerrain(String name, Color color, Symbol symbol) {
+        super(name, color, symbol);
     }
     public void onDrop(Event event, Cell cell, Item item) {
     }

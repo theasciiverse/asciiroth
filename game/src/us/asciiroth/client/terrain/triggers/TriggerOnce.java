@@ -91,10 +91,10 @@ public class TriggerOnce extends Trigger {
         public String store(TriggerOnce t) {
             if (t.message != null) {
                 return Util.format("TriggerOnce|{0}|{1}|{2}",
-                        esc(t.getProxiedTerrain()), t.getColor().getName(), t.getMessage());
+                    esc(t.terrain), t.color.getName(), t.message);
             }
             return Util.format("TriggerOnce|{0}|{1}",
-                esc(t.getProxiedTerrain()), t.getColor().getName());
+                esc(t.terrain), t.color.getName());
         }
         public String template(String type) {
             return "TriggerOnce|{terrain}|{color}|{message}";

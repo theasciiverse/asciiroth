@@ -70,21 +70,14 @@ public class Crate extends AbstractTerrain {
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<Crate>() {
         public Crate create(String[] args) {
-            if (args.length == 1) {
-                return new Crate(null);
-            }
-            Item item = unescItem(args[1]);
-            return new Crate(item);
+            return (args.length == 1) ?
+                new Crate(null) : new Crate(unescItem(args[1])); 
         }
         public Crate example() {
             return new Crate(null);
         }
         public String store(Crate c) {
-            if (c.item == null) {
-                return "Crate";
-            }
-            String item = esc(c.item);
-            return "Crate|"+item;
+            return (c.item == null) ? "Crate" : ("Crate|"+esc(c.item)); 
         }
         public String template(String type) {
             return "Crate|{item}";

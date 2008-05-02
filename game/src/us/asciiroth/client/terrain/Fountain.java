@@ -49,8 +49,8 @@ public class Fountain extends Impassable implements Animated {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<Fountain>() {
+        public Fountain create(String[] args) {
             return new Fountain();
         }
     };

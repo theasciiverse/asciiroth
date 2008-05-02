@@ -73,7 +73,6 @@ public class TriggerOnceIf extends TriggerOnce {
                 return new TriggerOnceIf(unescTerrain(args[1]), args[2], Color.byName(args[3]));
             }
             return null;
-            
         }
         public TriggerOnceIf example() {
             return new TriggerOnceIf(new Wall(), "value", Color.STEELBLUE, "");
@@ -81,10 +80,10 @@ public class TriggerOnceIf extends TriggerOnce {
         public String store(TriggerOnceIf t) {
             if (t.message != null) {
                 return Util.format("TriggerOnceIf|{0}|{1}|{2}|{3}",
-                        esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName(), t.getMessage());
+                    esc(t.terrain), t.test, t.color.getName(), t.message);
             }
             return Util.format("TriggerOnceIf|{0}|{1}|{2}",
-                esc(t.getProxiedTerrain()), t.getTest(), t.getColor().getName());
+                esc(t.terrain), t.test, t.color.getName());
         }
         public String template(String type) {
             return "TriggerOnceIf|{terrain}|{testValue}|{color}|{message?}";

@@ -88,7 +88,7 @@ public class EuclideanTransporter extends AbstractTerrain implements Animated {
         }
         public String store(EuclideanTransporter et) {
             return Util.format("EuclideanTransporter|{0}|{1}|{2}|{3}",
-                    et.boardID, Integer.toString(et.x), Integer.toString(et.y), et.state.getName());
+                et.boardID, Integer.toString(et.x), Integer.toString(et.y), et.state.getName());
         }
         public String template(String type) {
             return "EuclideanTransporter|{boardID}|{x}|{y}|{state}";

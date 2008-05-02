@@ -58,10 +58,6 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
     public Decorator(Terrain terrain) {
         this(terrain, Color.NONE, terrain.getSymbol());
     }
-    
-    public Color getColor() {
-        return color;
-    }
     public void colorEvent(Cell cell) {
         if (terrain instanceof ColorListener) {
             ((ColorListener)terrain).colorEvent(cell);

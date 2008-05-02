@@ -24,7 +24,6 @@ import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
-import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
@@ -67,9 +66,6 @@ public class Turnstile extends AbstractPiece implements Animated, ColorListener,
         this.direction = direction;
         this.color = color;
     }
-    public Color getColor() {
-        return color;
-    }
     public void colorEvent(Cell cell) {
         Terrain newTerrain = TerrainUtils.getTerrainWithReverseDirection(cell, direction);
         cell.setTerrain(newTerrain);
@@ -83,11 +79,12 @@ public class Turnstile extends AbstractPiece implements Animated, ColorListener,
         return direction;
     }
     public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
-        return ((this.direction == Direction.WEST && direction == Direction.WEST) ||
-                (this.direction == Direction.EAST && direction == Direction.EAST));
+        // this.direction must be EAST or WEST
+        return (this.direction == direction);
     }
     public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
-        return (direction == Direction.WEST || direction == Direction.EAST);
+        // this.direction must be EAST or WEST
+        return (this.direction == direction);
     }
     public void onEnter(Event event, Agent agent, Cell from, Cell to) {
         if (!canEnter(agent, event.getDirection(), from, to)) {
@@ -114,15 +111,14 @@ public class Turnstile extends AbstractPiece implements Animated, ColorListener,
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer() {
-        public Piece create(String[] args) {
+    public static final Serializer SERIALIZER = new Serializer<Turnstile>() {
+        public Turnstile create(String[] args) {
             return new Turnstile(Direction.byName(args[1]), Color.byName(args[2]));
         }
-        public String store(Piece piece) {
-            Turnstile t = (Turnstile)piece;
+        public String store(Turnstile t) {
             return Util.format("Turnstile|{0}|{1}", t.direction.getName(), t.color.getName());
         }
-        public Piece example() {
+        public Turnstile example() {
             return new Turnstile(Direction.WEST, Color.STEELBLUE);
         }
         public String template(String key) {

@@ -96,6 +96,7 @@ public class Symbol {
     public Color getColor(boolean outside) {
         return (outside) ? outsideColor : color;
     }
+    @Override
     public String toString() {
         String colorStr = (color != null) ? color.toString() : "";
         String bgcolorStr = (background != null) ? background.toString() : "";

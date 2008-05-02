@@ -58,9 +58,6 @@ public class Reflector extends AbstractTerrain implements ColorListener {
         this.direction = direction;
         this.color = color;
     }
-    public Color getColor() {
-        return color;
-    }
     public void colorEvent(Cell cell) {
         rotate(cell);
     }
