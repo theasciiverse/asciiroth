@@ -150,6 +150,7 @@ public class Game implements HasBoard {
         boardView = new BoardView(this);
         boardView.addMouseCellListener(new CellInfoPanel());
         Events.get().addCellListener(boardView);
+        Events.get().addMessageListener(new MessageManager(this));
         
         boardReader = new BoardReader();
         boardWriter = new BoardWriter();
@@ -480,7 +481,7 @@ public class Game implements HasBoard {
         if (current != null) { // which is the case when using the map editor...
             Event event = Game.get().createEvent(null, true);
             current.getTerrain().onEnter(event, player, current, current);
-            Game.get().displayMessages(event);
+            Events.get().fireDisplayMessages(null);
         }
     }
     public Event move(Direction direction) {
@@ -627,41 +628,13 @@ public class Game implements HasBoard {
             entries.add(entries.remove(0));
         }
     }
-    /* --------------------------------------------------------------------- */
-    /* Messaging the user */
-    /* --------------------------------------------------------------------- */
-    
-    public void displayMessages(Event event) {
-        // Some Game actions don't take an event and the InputManager doesn't create
-        // one, but then here we need it as the hook to display inventory messages. 
-        event = (event == null) ? createEvent(null, true) : event;
-        Cell current = board.getCurrentCell();
-        Cell target = (event.getDirection() == null) ? 
-            null : current.getAdjacentCell(event.getDirection());
-        if (!current.isBagEmpty()) {
-            if (current.getBag().size() > 10) {   
-                event.addMessage(current, "Use 'r' to rotate items in list");
-            }
-            int len = (current.getBag().size() <= 10) ? current.getBag().size() : 10;
-            for (int i=0; i < len; i++) {
-                int j = (i < 9) ? (i+1) : 0;
-                Bag.Entry entry = (Bag.Entry)current.getBag().entries.get(i);
-                event.addMessage(current, j + ". " + 
-                    Util.renderSymbolAndLabel(event.getBoard().isOutside(), (Item)entry.getPiece(), entry.getCount()));
-            }
-        }
-        boardView.showMessages(event, current, target);
-    }
-    public void clearMessages() {
-        boardView.clearMessages();
-    }
     
     /* --------------------------------------------------------------------- */
     /* Private */
     /* --------------------------------------------------------------------- */
     
     public void teleport(final String boardID, final int x, final int y) {
-        boardView.clearMessages();
+        Events.get().fireHideMessages();
         Timer timer = new Timer() {
             @Override
             public void run() {
@@ -680,8 +653,9 @@ public class Game implements HasBoard {
         timer.scheduleRepeating(1);
     }
     private void moveOffBoard(Event event) {
+        Events.get().fireHideMessages();
+        
         final Direction direction = event.getDirection();
-        boardView.clearMessages();
         // Diagonals now allowed... there's no way you can tie two maps together
         // where a diagonal move won't lead you into rock, unless we preload the 
         // target map and examine it, and it isn't worth it.

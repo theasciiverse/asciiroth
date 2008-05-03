@@ -39,7 +39,6 @@ import us.asciiroth.client.util.Util;
  */
 public class BeeHive extends Impassable implements ColorListener {
 
-    private final Color color;
     private final State state;
     private final KillerBee bee;
     
@@ -48,15 +47,14 @@ public class BeeHive extends Impassable implements ColorListener {
      * @param color
      */
     public BeeHive(Color color, State state) {
-        super("Bee Hive", new Symbol("&cong;", Color.DARKGOLDENROD, Color.GOLD));
-        this.color = color;
+        super("Bee Hive", color, new Symbol("&cong;", Color.DARKGOLDENROD, Color.GOLD));
         this.state = state;
         this.bee = (KillerBee)Registry.get().getPiece("KillerBee|"+color.getName());
     }
     public BeeHive(Color color) {
         this(color, State.OFF);
     }
-    public void colorEvent(Cell cell) {
+    public void colorEvent(Event event, Cell cell) {
         if (cell.getAgent() == null) {
             cell.setAgent(this.bee);
         }

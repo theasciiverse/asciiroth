@@ -40,7 +40,6 @@ import us.asciiroth.client.util.Util;
 public class Shooter extends Impassable implements Terrain, Animated, ColorListener {
 
     private final Direction direction;
-    private final Color color;
     private final State state;
     private final Bullet bullet;
     
@@ -51,16 +50,12 @@ public class Shooter extends Impassable implements Terrain, Animated, ColorListe
      * @param state
      */
     private Shooter(Direction direction, Color color, State state) {
-        super("Shooter", new Symbol("&alefsym;", Color.SALMON, Color.NEARBLACK)
+        super("Shooter", color, new Symbol("&alefsym;", Color.SALMON, Color.NEARBLACK)
             .setOutside(Color.SALMON, Color.BUILDING_WALL));
-        if (color == null) {
-            throw new RuntimeException("Shooter created without a color");
-        }
         if (state == null) {
             throw new RuntimeException("Shooter created without a state");
         }
         this.direction = direction;
-        this.color = color;
         this.state = state;
         this.bullet = (Bullet)Registry.get().getPiece(Bullet.class);
     }
@@ -71,7 +66,7 @@ public class Shooter extends Impassable implements Terrain, Animated, ColorListe
     public Shooter(Color color, State state) {
         this(null, color, state);
     }
-    public void colorEvent(Cell cell) {
+    public void colorEvent(Event event, Cell cell) {
         TerrainUtils.toggleCellState(cell, state);
     }
     @Override

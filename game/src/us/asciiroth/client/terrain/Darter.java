@@ -40,7 +40,6 @@ import us.asciiroth.client.util.Util;
 public class Darter extends Impassable implements Terrain, Animated, ColorListener {
 
     private final Direction direction;
-    private final Color color;
     private final State state;
     private final PoisonDart dart;
     
@@ -51,16 +50,12 @@ public class Darter extends Impassable implements Terrain, Animated, ColorListen
      * @param state
      */
     private Darter(Direction direction, Color color, State state) {
-        super("Darter", new Symbol("&alefsym;", Color.SALMON, Color.NEARBLACK)
+        super("Darter", color, new Symbol("&alefsym;", Color.SALMON, Color.NEARBLACK)
             .setOutside(Color.SALMON, Color.BUILDING_WALL));
-        if (color == null) {
-            throw new RuntimeException("Darter created without a color");
-        }
         if (state == null) {
             throw new RuntimeException("Darter created without a state");
         }
         this.direction = direction;
-        this.color = color;
         this.state = state;
         this.dart = (PoisonDart)Registry.get().getPiece(PoisonDart.class);
     }
@@ -71,7 +66,7 @@ public class Darter extends Impassable implements Terrain, Animated, ColorListen
     public Darter(Color color, State state) {
         this(null, color, state);
     }
-    public void colorEvent(Cell cell) {
+    public void colorEvent(Event event, Cell cell) {
         TerrainUtils.toggleCellState(cell, state);
     }
     @Override

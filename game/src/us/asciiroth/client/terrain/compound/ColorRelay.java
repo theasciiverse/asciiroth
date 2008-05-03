@@ -19,6 +19,7 @@ import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.terrain.Decorator;
@@ -43,17 +44,17 @@ public class ColorRelay extends Decorator {
 
     private final Color relayTo;
     
-    private ColorRelay(Terrain terrain, Color color, Color to) {
+    private ColorRelay(Terrain terrain, Color color, Color relayTo) {
         super(terrain, color);
-        this.relayTo = to;
+        this.relayTo = relayTo;
     }
-    private ColorRelay(Color color, Color to) {
+    private ColorRelay(Color color, Color relayTo) {
         super((Terrain)Registry.get().getPiece(Wall.class), color);
-        this.relayTo = to;
+        this.relayTo = relayTo;
     }
     @Override
-    public void colorEventInternal(Cell cell) {
-        cell.getBoard().trigger(relayTo);
+    public void colorEventInternal(Event event, Cell cell) {
+        cell.getBoard().trigger(event, relayTo);
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<ColorRelay>() {

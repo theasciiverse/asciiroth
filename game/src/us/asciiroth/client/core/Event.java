@@ -17,17 +17,14 @@ package us.asciiroth.client.core;
 
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.util.ListMatrix;
+import us.asciiroth.client.event.Events;
 
 /**
  * A game event, with the information necessary for the callbacks on the various 
  * pieces to create a meaningful response to the event.
- * <p>
- * TODO: Eventually it might make sense to subclass this event and use that rather
- * than a list of parameters to the callback methods.
  *
  */
-public class Event {
+public class Event extends Context {
 
     /**
      * Not every event involves a direction, but so many do that it is baked into 
@@ -35,11 +32,7 @@ public class Event {
      */
     private Direction direction;
     private boolean cancelled;
-    private ListMatrix messages;
-    private String modalMessage;
     private boolean forPlayer;
-    private Player player;
-    private Board board;
     
     /**
      * 
@@ -51,24 +44,9 @@ public class Event {
      *                      events for other agents just occur without messaging
      */
     public Event(Player player, Board board, Direction direction, boolean forPlayer) {
-        this.player = player;
-        this.board = board;
+        super(player, board);
         this.direction = direction;
         this.forPlayer = forPlayer;
-    }
-    /**
-     * Get the player.
-     * @return  the player
-     */
-    public Player getPlayer() {
-        return player;
-    }
-    /**
-     * Get the board.
-     * @return  the board
-     */
-    public Board getBoard() {
-        return board;
     }
     /**
      * Get the direction invovled in this event, if any.
@@ -101,8 +79,7 @@ public class Event {
      */
     public void cancel(String message) {
         cancelled = true;
-        Cell cell = board.getCurrentCell();
-        addMessage(cell, message);
+        Events.get().fireMessage(getBoard().getCurrentCell(), message);
     }
     /**
      * Cancel this event and provide an explanation to the player, pointing to the indicated
@@ -114,7 +91,7 @@ public class Event {
      */
     public void cancel(Cell cell, String message) {
         cancelled = true;
-        addMessage(cell, message);
+        Events.get().fireMessage(cell, message);
     }
     /**
      * Is the event cancelled?
@@ -152,21 +129,9 @@ public class Event {
      * @param message   a message to display to the player
      */
     public void addMessage(Cell cell, String message) {
-        if (!forPlayer) {
-            return;
+        if (forPlayer) {
+            Events.get().fireMessage(cell, message);
         }
-        if (messages == null) {
-            messages = new ListMatrix();
-        }
-        messages.add(cell, message);
-    }
-    /**
-     * Get all the messages that have been collected in the course of processing
-     * this event.
-     * @return  a map of cells to their lists of one or more messages
-     */
-    public ListMatrix getMessages() {
-        return messages;
     }
     /**
      * Add a message, with the indicated cell as the target of the message, that
@@ -174,12 +139,8 @@ public class Event {
      * @param message
      */
     public void addModalMessage(String message) {
-        if (!forPlayer) {
-            return;
+        if (forPlayer) {
+            Events.get().fireModalMessage(message);
         }
-        modalMessage = message;
-    }
-    public String getModalMessage() {
-        return modalMessage;
     }
 }

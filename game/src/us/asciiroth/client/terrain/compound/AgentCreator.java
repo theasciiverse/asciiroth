@@ -5,6 +5,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.terrain.Decorator;
@@ -32,7 +33,7 @@ public class AgentCreator extends Decorator {
         this.agent = agent;
     }
     @Override
-    public void colorEventInternal(Cell cell) {
+    public void colorEventInternal(Event event, Cell cell) {
         if (cell.getAgent() == null) {
             cell.setAgent(this.agent);
         }

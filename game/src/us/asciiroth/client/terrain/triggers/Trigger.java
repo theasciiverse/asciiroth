@@ -64,7 +64,7 @@ public class Trigger extends Decorator {
     }
     @Override
     public void onEnterInternal(Event event, Agent agent, Cell from, Cell to) {
-        event.getBoard().trigger(color);
+        event.getBoard().trigger(event, color);
         if (Util.isNotBlank(message)) {
             event.addMessage(to, message);
         }

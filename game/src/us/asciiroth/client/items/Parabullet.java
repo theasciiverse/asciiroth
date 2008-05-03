@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.items;
 
-import com.google.gwt.user.client.Random;
 import us.asciiroth.client.agents.Paralyzed;
 import us.asciiroth.client.agents.StandIn;
 import us.asciiroth.client.board.Cell;
@@ -27,6 +26,8 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
+
+import com.google.gwt.user.client.Random;
 
 /**
  * A bullet that will paralyze an agent when hit, if the agent isn't resistant

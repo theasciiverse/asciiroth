@@ -15,31 +15,23 @@
  */
 package us.asciiroth.client.ui;
 
-import java.util.List;
-
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.HasBoard;
 import us.asciiroth.client.core.ModifiableSymbol;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.CellListener;
-import us.asciiroth.client.event.GameListener;
-import us.asciiroth.client.util.ListMatrix;
 import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.ui.RootPanel;
 
-public class BoardView implements GameListener, CellListener {
+public class BoardView implements CellListener { 
 
     protected HasBoard hasBoard;
     protected MousyGrid grid;
     protected Element tableEl;
-    private CellMessagePanel leftPanel;
-    private CellMessagePanel rightPanel;
-    private CellMessageModalPanel modalPanel;
 	
 	public BoardView(HasBoard hasBoard) {
         this.hasBoard = hasBoard;
@@ -48,20 +40,8 @@ public class BoardView implements GameListener, CellListener {
         grid.setCellPadding(0);
         grid.setCellSpacing(0);
         RootPanel.get("boardPanel").add(grid);
-        leftPanel = new CellMessagePanel(true);
-        rightPanel = new CellMessagePanel(false);
-        modalPanel = new CellMessageModalPanel();
         tableEl = grid.getElement();
 	}
-
-
-    public void onGamePaused() {
-        clearMessages();
-    }
-
-    public void onGameResumed() {
-    }
-    
     public void addMouseCellListener(MouseCellListener listener) {
         grid.addMouseCellListener(listener);
     }
@@ -76,55 +56,6 @@ public class BoardView implements GameListener, CellListener {
         }
     }
     */
-    
-    public void showMessages(Event event, Cell from, Cell to) {
-        if (event.getMessages() == null && event.getModalMessage() == null) {
-            return;
-        }
-        if (event.getMessages() != null) {
-            // There's going to be one or two terrain that are the target and origin, 
-            // these must be placed to the left/right. Any others just get puffed, 
-            // they don't show any message.
-            ListMatrix messages = event.getMessages();
-            List fromMessages = messages.getAll(from);
-            List toMessages = messages.getAll(to);
-            if (!toMessages.isEmpty()) {
-                if (event.getDirection().isWesterly()) {
-                    displayPanel(to, toMessages, leftPanel);
-                    if (!fromMessages.isEmpty()) {
-                        displayPanel(from, fromMessages, rightPanel);
-                    }
-                } else {
-                    displayPanel(to, toMessages, rightPanel);
-                    if (!fromMessages.isEmpty()) {
-                        displayPanel(from, fromMessages, leftPanel);
-                    }
-                }
-            } else if (!fromMessages.isEmpty()){
-                displayPanel(from, fromMessages, rightPanel);
-            }
-        }
-        // now modal message, which should lay on the top...
-        if (event.getModalMessage() != null) {
-            // Moving to the west we want a left-leaning dialog, but at that point, it
-            // is situated relative to the origin (from) cell even through the modal
-            // messages are all about the to cell. This just works... leave it
-            modalPanel.isLeft = (event.getDirection() != null && event.getDirection().isWesterly());
-            modalPanel.setMessage(event.getModalMessage());
-            modalPanel.display( grid.getCellFormatter().getElement(from.getY(), from.getX()) );
-        }
-        // TODO: Then puff anything else...
-    }
-
-    private void displayPanel(Cell from, List fromMessages, CellMessagePanel panel) {
-        panel.setMessages( fromMessages );
-        panel.display( grid.getCellFormatter().getElement(from.getY(), from.getX()) );
-    }
-    
-    public void clearMessages() {
-        leftPanel.hide();
-        rightPanel.hide();
-    }
     
     public void onCellChanged(Cell cell) {
         ModifiableSymbol sym = cell.getCurrentSymbol(null, null);

@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Player;
@@ -53,6 +54,7 @@ public class Events {
     private InventoryListener inventoryListeners;
     private FlagsListener flagsListeners;
     private CellListener cellListeners;
+    private MessageListener messageListeners;
     
     /**
      * Register a game listener.
@@ -127,6 +129,18 @@ public class Events {
             throw new RuntimeException("CellListener already set; implement a collection");
         }
         cellListeners = listener;                
+    }
+    public void addMessageListener(MessageListener listener) {
+        /*
+        if (messageListeners == null) {
+            messageListeners = new ArrayList();
+        }
+        messageListeners.add(listener);
+        */
+        if (messageListeners != null) {
+            throw new RuntimeException("MessageListener already set; implement a collection");
+        }
+        messageListeners = listener;                
     }
     /**
      * Fire a game paused event and notify listeners.
@@ -238,5 +252,24 @@ public class Events {
         }
         */
     }
-    
+    public void fireMessage(Cell cell, String message) {
+        if (messageListeners != null) {
+            messageListeners.message(cell, message);
+        }
+    }
+    public void fireModalMessage(String message) {
+        if (messageListeners != null) {
+            messageListeners.modalMessage(message);
+        }
+    }
+    public void fireDisplayMessages(Direction direction) {
+        if (messageListeners != null) {
+            messageListeners.displayMessages(direction);
+        }
+    }
+    public void fireHideMessages() {
+        if (messageListeners != null) {
+            messageListeners.hideMessages();
+        }
+    }
 }

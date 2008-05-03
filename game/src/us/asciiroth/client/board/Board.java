@@ -29,6 +29,7 @@ import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
+import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.util.Matrix;
@@ -316,7 +317,7 @@ public class Board {
      * @param color     the color of the event; <code>colorEvent</code> will 
      *                  be called on all terrain of this color
      */
-    public void trigger(Color color) {
+    public void trigger(Event event, Color color) {
         if (color == Color.NONE) {
             return;
         }
@@ -329,7 +330,7 @@ public class Board {
                 if (terrain instanceof ColorListener) {
                     if (terrain.getColor() == color) {
                         ColorListener cl = (ColorListener)terrain;
-                        cl.colorEvent(cell);
+                        cl.colorEvent(event, cell);
                     }
                 }
             }

@@ -65,7 +65,7 @@ public class KeySwitch extends Impassable {
         if (item instanceof Key) {
             if (item.getColor() == color) {
                 TerrainUtils.toggleCellState(to, state);
-                event.getBoard().trigger(color);
+                event.getBoard().trigger(event, color);
             } else {
                 event.addMessage(to, "That key is the wrong color");
             }

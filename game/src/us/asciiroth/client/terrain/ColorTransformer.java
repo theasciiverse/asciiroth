@@ -37,13 +37,11 @@ import us.asciiroth.client.util.Util;
  */
 public class ColorTransformer extends FlatTerrain {
 
-    private final Color fromColor;
     private final Color toColor;
     
     private ColorTransformer(Color fromColor, Color toColor) {
         super(fromColor.getName() + " to " + toColor.getName() + " Transformer", 
-            new Symbol("2", fromColor, toColor));
-        this.fromColor = fromColor;
+            fromColor, new Symbol("2", fromColor, toColor));
         this.toColor = toColor;
     }
     @Override
@@ -61,7 +59,7 @@ public class ColorTransformer extends FlatTerrain {
             StringBuffer sb = new StringBuffer();
             for (Bag<Item>.Entry<Item> entry : event.getPlayer().getBag().asEntryList()) {
                 Item item = entry.getPiece();
-                if (item.getColor() == fromColor) {
+                if (item.getColor() == color) {
                     sb.append(item.getName() + " changes to the color " + toColor.getName()+ "<br>");
                     // We have toColor do this in place.
                     item = Util.getItemOtherColor(item, toColor);
@@ -78,7 +76,7 @@ public class ColorTransformer extends FlatTerrain {
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
         Item item = flier.getItem();
-        if (item.getColor() == fromColor) {
+        if (item.getColor() == color) {
             item = Util.getItemOtherColor(item, toColor);
             flier.setItem(item);
         }
@@ -94,7 +92,7 @@ public class ColorTransformer extends FlatTerrain {
             return new ColorTransformer(Color.STEELBLUE, Color.ORANGE);
         }
         public String store(ColorTransformer ct) {
-            return Util.format("ColorTransformer|{0}|{1}", ct.fromColor.getName(), ct.toColor.getName());
+            return Util.format("ColorTransformer|{0}|{1}", ct.color.getName(), ct.toColor.getName());
         }
         public String template(String type) {
             return "ColorTransformer|{fromColor}|{toColor}";

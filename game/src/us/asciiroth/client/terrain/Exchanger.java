@@ -20,7 +20,6 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
-import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.PlayerBag;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;

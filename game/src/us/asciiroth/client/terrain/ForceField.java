@@ -51,18 +51,16 @@ public class ForceField extends AbstractTerrain implements ColorListener, Animat
     };
     
     private final Direction direction;
-    private final Color color;
     private final State state;
     
     public ForceField(Direction direction, Color color, State state) {
-        super("Force Field", state.isOn() ?
+        super("Force Field", color, state.isOn() ?
                 ((direction == Direction.NORTH) ? NORTH_SYMBOLS[0] : EAST_SYMBOLS[0]) :
                 ((Terrain)Registry.get().getPiece(Floor.class)).getSymbol());
         this.direction = direction;
-        this.color = color;
         this.state = state;
     }
-    public void colorEvent(Cell cell) {
+    public void colorEvent(Event event, Cell cell) {
         TerrainUtils.toggleCellState(cell, state);
     }
     public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {

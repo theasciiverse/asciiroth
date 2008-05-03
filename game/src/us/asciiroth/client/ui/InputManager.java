@@ -18,6 +18,7 @@ package us.asciiroth.client.ui;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.event.GameListener;
 
 import com.google.gwt.user.client.DOM;
@@ -151,7 +152,7 @@ public class InputManager extends FocusPanel implements GameListener {
         int tempCharCode = this.charCode;
         charCode = -1;
         
-        Game.get().clearMessages();
+        Events.get().fireHideMessages();
         Event e = null;
         if (isThrowCommand) {
             e = handleThrow(tempCharCode);
@@ -164,7 +165,8 @@ public class InputManager extends FocusPanel implements GameListener {
             isThrowCommand = false;
         }
         if (tempCharCode != KEY_ESC) {
-            Game.get().displayMessages(e);
+            // Sigh...
+            Events.get().fireDisplayMessages((e == null) ? null : e.getDirection());
         }
     }
     

@@ -21,7 +21,7 @@ table, img { margin-top: 1.5em; margin-bottom: 1.5em; }
 .playDep { white-space: nowrap; width: 150px; text-align: right; }
 .footer { margin-top: 25px; border-top: 1px solid white; }
 
-p { color: #ddd; }
+p, li { color: #ddd; }
 a { text-decoration: none; color: steelblue; font-weight: bold; }
 
 /* Lazy-ass auto-generated list CSS */
@@ -35,7 +35,7 @@ a { text-decoration: none; color: steelblue; font-weight: bold; }
 
 em { font-style: normal; color: #FFF; font-weight: bold; text-decoration: underline; }
 h3 { border-bottom: 1px solid #333; }
-#status { background-color: lightyellow; border: 1px solid yellow; color: black; padding: .5em 1em; }
+#status { background-color: lightyellow; border: 1px solid yellow; color: black; padding: .5em 1em; margin-bottom: 1.5em; }
 </style>
 
 <script type="text/javascript" src="jquery-1.2.3.min.js"></script>
@@ -63,31 +63,32 @@ $(document).ready(function() {
   
 </head>
 <body>
+
 <div class="header">
     <h1>The Tombs of Asciiroth</h1>
     <h2>A real-time roguelike adventure game</h2>
     
+    <div id="status">
+        <b>Status:</b> You can play this game... but none of the scenarios are done, so you can never finish it. Work on the main scenario is the whole focus right now. Check back later!
+    </div>
+
     <div class="navcontainer">
         <ul class="navlist">
             <li><a class="secLink selected" href="#play">Play</a></li>
+            <li><a class="secLink" href="#release">Release Notes</a></li>
             <li><a class="secLink" href="#create">Create</a></li>
             <li><a class="secLink" href="#dev">Development</a></li>
             <li><a class="secLink" href="#license">License</a></li>
-            <!-- <li><a class="secLink" href="#support">Support</a></li> -->
         </ul>
     </div>
 </div>
 
-<p class="version">Version @app.version@ &#151; @app.date@.</p>
+<p class="version">Latest released version: @app.version@ &#151; @app.date@.</p>
 
 <div class="section" id="play">
 
 <img alt="[Screenshot]" src="screenshot.gif" 
     style="border: 1px solid #333; width: 350px; height: 233px" />
-
-<div id="status">
-    <b>Status:</b> You can play this game... but none of the scenarios are done, so you can never finish it. Work on the main scenario is the whole focus right now. Check back later!
-</div>
 
 <p>The Tombs of Asciiroth is a free, open source game you can play right now in your browser. It has arcade, puzzle and exploration-style game play in an extensive world of font-based abstraction. </p> 
 
@@ -136,9 +137,30 @@ $(document).ready(function() {
 
 </div>
 
-<div class="section" id="create">
+<div class="section" id="release">
 
-<!-- <h3>Creating Maps</h3> -->
+<h3>0.3</h3>
+
+<p>The goal of this release is to fill out the piece library as much as possible to prove the design works, and to allow time for bug fixing in parallel with development of the main scenario. The maps made from this point on should be stable (they should load in later releases): </p>
+
+<ul>
+    <li>A large number of new pieces have been added, including many more agents and some pretty entertaining puzzle pieces like the reflector and the force field. </li>
+    
+    <li>The "AI" (if you could call it that) has been improved. Agents navigate doors and corners now, and use breadcrumb pathfinding to track the player. </li>
+    
+    <li>The map editor now includes the ability to play a map in preview mode, which is extremely helpful when developing maps. See the help doc from within the editor. </li>
+    
+    <li>A lot of cleanup of the code, and expansion of lifecycle methods.</li>
+</ul>
+
+<h3>0.2</h3>
+
+<p>Initial release on icculus.org. </p>
+
+</div>
+
+
+<div class="section" id="create">
 
 <p>Asciiroth has an OK map editor that can be used to create maps. Read the <a href="map-guide.html">Guide to Creating Asciiroth Maps</a> for details. </p>
 
@@ -182,8 +204,6 @@ $(document).ready(function() {
 
 <div class="section" id="dev">
 
-<p>This section is very TBD. </p>
-
 <h3>Latest Builds</h3>
 
 <p>If a more recent build exists than the release build, it will be available here: </p>
@@ -192,8 +212,8 @@ $(document).ready(function() {
     <tr>
         <td class="playType"><b>Game</b></td>
         <td>
-            <a href="dev/app/us.asciiroth.Launch/Launch.html">Web Version</a><br/>
-            <a href="dev/app/asciiroth.air">Adobe AIR Version</a>
+            <a href="dev/app/us.asciiroth.Launch/Launch.html">Web Version</a><br/><br/>
+            <a href="dev/app/asciiroth.air">Adobe AIR Version</a><br/><br/><br/>
         </td>
     </tr>
     <tr>
@@ -204,15 +224,11 @@ $(document).ready(function() {
     </tr>
 </table>
 
-<h3>Design  Notes</h3>
+<h3>Development</h3>
 
-<ul>
-<li>A current limitation of the modal dialogs is that they must center on the player's location and cannot be generated from code that executes off the animation timeline. That's because there's no event object for those calls (and the event object is the context object that provides access to the messaging API). I can think of workarounds for most situations where this comes up, for example, you can't show a message upon killing an agent... but you could devise a map to work around this.</li>
+<p>The game has been made with the Google Web Toolkit, Eclipse, and Ant. The Ant script also bundles the game using Adobe AIR for distribution to end users. If you retrieve the code and can't get set up to work by looking at the <code>build.properties</code> file, please email me. </p>
 
-<li>Triggers and other functionality that augments a terrain type, has been implemented using the decorator pattern. This works well, but will not work when these decorators nest deeply, as they will (e.g. a square with a trigger, where an agent gets paralyzed... that's probably a floor terrain, nested in a trigger, nested in a paralyzed terrain type). At that point the code probably works, but the serialization format will not. This needs to be fixed and tested. </li>  
-
-<li>Firefox 3 beta 5 rejects all requests to load the maps, incorrectly saying that it looks like a cross-domain request... hopefully this is because XHR support was disabled for this beta (https://bugzilla.mozilla.org/show_bug.cgi?id=424923), and this functionality will work again before 3 is released. Asciiroth worked in earlier betas. </li>
-</ul>
+<p>If the project is set up so that it's difficult to work with, please email me. However, it should be pretty standard dog food for any Java programmer. You can also <a class="secLink" href="#create">create scenarios</a> which doesn't require any programming... actually at this point that's more helpful than working on the code. </p>
 
 <h3>References</h3>
 

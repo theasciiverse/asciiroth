@@ -26,7 +26,6 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.fish.Fish;
-import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
 

@@ -49,7 +49,7 @@ public class KillerBee extends Flier implements Animated {
     }
     @Override
     public void onDie(Event event, Cell agentLoc) {
-        event.getBoard().trigger(color);
+        event.getBoard().trigger(event, color);
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<KillerBee>() {

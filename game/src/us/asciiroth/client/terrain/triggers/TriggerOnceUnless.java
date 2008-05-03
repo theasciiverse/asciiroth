@@ -64,7 +64,7 @@ public class TriggerOnceUnless extends TriggerOnce {
         Player player = event.getPlayer();
         if (player.getFlags().not(test) && player.getBag().getByName(test) == null) {
             if (hasNotHappened(event)) {
-                event.getBoard().trigger(color);
+                event.getBoard().trigger(event, color);
             }
         } else {
             String message = getMessage();

@@ -41,8 +41,6 @@ public class LavaWorm extends AbstractAgent implements Animated {
         .setDoRandom(true)
         .setDoVisited(true)
         .setRange(8);
-    
-    private final Color color;
 
     /** Constructor. */
     public LavaWorm() {
@@ -53,8 +51,7 @@ public class LavaWorm extends AbstractAgent implements Animated {
      * @param color     color of event fired when this agent dies
      */
     public LavaWorm(Color color) {
-        super("Lava Worm", CombatStats.LAVA_WORM_CTH, new Symbol("&pound;", Color.RED));
-        this.color = color;
+        super("Lava Worm", color, CombatStats.LAVA_WORM_CTH, new Symbol("&pound;", Color.RED));
     }
     @Override
     public boolean canEnter(Terrain terrain, Direction direction, Cell from, Cell to) {
@@ -70,7 +67,7 @@ public class LavaWorm extends AbstractAgent implements Animated {
     }
     @Override
     public void onDie(Event event, Cell agentLoc) {
-        event.getBoard().trigger(color);
+        event.getBoard().trigger(event, color);
     }
     public void onTick(Cell cell, int tick) {
         if (tick % 3 == 0) {

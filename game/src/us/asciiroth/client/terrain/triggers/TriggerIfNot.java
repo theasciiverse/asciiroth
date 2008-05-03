@@ -61,7 +61,7 @@ public class TriggerIfNot extends Trigger {
     public void onEnterInternal(Event event, Agent agent, Cell from, Cell to) {
         Player player = event.getPlayer();
         if (player.getFlags().not(test) && player.getBag().getByName(test) == null) {
-            event.getBoard().trigger(color);
+            event.getBoard().trigger(event, color);
             String message = getMessage();
             if (Util.isNotBlank(message)) {
                 event.addMessage(to, message);

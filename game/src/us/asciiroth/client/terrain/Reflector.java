@@ -42,10 +42,9 @@ public class Reflector extends AbstractTerrain implements ColorListener {
     }
     
     private final Direction direction;
-    private final Color color;
     
     public Reflector(Direction direction, Color color) {
-        super("Reflector", 
+        super("Reflector", color, 
             // this sucks...
             (direction == Direction.NORTH) ? new Symbol("|", color, Color.SILVER) :
             (direction == Direction.NORTHEAST) ? new Symbol("/", color, Color.SILVER) :
@@ -56,9 +55,8 @@ public class Reflector extends AbstractTerrain implements ColorListener {
             throw new RuntimeException("Reflector takes N/NE/E/SE directions only");
         }
         this.direction = direction;
-        this.color = color;
     }
-    public void colorEvent(Cell cell) {
+    public void colorEvent(Event event, Cell cell) {
         rotate(cell);
     }
     public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {

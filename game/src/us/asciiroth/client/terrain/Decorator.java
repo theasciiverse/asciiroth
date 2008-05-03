@@ -39,15 +39,19 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
     
     /** The terrain that is decorated. */
     protected final Terrain terrain;
-    protected final Color color;
     
+    /**
+     * Constructor.
+     * @param terrain
+     * @param color
+     * @param symbol
+     */
     public Decorator(Terrain terrain, Color color, Symbol symbol) {
-        super(terrain.getName(), symbol);
+        super(terrain.getName(), color, symbol);
         if (terrain == null) {
             throw new RuntimeException("Decorator must be created with a terrain");
         }
         this.terrain = terrain;
-        this.color = color;
     }
     public Decorator(Terrain terrain, Symbol symbol) {
         this(terrain, Color.NONE, terrain.getSymbol());
@@ -58,11 +62,11 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
     public Decorator(Terrain terrain) {
         this(terrain, Color.NONE, terrain.getSymbol());
     }
-    public void colorEvent(Cell cell) {
+    public void colorEvent(Event event, Cell cell) {
         if (terrain instanceof ColorListener) {
-            ((ColorListener)terrain).colorEvent(cell);
+            ((ColorListener)terrain).colorEvent(event, cell);
         }
-        colorEventInternal(cell);
+        colorEventInternal(event, cell);
     }
     public Terrain getProxiedTerrain() {
         return terrain;
@@ -130,8 +134,9 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
     /**
      * Override this method in subclasses in order to augment the onTrigger
      * behavior of the decorated terrain.
+     * @param event
      * @param cell
      */
-    public void colorEventInternal(Cell cell) {
+    public void colorEventInternal(Event event, Cell cell) {
     }
 }

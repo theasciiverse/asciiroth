@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.terrain;
 
-import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.TypeOnlySerializer;
 

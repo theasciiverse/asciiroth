@@ -33,7 +33,6 @@ import us.asciiroth.client.util.Util;
  */
 public class FarthapodNest extends Impassable implements ColorListener {
 
-    private final Color color;
     private final Farthapod farthapod;
     
     /**
@@ -43,12 +42,11 @@ public class FarthapodNest extends Impassable implements ColorListener {
     public FarthapodNest(Color color) {
         // It looks like it's on grass, damn it. This is a recurring problem... what
         // if you want to go to the bushes.
-        super("Farthapod Nest", new Symbol("&equiv;", Color.LIGHTSTEELBLUE, Color.BLACK)
+        super("Farthapod Nest", color, new Symbol("&equiv;", Color.LIGHTSTEELBLUE, Color.BLACK)
             .setOutside(Color.DARKSLATEBLUE, Color.GRASS));
-        this.color = color;
         this.farthapod = (Farthapod)Registry.get().getPiece("Farthapod|"+color.getName());
     }
-    public void colorEvent(Cell cell) {
+    public void colorEvent(Event event, Cell cell) {
         if (cell.getAgent() == null) {
             cell.setAgent(this.farthapod);
         }

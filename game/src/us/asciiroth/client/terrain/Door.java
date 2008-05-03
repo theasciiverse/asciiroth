@@ -53,7 +53,7 @@ public class Door extends AbstractTerrain implements ColorListener {
         );
         this.state = state;
     }
-    public void colorEvent(Cell cell) {
+    public void colorEvent(Event event, Cell cell) {
         TerrainUtils.toggleCellState(cell, state);
     }
     /** Get state of door
@@ -102,14 +102,14 @@ public class Door extends AbstractTerrain implements ColorListener {
     }
     private void enterOpenDoor(Event event, Cell to, PlayerBag bag, Item item) {
         if (item instanceof Key && item.getColor() == color) {
-            colorEvent(to);
+            colorEvent(event, to);
             bag.selectEmptyHanded();
             event.cancel(to, "You lock the door.");
         }
     }
     private void enterClosedDoor(Event event, Cell to, PlayerBag bag, Item item) {
         if (item instanceof Key && item.getColor() == color) {
-            colorEvent(to);
+            colorEvent(event, to);
             bag.selectEmptyHanded();
             event.cancel(to, "Door unlocks.");
         } else {

@@ -27,8 +27,9 @@ public interface ColorListener {
     /**
      * Terrain has received a color event, probably related to the 
      * firing of a color event on the board. Different terrain behave
-     * differently when triggered, most flip between a set of states. 
+     * differently when triggered, most flip between a set of states.
+     * @param event 
      * @param cell
      */
-    public void colorEvent(Cell cell);
+    public void colorEvent(Event event, Cell cell);
 }
