@@ -1,10 +1,9 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
-  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
   <title>Guide to Creating Asciiroth Maps</title>
-  
-<style type="text/css">
+  <style type="text/css">
 body, td { background-color: black; color: white; font: 9pt Tahoma, sans-serif; margin: 5% 20%; }
 td { vertical-align: top; padding: 1px 2px; }
 .playType { width: 100px; font-weight: bold; font-variant: small-caps; }
@@ -13,82 +12,218 @@ td { vertical-align: top; padding: 1px 2px; }
 .playLink { white-space: nowrap; }
 .playDep { white-space: nowrap; width: 150px; text-align: right; }
 a { text-decoration: none; color: steelblue; font-weight: bold; }
-</style>
-  
+code { color: lightblue; }
+h3 { border-bottom: 1px dotted white; }</style>
 </head>
+
 <body>
 <!--
 <div class="header">
-    <h1>Guide to Creating Asciiroth Maps</h1>
+<h1>Guide to Creating Asciiroth Maps</h1>
 </div>
 -->
+
 <div class="section" id="guide">
+<h3>Guide to Creating Asciiroth Maps</h3>
 
-<h3>Basic concepts</h3>
+<p>Maps are described in text files using the JavaScript Object Notation
+language (JSON for short). It's a simple way to mark-up a map, and you don't
+need to know anything about JavaScript to create a map file. Although there's
+a perfectly good map editor that will even allow you to preview and play your
+maps, we'll describe map-making without it.</p>
 
-<p>Maps are described in text files using the JavaScript Object Notation language (JSON for short). It's a simple way to mark-up a map, and you don't need to know anything about JavaScript to create a map file. It's best to show an example file right up front, and we can then spend the rest of this article describing how it works.</p>
-
-<pre>
-{
-    color: "#FFFFFF",
-    south: "maps/test.js",
-    diagram: [
-        "0000000000000000000000000000000000000000",
-        "0000000000000000000000000000000000000000",
-        "0000000000000000000000000000000000000000",
-        "0000000000000000000000000000000000000000",
-        "0000000000000000000000000000000000000000",
-        "0000000000000000000000000000000000000000",
-        "0000000000000000000000000000000000000000",
-        "0000000000000000000000000000000000000000",
-        "0000000000000000000000000000000000000000",
-        "0000000000000000000000000000000000000000",
-        "0000000000000000000000000000000000000000",
-        "0000000000000000000000000000000000000000",
-        "0000000000000000000000000000000000000000",
-        "0000000000000000000000000000000000000000",
-        "0000000000000000000000000000000000000000",
-        "0000000000000000000000000000000000000000",
-        "0000000000000000000000000000000000000000",
-        "00000000000001............00000000000000",
-        "00000000000000............00000000000000",
-        "00000000000000..........................",
-        "000000000000000000.000000000000000000000",
-        "000000000000000000.000000000000000000000",
-        "000000000000000000.000000000000000000000",
-        "000000000000000000.000000000000000000000",
-        "000000000000000000.000000000000000000000"
-    ],
+<p>It's best to show an example file right up front, and we can then spend
+the rest of this article describing how it works.</p>
+<pre>{
+    north: "test2", 
+    east: "forest-test", 
+    west: "keys", 
+    down: "test3", 
+    outside: false, 
+    startX: 19, 
+    startY: 12, 
+    diagram:[
+        "##########$#######%#####################",
+        "#####%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%#####",
+        "####&amp;%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%#####",
+        "#####%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%#####",
+        "#####%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%'####",
+        "#####################%%%%###############",
+        "#####################%%%%###############",
+        "#####################%(%%###############",
+        "#####################%%%%###############",
+        "######################%#)###############",
+        "####%%%%%%%%%#########*#%###############",
+        "####%%%%%%%%%#########%#+###############",
+        "%%%%%%%%%%%%%%%%,%%%%%%%%%%%%%%%%%%%%%%%",
+        "######%###%#####%%%%%%%%%%%%%###########",
+        "######%###%#%%%-%%%%%%%%%%%%%.%%%#######",
+        "#%%%#%%%##%#%###%%%%%%%%%%%%%###%#######",
+        "#%%%/%%%##%#%#####%#######%#####%0######",
+        "#%%%#%%%##%#%#####%#######%#####%#######",
+        "######1###%#%%%%%%%%%%%%%%%%%%%%%#######",
+        "######2###%#############################",
+        "##########%%%%%%########################",
+        "##########%%%%%%########################",
+        "##########%%%%%%########################",
+        "##########%%%%3%########################",
+        "########################################"
+    ], 
     terrain: {
-    	"0": "Wall",
-    	".": "Floor",
-    	"1": "Shooter|east|Black|on"
+        "#":"Wall", 
+        "$":"Shooter|southeast|Black|on", 
+        "%":"Floor", 
+        "&amp;":"Shooter|east|Black|on", 
+        "'":"Shooter|west|Black|on", 
+        "(":"StairsUp", 
+        ")":"Door|Steel Blue|on", 
+        "*":"Pit", 
+        "+":"Door|Red|off", 
+        ",":"StairsDown", 
+        "-":"Turnstile|east|Maroon", 
+        ".":"Turnstile|west|Maroon", 
+        "/":"ColorTransformer|Orange|Purple", 
+        "0":"Switch|Maroon|off", 
+        "1":"KeySwitch|Orange|off", 
+        "2":"ColorRelay|Wall|Orange|Steel Blue", 
+        "3":"Crate|Bow"
+    }, 
+    pieces: [
+        {x:4, y:10, "key":"Key|Orange"},
+        {x:16, y:13, "key":"Key|Red"},
+        {x:18, y:13, "key":"Boulder"},
+        {x:19, y:13, "key":"Gun"},
+        {x:28, y:13, "key":"Key|Steel Blue"},
+        {x:24, y:14, "key":"Pillar"},
+        {x:15, y:18, "key":"Squeaky"},
+        {x:25, y:18, "key":"Squeaky"},
+        {x:32, y:18, "key":"Squeaky"},
+        {x:15, y:20, "key":"BigHammer"}
+    ]
+}</pre>
+
+<p>A map has several components: </p>
+<ol>
+  <li>There's some metadata about the map's connection to other maps, where
+    the player should be started on the map for debugging, and whether the
+    color scheme represents an outside or inside terrain;</li>
+  <li>There's a diagram of the map;</li>
+  <li>Each symbol in the diagram is mapped to a "key" that describes the
+    terrain;</li>
+  <li>There's a collection of pieces on the map (both agents and items),
+    described by their X/Y coordinate and a "key".</li>
+</ol>
+
+<h3>Game Pieces</h3>
+
+<p>There are three kinds of map pieces:</p>
+
+<p><strong>Terrain.</strong> Every cell of the map has one and only one
+terrain, stuff like walls, floor, or even something like a crate. Terrain
+governs how the player and other agents can move around, and terrain
+interacts with agents and items as they are thrown, shot, walk around, etc.
+</p>
+
+<p>Special terrain types are all implemented as a kind of "decoration" or
+"wrapper" around another terrain. For example, a trigger wraps another
+terrain, adding a trigger to that terrain's behavior. </p>
+
+<p><strong>Agents.</strong> Agents are defined by the fact that there can
+only be one agent in a cell at a time. So trees are agents, by this
+definition. However, most agents move around and try and kill the player.</p>
+
+<p><strong>Items.</strong> There can be any number of items on any given
+cell, and the player can pick them up, move them around, throw them, use
+them, etc.</p>
+
+<p>All three kinds of pieces are describe by a "key" that includes the type
+of the piece and then some parameters, separated by the pipe symbol. For
+example, the key <code>ColorTransformer|Orange|Purple</code> describes a
+terrain type called a Color Transformer... when the player walks across it,
+any orange items will be transformed into purple items. Another example is
+<code>Shooter|west|Black|on</code>, a more complicated piece. This describes
+a piece called a Shooter that shoots west, turns on and off when it receives
+the black color event, and starts "on" (firing in the case of this piece).
+</p>
+
+<p>The map editor provides a "template" to help when creating these pieces.
+The Color Transformer's template looks like
+<code>ColorTransformer|{color}|{color}</code>. You replace everyting between
+the braces with a valid value. The shooter's template looks like
+<code>Shooter|{direction}|{color}|{state}</code>. If the value has a question
+mark, it is optional, e.g. <code>Squeaky|{color?}</code> allows for valid
+values either like <code>Squeaky</code> or <code>Squeaky|Blue</code>. </p>
+
+<p>Finally, you can embed one key in another by escaping the nested key with
+the caret (^) rather than a pipe. For example, <code>Crate|Key^Blue</code>
+creates a crate that has a blue key inside it. It is a limitation of the game
+that you can't nested more than one deep like this. (If you find yourself in
+this situation... spread out what you're doing on the map and use utility
+decorators like <code>Flagger</code> or <code>Messenger</code>.)</p>
+
+<p>There is currently no complete list of game pieces, but they are described
+in the <a href="api/index.html">javadocs</a>, and they are all listed in the
+Piece Library palette of the map editor. The arguments after the type in the
+key map directly to the parameters passed to these pieces in their
+constructors. </p>
+
+<h3>Metadata</h3>
+
+<p>A map is linked in four cardinal directions, as well as up and down, to
+other maps, by six properties: <code>north</code>, <code>south</code>,
+<code>east</code>, <code>west</code>, <code>up</code> and <code>down</code>.
+These values are the names of other map files without their ".js" extension.
+For example, if a map declares <code>north: "cranston"</code>, then the game
+will look for the file <code>cranston.js</code>. They are optional. </p>
+
+<p>A scenario is contained entirely in a folder, and consists of one or more
+maps. The "entry" map must be named <code>start.js</code>. The
+<code>start.js</code> map and any other map you'd like to preview in the map
+editor need to have a <code>startX</code> and <code>startY</code> property.
+These tell the game where to start the player.</p>
+
+<p>Finally, there is a boolean property, <code>outside</code>, that indicates
+whether the color scheme of the map is outside or inside. Be aware that
+terrain types tend to be for one or the other setting, and don't mix well
+(e.g. outside terrain tends to be light, and expects the player's symbol will
+be black).</p>
+
+<h3>Help when hand-editing maps</h3>
+
+<p>If you create a map by hand it can be tedious to figure out the X/Y
+coordinates of the pieces. There is an optional notation for authoring maps
+where a symbol on the diagram can be mapped to a combination of terrain,
+agent and items. Let's assume maps are only five rows tall, this would be a
+complete map file:</p>
+<pre>{
+    outside: false,
+    diagram:[
+        "########################################",
+        "########..............##################",
+        "########.+............##################",
+        "########..............##################",
+        "########################################"
+    ], 
+    terrain: {
+        "#":"Wall",
+        ".":"Floor",
+        <strong>"+":["Wall", "Squeaky", "Sword"]</strong>
     }
-}
-</pre>
+}</pre>
 
-<p>A map has two main components: 1) there's some metadata about the map's connection to other maps and the like; and 2) there's a description of the map itself. That's the more intriguing part, so let's start there first. </p>
+<p>Instead of a single terrain, an array of pieces are described by the
+symbol "+". This array must start with a terrain piece, it should only have
+one agent, and then it can have any number of item pieces. Be careful: the
+map editor will trash this format when it saves. </p>
 
-<p>A map is composed of only three kinds of pieces: </p>
+<h3>The Map Editor</h3>
 
-<dl>
-    <dt>Terrain</dt>
-    <dd>These are intrinsically part of the board, there is only one terrain for a given cell on the map.</dd>
-    
-    <td>Items</td>
-    <dd>These are things that can be picked up, carried and dropped by the player. There can be any number of these on a given cell.</dd>
-    
-    <td>Agents</td>
-    <dd>These are things that occupy cells (the player is an agent, as are pillars). Some agents are animated and move around, some just sit there, unmoving and unmoved. There can only be one agent on a given cell.</dd>
-</dl>
-
-<!--
-
-
--->
-    
+<p>The map file format and the piece keys are designed to be editable by
+hand. However, it's tedious. It is easier to use the map editor, warts and
+all. You will see that the editor still requires you to edit the piece "keys"
+described in this document, but it is easier to open, draw, and save the
+maps. It also has the ability to open your map in game mode to preview it.
+See the help document available from within the map editor.</p>
 </div>
-
-
 </body>
 </html>
