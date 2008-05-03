@@ -1,0 +1,148 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.agents;
+
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Animated;
+import us.asciiroth.client.core.BaseSerializer;
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.CombatStats;
+import us.asciiroth.client.core.Context;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Game;
+import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
+import us.asciiroth.client.core.PlayerBag;
+import us.asciiroth.client.core.Serializer;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.event.Events;
+import us.asciiroth.client.items.Bow;
+import us.asciiroth.client.util.Util;
+
+/**
+ * A flier that steals from the player, then runs like heck.
+ * If killed, the item is returned, so this agent has an item
+ * as its state; when it doesn't have an item, it's on the 
+ * attack, when it has an item, it's running away. 
+ *
+ */
+public class Corvid extends Flier implements Animated {
+    
+    private static final Symbol[] SYMBOLS = new Symbol[] {
+        new Symbol("&#8743;", Color.POWDERBLUE).setOutside(Color.MIDNIGHTBLUE),
+        new Symbol("&#8744;", Color.POWDERBLUE).setOutside(Color.MIDNIGHTBLUE)
+    };
+    
+    private static final Targeting stealing = new Targeting()
+        .attackPlayer(12).moveRandomly();
+    
+    private static final Targeting running = new Targeting()
+        .fleePlayer(12);
+    
+    private final Item item;
+    
+    /**
+     * Constructor.
+     * @param color
+     * @param item
+     */
+    public Corvid(Color color, Item item) {
+        super("Corvid", color, CombatStats.CORVID_CTH, SYMBOLS[0]));
+        this.item = item;
+    }
+    
+    /**
+     * Constructor.
+     * @param color
+     */
+    public Corvid(Color color) {
+        this(color, null);
+    }
+    
+    @Override
+    public void onHit(Event event, Cell agentLoc, Agent agent) {
+        if (agent instanceof Player) {
+            Item item = event.getPlayer().getBag().getSelected();
+            if (item != PlayerBag.EMPTY_HANDED) {
+                event.getPlayer().getBag().remove(item);
+                Events.get().fireModalMessage("The corvid snatches the "+item.getName()+" from your hands!");
+                
+                // TODO: As in killer been, this is about as odd as it gets; we should know 
+                // where this agent is!
+                Cell cell = agentLoc.getAdjacentCell(event.getDirection().getReverseDirection());
+                cell.removeAgent(this);
+                
+                // TODO: Caching... this needs to be easy, but also only lead to one piece
+                Corvid newOne = new Corvid(color, item);
+                cell.setAgent(newOne);
+            } else {
+                Game.get().damage(agentLoc, agent, CombatStats.CORVID_DAMAGE);
+            }
+        }
+    }
+    @Override
+    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
+        event.cancel();
+    }
+    @Override
+    public void onHitBy(Event event, Cell itemLoc, Item item) {
+        super.onHitBy(event, itemLoc, item);
+    }
+    @Override
+    public void onDie(Event event, Cell agentLoc) {
+        if (item != null) {
+            // TODO: I'm thinking about going to return boolean
+            boolean cancelled = event.isCancelled();
+            Game.get().drop(event, agentLoc, item);
+            event.suppressCancel();
+            if (cancelled) {
+                event.cancel();
+            }
+        }
+        event.getBoard().fireColorEvent(event, color);
+    }
+    public void onTick(Context ctx, Cell cell, int tick) {
+        if (tick%3==0) {
+            Events.get().fireRerender(cell, this, SYMBOLS[tick%2]);    
+        }
+        if (item == null) {
+            if (tick%3 == 0) {
+                Game.get().agentMove(cell, this, stealing);
+            }
+        } else {
+            if (tick%2 == 0) { // going to be too fast...
+                Game.get().agentMove(cell, this, running);    
+            }
+        }
+    }
+    public static final Serializer SERIALIZER = new BaseSerializer<Corvid>() {
+        public Corvid create(String[] args) {
+            return new Corvid(Color.byName(args[1]), (args.length == 3) ? unescItem(args[2]) : null);
+        }
+        public Corvid example() {
+            return new Corvid(Color.NONE, new Bow());
+        }
+        public String store(Corvid c) {
+            return (c.item != null) ?
+                Util.format("Corvid|{0}|{1}", c.color.getName(), esc(c.item)) :
+                Util.format("Corvid|{0}", c.color.getName());
+        }
+        public String template(String type) {
+            return "Corvid|{color}|{item?}";
+        }
+    };
+}

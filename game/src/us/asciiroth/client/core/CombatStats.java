@@ -51,15 +51,13 @@ public class CombatStats {
     public static final int LAVA_WORM_DAMAGE =  20;
 
     // I think a big hammer ought to do more than this...
-    public static final int BIG_HAMMER_DAMAGE = 0;
-    public static final int FIRE_DAMAGE =       50;
-    public static final int DART_DAMAGE =       5;
     public static final int ARROW_DAMAGE =      10;
+    public static final int BIG_HAMMER_DAMAGE = 0;
     public static final int BULLET_DAMAGE =     10;
-    public static final int SWORD_DAMAGE =      10;
+    public static final int CORVID_DAMAGE =     5;
+    public static final int DART_DAMAGE =       5;
+    public static final int FIRE_DAMAGE =       50;
     public static final int FIREBALL_DAMAGE =   20;
     public static final int FISH_DAMAGE =       0;
-
-    
-
+    public static final int SWORD_DAMAGE =      10;
 }
