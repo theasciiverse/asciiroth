@@ -20,6 +20,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.ColorListener;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
@@ -66,7 +67,7 @@ public class Shooter extends Impassable implements Terrain, Animated, ColorListe
     public Shooter(Color color, State state) {
         this(null, color, state);
     }
-    public void colorEvent(Event event, Cell cell) {
+    public void onColorEvent(Context ctx, Cell cell) {
         TerrainUtils.toggleCellState(cell, state);
     }
     @Override
@@ -80,7 +81,7 @@ public class Shooter extends Impassable implements Terrain, Animated, ColorListe
     public void onDrop(Event event, Cell cell, Item item) {
         event.cancel();
     }
-    public void onTick(Cell cell, int tick) {
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 5 == 0 && state.isOn()) {
             Event event = Game.get().createEvent((direction == null) ? 
                 TerrainUtils.getRandomDirection(Direction.getAdjacentDirections()) : direction,

@@ -25,6 +25,7 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.ColorListener;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
@@ -54,7 +55,7 @@ public class BeeHive extends Impassable implements ColorListener {
     public BeeHive(Color color) {
         this(color, State.OFF);
     }
-    public void colorEvent(Event event, Cell cell) {
+    public void onColorEvent(Context ctx, Cell cell) {
         if (cell.getAgent() == null) {
             cell.setAgent(this.bee);
         }

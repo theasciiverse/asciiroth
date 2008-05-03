@@ -18,13 +18,14 @@ package us.asciiroth.client.agents;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
+import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
  * Great old ones are indestructible and do enormous amounts of 
@@ -40,9 +41,18 @@ public class GreatOldOne extends AbstractAgent implements Animated {
         .setDoVisited(true)
         .setRange(12);
     
+    /** Constructor. */
     public GreatOldOne() {
-        super("Great Old One", CombatStats.INDESTRUCTIBLE, 
-            new Symbol("&xi;", Color.WHITE).setOutside(Color.BLACK)); 
+        this(Color.NONE);
+    }
+    
+    /**
+     * Constructor.
+     * @param color
+     */
+    public GreatOldOne(Color color) {
+        super("Great Old One", color, CombatStats.INDESTRUCTIBLE, 
+                new Symbol("&xi;", Color.WHITE).setOutside(Color.BLACK)); 
     }
 
     @Override
@@ -53,15 +63,28 @@ public class GreatOldOne extends AbstractAgent implements Animated {
     public void onHit(Event event, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.GOO_DAMAGE);
     }    
-    public void onTick(Cell cell, int tick) {
+    @Override
+    public void onDie(Event event, Cell agentLoc) {
+        event.getBoard().fireColorEvent(event, color);
+    }
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 6 == 0) {
             Game.get().agentMove(cell, this, targeting);
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<GreatOldOne>() {
+    public static final Serializer SERIALIZER = new BaseSerializer<GreatOldOne>() {
         public GreatOldOne create(String[] args) {
+            return new GreatOldOne((args.length == 2) ? Color.byName(args[1]) : Color.NONE);
+        }
+        public GreatOldOne example() {
             return new GreatOldOne();
+        }
+        public String store(GreatOldOne goo) {
+            return "GreatOldOne|"+goo.color.getName();
+        }
+        public String template(String type) {
+            return "GreatOldOne|{color?}";
         }
     };
 }

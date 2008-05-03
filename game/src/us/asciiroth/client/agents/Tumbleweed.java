@@ -21,6 +21,7 @@ import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
@@ -41,7 +42,7 @@ public class Tumbleweed extends AbstractAgent implements Animated {
     private final Direction direction;
     
     public Tumbleweed(Direction direction) {
-        super("Tumbleweed", CombatStats.INDESTRUCTIBLE, new Symbol("*", Color.SADDLEBROWN));
+        super("Tumbleweed", Color.NONE, CombatStats.INDESTRUCTIBLE, new Symbol("*", Color.SADDLEBROWN));
         this.direction = direction;
     }
     @Override
@@ -56,7 +57,7 @@ public class Tumbleweed extends AbstractAgent implements Animated {
         }
     }
     
-    public void onTick(Cell cell, int tick) {
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (tick%20==0) {
             // Need to test this first becauese findPathInDirection will automatically try and
             // compensate for the board edge by finding a direction going sideways along it, 

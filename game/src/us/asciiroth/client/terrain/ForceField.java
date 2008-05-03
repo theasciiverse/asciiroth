@@ -22,6 +22,7 @@ import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.ColorListener;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
@@ -60,7 +61,7 @@ public class ForceField extends AbstractTerrain implements ColorListener, Animat
         this.direction = direction;
         this.state = state;
     }
-    public void colorEvent(Event event, Cell cell) {
+    public void onColorEvent(Context ctx, Cell cell) {
         TerrainUtils.toggleCellState(cell, state);
     }
     public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
@@ -69,7 +70,7 @@ public class ForceField extends AbstractTerrain implements ColorListener, Animat
     public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
         return true;
     }
-    public void onTick(Cell cell, int tick) {
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (state.isOff()) {
             return;
         }

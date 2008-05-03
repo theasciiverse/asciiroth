@@ -27,9 +27,9 @@ import us.asciiroth.client.core.AnimationProxy;
 import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.ColorListener;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
-import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.util.Matrix;
@@ -314,10 +314,11 @@ public class Board {
      * onTrigger</code> method fired. Each terrain type can have behavior 
      * under these circumstances. Triggers set up conditions for when such 
      * an event can occur.
+     * @param ctx       context object containing game state
      * @param color     the color of the event; <code>colorEvent</code> will 
      *                  be called on all terrain of this color
      */
-    public void trigger(Event event, Color color) {
+    public void fireColorEvent(Context ctx, Color color) {
         if (color == Color.NONE) {
             return;
         }
@@ -330,7 +331,7 @@ public class Board {
                 if (terrain instanceof ColorListener) {
                     if (terrain.getColor() == color) {
                         ColorListener cl = (ColorListener)terrain;
-                        cl.colorEvent(event, cell);
+                        cl.onColorEvent(ctx, cell);
                     }
                 }
             }

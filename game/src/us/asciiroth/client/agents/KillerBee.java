@@ -6,6 +6,7 @@ import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
@@ -29,7 +30,7 @@ public class KillerBee extends Flier implements Animated {
     private KillerBee(Color color) {
         super("Killer Bee", color, CombatStats.KILLER_BEE_CTBH, new Symbol("a", Color.GOLD));
     }
-    public void onTick(Cell cell, int tick) {
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 3 == 0) {
             Game.get().agentMove(cell, this, targeting);
         }
@@ -49,7 +50,7 @@ public class KillerBee extends Flier implements Animated {
     }
     @Override
     public void onDie(Event event, Cell agentLoc) {
-        event.getBoard().trigger(event, color);
+        event.getBoard().fireColorEvent(event, color);
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<KillerBee>() {

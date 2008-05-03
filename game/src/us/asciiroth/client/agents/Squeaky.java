@@ -18,13 +18,14 @@ package us.asciiroth.client.agents;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
+import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
  * Our first movin', fightin' agent.
@@ -40,9 +41,17 @@ public class Squeaky extends AbstractAgent implements Animated {
     
     /** Constructor. */
     private Squeaky() {
-        super("Squeaky", CombatStats.SQUEAKY_CTBH, new Symbol("&amp;", Color.WHITE)
-            .setOutside(Color.BLACK));
+        this(Color.NONE);
     }
+    /**
+     * Constructor.
+     * @param color
+     */
+    private Squeaky(Color color) {
+        super("Squeaky", color, CombatStats.SQUEAKY_CTBH, 
+            new Symbol("&amp;", Color.WHITE).setOutside(Color.BLACK));
+    }
+    
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent) {
         event.cancel();
@@ -50,17 +59,30 @@ public class Squeaky extends AbstractAgent implements Animated {
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.SQUEAKY_DAMAGE);
-    }    
-    public void onTick(Cell cell, int tick) {
+    }
+    @Override
+    public void onDie(Event event, Cell agentLoc) {
+        event.getBoard().fireColorEvent(event, color);
+    }
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 5 == 0) {
             Game.get().agentMove(cell, this, targeting);
         }
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Squeaky>() {
+    public static final Serializer SERIALIZER = new BaseSerializer<Squeaky>() {
         public Squeaky create(String[] args) {
+            return new Squeaky((args.length == 2) ? Color.byName(args[1]) : Color.NONE);
+        }
+        public Squeaky example() {
             return new Squeaky();
+        }
+        public String store(Squeaky s) {
+            return "Squeaky|"+s.color.getName();
+        }
+        public String template(String type) {
+            return "Squeaky|{color?}";
         }
     };
 }

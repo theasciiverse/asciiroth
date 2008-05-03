@@ -24,6 +24,7 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
@@ -136,7 +137,7 @@ public class FishPool extends WaterBase implements Animated {
      * When off, the fish pool periodically tests to see if it should go 
      * "on". When on, after a period, it turns off and moves.
      */
-    public void onTick(Cell cell, int tick) {
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (tick%8 != 0) {
             return;
         }

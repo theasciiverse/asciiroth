@@ -20,6 +20,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -58,7 +59,7 @@ public class BubblingLava extends LavaBase implements Animated {
         this.lava = (Lava)Registry.get().getPiece(Lava.class);
     }
     
-    public void onTick(Cell cell, int tick) {
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (tick%4==0) { // 4, 8, 12, 16, 20, 24, 28, 32, 36
             int t = (tick%36)/4;
             if (t < 8) {

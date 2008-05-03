@@ -31,6 +31,7 @@ public class CellMessageModalPanel extends CellPanel {
     
     public CellMessageModalPanel() {
         super("n-messageModal", true, true);
+        setAnimationEnabled(true);
     }
     public void setMessage(String message) {
         label.setHTML(toMarkup(message));

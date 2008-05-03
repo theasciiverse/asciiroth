@@ -64,7 +64,7 @@ public class Switch extends Impassable {
             return;
         }
         TerrainUtils.toggleCellState(to, state);
-        event.getBoard().trigger(event, color);
+        event.getBoard().fireColorEvent(event, color);
     }
     /**
      * You can throw things at switches and trigger them, but you can't shoot
@@ -78,7 +78,7 @@ public class Switch extends Impassable {
         super.onFlyOver(event, cell, flier);
         if (!flier.isTransient()) {
             TerrainUtils.toggleCellState(cell, state);
-            event.getBoard().trigger(event, color);
+            event.getBoard().fireColorEvent(event, color);
         }
     }
     /** Type serializer. */

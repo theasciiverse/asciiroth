@@ -153,7 +153,7 @@ public class Player implements Agent, Animated {
     }
 
     // Animated
-    public void onTick(Cell cell, int tick) {
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (damageCountDown > 0) {
             damageCountDown--;
             if (damageCountDown == 0) {

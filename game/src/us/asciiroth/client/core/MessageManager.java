@@ -81,23 +81,22 @@ public class MessageManager implements GameListener, MessageListener {
     
     // Original signature Event event, Cell from, Cell to
     public void displayMessages(Direction direction) {
-        
+        Cell from = hasBoard.getBoard().getCurrentCell();
+        if (!from.isBagEmpty()) {
+            if (from.getBag().size() > 10) {
+                message(from, "Use 'r' to rotate items in list");
+            }
+            int len = (from.getBag().size() <= 10) ? from.getBag().size() : 10;
+            for (int i=0; i < len; i++) {
+                int j = (i < 9) ? (i+1) : 0;
+                Bag.Entry entry = (Bag.Entry)from.getBag().entries.get(i);
+                message(from, j + ". " + Util.renderSymbolAndLabel(
+                    hasBoard.getBoard().isOutside(), (Item)entry.getPiece(), entry.getCount()));
+            }
+        }
         if (!messages.isEmpty() || modalMessage != null) {
             if (!messages.isEmpty()) {
-                Cell from = hasBoard.getBoard().getCurrentCell();
                 Cell to = (direction == null) ? null : from.getAdjacentCell(direction);
-                if (!from.isBagEmpty()) {
-                    if (from.getBag().size() > 10) {
-                        message(from, "Use 'r' to rotate items in list");
-                    }
-                    int len = (from.getBag().size() <= 10) ? from.getBag().size() : 10;
-                    for (int i=0; i < len; i++) {
-                        int j = (i < 9) ? (i+1) : 0;
-                        Bag.Entry entry = (Bag.Entry)from.getBag().entries.get(i);
-                        message(from, j + ". " + Util.renderSymbolAndLabel(
-                            hasBoard.getBoard().isOutside(), (Item)entry.getPiece(), entry.getCount()));
-                    }
-                }
                 List<String> fromMessages = messages.get(from);
                 List<String> toMessages = messages.get(to);
                 if (toMessages != null) {

@@ -4,6 +4,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
@@ -72,7 +73,7 @@ public class EuclideanTransporter extends AbstractTerrain implements Animated {
         }
     }
 
-    public void onTick(Cell cell, int tick) {
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (state.isOn() && tick%3==0) {
             Events.get().fireRerender(cell, this, SYMBOLS[tick%4]);
         }

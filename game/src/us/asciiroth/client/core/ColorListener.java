@@ -28,8 +28,8 @@ public interface ColorListener {
      * Terrain has received a color event, probably related to the 
      * firing of a color event on the board. Different terrain behave
      * differently when triggered, most flip between a set of states.
-     * @param event 
+     * @param ctx   a context object with references to game state
      * @param cell
      */
-    public void colorEvent(Event event, Cell cell);
+    public void onColorEvent(Context ctx, Cell cell);
 }

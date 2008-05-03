@@ -20,6 +20,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.ColorListener;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
@@ -53,7 +54,7 @@ public class Door extends AbstractTerrain implements ColorListener {
         );
         this.state = state;
     }
-    public void colorEvent(Event event, Cell cell) {
+    public void onColorEvent(Context ctx, Cell cell) {
         TerrainUtils.toggleCellState(cell, state);
     }
     /** Get state of door
@@ -102,14 +103,14 @@ public class Door extends AbstractTerrain implements ColorListener {
     }
     private void enterOpenDoor(Event event, Cell to, PlayerBag bag, Item item) {
         if (item instanceof Key && item.getColor() == color) {
-            colorEvent(event, to);
+            onColorEvent(event, to);
             bag.selectEmptyHanded();
             event.cancel(to, "You lock the door.");
         }
     }
     private void enterClosedDoor(Event event, Cell to, PlayerBag bag, Item item) {
         if (item instanceof Key && item.getColor() == color) {
-            colorEvent(event, to);
+            onColorEvent(event, to);
             bag.selectEmptyHanded();
             event.cancel(to, "Door unlocks.");
         } else {

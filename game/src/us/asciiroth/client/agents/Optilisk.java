@@ -19,13 +19,14 @@ import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
+import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.items.Parabullet;
 
 /**
@@ -49,9 +50,19 @@ public class Optilisk extends AbstractAgent implements Agent, Animated {
     
     /** Constructor. Public access so it can be used in example pieces. */
     public Optilisk() {
-        super("Optilisk", CombatStats.OPTILISK_CTBH, new Symbol("e", Color.BLUE).setOutside(Color.DARKBLUE));
+        this(Color.NONE);
+    }
+    
+    /**
+     * Constructor.
+     * @param color
+     */
+    public Optilisk(Color color) {
+        super("Optilisk", color, CombatStats.OPTILISK_CTBH, 
+            new Symbol("e", Color.BLUE).setOutside(Color.DARKBLUE));
         this.bullet = (Parabullet)Registry.get().getPiece(Parabullet.class);
     }
+    
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent) {
         event.cancel();
@@ -60,7 +71,11 @@ public class Optilisk extends AbstractAgent implements Agent, Animated {
     public void onHit(Event event, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.OPTILISK_DAMAGE);
     }
-    public void onTick(Cell cell, int tick) {
+    @Override
+    public void onDie(Event event, Cell agentLoc) {
+        event.getBoard().fireColorEvent(event, color);
+    }
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 10 == 0) {
             Game.get().shootItem(cell, this, bullet, shootTargeting);
         } else if (tick % 5 == 0) {
@@ -69,9 +84,18 @@ public class Optilisk extends AbstractAgent implements Agent, Animated {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Optilisk>() {
+    public static final Serializer SERIALIZER = new BaseSerializer<Optilisk>() {
         public Optilisk create(String[] args) {
+            return new Optilisk((args.length == 2) ? Color.byName(args[1]) : Color.NONE);
+        }
+        public Optilisk example() {
             return new Optilisk();
+        }
+        public String store(Optilisk o) {
+            return "Optilisk|"+o.color.getName();
+        }
+        public String template(String type) {
+            return "Optilisk|{color?}";
         }
     };
 

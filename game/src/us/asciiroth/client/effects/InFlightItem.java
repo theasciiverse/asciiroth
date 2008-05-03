@@ -19,6 +19,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
@@ -73,7 +74,7 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
     public Symbol getSymbol() {
         return item.getSymbol();
     }
-    public void onTick(Cell cell, int tick) {
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (tick <= squares) {
             inFlight(Game.get().createEvent(direction, false), cell);    
         } else {

@@ -19,6 +19,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
@@ -44,7 +45,7 @@ public class Die extends AbstractPiece implements Animated, Effect {
     public Die() {
         super("Death Effect", FRAMES[0]);
     }
-    public void onTick(Cell cell, int tick) {
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (tick < FRAMES.length) {
             Events.get().fireRerender(cell, this, FRAMES[tick]);
         } else {

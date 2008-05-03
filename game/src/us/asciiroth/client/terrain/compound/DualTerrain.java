@@ -20,6 +20,7 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.ColorListener;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
@@ -78,16 +79,16 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
     public Color getColor() {
         return color;
     }
-    public void colorEvent(Event event, Cell cell) {
+    public void onColorEvent(Context ctx, Cell cell) {
         // First, trigger the current cell, then flip them
         switchTerrains(cell);
         if (state.isOn()) {
             if (terrain1 instanceof ColorListener) {
-                ((ColorListener)terrain1).colorEvent(event, cell);
+                ((ColorListener)terrain1).onColorEvent(ctx, cell);
             }
         } else {
             if (terrain2 instanceof ColorListener) {
-                ((ColorListener)terrain2).colorEvent(event, cell);
+                ((ColorListener)terrain2).onColorEvent(ctx, cell);
             }
         }
     }

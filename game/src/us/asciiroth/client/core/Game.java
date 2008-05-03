@@ -139,7 +139,7 @@ public class Game implements HasBoard {
 
         inputManager = new InputManager();
         Events.get().addGameListener(inputManager);
-        animator = new AnimationManager(this);
+        animator = new AnimationManager();
         Events.get().addGameListener(animator);
         
         PlayerPalette playerPalette = new PlayerPalette();
@@ -477,6 +477,7 @@ public class Game implements HasBoard {
      * in place.  
      */
     public void land() {
+        Events.get().fireHideMessages();
         Cell current = board.getCurrentCell();
         if (current != null) { // which is the case when using the map editor...
             Event event = Game.get().createEvent(null, true);

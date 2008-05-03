@@ -18,6 +18,7 @@ package us.asciiroth.client.effects;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Symbol;
@@ -54,9 +55,9 @@ public class Fade implements Animated, Effect {
     public boolean isTransient() {
         return true;
     }
-    public void onTick(Cell cell, int tick) {
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (tick < 20) {
-            boolean outside = cell.getBoard().isOutside();
+            boolean outside = ctx.getBoard().isOutside();
             Color bgcolor = cell.getTerrain().getSymbol().getBackground(outside);
             if (bgcolor == null) {
                 bgcolor = Color.BLACK;

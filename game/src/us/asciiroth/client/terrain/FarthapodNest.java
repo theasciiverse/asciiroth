@@ -22,6 +22,7 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.ColorListener;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -46,7 +47,7 @@ public class FarthapodNest extends Impassable implements ColorListener {
             .setOutside(Color.DARKSLATEBLUE, Color.GRASS));
         this.farthapod = (Farthapod)Registry.get().getPiece("Farthapod|"+color.getName());
     }
-    public void colorEvent(Event event, Cell cell) {
+    public void onColorEvent(Context ctx, Cell cell) {
         if (cell.getAgent() == null) {
             cell.setAgent(this.farthapod);
         }

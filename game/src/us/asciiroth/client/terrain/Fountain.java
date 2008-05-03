@@ -18,6 +18,7 @@ package us.asciiroth.client.terrain;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -42,7 +43,7 @@ public class Fountain extends Impassable implements Animated {
         super("Fountain", SYMBOLS[4]);
     }
 
-    public void onTick(Cell cell, int tick) {
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (tick%3==0) { // So it's 3, 6, 9, 12, 15
             Events.get().fireRerender(cell, this, SYMBOLS[(tick %15)/3]);    
         }

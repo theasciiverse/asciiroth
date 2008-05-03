@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.core;
 
-import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.Cell;
 
 import com.google.gwt.user.client.Random;
@@ -70,11 +69,11 @@ public class AnimationProxy {
     }
     /**
      * Execute on animation frame, for the piece at this location.
-     * @param board
+     * @param ctx
      */
-    public void tick(Board board) {
-        Cell cell = board.getCellAt(x, y);
-        piece.onTick(cell, tick);
+    public void tick(Context ctx) {
+        Cell cell = ctx.getBoard().getCellAt(x, y);
+        piece.onTick(ctx, cell, tick);
         tick++;
     }
     @Override

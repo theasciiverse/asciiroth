@@ -18,7 +18,7 @@ package us.asciiroth.client.terrain.compound;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
@@ -48,8 +48,8 @@ public class Equipper extends Decorator {
         this.item = item;
     }
     @Override
-    public void colorEventInternal(Event event, Cell cell) {
-        event.getPlayer().getBag().add(item);
+    public void onColorEventInternal(Context ctx, Cell cell) {
+        ctx.getPlayer().getBag().add(item);
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<Equipper>() {

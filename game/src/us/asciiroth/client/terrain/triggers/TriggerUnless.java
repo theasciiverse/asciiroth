@@ -63,7 +63,7 @@ public class TriggerUnless extends Trigger {
     public void onEnterInternal(Event event, Agent agent, Cell from, Cell to) {
         Player player = event.getPlayer();
         if (player.getFlags().not(test) && player.getBag().getByName(test) == null) {
-            event.getBoard().trigger(event, color);
+            event.getBoard().fireColorEvent(event, color);
         } else {
             String message = getMessage();
             if (Util.isNotBlank(message)) {

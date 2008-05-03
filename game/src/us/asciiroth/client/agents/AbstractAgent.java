@@ -46,16 +46,7 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
         super(name, color, symbol);
         this.chanceToHit = chanceToHit;
     }
-    /**
-     * Constructor.
-     * @param name
-     * @param chanceToHit
-     * @param symbol
-     */
-    public AbstractAgent(String name, int chanceToHit, Symbol symbol) {
-        super(name, symbol);
-        this.chanceToHit = chanceToHit;
-    }
+    
     /**
      * For agents, "health" is the chance of destroying an agent. The 
      * higher the number, the harder to kill.

@@ -4,6 +4,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
@@ -61,9 +62,9 @@ public abstract class StandIn implements Agent, Animated, Effect {
     public void onHitBy(Event event, Cell itemLoc, Item item) {
         agent.onHitBy(event, itemLoc, item);
     }
-    public void onTick(Cell cell, int tick) {
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (agent instanceof Animated) {
-            ((Animated)agent).onTick(cell, tick);
+            ((Animated)agent).onTick(ctx, cell, tick);
         }
     }
 }

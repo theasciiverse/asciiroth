@@ -18,7 +18,6 @@ package us.asciiroth.client.core;
 import java.util.Date;
 import java.util.List;
 
-import us.asciiroth.client.board.Board;
 import us.asciiroth.client.event.GameListener;
 
 import com.google.gwt.user.client.Timer;
@@ -33,18 +32,13 @@ import com.google.gwt.user.client.Timer;
  */
 public class AnimationManager extends Timer implements GameListener {
 
-    private HasBoard hasBoard;
     private long now;
     private long timePassed;
     private long lastTime;
     private long period = 70;
     
-    /**
-     * Constructor.
-     * @param hasBoard      a provider of the current board
-     */
-    public AnimationManager(HasBoard hasBoard) {
-        this.hasBoard = hasBoard;
+    /** Constructor. */
+    public AnimationManager() {
         this.lastTime = new Date().getTime();
     }
     /**
@@ -64,10 +58,16 @@ public class AnimationManager extends Timer implements GameListener {
      */
     @Override
     public void run() {
+        Event evt = Game.get().createEvent(null, false);
+        if (evt.getBoard() == null) {
+            return;
+        }
+        /* TODO: remove board reference
         Board board = hasBoard.getBoard();
         if (board == null) {
             return;
         }
+        */
         // We're polling faster than the framerate and using real time 
         // to measure fps. There's probably better ways, but I don't see
         // how to reset a timer's interval after it has been started.
@@ -77,14 +77,14 @@ public class AnimationManager extends Timer implements GameListener {
             return;
         }
         lastTime = now;
-        List animated = board.getAnimated();
+        List animated = evt.getBoard().getAnimated();
         if (animated == null) {
             return;
         }
         // Walk backwards, as animations can remove themselves from the board.
         for (int i = (animated.size()-1); i >= 0; i--) {
             AnimationProxy piece = (AnimationProxy)animated.get(i);
-            piece.tick(board);
+            piece.tick(evt);
         }
     }
 }

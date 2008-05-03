@@ -11,15 +11,6 @@ import us.asciiroth.client.core.Symbol;
 public abstract class Flier extends AbstractAgent {
 
     /**
-     * Constructor.
-     * @param name
-     * @param chanceToHit
-     * @param symbol
-     */
-    protected Flier(String name, int chanceToHit, Symbol symbol) {
-        super(name, chanceToHit, symbol);
-    }
-    /**
      * Constuctor.
      * @param name
      * @param color

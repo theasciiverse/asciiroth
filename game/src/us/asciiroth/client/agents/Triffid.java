@@ -19,13 +19,14 @@ import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
+import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.items.PoisonDart;
 
 /**
@@ -52,9 +53,14 @@ public class Triffid extends AbstractAgent implements Agent, Animated {
     
     /** Constructor. Public access so it can be used in example pieces. */
     public Triffid() {
-        super("A Triffid", CombatStats.TRIFFID_CTBH, new Symbol("&#165;", Color.DARKGREEN));
+        this(Color.NONE);
+    }
+    
+    public Triffid(Color color) {
+        super("A Triffid", color, CombatStats.TRIFFID_CTBH, new Symbol("&#165;", Color.DARKGREEN));
         this.dart = (PoisonDart)Registry.get().getPiece(PoisonDart.class);
     }
+    
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent) {
         event.cancel();
@@ -63,7 +69,11 @@ public class Triffid extends AbstractAgent implements Agent, Animated {
     public void onHit(Event event, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.TRIFFID_DAMAGE);
     }
-    public void onTick(Cell cell, int tick) {
+    @Override
+    public void onDie(Event event, Cell agentLoc) {
+        event.getBoard().fireColorEvent(event, color);
+    }
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 10 == 0) {
             Game.get().shootItem(cell, this, dart, dartTargeting);
         }
@@ -73,9 +83,18 @@ public class Triffid extends AbstractAgent implements Agent, Animated {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Triffid>() {
+    public static final Serializer SERIALIZER = new BaseSerializer<Triffid>() {
         public Triffid create(String[] args) {
+            return new Triffid((args.length == 2) ? Color.byName(args[1]) : Color.NONE);
+        }
+        public Triffid example() {
             return new Triffid();
+        }
+        public String store(Triffid t) {
+            return "Triffid|"+t.color.getName();
+        }
+        public String template(String type) {
+            return "Triffid|{color?}";
         }
     };
 

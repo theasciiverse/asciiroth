@@ -3,7 +3,7 @@ package us.asciiroth.client.terrain.compound;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
@@ -34,7 +34,7 @@ public class ItemCreator extends Decorator {
         this.item = item;
     }
     @Override
-    public void colorEventInternal(Event event, Cell cell) {
+    public void onColorEventInternal(Context ctx, Cell cell) {
         cell.getBag().add(this.item);
     }
     /** Type serializer. */

@@ -22,6 +22,7 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
@@ -48,7 +49,7 @@ public class Fire extends AbstractPiece implements Animated, Effect {
     public boolean isTransient() {
         return true;
     }
-    public void onTick(Cell cell, int tick) {
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (tick < 5) {
             Agent agent = cell.getAgent();
             if (agent != null && !(agent instanceof Thermadon)) {

@@ -19,13 +19,14 @@ import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
+import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.items.Fireball;
 
 /**
@@ -49,9 +50,17 @@ public class Thermadon extends AbstractAgent implements Agent, Animated {
     
     /** Constructor. Public access so it can be used in example pieces. */
     public Thermadon() {
-        super("Thermadon", CombatStats.THERMADON_CTBH, new Symbol("&ETH;", Color.FIREBRICK));
+        this(Color.NONE);
+    }
+    /**
+     * Constructor.
+     * @param color
+     */
+    public Thermadon(Color color) {
+        super("Thermadon", color, CombatStats.THERMADON_CTBH, new Symbol("&ETH;", Color.FIREBRICK));
         this.bullet = (Fireball)Registry.get().getPiece(Fireball.class);
     }
+    
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent) {
         event.cancel();
@@ -60,7 +69,11 @@ public class Thermadon extends AbstractAgent implements Agent, Animated {
     public void onHit(Event event, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.THERMADON_DAMAGE);
     }
-    public void onTick(Cell cell, int tick) {
+    @Override
+    public void onDie(Event event, Cell agentLoc) {
+        event.getBoard().fireColorEvent(event, color);
+    }
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 15 == 0) {
             Game.get().shootItem(cell, this, bullet, shootTargeting);
         } else if (tick % 7 == 0) {
@@ -69,10 +82,18 @@ public class Thermadon extends AbstractAgent implements Agent, Animated {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Thermadon>() {
+    public static final Serializer SERIALIZER = new BaseSerializer<Thermadon>() {
         public Thermadon create(String[] args) {
+            return new Thermadon((args.length == 2) ? Color.byName(args[1]) : Color.NONE);
+        }
+        public Thermadon example() {
             return new Thermadon();
         }
+        public String store(Thermadon t) {
+            return "Thermadon|"+t.color.getName();
+        }
+        public String template(String type) {
+            return "Thermadon|{color?}";
+        }
     };
-
 }

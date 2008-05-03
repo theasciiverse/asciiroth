@@ -64,7 +64,7 @@ public class TriggerOnceIfNot extends TriggerOnce {
             // Now only fire if the key for this trigger instance hasn't already
             // been added as an invisible flag.
             if (hasNotHappened(event)) {
-                event.getBoard().trigger(event, color);
+                event.getBoard().fireColorEvent(event, color);
                 String message = getMessage();
                 if (Util.isNotBlank(message)) {
                     event.addModalMessage(message);

@@ -27,8 +27,9 @@ public interface Animated {
     /**
      * Animation callback, executed once each frame for each piece 
      * animated on the board.
+     * @param ctx
      * @param cell
      * @param tick
      */
-    public void onTick(Cell cell, int tick);
+    public void onTick(Context ctx, Cell cell, int tick);
 }

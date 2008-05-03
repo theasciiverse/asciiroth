@@ -20,6 +20,7 @@ import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
@@ -39,7 +40,7 @@ public class Hit extends AbstractPiece implements Animated, Effect {
     public Hit(Agent agent) {
         super("Hit", new Symbol(agent.getSymbol().getEntity(), Color.BLACK, Color.RED));
     }
-    public void onTick(Cell cell, int tick) {
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (tick == 0) {
             Events.get().fireRerender(cell, agent, getSymbol());
         } else {

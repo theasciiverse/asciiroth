@@ -20,6 +20,7 @@ import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.ColorListener;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
@@ -62,11 +63,11 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
     public Decorator(Terrain terrain) {
         this(terrain, Color.NONE, terrain.getSymbol());
     }
-    public void colorEvent(Event event, Cell cell) {
+    public void onColorEvent(Context ctx, Cell cell) {
         if (terrain instanceof ColorListener) {
-            ((ColorListener)terrain).colorEvent(event, cell);
+            ((ColorListener)terrain).onColorEvent(ctx, cell);
         }
-        colorEventInternal(event, cell);
+        onColorEventInternal(ctx, cell);
     }
     public Terrain getProxiedTerrain() {
         return terrain;
@@ -134,9 +135,9 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
     /**
      * Override this method in subclasses in order to augment the onTrigger
      * behavior of the decorated terrain.
-     * @param event
+     * @param ctx
      * @param cell
      */
-    public void colorEventInternal(Event event, Cell cell) {
+    public void onColorEventInternal(Context ctx, Cell cell) {
     }
 }

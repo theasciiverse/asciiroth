@@ -4,6 +4,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
@@ -64,7 +65,7 @@ public class Teleporter extends LowImpassableTerrain implements Animated {
             to.getEffects().add(fade);
         }
     }
-    public void onTick(Cell cell, int tick) {
+    public void onTick(Context ctx, Cell cell, int tick) {
         Events.get().fireRerender(cell, this, SYMBOLS[(int)tick % 4]);
     }
     

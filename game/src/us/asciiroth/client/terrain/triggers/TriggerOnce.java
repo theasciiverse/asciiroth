@@ -52,7 +52,7 @@ public class TriggerOnce extends Trigger {
     @Override
     public void onEnterInternal(Event event, Agent agent, Cell from, Cell to) {
         if (hasNotHappened(event)) {
-            event.getBoard().trigger(event, color);
+            event.getBoard().fireColorEvent(event, color);
             if (Util.isNotBlank(message)) {
                 event.addModalMessage(message);
             }

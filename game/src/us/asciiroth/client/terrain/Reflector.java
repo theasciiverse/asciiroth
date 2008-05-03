@@ -24,6 +24,7 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.ColorListener;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
@@ -56,7 +57,7 @@ public class Reflector extends AbstractTerrain implements ColorListener {
         }
         this.direction = direction;
     }
-    public void colorEvent(Event event, Cell cell) {
+    public void onColorEvent(Context ctx, Cell cell) {
         rotate(cell);
     }
     public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {

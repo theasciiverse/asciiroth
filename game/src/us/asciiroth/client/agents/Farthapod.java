@@ -6,6 +6,7 @@ import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
@@ -31,7 +32,7 @@ public class Farthapod extends AbstractAgent implements Animated {
         super("Farthapod", color, CombatStats.FARTHAPOD_CTBH, 
             new Symbol("&curren;", Color.SILVER).setOutside(Color.DARKSLATEBLUE));
     }
-    public void onTick(Cell cell, int tick) {
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 5 == 0) {
             Game.get().agentMove(cell, this, targeting);
         }
@@ -46,7 +47,7 @@ public class Farthapod extends AbstractAgent implements Animated {
     }
     @Override
     public void onDie(Event event, Cell agentLoc) {
-        event.getBoard().trigger(event, color);
+        event.getBoard().fireColorEvent(event, color);
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<Farthapod>() {

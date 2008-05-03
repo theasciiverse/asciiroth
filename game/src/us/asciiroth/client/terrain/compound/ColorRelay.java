@@ -19,7 +19,7 @@ import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.terrain.Decorator;
@@ -53,8 +53,8 @@ public class ColorRelay extends Decorator {
         this.relayTo = relayTo;
     }
     @Override
-    public void colorEventInternal(Event event, Cell cell) {
-        cell.getBoard().trigger(event, relayTo);
+    public void onColorEventInternal(Context ctx, Cell cell) {
+        cell.getBoard().fireColorEvent(ctx, relayTo);
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<ColorRelay>() {

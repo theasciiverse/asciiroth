@@ -28,6 +28,7 @@ public class CellPanel extends PopupPanel {
     
     public CellPanel(String className, boolean autoHide, boolean modal) {
         super(autoHide, modal);
+        setAnimationEnabled(false);
         label = new HTML("");
         label.setStyleName(className);
         add(label);

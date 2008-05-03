@@ -21,6 +21,7 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.ColorListener;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
@@ -64,7 +65,7 @@ public class Turnstile extends AbstractPiece implements Animated, ColorListener,
             new Symbol("&#187;", color);
         this.direction = direction;
     }
-    public void colorEvent(Event event, Cell cell) {
+    public void onColorEvent(Context ctx, Cell cell) {
         Terrain newTerrain = TerrainUtils.getTerrainWithReverseDirection(cell, direction);
         cell.setTerrain(newTerrain);
     }
@@ -101,7 +102,7 @@ public class Turnstile extends AbstractPiece implements Animated, ColorListener,
     }
     public void onDrop(Event event, Cell cell, Item item) {
     }
-    public void onTick(Cell cell, int tick) {
+    public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 30 == 0) {
             Events.get().fireRerender(cell, this, symbol);
         } else if (tick % 15 == 0) {
