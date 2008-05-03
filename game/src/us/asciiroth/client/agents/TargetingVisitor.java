@@ -44,11 +44,11 @@ class TargetingVisitor implements BoardVisitor {
         return this.mostRecentlyVisited;
     }
     public boolean visit(Cell cell, int range) {
-        if (targeting.attackPlayer() && cell.getAgent() instanceof Player) {
+        if ((targeting.getFleePlayer() || targeting.getAttackPlayer()) && cell.getAgent() instanceof Player) {
             targeted = cell;
             return true; // simply to stop iteration
         }
-        if (range == 1 && targeting.doVisited() && cell.getVisited() != 0) {
+        if (range == 1 && targeting.getTrackPlayer() && cell.getVisited() != 0) {
             if (mostRecentlyVisited == null || 
                 cell.getVisited() > mostRecentlyVisited.getVisited()) {
                 mostRecentlyVisited = cell;

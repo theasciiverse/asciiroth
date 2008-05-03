@@ -40,9 +40,9 @@ public class AgentUtils {
     
     private static TargetingVisitor visitor = new TargetingVisitor();
     
-    private static int[] leftFirst = new int[] {-1, 1, -2, 2};
-    private static int[] rightFirst = new int[] {1, -1, 2, -2};
-
+    private static int[] LEFT_FIRST = new int[] {-1, 1, -2, 2, -3, 3};
+    private static int[] RIGHT_FIRST = new int[] {1, -1, 2, -2, 3, -3};
+    
     public static void heal(Event event, Item healer, int amount) {
         Player player = event.getPlayer();
         int currentValue = player.changeHealth(0);
@@ -99,20 +99,25 @@ public class AgentUtils {
             dir = getDirectionTowardTarget(agentLoc, visitor.getTargetedCell());
         }
         if (dir != null) {
+            // Agent is running away, so reverse the diretion before determining some
+            // kind of path to flee.
+            if (targeting.getFleePlayer()) {
+                dir = dir.getReverseDirection();
+            }
             dir = findPathInDirection(agentLoc, agent, dir, targeting);
             if (dir != null) {
                 return dir;
             }
         }
-        if (targeting.doVisited()) {
+        if (targeting.getTrackPlayer()) {
             dir = getDirectionTowardTarget(agentLoc, visitor.getMostRecentlyVisitedCell());
-            if (dir != null && isMoveViable(agentLoc, dir, agent, targeting.attackPlayer())) {
+            if (dir != null && isMoveViable(agentLoc, dir, agent, targeting.getAttackPlayer())) {
                 return dir;
             }
         }
-        if (targeting.doRandom()) {
+        if (targeting.getMoveRandom()) {
             dir = getRandomDirection();
-            if (dir != null && isMoveViable(agentLoc, dir, agent, targeting.attackPlayer())) {
+            if (dir != null && isMoveViable(agentLoc, dir, agent, targeting.getAttackPlayer())) {
                 return dir;
             }
         }
@@ -129,13 +134,13 @@ public class AgentUtils {
      * @return          the closest direction to the indicated direction that the agent is able to move 
      */
     public static Direction findPathInDirection(Cell agentLoc, Agent agent, Direction direction, Targeting targeting) {
-        if (isMoveViable(agentLoc, direction, agent, targeting.attackPlayer())) {
+        if (isMoveViable(agentLoc, direction, agent, targeting.getAttackPlayer())) {
             return direction;
         }
-        int[] pathways = (Random.nextInt(2) == 0) ? leftFirst : rightFirst;
+        int[] pathways = (Random.nextInt(2) == 0) ? LEFT_FIRST : RIGHT_FIRST;
         for (int i=0; i < pathways.length; i++) {
             direction = getDirectionToSide(agentLoc, direction, pathways[i]);
-            if (isMoveViable(agentLoc, direction, agent, targeting.attackPlayer())) {
+            if (isMoveViable(agentLoc, direction, agent, targeting.getAttackPlayer())) {
                 return direction;
             }
         }

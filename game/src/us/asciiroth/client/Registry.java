@@ -20,6 +20,7 @@ import java.util.Iterator;
 import java.util.Map;
 
 import us.asciiroth.client.agents.Boulder;
+import us.asciiroth.client.agents.Corvid;
 import us.asciiroth.client.agents.Farthapod;
 import us.asciiroth.client.agents.GreatOldOne;
 import us.asciiroth.client.agents.KillerBee;
@@ -379,6 +380,7 @@ public class Registry {
         /* AGENTS */
         /* --------------------------------------------------------------------- */
         add(Boulder.class, Boulder.SERIALIZER);
+        add(Corvid.class, Corvid.SERIALIZER);
         add(GreatOldOne.class, GreatOldOne.SERIALIZER);
         add(KillerBee.class, KillerBee.SERIALIZER);
         add(LavaWorm.class, LavaWorm.SERIALIZER);

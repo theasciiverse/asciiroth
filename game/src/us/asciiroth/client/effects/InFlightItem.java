@@ -137,6 +137,8 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
         // TODO: item.onFall() is similar to Ammunition... but Ammunition is 
         // important as a marker interface as it's how we determine a piece is
         // transient and shouldn't be saved on the board.
+        Game.get().drop(event, cell, item);
+        /*
         if (isTransient()) {
             item.onThrowEnd(event, cell);
         } else {
@@ -153,5 +155,6 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
                 }
             }
         }
+        */
     }
 }

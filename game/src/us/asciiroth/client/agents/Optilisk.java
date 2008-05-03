@@ -38,13 +38,11 @@ import us.asciiroth.client.items.Parabullet;
 public class Optilisk extends AbstractAgent implements Agent, Animated {
 
     private static final Targeting shootTargeting = new Targeting()
-        .setAttackPlayer(true)
-        .setRange(10);
+        .attackPlayer(10);
     private static final Targeting moveTargeting = new Targeting()
-        .setRange(14)
-        .setAttackPlayer(true)
-        .setDoRandom(true)
-        .setDoVisited(true);
+        .attackPlayer(14)
+        .moveRandomly()
+        .trackPlayer();
     
     private final Parabullet bullet;
     

@@ -29,6 +29,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.effects.Hit;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.items.Ammunition;
 import us.asciiroth.client.store.AirStore;
 import us.asciiroth.client.store.GearsStore;
 import us.asciiroth.client.store.MemoryStore;
@@ -548,6 +549,24 @@ public class Game implements HasBoard {
         if (!event.isCancelled()) {
             cell.removeAgent(agent);
             cell.getEffects().add(new Hit(agent));
+        }
+    }
+    public void drop(Event event, Cell cell, Item item) {
+        if (item instanceof Ammunition) {
+            item.onThrowEnd(event, cell);
+        } else {
+            // Clear cancel and test if the terrain allows a drop here, finally,
+            // execute the item's onFall (which can also cause the item to disappear.
+            // This gets into ammunition territory.
+            event.suppressCancel();
+            cell.getTerrain().onDrop(event, cell, item);
+            if (!event.isCancelled()) {
+                item.onThrowEnd(event, cell);
+                // Ammunition lands on the ground.
+                if (!event.isCancelled()) {
+                    cell.getBag().add(item);
+                }
+            }
         }
     }
     public Event selectUp() {

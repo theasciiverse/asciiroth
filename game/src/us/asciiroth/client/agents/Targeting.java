@@ -15,18 +15,21 @@
  */
 package us.asciiroth.client.agents;
 
-
+/**
+ * This would be more efficient if it used bitflags, but some of these choices
+ * also need to be parameterized, with a range, usually.
+ *
+ */
 public class Targeting {
-
-    // narrow sideways movement... tumbleweeds aren't going to go perpendicular
-    // to the wind
     
-    private boolean doRandom;
-    private boolean doVisited;
     private int range;
+    private boolean fleePlayer;
     private boolean attackPlayer;
+    private boolean moveRandomly;
+    private boolean trackPlayer;
     
     public Targeting() {
+        range = 1;
     }
     /** 
      * Does this targeting specification only includes moving toward the player?
@@ -35,34 +38,57 @@ public class Targeting {
      *          moving toward the player and no other targeting strategy
      */
     public boolean targetsPlayerOnly() {
-        return (attackPlayer && !doVisited);
+        return (attackPlayer && !trackPlayer);
     }
-    public boolean attackPlayer() {
-        return attackPlayer;
-    }
-    public Targeting setAttackPlayer(boolean attackPlayer) {
-        this.attackPlayer = attackPlayer;
-        return this;
-    }
-    public boolean doRandom() {
-        return doRandom;
-    }
-    public Targeting setDoRandom(boolean doRandom) {
-        this.doRandom = doRandom;
-        return this;
-    }
-    public boolean doVisited() {
-        return doVisited;
-    }
-    public Targeting setDoVisited(boolean doVisited) {
-        this.doVisited = doVisited;
-        return this;
-    }
-    public int getRange() {
-        return range;
-    }
-    public Targeting setRange(int range) {
+    /**
+     * Run away from the player.
+     * @return      Targeting
+     */
+    public Targeting fleePlayer(int range) {
+        this.fleePlayer = true;
         this.range = range;
         return this;
+    }
+    /**
+     * Attack the player. This determines whether the agent will try and move
+     * toward and into the player. 
+     * @param range     the number of squares within which attack behavior applies
+     * @return          Targeting
+     */
+    public Targeting attackPlayer(int range) {
+        this.attackPlayer = true;
+        this.range = range;
+        return this;
+    }
+    /**
+     * Track the player. If the agent moves to within one square of a cell that
+     * the player has visited during the current load of the board, and no 
+     * better target presents itself, the agent will start following the player's
+     * breadcrumb.
+     * @return          Targeting
+     */
+    public Targeting trackPlayer() {
+        this.trackPlayer = true;
+        return this;
+    }
+    
+    boolean getFleePlayer() {
+        return fleePlayer;
+    }
+    boolean getAttackPlayer() {
+        return attackPlayer;
+    }
+    boolean getMoveRandom() {
+        return moveRandomly;
+    }
+    public Targeting moveRandomly() {
+        this.moveRandomly = true;
+        return this;
+    }
+    boolean getTrackPlayer() {
+        return trackPlayer;
+    }
+    int getRange() {
+        return range;
     }
 }

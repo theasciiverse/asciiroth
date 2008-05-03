@@ -20,9 +20,8 @@ import us.asciiroth.client.core.Symbol;
 public class KillerBee extends Flier implements Animated {
 
     private static final Targeting targeting = new Targeting()
-        .setRange(7)
-        .setDoRandom(true)
-        .setAttackPlayer(true);
+        .attackPlayer(7)
+        .moveRandomly();
     
     private KillerBee() {
         this(Color.NONE);

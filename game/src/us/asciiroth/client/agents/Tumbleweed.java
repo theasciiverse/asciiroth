@@ -37,7 +37,7 @@ import us.asciiroth.client.terrain.TerrainUtils;
  */
 public class Tumbleweed extends AbstractAgent implements Animated {
     
-    private static Targeting targeting = new Targeting().setRange(1);
+    private static Targeting targeting = new Targeting();
     
     private final Direction direction;
     

@@ -41,13 +41,11 @@ import us.asciiroth.client.items.PoisonDart;
 public class Triffid extends AbstractAgent implements Agent, Animated {
     
     private static final Targeting dartTargeting = new Targeting()
-        .setAttackPlayer(true)
-        .setRange(10);
+        .attackPlayer(10);
 
     private static final Targeting moveTargeting = new Targeting()
-        .setAttackPlayer(true)
-        .setRange(20)
-        .setDoRandom(true);
+        .attackPlayer(20)
+        .moveRandomly();
     
     private final PoisonDart dart;
     

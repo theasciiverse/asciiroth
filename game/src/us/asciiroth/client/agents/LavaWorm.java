@@ -38,10 +38,9 @@ import us.asciiroth.client.terrain.LavaBase;
 public class LavaWorm extends AbstractAgent implements Animated {
     
     private static final Targeting targeting = new Targeting()
-        .setAttackPlayer(true)
-        .setDoRandom(true)
-        .setDoVisited(true)
-        .setRange(8);
+        .attackPlayer(8)
+        .moveRandomly()
+        .trackPlayer();
 
     /** Constructor. */
     public LavaWorm() {

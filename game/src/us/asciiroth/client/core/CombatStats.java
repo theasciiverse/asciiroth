@@ -39,6 +39,7 @@ public class CombatStats {
     public static final int SQUEAKY_CTBH =      30;
     public static final int THERMADON_CTBH =    20;
     public static final int LAVA_WORM_CTH =     30;
+    public static final int CORVID_CTH =        30;
     
     public static final int FARTHAPOD_DAMAGE =  5;
     public static final int KILLER_BEE_DAMAGE = 10;
