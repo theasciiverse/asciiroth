@@ -101,6 +101,9 @@ public class AgentUtils {
         if (dir != null) {
             // Agent is running away, so reverse the diretion before determining some
             // kind of path to flee.
+            // TODO: The only time the agent shouldn't flee is when the player is standing
+            // right next to it, then it should give up and attack... maybe. Depends on 
+            // whether it's trapped or not...
             if (targeting.getFleePlayer()) {
                 dir = dir.getReverseDirection();
             }

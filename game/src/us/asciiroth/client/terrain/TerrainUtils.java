@@ -23,10 +23,34 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.terrain.grasses.Grass;
 
 import com.google.gwt.user.client.Random;
 
 public class TerrainUtils {
+    
+    /**
+     * Find a random cell that an agent or item could be safely placed on. Used 
+     * when determining a random teleport location.
+     * @param board
+     * @return  a cell that can take an agent or item 
+     */
+    public static Cell findRandomCell(Board board) {
+        Cell found = null;
+        while (found == null || (
+              !(found.getApparentTerrain() instanceof Floor) &&
+              !(found.getApparentTerrain() instanceof Grass) && 
+              !(found.getApparentTerrain() instanceof Bushes) &&
+              !(found.getApparentTerrain() instanceof Forest) &&
+              !(found.getApparentTerrain() instanceof Sand) &&
+              !(found.getApparentTerrain() instanceof Cloud)
+        )) {
+            int x = Random.nextInt(Board.COLUMNS);
+            int y = Random.nextInt(Board.ROWS);
+            found = board.getCellAt(x, y);
+        }
+        return found;
+    }
     
     /**
      * Get this terrain piece but with its state toggled.If a piece is supplied that

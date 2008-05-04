@@ -54,7 +54,10 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
     public int changeHealth(int delta) {
         int test = this.chanceToHit + delta;
         Log.get().debug(name + " = " + test);
-        return (Random.nextInt(100) <= test) ? 0 : test;
+        // The actual test number can be anything, even 0 or less, and all we 
+        // need in the case of agents is an indication of dead or not dead. 0 
+        // is dead, 1 is not.
+        return (Random.nextInt(100) <= test) ? 0 : 1;
     }
     public boolean canEnter(Terrain terrain, Direction direction, Cell from, Cell to) {
         return true;

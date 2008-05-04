@@ -23,6 +23,7 @@ import us.asciiroth.client.agents.Boulder;
 import us.asciiroth.client.agents.Corvid;
 import us.asciiroth.client.agents.Farthapod;
 import us.asciiroth.client.agents.GreatOldOne;
+import us.asciiroth.client.agents.Hooloovoo;
 import us.asciiroth.client.agents.KillerBee;
 import us.asciiroth.client.agents.LavaWorm;
 import us.asciiroth.client.agents.Optilisk;
@@ -382,6 +383,7 @@ public class Registry {
         add(Boulder.class, Boulder.SERIALIZER);
         add(Corvid.class, Corvid.SERIALIZER);
         add(GreatOldOne.class, GreatOldOne.SERIALIZER);
+        add(Hooloovoo.class, Hooloovoo.SERIALIZER);
         add(KillerBee.class, KillerBee.SERIALIZER);
         add(LavaWorm.class, LavaWorm.SERIALIZER);
         add(Optilisk.class, Optilisk.SERIALIZER);

@@ -94,7 +94,9 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
                 // Agent cannot hit self, and non-player agents cannot hit other non-players.
                 if (originator != agent && (player == originator || player == agent)) {
                     agent.onHitBy(event, next, item);
-                    item.onHit(event, next, agent);    
+                    if (!event.isCancelled()) {
+                        item.onHit(event, next, agent);    
+                    }
                 }
                 event.cancel();
             } else {

@@ -61,7 +61,7 @@ public class Corvid extends Flier implements Animated {
      * @param item
      */
     public Corvid(Color color, Item item) {
-        super("Corvid", color, CombatStats.CORVID_CTH, SYMBOLS[0]));
+        super("Corvid", color, CombatStats.CORVID_CTH, SYMBOLS[0]);
         this.item = item;
     }
     
@@ -116,9 +116,7 @@ public class Corvid extends Flier implements Animated {
         event.getBoard().fireColorEvent(event, color);
     }
     public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick%3==0) {
-            Events.get().fireRerender(cell, this, SYMBOLS[tick%2]);    
-        }
+        Events.get().fireRerender(cell, this, SYMBOLS[tick%2]);
         if (item == null) {
             if (tick%3 == 0) {
                 Game.get().agentMove(cell, this, stealing);

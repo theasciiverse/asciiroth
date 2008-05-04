@@ -60,7 +60,7 @@ public class GreatOldOne extends AbstractAgent implements Animated {
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
-        Game.get().damage(agentLoc, agent, CombatStats.GOO_DAMAGE);
+        Game.get().damage(agentLoc, agent, CombatStats.GREAT_OLD_ONE_DAMAGE);
     }    
     @Override
     public void onDie(Event event, Cell agentLoc) {
