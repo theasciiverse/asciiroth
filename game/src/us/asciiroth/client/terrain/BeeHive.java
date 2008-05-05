@@ -60,6 +60,18 @@ public class BeeHive extends Impassable implements ColorListener {
             cell.setAgent(this.bee);
         }
     }
+    @Override
+    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+        return super.canEnter(agent, direction, from, to);
+    }
+    @Override
+    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+        if (agent instanceof KillerBee) {
+            return true;
+        }
+        return super.canExit(agent, direction, from, to);
+    }
+    
     /**
      * You really shouldn't walk into a bee hive. These bees fight to the death.
      */
@@ -87,7 +99,6 @@ public class BeeHive extends Impassable implements ColorListener {
         }
         TerrainUtils.toggleCellState(to, state);
     }
-    
     /**
      * The bees can get out, however.
      */

@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
+import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
@@ -23,6 +24,7 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
+import us.asciiroth.client.core.State;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.fish.Fish;
@@ -77,6 +79,26 @@ public class AgentUtils {
             player.getBag().remove(healer);
         }
     }
+
+    public static boolean testResistance(Player player, String resistance) {
+        if (player.getFlags().is(resistance)) {
+            if (Random.nextInt(100) < 20) {
+                player.getFlags().remove(resistance);
+            }
+            return true;
+        }
+        return false;
+    }
+    
+    public static Agent getAgentOtherState(Agent agent, State state) {
+        String key = Registry.get().getKey(agent);
+        if (state.isOn()) {
+            key = key.replaceAll("\\bon\\b", "off");
+        } else {
+            key = key.replaceAll("\\boff\\b", "on");
+        }
+        return (Agent)Registry.get().getPiece(key);
+    }
     
     /**
      * Given targeting information, devise the best possible direction to move. The 
@@ -104,7 +126,7 @@ public class AgentUtils {
             // TODO: The only time the agent shouldn't flee is when the player is standing
             // right next to it, then it should give up and attack... maybe. Depends on 
             // whether it's trapped or not...
-            if (targeting.getFleePlayer()) {
+            if (targeting.getFleePlayer() || visitor.getTargetedCellDistance() < targeting.getDistance()) {
                 dir = dir.getReverseDirection();
             }
             dir = findPathInDirection(agentLoc, agent, dir, targeting);

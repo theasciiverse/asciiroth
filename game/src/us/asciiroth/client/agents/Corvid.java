@@ -23,6 +23,7 @@ import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
@@ -76,9 +77,13 @@ public class Corvid extends Flier implements Animated {
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
         if (agent instanceof Player) {
-            Item item = event.getPlayer().getBag().getSelected();
+            Player player = event.getPlayer();
+            Item item = player.getBag().getSelected();
             if (item != PlayerBag.EMPTY_HANDED) {
-                event.getPlayer().getBag().remove(item);
+                if (AgentUtils.testResistance(player, Flags.THEFT_RESISTANT)) {
+                    return;
+                }
+                player.getBag().remove(item);
                 Events.get().fireModalMessage("The corvid snatches the "+item.getName()+" from your hands!");
                 
                 // TODO: As in killer been, this is about as odd as it gets; we should know 

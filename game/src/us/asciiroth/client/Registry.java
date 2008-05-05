@@ -32,6 +32,8 @@ import us.asciiroth.client.agents.Squeaky;
 import us.asciiroth.client.agents.Thermadon;
 import us.asciiroth.client.agents.Triffid;
 import us.asciiroth.client.agents.Tumbleweed;
+import us.asciiroth.client.agents.npc.Commoner;
+import us.asciiroth.client.agents.npc.Wizard;
 import us.asciiroth.client.agents.trees.Alder;
 import us.asciiroth.client.agents.trees.Cactus;
 import us.asciiroth.client.agents.trees.Cypress;
@@ -391,6 +393,9 @@ public class Registry {
         add(Squeaky.class, Squeaky.SERIALIZER);
         add(Thermadon.class, Thermadon.SERIALIZER);
         add(Triffid.class, Triffid.SERIALIZER);
+        // NPCs
+        add(Commoner.class, Commoner.SERIALIZER);
+        add(Wizard.class, Wizard.SERIALIZER);
         
         /* --------------------------------------------------------------------- */
         /* TREES */

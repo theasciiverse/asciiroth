@@ -533,12 +533,13 @@ public class Game implements HasBoard {
      * @param delta
      */
     public void damage(Cell cell, Agent agent, int delta) {
-        // If striking the player, delta is subtracted; if 
-        // striking any other agent, delta is added to the
-        // chance to hit. This keeps all numbers positive, so
-        // they are easier to use.
-        int value = (player == agent) ? 
-            agent.changeHealth(-delta) : agent.changeHealth(delta);
+        // If striking the player, delta is subtracted; if striking any other 
+        // agent, delta is added to the chance to hit. This keeps all numbers 
+        // positive, so they are easier to use.
+        
+        // You cannot do this because the player, when wrapped in StandIn,
+        // doesn't meet the contract.
+        int value = agent.changeHealth(delta);
         if (value == 0) {
             die(cell, agent);
         }

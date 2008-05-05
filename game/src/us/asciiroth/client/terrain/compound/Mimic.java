@@ -15,8 +15,11 @@
  */
 package us.asciiroth.client.terrain.compound;
 
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
@@ -44,6 +47,20 @@ public class Mimic extends Decorator implements TerrainProxy {
     Mimic(Terrain appearsAs, Terrain actual, Color color) {
         super(actual, color);
         this.appearsAs = appearsAs;
+    }
+    /**
+     * Agents are fooled and treat terrain as it appears.
+     */
+    @Override
+    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+        return appearsAs.canEnter(agent, direction, from, to);
+    }
+    /**
+     * Agents are fooled and treat terrain as it appears.
+     */
+    @Override
+    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+        return appearsAs.canExit(agent, direction, from, to);
     }
     @Override
     public Terrain getProxiedTerrain() {

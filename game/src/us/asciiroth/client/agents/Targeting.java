@@ -23,6 +23,7 @@ package us.asciiroth.client.agents;
 public class Targeting {
     
     private int range;
+    private int distance;
     private boolean fleePlayer;
     private boolean attackPlayer;
     private boolean moveRandomly;
@@ -71,6 +72,10 @@ public class Targeting {
         this.trackPlayer = true;
         return this;
     }
+    public Targeting keepDistance(int distance) {
+        this.distance = distance;
+        return this;
+    }
     
     boolean getFleePlayer() {
         return fleePlayer;
@@ -90,5 +95,8 @@ public class Targeting {
     }
     int getRange() {
         return range;
+    }
+    public int getDistance() {
+        return distance;
     }
 }

@@ -19,12 +19,15 @@ import us.asciiroth.client.Registry;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.terrain.Floor;
 import us.asciiroth.client.terrain.Wall;
-import us.asciiroth.client.util.Util;
 
 /**
- * A very commonly-requested kind of mimic, by my son, Corwin. ;-)
+ * A very commonly-requested kind of mimic, by my son, Corwin. ;-) 
+ * It looks like wall but actually it's a corridor. I would like to 
+ * introduce a complementary piece to actually find these secret passages
+ * somehow, but the game doesn't provide any obvious mechanic to do this.
  */
 public class SecretPassage extends Mimic {
 
@@ -32,27 +35,18 @@ public class SecretPassage extends Mimic {
      * Constructor.
      * @param color
      */
-    private SecretPassage(Color color) {
+    private SecretPassage() {
         super(
             (Terrain)Registry.get().getPiece(Wall.class),
             (Terrain)Registry.get().getPiece(Floor.class),
-            color
+            Color.NONE
         );
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer<SecretPassage>() {
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<SecretPassage>() {
         public SecretPassage create(String[] args) {
-            return new SecretPassage(Color.byName(args[1]));
-        }
-        public SecretPassage example() {
-            return new SecretPassage(Color.NONE);
-        }
-        public String store(SecretPassage p) {
-            return Util.format("SecretPassage|{0}", p.color.getName());
-        }
-        public String template(String type) {
-            return "SecretPassage|{color}";
+            return new SecretPassage();
         }
     };
 }

@@ -16,6 +16,7 @@
 package us.asciiroth.client.items;
 
 import us.asciiroth.client.agents.Thermadon;
+import us.asciiroth.client.agents.npc.NPC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
@@ -52,7 +53,9 @@ public class Fire extends AbstractPiece implements Animated, Effect {
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick < 5) {
             Agent agent = cell.getAgent();
-            if (agent != null && !(agent instanceof Thermadon)) {
+            if (agent != null && 
+                !(agent instanceof Thermadon) && 
+                !(agent instanceof NPC)) {
                 Game.get().damage(cell, agent, CombatStats.FIRE_DAMAGE);
             }
             Events.get().fireRerender(cell, this, SYMBOLS[tick%4]);

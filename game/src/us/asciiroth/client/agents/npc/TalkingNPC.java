@@ -1,0 +1,63 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.agents.npc;
+
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Animated;
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
+import us.asciiroth.client.core.State;
+import us.asciiroth.client.items.Weapon;
+
+/**
+ * Talking NPCs. This adds a flag that will determine whether or not "talk" 
+ * with an NPC (when you walk into one without a weapon) will either display
+ * a failure message, or fire a color event. 
+ */
+public abstract class TalkingNPC extends NPC implements Animated {
+
+    protected final String flag;
+    protected final Color success;
+    
+    public TalkingNPC(String name, Color color, int ctbh, String symbol, State state, 
+        String flag, Color success) {
+        super(name, color, ctbh, symbol, state);
+        this.flag = flag;
+        this.success = success;
+    }
+    /**
+     * When touched by the player, if the touch is not hostilie (not involving 
+     * a weapon), then we check to see if the player has the indicated flag and
+     * fire either a failure color event or a success color event.
+     */
+    @Override
+    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
+        // Handles attack, and conversion to hostility
+        super.onHitBy(event, agentLoc, agent);
+        // Assuming NPC is not hostile... which means player isn't wielding
+        // a weapon at this NPC
+        if (state.isOff() && (agent instanceof Player)) {
+            if (event.getPlayer().getFlags().is(flag)){
+                event.getBoard().fireColorEvent(event, color);
+            } else {
+                event.getBoard().fireColorEvent(event, success);
+            }
+        }
+    }
+}

@@ -23,6 +23,7 @@ import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
@@ -59,6 +60,9 @@ public class Hooloovoo extends AbstractAgent implements Animated {
         // Currently this is the only optino
         Player player = event.getPlayer();
         if (player.getBag().size() > 1) {
+            if (AgentUtils.testResistance(player, Flags.THEFT_RESISTANT)) {
+                return;
+            }
             while (player.getBag().size() > 1) {
                 Item item = player.getBag().last();
                 player.getBag().remove(item);

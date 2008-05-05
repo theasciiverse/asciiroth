@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.items;
 
+import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.agents.Paralyzed;
 import us.asciiroth.client.agents.StandIn;
 import us.asciiroth.client.board.Cell;
@@ -50,10 +51,7 @@ public class Parabullet extends AbstractItem implements Ammunition {
     public void onHit(Event event, Cell agentLoc, Agent agent) {
         Player player = event.getPlayer();
         if (agent == player) {
-            if (player.getFlags().is(Flags.PARALYSIS_RESISTANT)) {
-                if (Random.nextInt(100) < 20) {
-                    event.getPlayer().getFlags().remove(Flags.PARALYSIS_RESISTANT);
-                }
+            if (AgentUtils.testResistance(player, Flags.PARALYSIS_RESISTANT)) {
                 return;
             }
         }

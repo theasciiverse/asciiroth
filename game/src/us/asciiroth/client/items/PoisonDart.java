@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.items;
 
+import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
@@ -26,8 +27,6 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
-
-import com.google.gwt.user.client.Random;
 
 /**
  * If this dart hits the player, the player is poisoned, and cannot heal
@@ -44,12 +43,8 @@ public class PoisonDart extends AbstractItem implements Ammunition {
         Game.get().damage(agentLoc, agent, CombatStats.DART_DAMAGE);
         Player player = event.getPlayer();
         if (agent == player) {
-            if (player.getFlags().is(Flags.POISON_RESISTANT)) {
-                if (Random.nextInt(100) < 20) {
-                    event.getPlayer().getFlags().remove(Flags.POISON_RESISTANT);
-                }
-            } else {
-                player.getFlags().add(Flags.POISONED, true);    
+            if (!AgentUtils.testResistance(player, Flags.POISON_RESISTANT)) {
+                player.getFlags().add(Flags.POISONED, true);
             }
         }
     }

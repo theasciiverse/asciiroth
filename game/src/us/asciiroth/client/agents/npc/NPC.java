@@ -1,0 +1,120 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.agents.npc;
+
+import us.asciiroth.client.agents.AbstractAgent;
+import us.asciiroth.client.agents.AgentUtils;
+import us.asciiroth.client.board.Board;
+import us.asciiroth.client.board.BoardVisitor;
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Animated;
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
+import us.asciiroth.client.core.State;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.items.Ammunition;
+import us.asciiroth.client.items.Weapon;
+
+/**
+ * Support for very simple NPC-like behavior.
+ * <p>
+ * All NPCs have state and are in a friendly posture when off, a hostile posture when on. 
+ * All are linked by their color so that if one dies or is attacked, all become hostile 
+ * to the player. (This is like a color event but NPCs are not terrain, so it's really 
+ * not the same thing.) This is their unique combat-based capability relative to other 
+ * agents, and some NPCs are just about combat. They will actually protect Nobles. 
+ * If talked to, they just say something generic.
+ * <p>
+ * In addition, some RPCs will "talk" when touched by the player without using a weapon. 
+ * In that case they will either fire a failure color event (the same color used to 
+ * link them together for hostility) or a success color event (so they have two colors 
+ * associated with them in total), based on the presence of a flag on the player. In 
+ * game terms they combine "trigger if" and "trigger unless" behavior. However, they 
+ * don't do anything per se... unlike the triggers, you will have to augment them with 
+ * the utility terrains like Messenger and Flagger to do something useful. This makes 
+ * somewhat more complicated to set up than your average game piece.
+ * <p>
+ * Although NPC-type characters are pretty simplistic, they still push the boundaries 
+ * of what Asciirtoh was originall designed to do (it was supposed to be an exploratory
+ * puzzle game). But it should be possible to build a simple overworld and provide 
+ * simple quests with these folks. 
+ *
+ */
+public abstract class NPC extends AbstractAgent implements Animated {
+    
+    protected final State state;
+    
+    public NPC(String name, Color color, int ctbh, String symbol, State state) {
+        super(name, color, ctbh,
+            state.isOn() ?
+            new Symbol(symbol, Color.PALEVIOLETRED).setOutside(Color.PALEVIOLETRED) :
+            new Symbol(symbol, Color.WHITE).setOutside(Color.BLACK)
+        );
+        this.state = state;
+    }
+    public State getState() {
+        return state;
+    }
+    /**
+     * When an NPC is hit, other NPCs of the same color on the board become 
+     * "hostile", and start attacking the player. The current NPC is put into
+     * attack mode the same way.
+     */
+    @Override
+    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
+        event.cancel();
+        if (state.isOn() || !(agent instanceof Player)) {
+            return; // We're already all hostile.
+        }
+        // If state were on then presumably they are all already hostile
+        Item item = event.getPlayer().getBag().getSelected();
+        if (item instanceof Weapon) {
+            alliesBecomeHostile(event.getBoard());    
+        }
+    }
+    @Override
+    public void onHitBy(Event event, Cell itemLoc, Item item) {
+        if (state.isOn()) {
+            return;
+        }
+        // This fixes an odd bug where if you swap out the agent while it's being 
+        // hit, the new piece is frozen and invisible on the cell. When the
+        // NPCs are first going to hostile, just cancel the attack.
+        event.cancel();
+        if (item instanceof Weapon || item instanceof Ammunition) {
+            // TODO: Here again and absurdly, we don't know where this agent is...
+            alliesBecomeHostile(event.getBoard());
+        }
+    }
+    
+    protected void alliesBecomeHostile(Board board) {
+        board.visit(new BoardVisitor() {
+            public boolean visit(Cell cell, int range) {
+                Agent agent = cell.getAgent();
+                if (agent != null && agent instanceof NPC && agent.getColor() == color) {
+                    cell.removeAgent(agent);
+                    cell.setAgent(AgentUtils.getAgentOtherState(agent, State.OFF));
+                }
+                return false;
+            }
+        });
+    }
+    
+    
+}

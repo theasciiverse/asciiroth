@@ -27,7 +27,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /** 
  * A gun that shoots bullets. (Well, yes, most guns do shoot bullets.)
  */
-public class Gun extends AbstractItem {
+public class Gun extends AbstractItem implements Weapon {
 
     private Bullet bullet;
     

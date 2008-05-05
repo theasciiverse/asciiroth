@@ -71,6 +71,7 @@ public class TerrainUtils {
         }
         return (Terrain)Registry.get().getPiece(key);
     }
+    
     /**
      * Given a cell with a terrain that has a direction, and the current 
      * direction of that terrain, this method creates and caches a terrain

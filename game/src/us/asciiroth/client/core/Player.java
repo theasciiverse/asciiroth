@@ -96,8 +96,11 @@ public class Player implements Agent, Animated {
         if (delta == 0) {
             return health;
         }
+        // The game uses positive numbers for the changeHealth delta,
+        // these are treated as percentage chances to kill all agents
+        // except the player, where we just subtract the delta.
         int old = health;
-        health = Util.inRange(health+delta, 0, MAX_HEALTH);
+        health = Util.inRange(health-delta, 0, MAX_HEALTH);
         if (health < old) {
             damageCountDown = 2;
         } else if (old < health) {

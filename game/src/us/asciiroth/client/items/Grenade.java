@@ -20,7 +20,7 @@ import us.asciiroth.client.terrain.LowImpassableTerrain;
  * to subclass grenade to add animation.
  *
  */
-public class Grenade extends AbstractItem {
+public class Grenade extends AbstractItem implements Weapon {
 
     /** Fire that explodes into adjacent cells upon a hit. */
     protected final Fire fire;

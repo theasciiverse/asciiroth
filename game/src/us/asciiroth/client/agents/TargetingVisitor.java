@@ -30,6 +30,7 @@ class TargetingVisitor implements BoardVisitor {
 
     private Cell mostRecentlyVisited;
     private Cell targeted;
+    private int distance;
     private Targeting targeting;
     
     void init(Targeting targeting) {
@@ -40,11 +41,15 @@ class TargetingVisitor implements BoardVisitor {
     Cell getTargetedCell() {
         return this.targeted;
     }
+    int getTargetedCellDistance() {
+        return distance;
+    }
     Cell getMostRecentlyVisitedCell() {
         return this.mostRecentlyVisited;
     }
     public boolean visit(Cell cell, int range) {
         if ((targeting.getFleePlayer() || targeting.getAttackPlayer()) && cell.getAgent() instanceof Player) {
+            distance = range;
             targeted = cell;
             return true; // simply to stop iteration
         }

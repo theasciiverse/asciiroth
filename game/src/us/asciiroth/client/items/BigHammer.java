@@ -30,7 +30,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * break open crates.  
  *
  */
-public class BigHammer extends AbstractItem {
+public class BigHammer extends AbstractItem implements Weapon {
 
     private BigHammer() {
         super("Big Hammer", new Symbol("T", Color.WHITE).setOutside(Color.BLACK));
