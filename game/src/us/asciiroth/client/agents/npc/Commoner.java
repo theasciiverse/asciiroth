@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents.npc;
 
+import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -33,6 +34,12 @@ import us.asciiroth.client.util.Util;
  */
 public class Commoner extends TalkingNPC {
 
+    private static final Targeting wander = new Targeting().moveRandomly();
+    
+    private static final Targeting flee = new Targeting()
+        .fleePlayer(10)
+        .moveRandomly();
+    
     /**
      * Constructor.
      * @param state
@@ -48,7 +55,15 @@ public class Commoner extends TalkingNPC {
         Game.get().damage(agentLoc, agent, CombatStats.COMMONER_DAMAGE);
     }
     public void onTick(Context ctx, Cell cell, int tick) {
-        
+        if (state.isOff()) {
+            if (tick % 10 == 0) {
+                Game.get().agentMove(cell, this, wander);
+            }
+        } else {
+            if (tick % 4 == 0) {
+                Game.get().agentMove(cell, this, flee);
+            }
+        }
     }
     
     /** Type serializer. */
@@ -61,7 +76,7 @@ public class Commoner extends TalkingNPC {
         }
         public String store(Commoner c) {
             return Util.format("Commoner|{0}|{1}|{2}|{3}", 
-                c.state.getName(), c.color.getName(), c.flag, c.color.getName());
+                c.state.getName(), c.color.getName(), c.flag, c.success.getName());
         }
         public String template(String type) {
             return "Commoner|{state}|{color}|{flag}|{successColor}";

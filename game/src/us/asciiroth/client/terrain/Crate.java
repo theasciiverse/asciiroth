@@ -63,7 +63,7 @@ public class Crate extends AbstractTerrain {
                     to.setTerrain((Terrain)Registry.get().getPiece(Floor.class));
                 }
             } else {
-                event.addMessage(to, "A large crate... it's not movable");
+                event.addMessage(to, "A large crate. It cannot be moved but could be broken open");
             }
         }
     }

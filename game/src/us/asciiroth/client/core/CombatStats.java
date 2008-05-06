@@ -42,10 +42,17 @@ public class CombatStats {
     public static final int THERMADON_CTBH =        20;
     public static final int TRIFFID_CTBH =          20;
     
+
+    public static final int ARCHER_CTBH =           30;
+    public static final int ARCHER_DAMAGE =         20;
     public static final int COMMONER_CTBH =         50;
     public static final int COMMONER_DAMAGE =       5;
+    public static final int RIFLEMAN_CTBH =         30;
+    public static final int RIFLEMAN_DAMAGE =       20;
     public static final int WIZARD_CTBH =           40;
     public static final int WIZARD_DAMAGE =         15;
+    public static final int NOBLE_CTBH =            20;
+    public static final int NOBLE_DAMAGE =          20;
     
     public static final int CORVID_DAMAGE =         5;
     public static final int FARTHAPOD_DAMAGE =      5;
@@ -67,8 +74,5 @@ public class CombatStats {
     public static final int FISH_DAMAGE =           0;
     public static final int HOOLOOVOO_DAMAGE =      20;
     public static final int SWORD_DAMAGE =          10;
-
-    
-
     
 }

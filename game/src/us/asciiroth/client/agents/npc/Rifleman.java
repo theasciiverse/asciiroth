@@ -25,15 +25,16 @@ import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
+import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
-import us.asciiroth.client.items.Fireball;
-import us.asciiroth.client.items.Parabullet;
+import us.asciiroth.client.event.Events;
+import us.asciiroth.client.items.Bullet;
+import us.asciiroth.client.items.Weapon;
 import us.asciiroth.client.util.Util;
 
-import com.google.gwt.user.client.Random;
-
-public class Bowman extends NPC {
+public class Rifleman extends NPC {
     
     private static final Targeting wander = new Targeting().moveRandomly();
     
@@ -45,18 +46,29 @@ public class Bowman extends NPC {
 
     private static final Targeting fire = new Targeting().attackPlayer(10);
     
-    private final Fireball fireball;
-    private final Parabullet parabullet;
+    private final Bullet bullet;
     
-    public Wizard(State state, Color color, String flag, Color success) {
-        super("Wizard", color, CombatStats.WIZARD_CTBH, "&Atilde;", state, flag, success);
-        this.fireball = (Fireball)Registry.get().getPiece(Fireball.class);
-        this.parabullet = (Parabullet)Registry.get().getPiece(Parabullet.class);
-        
+    public Rifleman(State state, Color color) {
+        super("Rifleman", color, CombatStats.RIFLEMAN_CTBH, "&Aring;", state);
+        this.bullet = (Bullet)Registry.get().getPiece(Bullet.class);
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
-        Game.get().damage(agentLoc, agent, CombatStats.WIZARD_DAMAGE);
+        Game.get().damage(agentLoc, agent, CombatStats.RIFLEMAN_DAMAGE);
+    }
+    @Override
+    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
+        super.onHitBy(event, agentLoc, agent);
+        // Assuming NPC is not hostile... which means player isn't wielding
+        // a weapon at this NPC. The problem is that this code executes
+        // even if you just removed this archer...
+        if (state.isOff() && (agent instanceof Player)) {
+            // The problem 
+            Item item = event.getPlayer().getBag().getSelected();
+            if (!(item instanceof Weapon)) {
+                Events.get().fireModalMessage("Not now, I'm on patrol!");    
+            }
+        }
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (state.isOff()) {
@@ -68,28 +80,23 @@ public class Bowman extends NPC {
                 Game.get().agentMove(cell, this, attack);
             }
             if (tick % 5 == 0) {
-                if (Random.nextInt(3) == 0) {
-                    Game.get().shootItem(cell, this, parabullet, fire);
-                } else {
-                    Game.get().shootItem(cell, this, fireball, fire);    
-                }
+                Game.get().shootItem(cell, this, bullet, fire);
             }
         }
     }
-    
-    public static final Serializer SERIALIZER = new BaseSerializer<Wizard>() {
-        public Wizard create(String[] args) {
-            return new Wizard(State.byName(args[1]), Color.byName(args[2]), args[3], Color.byName(args[4]));
+    /** Type serializer. */
+    public static final Serializer SERIALIZER = new BaseSerializer<Rifleman>() {
+        public Rifleman create(String[] args) {
+            return new Rifleman(State.byName(args[1]), Color.byName(args[2]));
         }
-        public Wizard example() {
-            return new Wizard(State.OFF, Color.STEELBLUE, "test", Color.STEELBLUE);
+        public Rifleman example() {
+            return new Rifleman(State.OFF, Color.STEELBLUE);
         }
-        public String store(Wizard w) {
-            return Util.format("Wizard|{0}|{1}|{2}|{3}", 
-                w.state.getName(), w.color.getName(), w.flag, w.color.getName());
+        public String store(Rifleman r) {
+            return Util.format("Rifleman|{0}|{1}", r.state.getName(), r.color.getName());
         }
         public String template(String type) {
-            return "Wizard|{state}|{color}|{flag}|{successColor}";
+            return "Rifleman|{state}|{color}";
         }
     };
 }

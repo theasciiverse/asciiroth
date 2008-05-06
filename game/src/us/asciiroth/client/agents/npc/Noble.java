@@ -1,0 +1,98 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.agents.npc;
+
+import us.asciiroth.client.agents.Targeting;
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.BaseSerializer;
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.CombatStats;
+import us.asciiroth.client.core.Context;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Game;
+import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Serializer;
+import us.asciiroth.client.core.State;
+import us.asciiroth.client.items.Bow;
+import us.asciiroth.client.util.Util;
+
+/**
+ * A noble. Like a commoner this person runs away when things get hostile, 
+ * but a noble holds an item that gets put on the map when the noble is 
+ * killed.
+ *
+ */
+public class Noble extends TalkingNPC {
+
+    private static final Targeting wander = new Targeting().moveRandomly();
+    
+    private static final Targeting flee = new Targeting()
+        .fleePlayer(15)
+        .moveRandomly();
+    
+    private final Item item;
+    
+    /**
+     * Constructor.
+     * @param state
+     * @param color
+     * @param flag
+     * @param success
+     */
+    public Noble(State state, Color color, String flag, Color success, Item item) {
+        super("Noble", color, CombatStats.NOBLE_CTBH, "&Auml;", state, flag, success);
+        this.item = item;
+    }
+    @Override
+    public void onHit(Event event, Cell agentLoc, Agent agent) {
+        Game.get().damage(agentLoc, agent, CombatStats.NOBLE_DAMAGE);
+    }
+    public void onTick(Context ctx, Cell cell, int tick) {
+        if (state.isOff()) {
+            if (tick % 10 == 0) {
+                Game.get().agentMove(cell, this, wander);
+            }
+        } else {
+            if (tick % 4 == 0) {
+                Game.get().agentMove(cell, this, flee);
+            }
+        }
+    }
+    @Override
+    public void onDie(Event event, Cell agentLoc) {
+        agentLoc.getBag().add(item);
+        super.onDie(event, agentLoc);
+    }
+    
+    /** Type serializer. */
+    public static final Serializer SERIALIZER = new BaseSerializer<Noble>() {
+        public Noble create(String[] args) {
+            return new Noble(State.byName(args[1]), Color.byName(args[2]), args[3], 
+                Color.byName(args[4]), unescItem(args[5]));
+        }
+        public Noble example() {
+            return new Noble(State.OFF, Color.STEELBLUE, "test", Color.STEELBLUE, new Bow());
+        }
+        public String store(Noble c) {
+            return Util.format("Noble|{0}|{1}|{2}|{3}|{4}", 
+                c.state.getName(), c.color.getName(), c.flag, c.success.getName(), esc(c.item));
+        }
+        public String template(String type) {
+            return "Noble|{state}|{color}|{flag}|{successColor}|{item}";
+        }
+    };
+}
