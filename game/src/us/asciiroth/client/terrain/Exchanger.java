@@ -36,7 +36,8 @@ public class Exchanger extends Impassable {
 
     /** Constructor. */
     private Exchanger() {
-        super("Exchanger", new Symbol("&#247;", Color.LIGHTSLATEGRAY, Color.NEARBLACK));
+        super("Exchanger", new Symbol("&#247;", Color.LIGHTSLATEGRAY, Color.NEARBLACK)
+            .setOutside(Color.DARKSLATEGRAY, Color.BUILDING_WALL));
     }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to) {

@@ -56,9 +56,8 @@ public class AgentUtils {
             } else {
                 event.cancel("You're at full health already; let's skip it.");    
             }
-            
         } else {
-            int newValue = player.changeHealth(50);
+            int newValue = player.changeHealth(-50);
             event.addMessage(event.getBoard().getCurrentCell(),
                 "Healed " + (newValue-currentValue) + " points.");
             player.getBag().remove(healer);

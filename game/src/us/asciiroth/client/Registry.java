@@ -70,6 +70,7 @@ import us.asciiroth.client.items.Paralyzer;
 import us.asciiroth.client.items.PoisonDart;
 import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.RedRing;
+import us.asciiroth.client.items.Rock;
 import us.asciiroth.client.items.Scroll;
 import us.asciiroth.client.items.Sword;
 import us.asciiroth.client.items.fish.Bass;
@@ -308,6 +309,7 @@ public class Registry {
         add(PoisonDart.class, PoisonDart.SERIALIZER);
         add(PurpleMushroom.class, PurpleMushroom.SERIALIZER);
         add(RedRing.class, RedRing.SERIALIZER);
+        add(Rock.class, Rock.SERIALIZER);
         add(Scroll.class, Scroll.SERIALIZER);
         add(Sword.class, Sword.SERIALIZER);
         
