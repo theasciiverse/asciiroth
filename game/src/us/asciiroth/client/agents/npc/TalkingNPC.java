@@ -20,10 +20,8 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.State;
-import us.asciiroth.client.items.Weapon;
 
 /**
  * Talking NPCs. This adds a flag that will determine whether or not "talk" 

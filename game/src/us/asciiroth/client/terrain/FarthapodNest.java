@@ -17,12 +17,14 @@ package us.asciiroth.client.terrain;
 
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.Farthapod;
+import us.asciiroth.client.agents.KillerBee;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Context;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -46,6 +48,17 @@ public class FarthapodNest extends Impassable implements ColorListener {
         super("Farthapod Nest", color, new Symbol("&equiv;", Color.LIGHTSTEELBLUE, Color.BLACK)
             .setOutside(Color.DARKSLATEBLUE, Color.GRASS));
         this.farthapod = (Farthapod)Registry.get().getPiece("Farthapod|"+color.getName());
+    }
+    @Override
+    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+        return super.canEnter(agent, direction, from, to);
+    }
+    @Override
+    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+        if (agent instanceof Farthapod) {
+            return true;
+        }
+        return super.canExit(agent, direction, from, to);
     }
     public void onColorEvent(Context ctx, Cell cell) {
         if (cell.getAgent() == null) {

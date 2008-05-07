@@ -142,6 +142,7 @@ import us.asciiroth.client.terrain.compound.Unflagger;
 import us.asciiroth.client.terrain.grasses.BeachGrass;
 import us.asciiroth.client.terrain.grasses.BunchGrass;
 import us.asciiroth.client.terrain.grasses.Grass;
+import us.asciiroth.client.terrain.grasses.Scrub;
 import us.asciiroth.client.terrain.grasses.SwampGrass;
 import us.asciiroth.client.terrain.grasses.TallGrass;
 import us.asciiroth.client.terrain.triggers.EndIf;
@@ -368,6 +369,7 @@ public class Registry {
         add(Pit.class, Pit.SERIALIZER);
         add(Reflector.class, Reflector.SERIALIZER);
         add(Sand.class, Sand.SERIALIZER);
+        add(Scrub.class, Scrub.SERIALIZER);
         add(ShallowWater.class, ShallowWater.SERIALIZER);
         add(Shooter.class, Shooter.SERIALIZER);
         add(Sky.class, Sky.SERIALIZER);
