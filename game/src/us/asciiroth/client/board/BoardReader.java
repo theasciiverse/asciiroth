@@ -58,6 +58,17 @@ public class BoardReader {
      */
 	public static final String START_Y_KEY = "startY";
     /**
+     * For testing purposes, if the player starts on this map rather than 
+     * entering from another map, the player can be assigned a starting 
+     * inventory. Comma-separated list of items.
+     */
+    public static final String START_INVENTORY = "startInv";
+    /**
+     * Not currently implemented, but there is a property to specify an mp3
+     * file in case music is added later.
+     */
+    public static final String MUSIC = "music";
+    /**
      * The property specifying a diagram described using arbitrarily chosen symbols
      * for each cell of the board. Their meaning is described by the <code>DIAGRAM_KEY</code>
      * portion of the map.
@@ -122,10 +133,13 @@ public class BoardReader {
         parseDiagram(view, board, object);
         parsePieces(board, object);
         parseStartPosition(player, board, object);
+        parseStartInventory(player, board, object);
+        parseMusic(board, object);
         if (command != null) {
             command.execute();
         }
 	}
+
     private void parseDiagram(BoardView view, Board board, JSONObject object) {
         JSONArray diagram = (JSONArray)object.get(DIAGRAM_KEY);
         if (diagram == null) {
@@ -271,6 +285,26 @@ public class BoardReader {
         Cell cell = board.getCellAt(startX, startY);
         if (cell != null) {
             cell.setAgent(player);
+        }
+    }
+    private void parseStartInventory(Player player, Board board, JSONObject object) {
+        JSONString invStr = (JSONString)object.get(START_INVENTORY);
+        if (invStr != null) {
+            String inventory = invStr.stringValue();
+            board.startInventory = inventory;
+            String[] items = inventory.split(",");
+            for (int i=0; i < items.length; i++) {
+                Item item = (Item)Registry.get().getPiece(items[i].trim());
+                if (item != null) {
+                    player.getBag().add(item);
+                }
+            }
+        }
+    }
+    private void parseMusic(Board board, JSONObject object) {
+        JSONString musicStr = (JSONString)object.get(MUSIC);
+        if (musicStr != null) {
+            board.music = musicStr.stringValue();
         }
     }
 }

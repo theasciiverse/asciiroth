@@ -55,6 +55,8 @@ public class BoardWriter extends WriterBase {
         addBoolean(b, BoardReader.OUTSIDE_MAP, board.outside);
         addNumber(b, BoardReader.START_X_KEY, board.startX);
         addNumber(b, BoardReader.START_Y_KEY, board.startY);
+        addString(b, BoardReader.START_INVENTORY, board.startInventory);
+        addString(b, BoardReader.MUSIC, board.music);
         
         Set<JSONObject> pieceSet = new HashSet<JSONObject>();
         Map<Terrain, String> terrain = new HashMap<Terrain, String>();

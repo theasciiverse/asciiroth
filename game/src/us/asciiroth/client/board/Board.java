@@ -60,6 +60,10 @@ public class Board {
     int playerX;
     int playerY;
     /**
+     * Recorded for use by the map editor, but otherwise not used.
+     */
+    String startInventory;
+    /**
      * Recorded for use by the map editor, but otherwise these are
      * not used.
      */
@@ -69,6 +73,10 @@ public class Board {
      * not used.
      */
     int startY;
+    /**
+     * Music file for this board. Not used.
+     */
+    String music;
     /**
      * Get the start X position of the board. If the player does not enter the 
      * board from another board, this is the X position that will be used to 
@@ -353,5 +361,17 @@ public class Board {
      */
     public String getAdjacentBoard(Direction direction) {
         return adjacentBoards.get(direction.getName());
+    }
+    public void setStartInventory(String startInventory) {
+        this.startInventory = startInventory;
+    }
+    public String getStartInventory() {
+        return startInventory;
+    }
+    public void setMusic(String music) {
+        this.music = music;
+    }
+    public String getMusic() {
+        return music;
     }
 }
