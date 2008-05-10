@@ -132,8 +132,7 @@ public class BoardReader {
         parseAdjacentMaps(board, object);
         parseDiagram(view, board, object);
         parsePieces(board, object);
-        parseStartPosition(player, board, object);
-        parseStartInventory(player, board, object);
+        parseStartData(player, board, object);
         parseMusic(board, object);
         if (command != null) {
             command.execute();
@@ -254,7 +253,7 @@ public class BoardReader {
         JSONBoolean outside = (JSONBoolean)object.get(OUTSIDE_MAP);
         board.outside = (outside != null && outside.booleanValue());
     }
-    private void parseStartPosition(Player player, Board board, JSONObject object) {
+    private void parseStartData(Player player, Board board, JSONObject object) {
         // Also record the X/Y start position on the board, for the editor if
         // nothing else.
         JSONNumber mapStartX = (JSONNumber)object.get(START_X_KEY);
@@ -271,6 +270,9 @@ public class BoardReader {
         if (startX == -1 && startY == -1) {
             startX = board.getStartX();
             startY = board.getStartY();
+            // Player is being initialized from the board, so also use 
+            // test inventory if present.
+            parseStartInventory(player, board, object);
         }
         
         // or else it's an error (the board also starts with -1/-1 for startXY, 
@@ -288,6 +290,9 @@ public class BoardReader {
         }
     }
     private void parseStartInventory(Player player, Board board, JSONObject object) {
+        // Expects a comma separated list of valid keys that don't include escaping. 
+        // In terms of items I think this is quite adequate as items usually have 
+        // color and that's about it.
         JSONString invStr = (JSONString)object.get(START_INVENTORY);
         if (invStr != null) {
             String inventory = invStr.stringValue();
