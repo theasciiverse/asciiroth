@@ -35,6 +35,8 @@ public class MetadataDialog extends CenteredPopupPanel {
     
     private TextBox startX;
     private TextBox startY;
+    private TextBox startInventory;
+    private TextBox music;
     private TextBox north;
     private TextBox south;
     private TextBox east;
@@ -70,6 +72,12 @@ public class MetadataDialog extends CenteredPopupPanel {
         startY = new TextBox();
         addRow("Player starts at Y", startY);
         
+        startInventory = new TextBox();
+        addRow("Player starts with items", startInventory);
+        
+        music = new TextBox();
+        addRow("Music", music);
+        
         north = new TextBox();
         addRow("North map", north);
         
@@ -101,6 +109,8 @@ public class MetadataDialog extends CenteredPopupPanel {
                 board.setAdjacentBoard(Direction.WEST.getName(), west.getText());
                 board.setAdjacentBoard(Direction.UP.getName(), up.getText());
                 board.setAdjacentBoard(Direction.DOWN.getName(), down.getText());
+                board.setStartInventory(startInventory.getText());
+                board.setMusic(music.getText());
                 that.hide();
             }
         }));
@@ -133,6 +143,8 @@ public class MetadataDialog extends CenteredPopupPanel {
         west.setText(board.getAdjacentBoard(Direction.WEST));
         up.setText(board.getAdjacentBoard(Direction.UP));
         down.setText(board.getAdjacentBoard(Direction.DOWN));
+        startInventory.setText(board.getStartInventory());
+        music.setText(board.getMusic());
         super.display();
     }
 }
