@@ -35,13 +35,18 @@ public class Scroll extends AbstractItem {
     private final String url;
     
     public Scroll(String name, String url) {
-        super("Scroll ("+name+")", new Symbol("&sect;", Color.WHITE).setOutside(Color.BLACK));
+        super(name, new Symbol("&sect;", Color.WHITE).setOutside(Color.BLACK));
         this.url = url;
+    }
+    @Override
+    public String getName() {
+        return "Scroll ("+name+")";
     }
     @Override
     public void onUse(Event event) {
         Game.get().displayDialog(url);
     }
+    /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<Scroll>() {
         public Scroll create(String[] args) {
             return new Scroll(args[1], args[2]);

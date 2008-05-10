@@ -33,12 +33,12 @@ public class Trout extends Fish {
     @Override
     public void onUse(Event event) {
         super.onUse(event);
-        Player player = event.getPlayer();
-        if (player.getFlags().is(Flags.THEFT_RESISTANT)) {
+        Flags flags = event.getPlayer().getFlags();
+        if (flags.is(Flags.THEFT_RESISTANT)) {
             event.addMessage(event.getBoard().getCurrentCell(), 
                 "(You are already theft resistant)");
         } else {
-            player.getFlags().add(Flags.THEFT_RESISTANT, true);
+            flags.add(Flags.THEFT_RESISTANT, true);
             event.addMessage(event.getBoard().getCurrentCell(), "You feel untouchable...");
         }
     }

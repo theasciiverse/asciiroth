@@ -18,7 +18,6 @@ package us.asciiroth.client.items.fish;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Flags;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -33,12 +32,13 @@ public class Bass extends Fish {
     @Override
     public void onUse(Event event) {
         super.onUse(event);
-        Player player = event.getPlayer();
-        if (player.getFlags().is(Flags.POISON_RESISTANT)) {
+        Flags flags = event.getPlayer().getFlags();
+        if (flags.is(Flags.POISON_RESISTANT)) {
             event.addMessage(event.getBoard().getCurrentCell(), 
                 "This fish would impart poison resistance, but you already have this ability");
         } else {
-            player.getFlags().add(Flags.POISON_RESISTANT, true);
+            flags.remove(Flags.POISONED);
+            flags.add(Flags.POISON_RESISTANT, true);
             event.addMessage(event.getBoard().getCurrentCell(),
                 "You feel insanely healthy...");
         }

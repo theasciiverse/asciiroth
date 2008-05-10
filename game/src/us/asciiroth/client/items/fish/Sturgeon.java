@@ -33,12 +33,13 @@ public class Sturgeon extends Fish {
     @Override
     public void onUse(Event event) {
         super.onUse(event);
-        Player player = event.getPlayer();
-        if (player.getFlags().is(Flags.PARALYSIS_RESISTANT)) {
+        Flags flags = event.getPlayer().getFlags();
+        if (flags.is(Flags.PARALYSIS_RESISTANT)) {
             event.addMessage(event.getBoard().getCurrentCell(), 
                 "(You can already resist paralysis)");
         } else {
-            player.getFlags().add(Flags.PARALYSIS_RESISTANT, true);
+            // TODO: Remove paralysis?
+            flags.add(Flags.PARALYSIS_RESISTANT, true);
             event.addMessage(event.getBoard().getCurrentCell(),
                 "You feel unstoppable...");
         }
