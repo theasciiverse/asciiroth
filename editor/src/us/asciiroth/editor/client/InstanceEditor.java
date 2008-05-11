@@ -16,7 +16,7 @@
 package us.asciiroth.editor.client;
 
 import us.asciiroth.client.Registry;
-import us.asciiroth.client.core.ColorListener;
+import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.util.Util;
 import us.asciiroth.editor.client.ui.InstancePalette;
@@ -130,7 +130,7 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
             piece = Registry.get().getPiece(key);
             status.setUrl("icons/bullet_green.png");
             symbol.setHTML(Util.renderSymbolForInstancePalette(piece));
-            if (piece instanceof ColorListener) {
+            if (piece.getColor() != Color.NONE) {
                 color.setHTML("<span style='font-family: monospace; background-color: "+(piece.getColor().toString())+"'>&#160;</span>");    
             }
             

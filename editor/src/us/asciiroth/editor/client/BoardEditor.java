@@ -158,10 +158,11 @@ public class BoardEditor extends BoardView implements MouseCellListener {
         int brushSize = brushPalette.getBrushSize();
         int xStart = targetCell.getX() - Math.round(brushSize/2);
         int yStart = targetCell.getY() - Math.round(brushSize/2);
-        
+
+        Board board = hasBoard.getBoard();
         for (int i= xStart, len = (xStart+brushSize); i < len; ++i) {
             for (int j= yStart, len2 = (yStart+brushSize); j < len2; ++j) {
-                Cell cell = hasBoard.getBoard().getCellAt(i, j);
+                Cell cell = board.getCellAt(i, j);
                 if (cell != null) {
                     if (terrain != cell.getTerrain()) {
                         cell.setTerrain(terrain);
