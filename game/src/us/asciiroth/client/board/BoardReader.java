@@ -113,6 +113,8 @@ public class BoardReader {
     
 	/**
 	 * Load the map and place the player at the indicated coordinates.
+     * @param view     The view; optional but if it exists, the TD element will be 
+     *                  cached in the cell for performance reasons
 	 * @param player   the current player instance, which communicates the players X/Y 
      *                  position as well as the URL of the board
 	 * @param board    the board instance to initialize
@@ -152,7 +154,11 @@ public class BoardReader {
         Cell cell = null;
         JSONValue value = null;
         // We don't recreate cells, after the first go, we just reinit them
-        boolean exists = (board.cells[0][0] != null);
+        // 
+        // TODO: View is currently allowed to be null because BoardWriter is
+        // logging how the JSON it produces is converted back to a board. This
+        // check ***HAS*** to be removed for the caching to work again.
+        boolean exists = (board.cells[0][0] != null); // view == null || 
         
         for (int mapY=0; mapY < Board.ROWS; mapY++) {
             String row = diagram.get(mapY).isString().stringValue();

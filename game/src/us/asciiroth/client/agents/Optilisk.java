@@ -40,6 +40,7 @@ public class Optilisk extends AbstractAgent implements Agent, Animated {
     private static final Targeting shootTargeting = new Targeting()
         .attackPlayer(10);
     private static final Targeting moveTargeting = new Targeting()
+        .keepDistance(3)
         .attackPlayer(14)
         .moveRandomly()
         .trackPlayer();

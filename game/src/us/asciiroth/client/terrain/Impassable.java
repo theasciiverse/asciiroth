@@ -67,8 +67,10 @@ public abstract class Impassable extends AbstractTerrain {
     }
     @Override
     public void onDrop(Event event, Cell cell, Item item) {
-        // Althought this really should never happen. How would the
-        // item get here to *be* dropped?
+        // This actually happens when you throw something into a pit, 
+        // and it's forced to land there, it just disappears. 
+        // TODO: If messages are every completely revised, Pit should
+        // really tell the user "Your whatever just fell into the pit..."
         event.cancel();
     }
 }

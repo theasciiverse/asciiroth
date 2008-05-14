@@ -20,7 +20,7 @@ import com.google.gwt.user.client.Command;
  * map and position. Be careful because this class does no error checking and the 
  * game will fail if the map is not valid. 
  * <p>
- * Somewhat wierd is that if you throw something over the teleporter, it 
+ * TODO: Somewhat wierd is that if you throw something over the teleporter, it 
  * just disappears. Good? Bad?
  * <p>
  * TODO: Turn teleporter on/off?

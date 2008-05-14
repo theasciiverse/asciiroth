@@ -29,8 +29,8 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.ui.Log;
 
-import com.google.gwt.core.client.GWT;
 import com.google.gwt.json.client.JSONArray;
 import com.google.gwt.json.client.JSONNumber;
 import com.google.gwt.json.client.JSONObject;
@@ -117,7 +117,54 @@ public class BoardWriter extends WriterBase {
         }
         b.put(BoardReader.PIECES_KEY, array);
 
-        GWT.log(b.toString(), null);
+        // verifyBoardCorrect(board, b.toString());
+        // GWT.log(b.toString(), null);
         return b.toString();
+    }
+    
+    /**
+     * Obviously, this is a real performance killer, but the boards are not 
+     * getting saved correctly, and I can't pin it down. This should hopefully
+     * catch when this happens.
+     *
+     */
+    private void verifyBoardCorrect(Board oldBoard, String json) {
+        Player player = new Player(null);
+        Board newBoard = new Board();
+        BoardReader reader = new BoardReader();
+        reader.read(null, player, newBoard, json, null);
+        
+        InfoVisitor oldInfo = new InfoVisitor();
+        oldBoard.visit(oldInfo);
+        
+        InfoVisitor newInfo = new InfoVisitor();
+        oldBoard.visit(newInfo);
+        
+        if (oldInfo.agentHash != newInfo.agentHash) {
+            Log.get().debug(json);
+            throw new RuntimeException("Agents were not saved correctly...");
+        }
+        if (oldInfo.itemHash != newInfo.itemHash) {
+            Log.get().debug(json);
+            throw new RuntimeException("Items were not saved correctly...");
+        }
+    }
+    
+    public class InfoVisitor implements BoardVisitor {
+        public int agentHash;
+        public int itemHash;
+        public boolean visit(Cell cell, int range) {
+            if (cell.getAgent() != null) {
+                // agentHash += 1;
+                agentHash += cell.getAgent().getName().hashCode();
+            }
+            List<Bag<Item>.Entry<Item>> entries = cell.getBag().asEntryList();
+            for (int i=0; i < entries.size(); i++) {
+                Bag.Entry entry = entries.get(i);
+                itemHash += entry.getCount();
+                itemHash += entry.getPiece().getName().hashCode();
+            }
+            return false;
+        }
     }
 }

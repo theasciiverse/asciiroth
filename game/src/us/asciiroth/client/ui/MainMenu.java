@@ -31,6 +31,7 @@ public class MainMenu extends CenteredPopupPanel {
     
     public MainMenu() {
         super();
+        setAnimationEnabled(false);
         final MainMenu that = this;
 
         playGame = new MousyButton("10em", "Play", new ClickListener() {
@@ -44,7 +45,7 @@ public class MainMenu extends CenteredPopupPanel {
             saveGame = new MousyButton("10em", "Save Game", new ClickListener() {
                 public void onClick(Widget sender) {
                     that.hide();
-                    Game.get().saveGame(null);
+                    Game.get().saveGame();
                 }
             });
             addComponent(saveGame);

@@ -100,7 +100,7 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
                 }
                 event.cancel();
             } else {
-                next.getTerrain().onFlyOver(event, next, this);    
+                next.getTerrain().onFlyOver(event, next, this);
             }
         } else {
             event.cancel();

@@ -45,9 +45,14 @@ public class Pit extends LowImpassableTerrain implements Terrain {
             to.setTerrain(floor);
             event.addMessage(to, "The pit is filled by the boulder");
         } else {
-            event.cancel(to, "This pit is too big to cross");    
+            event.cancel(to, "This pit is too big to cross");
         }
     }
+    
+    // onDrop() in Impassable cancels the drop, causing things that fly over a pit
+    // and then get forced to land there to disappear. That's what we want though
+    // we'd like to add a message.
+    
     /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<Pit>() {
         public Pit create(String[] args) {

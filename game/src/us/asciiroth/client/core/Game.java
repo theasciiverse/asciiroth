@@ -97,13 +97,23 @@ public class Game implements HasBoard {
         public void execute() {
             Element layout = DOM.getElementById("layout");
             DOM.setStyleAttribute(layout, "visibility", "visible");
+            Element loading = DOM.getElementById("loading");
+            DOM.setStyleAttribute(loading, "visibility", "hidden");
             Game.get().land();
         }
     };
     
     private static final Command LAND_ONLY = new Command() {
         public void execute() {
+            Element loading = DOM.getElementById("loading");
+            DOM.setStyleAttribute(loading, "visibility", "hidden");
             Game.get().land();
+        }
+    };
+    
+    private static final Command HIDE_LOAD_INDICATOR = new Command() {
+        public void execute() {
+            DOM.setStyleAttribute(DOM.getElementById("loading"), "visibility", "hidden");
         }
     };
 
@@ -187,29 +197,6 @@ public class Game implements HasBoard {
     public Board getBoard() {
         return board;
     }
-    /**
-     * Loads an adjacent board in order to manipulate it. The board will be
-     * added to the player's unsaved maps, so the next save, whatever state
-     * has been changed will be persisted.
-     * 
-     * TODO: This is feasible, but the loader is tied up with the player, that
-     * would have to be pulled out.
-     * 
-     * @return  a board for an adjacent board
-    public void alterAdjacentBoard(Direction direction, final BoardCallback boardCallback) {
-        final String url = board.getAdjacentMap(direction);
-        store.loadBoard(player.getName(), url, new StoreLoadCallback() {
-            public void load(String json) {
-                // Have to load the board without altering the player, the existing
-                // board, etc.
-                boardCallback.execute(board);
-                String json = boardWriter.write(board);
-                player.getUnsavedMaps().put(url, json);
-                command.execute();
-            }
-        });
-    }
-     */
     public Profile getProfile() {
         return profile;
     }
@@ -268,13 +255,26 @@ public class Game implements HasBoard {
 
         loadBoard(player, SHOW_LAYOUT_AND_LAND);
     }
+    public void saveGame() {
+        saveGame(HIDE_LOAD_INDICATOR);
+    }
     public void saveGame(final Command callback) {
+        if (callback == null) {
+            throw new RuntimeException("saveGame called with null callback");
+        }
+        // I could go bug-fucking crazy on this one... you can make the loading 
+        // indicator visible right here, and then save, and you'll never see it. 
+        // Nothing below this comment is supposed to be async, but even if it was,
+        // it should still work. Aaaargh! 
+        DOM.setStyleAttribute(DOM.getElementById("loading"), "visibility", "visible");
+        
         // See Board.hasNonAmmunitionFliers() for details.
         Timer timer = new Timer() {
             @Override
             public void run() {
                 if (!board.hasNonTransientEffect()) {
                     this.cancel();
+                    
                     // Save current board, all unsaved boards, and the player's state.
                     Map<String, String> boards = new HashMap<String, String>();
                     boards.put(player.getBoardID(), boardWriter.write(board, true));
@@ -289,9 +289,10 @@ public class Game implements HasBoard {
                 }
             }
         };
-        timer.scheduleRepeating(1);
+        timer.scheduleRepeating(100);
     }
     public void loadGame(String name) {
+        DOM.setStyleAttribute(DOM.getElementById("loading"), "visibility", "visible");
         store.loadGame(name, new StoreLoadCallback() {
             public void load(String json) {
                 gameInProgress = true;
@@ -304,6 +305,7 @@ public class Game implements HasBoard {
         });
     }
     public void loadBoard(final Player player, final Command command) {
+        DOM.setStyleAttribute(DOM.getElementById("loading"), "visibility", "visible");
         board = new Board();
         String unsavedMap = (String)player.getUnsavedMaps().get(player.getBoardID());
         if (unsavedMap != null) {
@@ -686,6 +688,8 @@ public class Game implements HasBoard {
         } else if (url == null){
             event.cancel("Currently this leads nowhere");
         } else {
+            DOM.setStyleAttribute(DOM.getElementById("loading"), "visibility", "visible");
+            
             // See Board.hasNonAmmunitionFliers() for details.
             Timer timer = new Timer() {
                 @Override
@@ -720,7 +724,7 @@ public class Game implements HasBoard {
                     }
                 }
             };
-            timer.scheduleRepeating(1);
+            timer.scheduleRepeating(100);
         }
     }
 }

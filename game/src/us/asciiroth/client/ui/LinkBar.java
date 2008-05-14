@@ -18,6 +18,7 @@ package us.asciiroth.client.ui;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.util.Util;
 
+import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Window;
 import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.HTML;
@@ -37,7 +38,7 @@ public class LinkBar {
         Hyperlink saveGame = new Hyperlink("Save", "save");
         saveGame.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
-                Game.get().saveGame(null);
+                Game.get().saveGame();
             }
         });
         Hyperlink installGears = new Hyperlink("Install Google Gears to save game", "gears");
@@ -76,6 +77,9 @@ public class LinkBar {
             }
         });
         
+        HTML loading = new HTML("Please Wait&hellip;");
+        DOM.setElementAttribute(loading.getElement(), "id", "loading");
+        
         // Create link bar
         RootPanel linkBar = RootPanel.get("linkBar");
         if (!Game.get().isTestGame()) {
@@ -95,6 +99,7 @@ public class LinkBar {
             linkBar.add(new Label(" | "));
             linkBar.add(quit);
         }        
-        linkBar.add(new HTML(" | &copy; 2008 Alx Dark"));
+        linkBar.add(new HTML(" | &copy; 2008 Alx Dark "));
+        linkBar.add(loading);
     }
 }

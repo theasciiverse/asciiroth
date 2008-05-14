@@ -17,7 +17,6 @@ package us.asciiroth.client.terrain;
 
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.Farthapod;
-import us.asciiroth.client.agents.KillerBee;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
