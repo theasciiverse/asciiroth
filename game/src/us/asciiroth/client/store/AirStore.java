@@ -45,14 +45,23 @@ public class AirStore implements Store {
     }
     public void saveGame(String name, String player,
             Map<String, String> boards, Command callback) {
-        
-        // Delete old version of the game.
-        deleteGame(name, null);
-        doSaveGame(name, player);
+
+        deletePlayer(name);
+        doSavePlayer(name, player);
+        for (String boardID : boards.keySet()) {
+            deleteBoard(name, boardID);
+            String boardJSON = boards.get(boardID);
+            doSaveBoard(name, boardID, boardJSON);
+        }
+        /*
+        deleteGame(name, callback);
+        doSavePlayer(name, player);
         for (String boardID : boards.keySet()) {
             String boardJSON = boards.get(boardID);
             doSaveBoard(name, boardID, boardJSON);
         }
+        */
+
         // Here it really needs to be done outside the native methods.
         if (callback != null) {
             callback.execute();
@@ -122,6 +131,44 @@ public class AirStore implements Store {
         }
     }-*/;
     
+    // TODO: We've got ridiculous "transactions" going on that aren't transactionalizing
+    // anything, because I'm not sure how to pass ugly ole Java maps into these methods.
+    
+    private native void deletePlayer(String name) /*-{
+        try {
+            if (!$wnd.deletePlayer) {
+                $wnd.deletePlayer = new $wnd.air.SQLStatement();
+                $wnd.deletePlayer.sqlConnection = $wnd.conn;
+                $wnd.deletePlayer.text = "DELETE FROM player WHERE name = ?;";
+            }
+            $wnd.conn.begin();
+            $wnd.deletePlayer.parameters[0] = name;
+            $wnd.deletePlayer.execute();
+            $wnd.conn.commit();
+        } catch (e) {
+            $wnd.air.trace("deletePlayer error message:", e.message, e.details);
+            $wnd.conn.rollback();
+        }
+    }-*/;
+
+    private native void deleteBoard(String name, String boardID) /*-{
+        try {
+            if (!$wnd.deleteBoard) {
+                $wnd.deleteBoard = new $wnd.air.SQLStatement();
+                $wnd.deleteBoard.sqlConnection = $wnd.conn;
+                $wnd.deleteBoard.text = "DELETE FROM boards WHERE name = ? and boardID = ?;";
+            }
+            $wnd.conn.begin();
+            $wnd.deleteBoard.parameters[0] = name;
+            $wnd.deleteBoard.parameters[1] = boardID;
+            $wnd.deleteBoard.execute();
+            $wnd.conn.commit();
+        } catch (e) {
+            $wnd.air.trace("deleteBoard error message:", e.message, e.details);
+            $wnd.conn.rollback();
+        }
+    }-*/;
+    
     public native void deleteGame(String name, Command callback) /*-{
         try {
             if (!$wnd.deleteGame) {
@@ -147,7 +194,7 @@ public class AirStore implements Store {
         }
     }-*/;
     
-    private native void doSaveGame(String name, String playerJSON) /*-{
+    private native void doSavePlayer(String name, String playerJSON) /*-{
         try {
             if (!$wnd.saveGame) {
                 $wnd.saveGame = new $wnd.air.SQLStatement();
@@ -158,7 +205,7 @@ public class AirStore implements Store {
             $wnd.saveGame.parameters[1] = playerJSON;
             $wnd.saveGame.execute();    
         } catch (e) {
-            $wnd.air.trace("doSaveGame error message:", e.message, e.details);
+            $wnd.air.trace("doSavePlayer error message:", e.message, e.details);
         }
     }-*/;
     
@@ -176,7 +223,8 @@ public class AirStore implements Store {
         } catch (e) {
             $wnd.air.trace("doSaveBoard error message:", e.message, e.details);
         }
-    }-*/;
+    }-*/;    
+    
     private native void doGetSavedGames() /*-{
         try {
             if (!$wnd.getSavedGames) {

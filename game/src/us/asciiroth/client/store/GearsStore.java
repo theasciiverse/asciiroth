@@ -49,12 +49,22 @@ public class GearsStore implements Store {
             Map<String, String> boards, Command callback) {
         
         // Delete old version of the game.
+        deletePlayer(name);
+        doSavePlayer(name, player);
+        for (String boardID : boards.keySet()) {
+            deleteBoard(name, boardID);
+            String boardJSON = boards.get(boardID);
+            doSaveBoard(name, boardID, boardJSON);
+        }
+        
+        /*
         deleteGame(name, null);
-        doSaveGame(name, player);
+        doSavePlayer(name, player);
         for (String boardID : boards.keySet()) {
             String boardJSON = boards.get(boardID);
             doSaveBoard(name, boardID, boardJSON);
         }
+        */
         // Here it really needs to be done outside the native methods.
         if (callback != null) {
             callback.execute();
@@ -101,6 +111,22 @@ public class GearsStore implements Store {
         }
     }-*/;
     
+    public native void deletePlayer(String name) /*-{
+        try {
+            $wnd.db.execute("DELETE FROM player WHERE name = ?;",[name]);
+        } catch (e) {
+            $wnd.alert("deletePlayer error message:" + e.message);
+        }
+    }-*/;
+    
+    public native void deleteBoard(String name, String boardID) /*-{
+        try {
+            $wnd.db.execute("DELETE FROM boards WHERE name = ? and boardID = ?;",[name, boardID]);
+        } catch (e) {
+            $wnd.alert("deleteBoard error message:" + e.message);
+        }
+    }-*/;
+    
     public native void deleteGame(String name, Command callback) /*-{
         try {
             $wnd.db.execute("DELETE FROM player WHERE name = ?;",[name]);
@@ -113,13 +139,13 @@ public class GearsStore implements Store {
         }
     }-*/;
     
-    private native void doSaveGame(String name, String playerJSON) /*-{
+    private native void doSavePlayer(String name, String playerJSON) /*-{
         try {
             $wnd.db.execute(
                 "INSERT INTO player(name, playerJSON) VALUES (?, ?);",
                 [name, playerJSON]);
         } catch (e) {
-            $wnd.alert("doSaveGame error message:" + e.message);
+            $wnd.alert("doSavePlayer error message:" + e.message);
         }
     }-*/;
     

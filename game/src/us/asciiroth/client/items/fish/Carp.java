@@ -31,7 +31,6 @@ public class Carp extends Fish {
 
     @Override
     public void onUse(Event event) {
-        super.onUse(event);
         AgentUtils.heal(event, this, 15);
     }
     /** Type serializer. */

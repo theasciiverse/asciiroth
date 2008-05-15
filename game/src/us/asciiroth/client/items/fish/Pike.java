@@ -31,7 +31,6 @@ public class Pike extends Fish {
 
     @Override
     public void onUse(Event event) {
-        super.onUse(event);
         AgentUtils.curePoison(event, this);
     }
     /** Type serializer. */
