@@ -8,9 +8,9 @@ small { color: steelblue; }
 #linkBar { text-align: center; margin-top: .5em; }
 #linkBar div.gwt-Hyperlink, #linkBar div.gwt-Label, #linkBar div.gwt-HTML { display: inline; }
 #loading { display: block; position: absolute; top: 40%; left: 40%; width: 20%;
-	background-color: gray; color: black; visibility: hidden; font-weight: bold; 
+	background-color: #333; color: white; visibility: hidden; font-weight: bold; 
 	padding: 1em 0em; border: 2px groove rgb(246,227,188); border-radius: 6px; 
-	-moz-border-radius: 6px; -webkit-border-radius: 6px; opacity: .7;}
+	-moz-border-radius: 6px; -webkit-border-radius: 6px; opacity: .8;}
 
 #layout { visibility: hidden; }
 

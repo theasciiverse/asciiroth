@@ -26,6 +26,7 @@ import java.util.Set;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Direction;
+import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Terrain;
@@ -117,6 +118,8 @@ public class BoardWriter extends WriterBase {
         }
         b.put(BoardReader.PIECES_KEY, array);
 
+        // TODO: Remove, as well as the view null check in BoardReader
+        // This is very slow and doesn't seem to be proving anything anyway, ergh.
         // verifyBoardCorrect(board, b.toString());
         // GWT.log(b.toString(), null);
         return b.toString();
@@ -132,7 +135,7 @@ public class BoardWriter extends WriterBase {
         Player player = new Player(null);
         Board newBoard = new Board();
         BoardReader reader = new BoardReader();
-        reader.read(null, player, newBoard, json, null);
+        reader.read(Game.get().getBoardView(), player, newBoard, json, null);
         
         InfoVisitor oldInfo = new InfoVisitor();
         oldBoard.visit(oldInfo);

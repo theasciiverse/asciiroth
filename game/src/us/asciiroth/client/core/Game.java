@@ -258,14 +258,11 @@ public class Game implements HasBoard {
     public void saveGame() {
         saveGame(HIDE_LOAD_INDICATOR);
     }
+    
     public void saveGame(final Command callback) {
         if (callback == null) {
             throw new RuntimeException("saveGame called with null callback");
         }
-        // I could go bug-fucking crazy on this one... you can make the loading 
-        // indicator visible right here, and then save, and you'll never see it. 
-        // Nothing below this comment is supposed to be async, but even if it was,
-        // it should still work. Aaaargh! 
         DOM.setStyleAttribute(DOM.getElementById("loading"), "visibility", "visible");
         
         // See Board.hasNonAmmunitionFliers() for details.
@@ -309,13 +306,16 @@ public class Game implements HasBoard {
         board = new Board();
         String unsavedMap = (String)player.getUnsavedMaps().get(player.getBoardID());
         if (unsavedMap != null) {
+            Log.get().debug(player.getBoardID() + " unsaved, retrieved from memory");
             boardReader.read(boardView, player, board, unsavedMap, command);
         } else {
             store.loadBoard(player.getName(), player.getBoardID(), new StoreLoadCallback() {
                 public void load(String json) {
                     if (json != null) {
+                        Log.get().debug(player.getBoardID() + " retrieved from DB");
                         boardReader.read(boardView, player, board, json, command);
                     } else {
+                        Log.get().debug(player.getBoardID() + " never visited, retrieved from disk");
                         boardLoader.load(boardView, player, board, command);
                     }
                 }
@@ -699,12 +699,12 @@ public class Game implements HasBoard {
                         String json = boardWriter.write(board, true);
                         player.getUnsavedMaps().put(player.getBoardID(), json);
                         
-                        int x = board.getCurrentCell().getX();
-                        int y = board.getCurrentCell().getY();
-                        
                         // Now adjust player to the new anticipated board and location.
                         // Player now acts as a parameter object to the board loader/readers.
                         player.setBoardID(url);
+                        int x = board.getCurrentCell().getX();
+                        int y = board.getCurrentCell().getY();
+                        
                         if (Direction.UP == direction || Direction.DOWN == direction) {
                             player.setStartXY(x, y);
                             loadBoard(player, LAND_ONLY);
@@ -726,5 +726,11 @@ public class Game implements HasBoard {
             };
             timer.scheduleRepeating(100);
         }
+    }
+
+    // TODO: REMOVE. This was only made accessible so boardWriter could try and deserialize
+    // the board it just created to detect an issue with saving.
+    public BoardView getBoardView() {
+        return boardView;
     }
 }

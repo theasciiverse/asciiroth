@@ -61,13 +61,11 @@ public class BoardView implements CellListener {
         ModifiableSymbol sym = cell.getCurrentSymbol(null, null);
         String html = Util.renderSymbol(sym.getEntity(), sym.getColor(), sym.getBackground());
         render(cell.getTd(), html);
-        // render(tableEl, cell.getX(), cell.getY(), html);
     }
     public void onRerender(Cell cell, Piece piece, Symbol symbol) {
         ModifiableSymbol sym = cell.getCurrentSymbol(piece, symbol);
         String html = Util.renderSymbol(sym.getEntity(), sym.getColor(), sym.getBackground());
         render(cell.getTd(), html);
-        // render(tableEl, cell.getX(), cell.getY(), html);
     }
     
     // TODO: 46% of the time of the test.js page is spent here, rendering. There's not 
@@ -82,7 +80,7 @@ public class BoardView implements CellListener {
         td.innerHTML = html;
     }-*/;
 
-    public Element getCellAt(int mapX, int mapY) {
+    public Element getElementAt(int mapX, int mapY) {
         return grid.getCellFormatter().getElement(mapY, mapX);
     }
 }

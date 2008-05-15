@@ -42,7 +42,7 @@ public class BoardLoader {
                 player.getScenarioURL() + player.getBoardID() + ".js";
             */
             String url = player.getScenarioURL() + player.getBoardID() + ".js";
-            Log.get().debug("Loading: " + url);
+            // Log.get().debug("Loading: " + url);
             RequestBuilder builder = new RequestBuilder(RequestBuilder.GET, url);
             builder.sendRequest(null, new RequestCallback() {
                 public void onError(Request request, Throwable e) {

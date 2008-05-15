@@ -154,11 +154,7 @@ public class BoardReader {
         Cell cell = null;
         JSONValue value = null;
         // We don't recreate cells, after the first go, we just reinit them
-        // 
-        // TODO: View is currently allowed to be null because BoardWriter is
-        // logging how the JSON it produces is converted back to a board. This
-        // check ***HAS*** to be removed for the caching to work again.
-        boolean exists = (board.cells[0][0] != null); // view == null || 
+        boolean exists = (board.cells[0][0] != null); 
         
         for (int mapY=0; mapY < Board.ROWS; mapY++) {
             String row = diagram.get(mapY).isString().stringValue();
@@ -171,8 +167,8 @@ public class BoardReader {
                 }
                 
                 // This is the only place that a cell should ever be created.
-                cell = board.cells[mapX][mapY] = (exists) ?
-                    cell.init(board) : new Cell(board, view.getCellAt(mapX, mapY), mapX, mapY);
+                cell = board.cells[mapX][mapY] = (exists) ? 
+                    cell.init(board) : new Cell(board, view.getElementAt(mapX, mapY), mapX, mapY);
                 
                 // Find token, retrieve keys from legend. If one (String) it has to 
                 // be a terrain. If it's an array, then it represents stuff/agent/

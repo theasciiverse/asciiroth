@@ -1,10 +1,9 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
-  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
   <title>The Tombs of Asciiroth</title>
-  
-<style type="text/css">
+  <style type="text/css">
 html { overflow-y: scroll; }
 body, td { background-color: black; color: white; font: 9pt Tahoma, sans-serif; margin: 5% 20%; }
 h1 { font: 13pt Tahoma, sans-serif; margin: 0px; }
@@ -21,7 +20,7 @@ table, img { margin-top: 1.5em; margin-bottom: 1.5em; }
 .playDep { white-space: nowrap; width: 150px; text-align: right; }
 .footer { margin-top: 25px; border-top: 1px solid white; }
 
-p, li { color: #ddd; }
+p, li { color: #ddd; margin-left: 2em; }
 a { text-decoration: none; color: steelblue; font-weight: bold; }
 
 /* Lazy-ass auto-generated list CSS */
@@ -35,11 +34,11 @@ a { text-decoration: none; color: steelblue; font-weight: bold; }
 
 em { font-style: normal; color: #FFF; font-weight: bold; text-decoration: underline; }
 h3 { border-bottom: 1px solid #333; }
-#status { background-color: lightyellow; border: 1px solid yellow; color: black; padding: .5em 1em; margin-bottom: 1.5em; }
-</style>
-
-<script type="text/javascript" src="jquery-1.2.3.min.js"></script>
-<script type="text/javascript">
+#status { background-color: lightyellow; border: 1px solid yellow; color: black; 
+    padding: .5em 1em; margin-bottom: 1.5em; }</style>
+  <script type="text/javascript" src="jquery-1.2.3.min.js">
+  </script>
+  <script type="text/javascript">
 $(document).ready(function() {
     var section = (document.location.hash) ? document.location.hash.substring(1) : "play";
     toggle(section);
@@ -58,221 +57,255 @@ $(document).ready(function() {
         $("div.section").hide();
         $("div#"+id).show();
     }
-});
-</script>
-  
+});</script>
 </head>
+
 <body>
 
 <div class="header">
-    <h1>The Tombs of Asciiroth</h1>
-    <h2>A real-time roguelike adventure game</h2>
-    
-    <div id="status">
-        <b>Status:</b> You can play this game... but none of the scenarios are done, so you can never finish it. Work on the main scenario is the whole focus right now. Check back later!
-    </div>
+<h1>The Tombs of Asciiroth</h1>
 
-    <div class="navcontainer">
-        <ul class="navlist">
-            <li><a class="secLink selected" href="#play">Play</a></li>
-            <li><a class="secLink" href="#release">Release Notes</a></li>
-            <li><a class="secLink" href="#create">Create</a></li>
-            <li><a class="secLink" href="#dev">Development</a></li>
-            <li><a class="secLink" href="#license">License</a></li>
-            <li><a class="secLink" href="#support">Support</a></li>
-        </ul>
-    </div>
+<h2>A real-time roguelike adventure game</h2>
+
+<div id="status">
+<b>Status:</b> You can play this game... but none of the scenarios are done,
+so you can never finish it. Work on the main scenario is the whole focus
+right now. Check back later! </div>
+
+<div class="navcontainer">
+<ul class="navlist">
+  <li><a class="secLink selected" href="#play">Play</a></li>
+  <li><a class="secLink" href="#create">Create</a></li>
+  <li><a class="secLink" href="#dev">Development</a></li>
+  <li><a class="secLink" href="#license">License</a></li>
+  <li><a class="secLink" href="#support">Support</a></li>
+</ul>
+</div>
 </div>
 
-<p class="version">Latest released version: @app.version@ &#151; @app.date@.</p>
+<p class="version">Latest released version: @app.version@  @app.date@.</p>
 
 <div class="section" id="play">
+<img alt="[Screenshot]" src="screenshot.gif"
+style="border: 1px solid #333; width: 350px; height: 233px"> 
 
-<img alt="[Screenshot]" src="screenshot.gif" 
-    style="border: 1px solid #333; width: 350px; height: 233px" />
+<p>The Tombs of Asciiroth is a free, open source game you can play right now
+in your browser. It has arcade, puzzle and exploration-style game play in an
+extensive world of font-based abstraction. </p>
 
-<p>The Tombs of Asciiroth is a free, open source game you can play right now in your browser. It has arcade, puzzle and exploration-style game play in an extensive world of font-based abstraction. </p> 
-
-<p>If it looks a little old school, it's only because I've been trying to make this game since 1980. But other things kept getting in the way. Hope you have some fun with it. </p>
+<p>If it looks a little old school, it's only because I've been trying to
+make this game since 1980. But other things kept getting in the way. Hope you
+have some fun with it. </p>
 
 <p>Play Asciiroth one of two ways: </p>
 
 <table class="play" border="0">
+  <tbody>
     <tr>
-        <td class="playType">
-            Online
-        </td>
-        <td>
-            <div class="playLink">
-                <a href="app/us.asciiroth.Launch/Launch.html">The Tombs of Asciiroth (Web Version)</a>
-            </div>
-            <div class="playFor">Play Asciiroth in your web browser. There's no registration or server account needed. After you try it, install Google Gears so you can save your game. Firefox/Safari/WebKit/Opera, any OS. </div>
-        </td>
-        <td class="playDep">
-            <script type="text/javascript">
+      <td class="playType">Online </td>
+      <td>
+        <div class="playLink">
+        <a href="app/us.asciiroth.Launch/Launch.html">The Tombs of Asciiroth
+        (Web Version)</a> </div>
+
+        <div class="playFor">
+        Play Asciiroth in your web browser. There's no registration or server
+        account needed. After you try it, install Google Gears so you can
+        save your game. Firefox/Safari/WebKit/Opera, any OS. </div>
+      </td>
+      <td class="playDep"><script type="text/javascript">
                 if (typeof window.google != "undefined" && typeof window.google.gears != "undefined") {
                     document.write('Google Gears is installed!');
                 } else {
-                    document.write('<a href="http://gears.google.com/?action=install&amp;return={1}" target="_blank">Install Google Gears</a>');
+                    document.write('<a href="http://gears.google.com/?action=install&return={1}" target="_blank">Install Google Gears</a>');
                 }
-            </script>
-        </td>
+        </script>
+      </td>
     </tr>
     <tr>
-        <td class="playType">
-            Desktop
-        </td>
-        <td>
-            <div class="playLink">
-                <a href="app/asciiroth.air">The Tombs of Asciiroth (Adobe AIR Version)</a>
-            </div>
-            <div class="playFor">Install Asciiroth using Adobe AIR. Win/Mac users (Linux support is in alpha if you're feeling brave)</div>
-        </td>
-        <td class="playDep">
-            <a href="http://get.adobe.com/air/" target="_blank">Install Adobe Air</a>
-        </td>
+      <td class="playType">Desktop </td>
+      <td>
+        <div class="playLink">
+        <a href="app/asciiroth.air">The Tombs of Asciiroth (Adobe AIR
+        Version)</a> </div>
+
+        <div class="playFor">
+        Install Asciiroth using Adobe AIR. Win/Mac users (Linux support is in
+        alpha if you're feeling brave)</div>
+      </td>
+      <td class="playDep"><a href="http://get.adobe.com/air/"
+        target="_blank">Install Adobe Air</a> </td>
     </tr>
+  </tbody>
 </table>
 
-<p>The game works on Internet Explorer, but it runs very slowly. IE 8 will hopefully fix this by the time Asciiroth 1.0 is released. More ways to save your game are also coming. </p>
-
+<p>The game works on Internet Explorer, but it runs very slowly. IE 8 will
+hopefully fix this by the time Asciiroth 1.0 is released. More ways to save
+your game are also coming. </p>
 </div>
-
-<div class="section" id="release">
-
-<h3>0.3</h3>
-
-<p>The goal of this release is to fill out the piece library as much as possible to prove the design works, and to allow time for bug fixing in parallel with development of the main scenario. The maps made from this point on should be stable (they should load in later releases): </p>
-
-<ul>
-    <li>A large number of new pieces have been added, including many more agents and some pretty entertaining puzzle pieces like the reflector and the force field. </li>
-    
-    <li>The "AI" (if you could call it that) has been improved. Agents navigate doors and corners now, and use breadcrumb pathfinding to track the player. </li>
-    
-    <li>The map editor now includes the ability to play a map in preview mode, which is extremely helpful when developing maps. See the help doc from within the editor. </li>
-    
-    <li>A lot of cleanup of the code, and expansion of lifecycle methods.</li>
-</ul>
-
-<h3>0.2</h3>
-
-<p>Initial release on icculus.org. </p>
-
-</div>
-
 
 <div class="section" id="create">
+<p>Asciiroth has an OK map editor that can be used to create maps. Read the
+<a href="map-guide.html">Guide to Creating Asciiroth Maps</a> for details.
+</p>
+<img alt="[Editor Screenshot]" src="screenshot-editor.gif"
+style="border: 1px solid #333; width: 351px; height: 326px"> 
 
-<p>Asciiroth has an OK map editor that can be used to create maps. Read the <a href="map-guide.html">Guide to Creating Asciiroth Maps</a> for details. </p>
-
-<img alt="[Editor Screenshot]" src="screenshot-editor.gif" 
-    style="border: 1px solid #333; width: 351px; height: 326px" />
-    
-<p>The editor currently only comes in one flavor: <!-- There are two editor flavors: --></p>
+<p>The editor currently only comes in one flavor: <!-- There are two editor flavors: -->
+</p>
 
 <table border="0">
-    <!--
+  <!--
+  <tr>
+  <td class="playType">
+  Online
+  </td>
+  <td>
+  <div class="playLink">
+  <a href="app/us.asciiroth.editor.Launch/Launch.html">Asciiroth Map Editor (Web Version)</a>
+  </div>
+  <div class="playFor">Not recommended, only because the ability to load and save maps is limited via the browser. You'll have to do some cutting-and-pasting, but it's better than creating maps in a text editor. </div>
+  </td>
+  </tr>
+  -->
+  <tbody>
     <tr>
-        <td class="playType">
-            Online
-        </td>
-        <td>
-            <div class="playLink">
-                <a href="app/us.asciiroth.editor.Launch/Launch.html">Asciiroth Map Editor (Web Version)</a>
-            </div>
-            <div class="playFor">Not recommended, only because the ability to load and save maps is limited via the browser. You'll have to do some cutting-and-pasting, but it's better than creating maps in a text editor. </div>
-        </td>
+      <td class="playType">Desktop </td>
+      <td>
+        <div class="playLink">
+        <a href="app/asciiroth-editor.air">Asciiroth Map Editor (Adobe AIR
+        Version)</a> </div>
+
+        <div class="playFor">
+        Recommended. You can load and save maps, making it much easier to
+        develop a scenario. But it's not available to Linux users yet.</div>
+      </td>
     </tr>
-    -->
-    <tr>
-        <td class="playType">
-            Desktop
-        </td>
-        <td>
-            <div class="playLink">
-                <a href="app/asciiroth-editor.air">Asciiroth Map Editor (Adobe AIR Version)</a>
-            </div>
-            <div class="playFor">Recommended. You can load and save maps, making it much easier to develop a scenario. But it's not available to Linux users yet.</div>
-        </td>
-    </tr>
+  </tbody>
 </table>
 
-<p><strong>WARNING:</strong> It's impossible to work on either the code or the maps without encountering spoilers. You might want to play the game first. </p>
+<p><strong>WARNING:</strong> It's impossible to work on either the code or
+the maps without encountering spoilers. You might want to play the game
+first. </p>
 
-<p>By 1.0 there will be a way to publish game scenarios so that players can view and play content over the Internet. Right now they have to ship with the game. </p>
-
+<p>By 1.0 there will be a way to publish game scenarios so that players can
+view and play content over the Internet. Right now they have to ship with the
+game. </p>
 </div>
 
 <div class="section" id="dev">
-
 <h3>Latest Builds</h3>
 
-<p>If a more recent build exists than the release build, it will be available here: </p>
+<p>If a more recent build exists than the release build, it will be available
+here: </p>
 
-<table>
-    <tr>
-        <td class="playType"><b>Game</b></td>
-        <td>
-            <a href="dev/app/us.asciiroth.Launch/Launch.html">Web Version</a><br/><br/>
-            <a href="dev/app/asciiroth.air">Adobe AIR Version</a><br/><br/><br/>
-        </td>
-    </tr>
-    <tr>
-        <td class="playType"><b>Editor</b></td>
-        <td>
-            <a href="dev/app/asciiroth-editor.air">Adobe AIR Version</a>
-        </td>
-    </tr>
-</table>
+<p>
+    <b>Game:</b> 
+    <a href="dev/app/us.asciiroth.Launch/Launch.html">Web Version</a>, 
+    <a href="dev/app/asciiroth.air">Adobe AIR Version</a>
+</p>
+<p>
+    <b>Editor:</b>
+    <a href="dev/app/asciiroth-editor.air">Adobe AIR Version</a>
+</p>
 
 <h3>Development</h3>
 
-<p>The game has been made with the Google Web Toolkit, Eclipse, and Ant. The Ant script also bundles the game using Adobe AIR for distribution to end users. If you retrieve the code and can't get set up to work by looking at the <code>build.properties</code> file, please email me. </p>
+<p>SVN: <code>svn co svn://svn.icculus.org/asciiroth/trunk/
+asciiroth</code></p>
 
-<p>If the project is set up so that it's difficult to work with, please email me. However, it should be pretty standard dog food for any Java programmer. You can also <a class="secLink" href="#create">create scenarios</a> which doesn't require any programming... actually at this point that's more helpful than working on the code. </p>
+<p>Web browsing: <a
+href="http://svn.icculus.org/asciiroth/"><code>http://svn.icculus.org/asciiroth/</code></a></p>
+
+<p>The game has been made with the Google Web Toolkit, Eclipse, and Ant. The
+Ant script also bundles the game using Adobe AIR for distribution to end
+users. If you retrieve the code and can't get set up to work by looking at
+the <code>build.properties</code> file, please email me. </p>
+
+<p>Patches welcome... you can also <a class="secLink" href="#create">create
+scenarios</a> which doesn't require any programming... actually at this point
+that's more helpful than working on the code. </p>
+
+
+<h3>Release Notes</h3>
+
+<h4>0.3</h4>
+
+<p>The goal of this release is to fill out the piece library as much as
+possible to prove the design works, and to allow time for bug fixing in
+parallel with development of the main scenario. The maps made from this point
+on should be stable (they should load in later releases): </p>
+<ul>
+  <li>A large number of new pieces have been added, including many more
+    agents and some pretty entertaining puzzle pieces like the reflector and
+    the force field. </li>
+  <li>The "AI" (if you could call it that) has been improved. Agents navigate
+    doors and corners now, and use breadcrumb pathfinding to track the
+    player. </li>
+  <li>The map editor now includes the ability to play a map in preview mode,
+    which is extremely helpful when developing maps. See the help doc from
+    within the editor. </li>
+  <li>A lot of cleanup of the code, and expansion of lifecycle methods.</li>
+</ul>
+
+<h4>0.2</h4>
+
+<p>Initial release on icculus.org. </p>
 
 <h3>References</h3>
 
 <p>Two helpful sites for designing the visual appearance of pieces: </p>
 <ul>
-    <li><a href="http://halflife.ukrpack.net/csfiles/help/colors.shtml" target="_blank">Web Colors</a></li>
-    <li><a href="http://www.digitalmediaminute.com/reference/entity/" target="_blank">XHTML Character Entity Reference</a></li>
+  <li><a href="http://halflife.ukrpack.net/csfiles/help/colors.shtml"
+    target="_blank">Web Colors</a></li>
+  <li><a href="http://www.digitalmediaminute.com/reference/entity/"
+    target="_blank">XHTML Character Entity Reference</a></li>
 </ul>
-
 </div>
 
 <div class="section" id="license">
-
-<p>The Tombs of Asciiroth and the map editor are provided under the <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 license</a>. </p>
+<p>The Tombs of Asciiroth and the map editor are provided under the <a
+href="http://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 license</a>. </p>
 
 <p>(That means it's free to play, and available to change as you like.) </p>
 
-<p>I am committed to seeing that the game is available on as wide a range of browser/operating system combinations as is feasible, and Firefox on Linux is mandatory. The development tools are, with the exception of Adobe AIR, open source under various licenses. AIR isn't necessary to build the game and/or play it in a browser. </p>
-
+<p>I am committed to seeing that the game is available on as wide a range of
+browser/operating system combinations as is feasible, and Firefox on Linux is
+mandatory. The development tools are, with the exception of Adobe AIR, open
+source under various licenses. AIR isn't necessary to build the game and/or
+play it in a browser. </p>
 </div>
 
 <div class="section" id="support">
-
 <h3>Support/FAQ</h3>
 
-<p><em>I see perfect little colored squares</em><br/>
-&emsp;Any perfect squares are an error (I know, it's hard to tell, it's all so abstract). This game uses fonts that seem to vary wildly between browsers, operating systems, between versions of operating systems. However, the symbols all have HTML entities so I know they can render for you in 2008, damn it. Fix yer machine. You could try: </p>
-
+<p><em>I see perfect little colored squares</em><br>
+ Any perfect squares are an error (I know, it's hard to tell, it's all so
+abstract). This game uses fonts that seem to vary wildly between browsers,
+operating systems, between versions of operating systems. However, the
+symbols all have HTML entities so I know they can render for you in 2008,
+damn it. Fix yer machine. You could try: </p>
 <ul>
-    <li><a href="http://sourceforge.net/project/showfiles.php?group_id=34153">Download the Courier New font</a> (courie32.exe) originally created by Microsoft and install it. </li>
-    
-    <li><a href="https://bugzilla.redhat.com/attachment.cgi?id=295106">Download the Liberation Mono font</a> which is similar and GNU GPL. Yee hah!</li>
+  <li><a
+    href="http://sourceforge.net/project/showfiles.php?group_id=34153">Download
+    the Courier New font</a> (courie32.exe) originally created by Microsoft
+    and install it. </li>
+  <li><a href="https://bugzilla.redhat.com/attachment.cgi?id=295106">Download
+    the Liberation Mono font</a> which is similar and GNU GPL. Yee hah!</li>
 </ul>
 
-<p><em>The game won't load maps in Firefox 3</em><br/>
+<p><em>The game won't load maps in Firefox 3</em><br>
+</p>
 
-<p>The security policies for loading local files in Firefox 3 have gotten stricter, but they are still evolving and the final release of FF3 should support loading maps in Asciiroth, see <a href="http://kb.mozillazine.org/Security.fileuri.strict_origin_policy">http://kb.mozillazine.org/Security.fileuri.strict_origin_policy</a> (thanks Charles). </p>
-
+<p>The security policies for loading local files in Firefox 3 have gotten
+stricter, but they are still evolving and the final release of FF3 should
+support loading maps in Asciiroth, see <a
+href="http://kb.mozillazine.org/Security.fileuri.strict_origin_policy">http://kb.mozillazine.org/Security.fileuri.strict_origin_policy</a>
+(thanks Charles). </p>
 </div>
 
 <div class="footer">
-    &copy 2008 <a href="http://purl.org/net/alxdark">Alx Dark</a>. All Rights Reserved.
-</div>
-
+© 2008 <a href="http://purl.org/net/alxdark">Alx Dark</a>. All Rights
+Reserved. </div>
 </body>
 </html>
