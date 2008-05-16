@@ -24,6 +24,7 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.ui.ErrorDialog;
 import us.asciiroth.client.util.Profile;
+import us.asciiroth.client.util.Util;
 import us.asciiroth.editor.client.store.AirEditorStore;
 import us.asciiroth.editor.client.store.EditorStore;
 import us.asciiroth.editor.client.store.FilePathCallback;
@@ -160,10 +161,14 @@ public class Editor implements HasBoard {
     
     private final Command LOAD_TEST_BOARD = new Command() {
         public void execute() {
-            // Yeah, copy it in there.
-            String s = "us.asciiroth.Launch/Launch.html?"+URL.encode(boardFilePath);
-            RESET_PALETTE.execute();
-            Window.open(s, "test", "width=800,height=465");
+            if (board.getStartX() < 0 || board.getStartY() < 0) {
+                Util.showError("Player's starting X/Y not specified for board.");
+            } else {
+                // Yeah, copy it in there.
+                String s = "us.asciiroth.Launch/Launch.html?"+URL.encode(boardFilePath);
+                RESET_PALETTE.execute();
+                Window.open(s, "test", "width=800,height=465");
+            }
         }
     };
     
