@@ -161,7 +161,7 @@ public class GearsStore implements Store {
     private native void doGetSavedGames() /*-{
         try {
             var result = $wnd.db.execute("SELECT name FROM player ORDER BY name;");
-            var names = this.@us.asciiroth.client.store.AirStore::names;
+            var names = this.@us.asciiroth.client.store.GearsStore::names;
             while (result.isValidRow()) {
                 var name = result.field(0);
                 names.@java.util.List::add(Ljava/lang/Object;)(name);
