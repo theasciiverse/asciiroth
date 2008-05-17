@@ -274,6 +274,9 @@ public class BoardReader {
             startY = board.getStartY();
             // Player is being initialized from the board, so also use 
             // test inventory if present.
+            
+            // TODO: Actually this doesn't seem to load won't work for a board where you've also set a player
+            // start position...
             parseStartInventory(player, board, object);
         }
         

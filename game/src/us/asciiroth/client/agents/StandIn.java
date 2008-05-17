@@ -24,7 +24,7 @@ import us.asciiroth.client.core.Terrain;
  * because it's an agent.
  *
  */
-public abstract class StandIn implements Agent, Animated, Effect {
+public abstract class StandIn implements Agent, Animated {
 
     /** The agent being wrapped. */
     protected final Agent agent;

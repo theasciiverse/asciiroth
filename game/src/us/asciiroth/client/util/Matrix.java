@@ -51,10 +51,10 @@ public class Matrix<T> {
     public T get(Cell cell) {
         return data.get(cell);
     }
-    public Collection keys() {
+    public Collection<Cell> keys() {
         return data.keySet();
     }
-    public Collection values() {
+    public Collection<T> values() {
         return data.values();
     }
     public void clear() {

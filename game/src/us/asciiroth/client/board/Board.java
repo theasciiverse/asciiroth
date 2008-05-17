@@ -344,6 +344,15 @@ public class Board {
                 }
             }
         }
+        for (Cell agentCell : agents.keys()) {
+            Agent agent = agents.get(agentCell);
+            if (agent instanceof ColorListener) {
+                if (agent.getColor() == color) {
+                    ColorListener cl = (ColorListener)agent;
+                    cl.onColorEvent(ctx, agentCell);
+                }
+            }
+        }
     }
     /**
      * Set an adjacent board.

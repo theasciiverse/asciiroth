@@ -54,9 +54,9 @@ public interface Agent extends Piece {
      */
     public boolean canEnter(Terrain terrain, Direction direction, Cell from, Cell to);
     /**
-     * Fired when this agent collides with the player (although it is 
-     * modeled as any agent, it currently only fires if the agent is the 
-     * player, and can safely be assumed to be the player). 
+     * Fired when this agent collides with the player, or if this agent is the player,
+     * when the player collides with another agent (in other words, this method will 
+     * not fire if one non-player agent collides with another non-player agent). 
      * 
      * @param event
      * @param agentLoc

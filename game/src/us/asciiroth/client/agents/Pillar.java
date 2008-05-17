@@ -28,7 +28,7 @@ public class Pillar extends ImmobileAgent {
     
     /** Constructor. */
     private Pillar() {
-        super("Pillar", new Symbol("&#182;", Color.NEARBLACK)
+        super("Pillar", new Symbol("&#182;", Color.LESSNEARBLACK)
             .setOutside(Color.BUILDING_WALL, Color.BUILDING_FLOOR));
     }
     @Override

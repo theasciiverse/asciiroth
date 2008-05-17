@@ -54,7 +54,7 @@ public class Parabullet extends AbstractItem implements Ammunition {
                 return;
             }
         }
-        if (!(agent instanceof StandIn)) {
+        if (!(agent instanceof Paralyzed)) {
             // TODO: What about caching?
             Paralyzed p = new Paralyzed(agent);
             agentLoc.setAgent(p);

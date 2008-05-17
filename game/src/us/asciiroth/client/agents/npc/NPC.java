@@ -54,7 +54,7 @@ import us.asciiroth.client.items.Weapon;
  * <code>Flagger</code>. 
  * <p>
  * Although NPC-type characters are pretty simplistic, they still push the boundaries 
- * of what Asciirtoh was originall designed to do (it was supposed to be an exploratory
+ * of what Asciirtoh was originally designed to do (it was supposed to be an exploratory
  * puzzle game). But it should be possible to build a simple overworld and provide 
  * simple quests with these folks. 
  *

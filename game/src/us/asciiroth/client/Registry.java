@@ -29,6 +29,7 @@ import us.asciiroth.client.agents.LavaWorm;
 import us.asciiroth.client.agents.Optilisk;
 import us.asciiroth.client.agents.Pillar;
 import us.asciiroth.client.agents.Squeaky;
+import us.asciiroth.client.agents.Statue;
 import us.asciiroth.client.agents.Thermadon;
 import us.asciiroth.client.agents.Triffid;
 import us.asciiroth.client.agents.Tumbleweed;
@@ -72,6 +73,7 @@ import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.RedRing;
 import us.asciiroth.client.items.Rock;
 import us.asciiroth.client.items.Scroll;
+import us.asciiroth.client.items.Stoner;
 import us.asciiroth.client.items.Sword;
 import us.asciiroth.client.items.fish.Bass;
 import us.asciiroth.client.items.fish.Carp;
@@ -312,6 +314,7 @@ public class Registry {
         add(RedRing.class, RedRing.SERIALIZER);
         add(Rock.class, Rock.SERIALIZER);
         add(Scroll.class, Scroll.SERIALIZER);
+        add(Stoner.class, Stoner.SERIALIZER);
         add(Sword.class, Sword.SERIALIZER);
         
         // Fish
@@ -398,6 +401,7 @@ public class Registry {
         add(Optilisk.class, Optilisk.SERIALIZER);
         add(Pillar.class, Pillar.SERIALIZER);
         add(Squeaky.class, Squeaky.SERIALIZER);
+        add(Statue.class, Statue.SERIALIZER);
         add(Thermadon.class, Thermadon.SERIALIZER);
         add(Triffid.class, Triffid.SERIALIZER);
         // NPCs

@@ -92,6 +92,7 @@ public class Color {
     
     public static final Color VERYBLACK             = new Color("Very Black", "#111111");
     public static final Color NEARBLACK             = new Color("Near Black", "#333333");
+    public static final Color LESSNEARBLACK         = new Color("Near Black", "#555555");
     
     public static final Color ALICEBLUE             = new Color("Alice Blue", "#F0F8FF");
     public static final Color ANTIQUEWHITE          = new Color("Antique White", "#FAEBD7");
