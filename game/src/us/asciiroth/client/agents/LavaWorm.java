@@ -32,7 +32,7 @@ import us.asciiroth.client.terrain.LavaBase;
 
 /**
  * An agent that lives and fights in lava (it should not be placed outside
- * of lava, or it won't be able to move).
+ * of lava, or it won't be able to move). Fires a color event when it dies.
  *
  */
 public class LavaWorm extends AbstractAgent implements Animated {
@@ -42,10 +42,6 @@ public class LavaWorm extends AbstractAgent implements Animated {
         .moveRandomly()
         .trackPlayer();
 
-    /** Constructor. */
-    public LavaWorm() {
-        this(Color.NONE);
-    }
     /**
      * Constructor
      * @param color     color of event fired when this agent dies
@@ -77,16 +73,16 @@ public class LavaWorm extends AbstractAgent implements Animated {
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<LavaWorm>() {
         public LavaWorm create(String[] args) {
-            return (args.length == 2) ? new LavaWorm(Color.byName(args[1])) : new LavaWorm();
+            return new LavaWorm(Color.byName(args[1]));
         }
         public LavaWorm example() {
-            return new LavaWorm();
+            return new LavaWorm(Color.NONE);
         }
         public String store(LavaWorm piece) {
             return "LavaWorm|"+piece.color.getName();
         }
         public String template(String type) {
-            return "LavaWorm|{color?}";
+            return "LavaWorm|{color}";
         }
     };
 }

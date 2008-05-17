@@ -36,6 +36,14 @@ import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.EmptyHanded;
 import us.asciiroth.client.util.Util;
 
+/**
+ * A force field will not allow the player to pass through it while keeping any 
+ * items in his or her inventory. They are all dropped on the cell from which the
+ * player entered. The purpose of the piece is simply to allow for sub-regions of
+ * the board where existing inventory doesn't apply, to arrange a certain puzzle 
+ * for example. 
+ *
+ */
 public class ForceField extends AbstractTerrain implements ColorListener, Animated {
 
     private static final Symbol[] NORTH_SYMBOLS = new Symbol[] {

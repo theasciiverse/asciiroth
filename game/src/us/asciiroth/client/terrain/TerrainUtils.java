@@ -27,6 +27,10 @@ import us.asciiroth.client.terrain.grasses.Grass;
 
 import com.google.gwt.user.client.Random;
 
+/**
+ * Terrain utilities.
+ *
+ */
 public class TerrainUtils {
     
     /**

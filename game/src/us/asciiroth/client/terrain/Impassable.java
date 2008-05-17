@@ -25,7 +25,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.InFlightItem;
 
 /**
- * A terrain that is impassable.
+ * A terrain that is impassable. Items cannot be thrown across it.
  *
  */
 public abstract class Impassable extends AbstractTerrain {

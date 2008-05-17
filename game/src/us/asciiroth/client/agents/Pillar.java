@@ -21,7 +21,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * A pillar. 
+ * A pillar. Player cannot move through a pillar.
  *
  */
 public class Pillar extends ImmobileAgent {

@@ -11,8 +11,9 @@ import us.asciiroth.client.util.Util;
 
 /**
  * Creates a cliff-like version of the terrain where the only way to enter or 
- * exist, is via another cell that has the decorated terrain.
- * @author adark
+ * exist, is via another cell that contains the same apparent terrain (the same 
+ * terrain or if the other cell contains a terrain proxy, the apparent terrain 
+ * of that proxy). 
  *
  */
 public class Cliff extends Decorator {

@@ -21,10 +21,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * These rocks can be traversed. High rocks can also be traversed, 
- * but you can't throw over them. Impassable Cliffs are essentially 
- * like walls, although we may allow player to move through them 
- * with special equipment or something.
+ * These rocks can be traversed. 
  *
  */
 public class LowRocks extends FlatTerrain {

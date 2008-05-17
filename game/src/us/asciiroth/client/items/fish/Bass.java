@@ -22,6 +22,10 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
+/**
+ * When eaten, makes the player resistant to poisoning.
+ *
+ */
 public class Bass extends Fish {
 
     /** Constructor. */

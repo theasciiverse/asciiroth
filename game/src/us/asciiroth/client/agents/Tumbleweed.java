@@ -30,9 +30,8 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.terrain.TerrainUtils;
 
 /**
- * A tumbleweed tumbles, in whatever direction, slowly. The coloration assumes 
- * it'll be used in the desert. It doesn't really do anything but add local
- * color.
+ * A decorative piece that tumbles across the board in the indicated direction. 
+ * It doesn't really do anything but lend color to desert boards.
  *
  */
 public class Tumbleweed extends AbstractAgent implements Animated {

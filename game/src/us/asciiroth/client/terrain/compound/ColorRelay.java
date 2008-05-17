@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.terrain.compound;
 
-import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
@@ -27,14 +26,13 @@ import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.util.Util;
 
 /**
- * A terrain that looks like the terrain it decorates (a constructor
- * is provided for walls), and is for all purposes a wall to the 
- * player, but that does something hackish and useful: when it receives 
- * a color event, it triggers an event of a different color. 
+ * A terrain that looks like the terrain it decorates, and is for all 
+ * purposes a wall to the player, but when it receives a color event, 
+ * it triggers an event of a different color. 
  * <p>
- * Why useful? Let's say you want to have six doors that all open with
- * one key using a key switch. The problem is that you could also use
- * the key to open all six doors individually. With a color relay, 
+ * Why is this useful? Let's say you want to have six doors that all 
+ * open with one key using a key switch. The problem is that you could 
+ * also use the key to open all six doors individually. With a color relay, 
  * an orange key switch can trigger an orange color event, and the relay
  * can convert this to another color, let's say a blue color event. Now 
  * an orange key can open six blue doors via the orange key switch.
@@ -48,10 +46,6 @@ public class ColorRelay extends Decorator {
         super(terrain, color);
         this.relayTo = relayTo;
     }
-    private ColorRelay(Color color, Color relayTo) {
-        super((Terrain)Registry.get().getPiece(Wall.class), color);
-        this.relayTo = relayTo;
-    }
     @Override
     public void onColorEventInternal(Context ctx, Cell cell) {
         cell.getBoard().fireColorEvent(ctx, relayTo);
@@ -59,14 +53,11 @@ public class ColorRelay extends Decorator {
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<ColorRelay>() {
         public ColorRelay create(String[] args) {
-            if (args.length == 4) { // type, terrain, color1, color2
-                Terrain terrain = unescTerrain(args[1]);
-                return new ColorRelay(terrain, Color.byName(args[2]), Color.byName(args[3]));
-            } // type, color1, color2
-            return new ColorRelay(Color.byName(args[1]), Color.byName(args[2]));
+            Terrain terrain = unescTerrain(args[1]);
+            return new ColorRelay(terrain, Color.byName(args[2]), Color.byName(args[3]));
         }
         public ColorRelay example() {
-            return new ColorRelay(Color.STEELBLUE, Color.RED);
+            return new ColorRelay(new Wall(), Color.STEELBLUE, Color.RED);
         }
         public String store(ColorRelay cr) {
             String terrain = esc(cr.terrain);

@@ -1,29 +1,29 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<title>Triggers</title>
+  <meta http-equiv="content-type" content="text/html; charset=iso-8859-1">
+  <title>Triggers</title>
 </head>
+
 <body>
+<p>Triggers are a kind of decorator in software terms; they are a terrain
+that wraps and augments the behavior of any other terrain piece. More
+specifically, they add trigger behavior when the player enters that cell. </p>
 
-<p>Triggers are all a kind of decorator terrain: they augment another terrain type with additional behavior when the user enters that cell. </p>
+<p>Triggers can be broadly classified into triggers that will fire every time
+the cell is entered, and "once" triggers that will fire only one time (they
+record a hidden flag based on their serialized key, so even if the trigger is
+located on different boards, as long as it is the same as another trigger
+that has fired, it will not fire again).</p>
 
-<p>There are two sets of triggers: the <code>Trigger*</code> classes all fire a color-based event on the board, and the <code>Flag*</code> based classes manipulate the player's flags. Triggers are intended to work with other compound terrain types to transform the board, make items appear, and so forth. The color-based event is optional; there are many cases when all you want a trigger to do is show a message, and the <code>Color</code> NONE will suffice. Flag-based triggers are intended to note state using the player's flags. All triggers can be set to fire every time a player enters a cell with the trigger, or just one time. Even if the trigger instance exists on separate boards, it will still only fire one time. </p>
+<p>Different triggers have different conditions under which they will fire a
+color event, and different behavior regarding when they will show their
+message (e.g. on success or on failure to meet a trigger condition). In
+addition, the message will be a modal message if the trigger is a "once"
+trigger since the player cannot reproduce the event and needs to explicitly
+acknowledge that they have read the message.</p>
 
-<p><b>Conditions</b></p>
-
-<p>A trigger can also fire conditionally based on the presence or absence of a flag or an item (described by name). </p>
-
-<ol>
-    <li>"If" triggers fire if the flag/item exists, and they show their message if successful;
-    <li>"Unless" triggers fire unless the flag/item exists, and they show their message <em>if they fail</em>;
-</ol>
-
-<p>It turns out a lot of different things can be modeled this way...</p>
-
-<p><b>Messaging</b></p>
-
-<p>Finally, the trigger will show a message to the user. If the string does not end in ".html", it is shown as is, in an inline message that points to the target cell. If it ends in ".html", it is treated like an URL, and shown in a modal dialog. You can choose which approach you'd like to take to communicating about the trigger. </p>
-
+<p>You can use the color NONE to suppress the color event, or leave the
+message blank to suppress showing a message.</p>
 </body>
 </html>

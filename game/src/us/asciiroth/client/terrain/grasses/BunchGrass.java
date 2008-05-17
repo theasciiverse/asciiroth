@@ -21,7 +21,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * Bunch grass.
+ * Bunch grass (decorative).
  *
  */
 public class BunchGrass extends Grass {

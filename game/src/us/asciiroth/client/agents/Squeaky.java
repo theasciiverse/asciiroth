@@ -28,7 +28,9 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 
 /**
- * Our first movin', fightin' agent.
+ * Our first movin', fightin' agent. Does not have a ranged weapon or a 
+ * great range, but does a good amount of damage. Fires a color event when 
+ * killed.
  *
  */
 public class Squeaky extends AbstractAgent implements Animated {
@@ -38,10 +40,6 @@ public class Squeaky extends AbstractAgent implements Animated {
         .moveRandomly()
         .trackPlayer();
     
-    /** Constructor. */
-    private Squeaky() {
-        this(Color.NONE);
-    }
     /**
      * Constructor.
      * @param color
@@ -72,16 +70,16 @@ public class Squeaky extends AbstractAgent implements Animated {
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<Squeaky>() {
         public Squeaky create(String[] args) {
-            return new Squeaky((args.length == 2) ? Color.byName(args[1]) : Color.NONE);
+            return new Squeaky(Color.byName(args[1]));
         }
         public Squeaky example() {
-            return new Squeaky();
+            return new Squeaky(Color.NONE);
         }
         public String store(Squeaky s) {
             return "Squeaky|"+s.color.getName();
         }
         public String template(String type) {
-            return "Squeaky|{color?}";
+            return "Squeaky|{color}";
         }
     };
 }

@@ -22,6 +22,10 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
+/**
+ * When eaten, a pike will cure the player of any poisoning.
+ *
+ */
 public class Pike extends Fish {
 
     /** Constructor. */

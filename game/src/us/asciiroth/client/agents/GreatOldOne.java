@@ -30,7 +30,8 @@ import us.asciiroth.client.core.Symbol;
 /**
  * Great old ones are indestructible and do enormous amounts of 
  * damage, but they are not super-fast and have no projectile 
- * weapon. They are best immobilized or trapped, and then avoided.
+ * weapon. They are best immobilized or trapped, and then avoided. 
+ * They fire a color event when killed.
  *
  */
 public class GreatOldOne extends AbstractAgent implements Animated {
@@ -39,11 +40,6 @@ public class GreatOldOne extends AbstractAgent implements Animated {
         .attackPlayer(12)
         .moveRandomly()
         .trackPlayer();
-    
-    /** Constructor. */
-    public GreatOldOne() {
-        this(Color.NONE);
-    }
     
     /**
      * Constructor.
@@ -67,23 +63,23 @@ public class GreatOldOne extends AbstractAgent implements Animated {
         event.getBoard().fireColorEvent(event, color);
     }
     public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick % 6 == 0) {
+        if (tick % 5 == 0) {
             Game.get().agentMove(cell, this, targeting);
         }
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<GreatOldOne>() {
         public GreatOldOne create(String[] args) {
-            return new GreatOldOne((args.length == 2) ? Color.byName(args[1]) : Color.NONE);
+            return new GreatOldOne(Color.byName(args[1]));
         }
         public GreatOldOne example() {
-            return new GreatOldOne();
+            return new GreatOldOne(Color.NONE);
         }
         public String store(GreatOldOne goo) {
             return "GreatOldOne|"+goo.color.getName();
         }
         public String template(String type) {
-            return "GreatOldOne|{color?}";
+            return "GreatOldOne|{color}";
         }
     };
 }

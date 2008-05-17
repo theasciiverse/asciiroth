@@ -23,7 +23,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * Purple mushrooms heal poisoning (they remove the Poisoned flag when used).
+ * Purple mushrooms heal poisoning.
  *
  */
 public class PurpleMushroom extends AbstractItem {

@@ -28,10 +28,8 @@ import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.util.Util;
 
 /**
- * The equipper is a utility terrain that decorates another terrain and when it 
- * receives a color event, it removes one instance of the indicated item from the 
- * player's inventory. I have no idea what sinister things you can do to the player
- * with this item. 
+ * A utility terrain. When it receives a color event, it removes one instance of 
+ * the indicated item from the player's inventory.  
  *
  */
 public class Unequipper extends Decorator {

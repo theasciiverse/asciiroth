@@ -25,8 +25,8 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
 
 /**
- * A mostly visual piece to spice up water features, this looks like a fountain
- * spouting water.
+ * A decorative piece that looks like a fountain spouting water. It does block
+ * movement across it, however.
  *
  */
 public class Fountain extends Impassable implements Animated {

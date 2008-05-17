@@ -22,7 +22,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * An alder tree.
+ * An alder tree. Player cannot pass through trees.
  */
 public class Alder extends ImmobileAgent {
     /** Constructor. */

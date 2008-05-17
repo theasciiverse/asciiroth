@@ -32,10 +32,7 @@ import us.asciiroth.client.items.fish.Fish;
 import com.google.gwt.user.client.Random;
 
 /**
- * Function library for various behavioral and related algorythms.
- * <p>
- * TODO: Want to remove public access, but need isTerrainViable until
- * canEnter/canExit are implemented. Also reduce visibility of isTerrainViable.
+ * Function library for various movement and related algorythms.
  *
  */
 public class AgentUtils {

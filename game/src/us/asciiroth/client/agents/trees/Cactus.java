@@ -22,7 +22,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * An saguaro-style cactus tree.
+ * An saguaro-style cactus tree. Player cannot pass through cactii.
  */
 public class Cactus extends ImmobileAgent {
     /** Constructor. */

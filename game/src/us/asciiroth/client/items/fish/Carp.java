@@ -22,6 +22,10 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
+/**
+ * The most common kind of fish, it heals the player a small amount when eaten.
+ *
+ */
 public class Carp extends Fish {
 
     /** Constructor. */

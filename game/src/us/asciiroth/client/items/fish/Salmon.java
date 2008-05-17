@@ -31,11 +31,9 @@ import us.asciiroth.client.terrain.FlatTerrain;
 import us.asciiroth.client.terrain.LowImpassableTerrain;
 
 /**
- * A salmon. When eaten (used), heals the player.
- * 
- * heal player, distract agents, heal poison, 
- * make impervious to poisoning. cure fear, cure sadness, 
- * cure hunger, etc. 
+ * Salmon do nothing when eaten, but when they are thrown they act like grenades.
+ * <p>
+ * TODO: I don't know about this one... salmon might be changed before 1.0. 
  */
 public class Salmon extends Fish {
     

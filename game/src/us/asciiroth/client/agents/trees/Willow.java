@@ -22,7 +22,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * A willow tree.
+ * A willow tree. Player cannot pass through trees.
  */
 public class Willow extends ImmobileAgent {
     /** Constructor. */

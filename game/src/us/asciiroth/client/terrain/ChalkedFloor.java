@@ -23,7 +23,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /**
  * Chalk converts the floor piece to the chalked floor piece. Players can use it
  * to mark the board to solve mazes, etc. It might also have a use along the lines
- * of "Elbereth".
+ * of "Elbereth" at some point.
  *
  */
 public class ChalkedFloor extends FlatTerrain {

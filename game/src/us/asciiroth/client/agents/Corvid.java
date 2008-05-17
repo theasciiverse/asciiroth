@@ -35,10 +35,10 @@ import us.asciiroth.client.items.Bow;
 import us.asciiroth.client.util.Util;
 
 /**
- * A flier that steals from the player, then runs like heck.
- * If killed, the item is returned, so this agent has an item
- * as its state; when it doesn't have an item, it's on the 
- * attack, when it has an item, it's running away. 
+ * A flying agent that steals the player's selected item, then attempts to run
+ * away. If it is killed, the stolen item drops to the floor. Whether a corvid
+ * is on the attack or on the run depends simply on whether it has an item or 
+ * not. Corvids fire a color event when they die.
  *
  */
 public class Corvid extends Flier implements Animated {

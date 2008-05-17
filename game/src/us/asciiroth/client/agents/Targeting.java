@@ -17,7 +17,8 @@ package us.asciiroth.client.agents;
 
 /**
  * This would be more efficient if it used bitflags, but some of these choices
- * also need to be parameterized, with a range, usually.
+ * also need to be parameterized, with a range, usually. The only reason this 
+ * class is public is that Java has lame packaging mechanics.
  *
  */
 public class Targeting {

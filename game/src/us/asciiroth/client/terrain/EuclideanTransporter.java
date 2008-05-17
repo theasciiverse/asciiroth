@@ -18,7 +18,9 @@ import us.asciiroth.client.util.Util;
 import com.google.gwt.user.client.Command;
 
 /**
- *
+ * This is a special transporter that has complicated activation requirements (exactly
+ * for Euclidean Engines need to be activated on the board before this transporter will
+ * switch from the off to the on state, and allow the player to transport).
  */
 public class EuclideanTransporter extends AbstractTerrain implements Animated {
 

@@ -37,8 +37,9 @@ import us.asciiroth.client.terrain.TerrainUtils;
  * Hooloovoos are a hyper-intelligent shade of the color blue (Douglas Adams). 
  * When they hit the player, if the player is carrying anything, the player's 
  * inventory is teleported to random places on the board (always floor). 
- * Furthermore, ammunition bounces off of Hooloovoos and loses becomes harmful
- * to the player. They are not super fast, however.
+ * Furthermore, ammunition bounces off of Hooloovoos and becomes harmful
+ * to the player. They are not super fast, however. They fire a color event 
+ * when killed.
  *
  */
 public class Hooloovoo extends AbstractAgent implements Animated {

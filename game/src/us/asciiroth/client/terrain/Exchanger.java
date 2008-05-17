@@ -26,10 +26,10 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * This is a simple trade-off piece: when the player walks into it, the item
- * the player is holding is exchanged with the piece on the other side of the
- * exchanger (some worthless pieces excluded). It really needs to be embedded
- * in a wall so there's no way around it.
+ * When the player walks into an exchanger, the item the player is holding is 
+ * exchanged with the piece on the other side of the exchanger. It's 
+ * placement is important; it should be placed with wall pieces so there is 
+ * no way around it, otherwise the exchange won't mean very much. 
  *
  */
 public class Exchanger extends Impassable {

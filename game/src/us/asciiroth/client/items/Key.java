@@ -22,7 +22,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.util.Util;
 
 /**
- * A door key. 
+ * A door key. The key's color must match the color of the door in order to open it. 
  */
 public class Key extends AbstractItem {
     

@@ -32,6 +32,13 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.util.Util;
 
+/**
+ * A reflector is an abstract puzzle piece that has a "reflector" pointing in a 
+ * given direction. When a projectile of some sort is thrown or shot at a reflector,
+ * it will bounce off of it, reflected in another direction depending on the 
+ * current orientation of the reflector (this is easier seen than explained). 
+ * 
+ */
 public class Reflector extends AbstractTerrain implements ColorListener {
 
     private static final List<Direction> directions = new ArrayList<Direction>();

@@ -22,8 +22,9 @@ import us.asciiroth.client.core.Player;
 /**
  * For more intensive searches for targets, this visitor identifies the
  * closest viable option based on the <code>Targeting</code> parameters
- * supplied, in one pass through a region of the board. Used by 
- * AgentUtils.
+ * supplied, in one pass through a region of the board. 
+ * 
+ * @see us.asciiroth.client.agents.AgentUtils
  *
  */
 class TargetingVisitor implements BoardVisitor {

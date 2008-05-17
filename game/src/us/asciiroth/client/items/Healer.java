@@ -23,7 +23,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * An item that will heal the player if used.
+ * When used, this item will heal the player.
  */
 public class Healer extends AbstractItem {
     

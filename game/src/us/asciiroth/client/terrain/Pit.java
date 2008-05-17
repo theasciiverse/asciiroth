@@ -27,8 +27,9 @@ import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * Not quite impassable. Stuff can fly over it. Doesn't trigger. If you
- * push a boulder into it, it'll be turned into floor, of a fashion. 
+ * Impassable but items can be thrown across it. If an item lands such that 
+ * it should fall into a pit, it'll disappear. Boulders can be used to "plug" 
+ * pits and turn them into passable <code>Floor</code> terrain. 
  */
 public class Pit extends LowImpassableTerrain implements Terrain {
 

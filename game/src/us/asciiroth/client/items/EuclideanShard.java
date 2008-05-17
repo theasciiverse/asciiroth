@@ -20,10 +20,9 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 
 /**
- * A component that is necessary to activate a Euclidean 
- * engine, and those are necessary to power a Euclidean 
- * Transporter. A very difficult type of piece to activate,
- * and the focus of the TOA scenario.
+ * A component that is necessary to activate a Euclidean engine, and those are 
+ * necessary to power a Euclidean Transporter. A very difficult type of piece 
+ * to activate, and the focus of the TOA scenario.
  *
  */
 public class EuclideanShard extends AbstractItem {

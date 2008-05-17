@@ -29,7 +29,8 @@ import us.asciiroth.client.ui.Log;
 import com.google.gwt.user.client.Random;
 
 /**
- * Handles the whole health thing.
+ * Abstract class for agents. It handles the use of health as a percentage 
+ * chance to kill an agent.
  *
  */
 public abstract class AbstractAgent extends AbstractPiece implements Agent {

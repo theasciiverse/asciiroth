@@ -30,9 +30,12 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.items.Parabullet;
 
 /**
- * A beholder or floating eye, a la Nethack. It freezes the player just like the 
- * Nethack variant, but in a manner more in keeping with the arcade-like nature of
- * Asciiroth. These guys can be deadly. 
+ * A beholder, or floating eye, similar to Nethack. It shoots a paralyzing bullet 
+ * that will freeze the player, and fires a color event when it dies.
+ * <p>
+ * TODO: Optilisks used to attack the player but now they don't, and are considerably
+ * less deadly as a result. On their own if they paralyze the player, they must
+ * really then go in for the kill.
  *
  */
 public class Optilisk extends AbstractAgent implements Agent, Animated {
@@ -46,11 +49,6 @@ public class Optilisk extends AbstractAgent implements Agent, Animated {
         .trackPlayer();
     
     private final Parabullet bullet;
-    
-    /** Constructor. Public access so it can be used in example pieces. */
-    public Optilisk() {
-        this(Color.NONE);
-    }
     
     /**
      * Constructor.
@@ -85,16 +83,16 @@ public class Optilisk extends AbstractAgent implements Agent, Animated {
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<Optilisk>() {
         public Optilisk create(String[] args) {
-            return new Optilisk((args.length == 2) ? Color.byName(args[1]) : Color.NONE);
+            return new Optilisk(Color.byName(args[1]));
         }
         public Optilisk example() {
-            return new Optilisk();
+            return new Optilisk(Color.NONE);
         }
         public String store(Optilisk o) {
             return "Optilisk|"+o.color.getName();
         }
         public String template(String type) {
-            return "Optilisk|{color?}";
+            return "Optilisk|{color}";
         }
     };
 

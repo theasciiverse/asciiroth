@@ -22,7 +22,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * A maple tree.
+ * A maple tree. Player cannot pass through trees.
  */
 public class Maple extends ImmobileAgent {
     /** Constructor. */

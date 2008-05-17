@@ -4,9 +4,7 @@ import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Symbol;
 
 /**
- * Agents that fly. Obviously, their movement is different than agents on
- * the ground, and moving is pretty much what agents do. This could also
- * be a marker interface.
+ * A marker interface that indicates subclasses are agents that can fly. 
  */
 public abstract class Flier extends AbstractAgent {
 

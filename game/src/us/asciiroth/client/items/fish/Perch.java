@@ -22,6 +22,10 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
+/**
+ * When eaten, a perch will heal the player a good deal (more than carp).
+ *
+ */
 public class Perch extends Fish {
 
     /** Constructor. */

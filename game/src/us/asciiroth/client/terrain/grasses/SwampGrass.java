@@ -21,7 +21,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * Swamp grass.
+ * Swamp grass (decorative).
  *
  */
 public class SwampGrass extends Grass {

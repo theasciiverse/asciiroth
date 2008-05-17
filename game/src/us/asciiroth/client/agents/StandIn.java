@@ -15,7 +15,8 @@ import us.asciiroth.client.core.Terrain;
 /**
  * An agent decorator that can be subclassed to alter the behavior or appearance
  * of an agent, usually for a period of time (hence the implementation of the 
- * <code>Animated</code> interface).
+ * <code>Animated</code> interface). Examples include paralysis and being turned
+ * to stone (or if you prefer, statues that can come to life).
  * <p>
  * TODO: We don't really want an effect here. As elsewhere, we're declaring 
  * effect mostly to get the tick count to start at zero so we can reliably time

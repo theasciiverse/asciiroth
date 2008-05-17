@@ -13,10 +13,10 @@ import us.asciiroth.client.terrain.Floor;
 import us.asciiroth.client.util.Util;
 
 /**
- * When this decorator receives a color event, it creates an 
- * item at the indicated cell, regardless of whether there is an item of
- * the same type there or not (if you wish to control this, trigger
- * the event using a "once" type trigger). 
+ * A utility terrain. When it receives a color event, it creates an item at 
+ * the cell it decorates, regardless of whether there is an item of the 
+ * same type there or not (if you wish to limit creation to only one item, 
+ * trigger the color event using a "once" type trigger).
  *
  */
 public class ItemCreator extends Decorator {

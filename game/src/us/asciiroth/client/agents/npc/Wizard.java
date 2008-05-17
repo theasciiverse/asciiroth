@@ -33,6 +33,11 @@ import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Random;
 
+/**
+ *  Wizards are talking NPCs who are also good in combat, firing paralyzing bullets as
+ *  well as fireballs.
+ *
+ */
 public class Wizard extends TalkingNPC {
     
     private static final Targeting wander = new Targeting().moveRandomly();

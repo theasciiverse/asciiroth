@@ -25,7 +25,8 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /** 
- * A gun that shoots bullets. (Well, yes, most guns do shoot bullets.)
+ * A gun that shoots parabullets, a kind of bullet that paralyzes its target but does 
+ * not kill it. 
  */
 public class Paralyzer extends AbstractItem implements Weapon {
 

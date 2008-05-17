@@ -32,8 +32,7 @@ import com.google.gwt.user.client.Random;
 
 /**
  * A bullet that will paralyze an agent when hit, if the agent isn't resistant
- * to paralysis. The player can gain this ability, but it has a chance of being
- * lost every time the player is shot like this.
+ * to paralysis. 
  */
 public class Parabullet extends AbstractItem implements Ammunition {
 

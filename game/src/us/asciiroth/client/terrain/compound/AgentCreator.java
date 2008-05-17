@@ -13,9 +13,8 @@ import us.asciiroth.client.terrain.Floor;
 import us.asciiroth.client.util.Util;
 
 /**
- * When this decorator receives a color event, it creates an 
- * agent at this location, <em>if</em> an agent is not already located
- * on the given cell.
+ * When this decorator receives a color event, it creates an agent at this 
+ * location, <em>if</em> an agent is not already located on the given cell.
  *
  */
 public class AgentCreator extends Decorator {
@@ -45,7 +44,7 @@ public class AgentCreator extends Decorator {
             return new AgentCreator(unescTerrain(args[1]), Color.byName(args[2]), unescAgent(args[3]));
         }
         public AgentCreator example() {
-            return new AgentCreator(new Floor(), Color.STEELBLUE, new Triffid());
+            return new AgentCreator(new Floor(), Color.STEELBLUE, new Triffid(Color.NONE));
         }
         public String store(AgentCreator ac) {
             return Util.format("AgentCreator|{0}|{1}|{2}", esc(ac.terrain), ac.color.getName(), esc(ac.agent));

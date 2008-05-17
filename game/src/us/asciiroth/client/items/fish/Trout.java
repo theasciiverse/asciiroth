@@ -22,6 +22,10 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
+/**
+ * When eaten, trout make the player resistant to theft attacks. 
+ *
+ */
 public class Trout extends Fish {
 
     /** Constructor. */

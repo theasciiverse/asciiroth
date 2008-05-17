@@ -30,7 +30,8 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.util.Util;
 
 /**
- * 
+ * An <code>AgentCreator</code> specifically for <code>Farthapod</code>s. It listens for 
+ * color events, presumably triggered by dying <code>Farthapod</code>s, and creates replacements. 
  *
  */
 public class FarthapodNest extends Impassable implements ColorListener {

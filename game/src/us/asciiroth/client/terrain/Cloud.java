@@ -24,7 +24,8 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * White, fluffy, rectangular clouds you can walk on.
+ * White, fluffy, rectangular clouds you can walk on. If you drop an item
+ * on a cloud, it'll fall right through and be lost.
  *
  */
 public class Cloud extends FlatTerrain {

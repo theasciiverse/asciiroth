@@ -22,7 +22,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * A hemlock tree.
+ * A hemlock tree. Player cannot pass through trees.
  */
 public class Hemlock extends ImmobileAgent {
     /** Constructor. */

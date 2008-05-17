@@ -32,23 +32,26 @@ import us.asciiroth.client.items.Ammunition;
 import us.asciiroth.client.items.Weapon;
 
 /**
- * Support for very simple NPC-like behavior.
+ * Support for very simple NPC-like behavior. These pieces are currenty experimental.
  * <p>
  * All NPCs have state and are in a friendly posture when off, a hostile posture when on. 
  * All are linked by their color so that if one dies or is attacked, all become hostile 
  * to the player. (This is like a color event but NPCs are not terrain, so it's really 
  * not the same thing.) This is their unique combat-based capability relative to other 
- * agents, and some NPCs are just about combat. They will actually protect Nobles. 
- * If talked to, they just say something generic.
+ * agents, and some NPCs are just about combat. If talked to, they just say something 
+ * generic.
  * <p>
  * In addition, some RPCs will "talk" when touched by the player without using a weapon. 
  * In that case they will either fire a failure color event (the same color used to 
- * link them together for hostility) or a success color event (so they have two colors 
- * associated with them in total), based on the presence of a flag on the player. In 
- * game terms they combine "trigger if" and "trigger unless" behavior. However, they 
- * don't do anything per se... unlike the triggers, you will have to augment them with 
- * the utility terrains like Messenger and Flagger to do something useful. This makes 
- * somewhat more complicated to set up than your average game piece.
+ * link them together for hostility, but this is a true, terrain-based color event... 
+ * confusing I know) or a success color event (so they have two colors associated with 
+ * them in total that do three things). Whether they fire one or the other depends on 
+ * whether the player has a specific flag as indicated by the agent instance. 
+ * <p>
+ * In game terms, NPCs combine "trigger if" and "trigger unless" behavior. However, 
+ * unlike triggers they do nothing per se. Using the color events, you must implement 
+ * their behavior with utility terrains on the board like <code>Messenger</code> and 
+ * <code>Flagger</code>. 
  * <p>
  * Although NPC-type characters are pretty simplistic, they still push the boundaries 
  * of what Asciirtoh was originall designed to do (it was supposed to be an exploratory

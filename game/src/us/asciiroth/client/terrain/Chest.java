@@ -87,7 +87,7 @@ public class Chest extends AbstractTerrain {
                 Util.format("Chest|{0}|{1}", esc(c.item), c.color.getName());
         }
         public String template(String type) {
-            return "Chest|{item}|{color?}";
+            return "Chest|{item?}|{color}";
         }
     };
 }

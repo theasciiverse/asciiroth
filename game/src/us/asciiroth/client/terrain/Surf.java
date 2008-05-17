@@ -19,7 +19,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * Shallow ocean water.
+ * Shallow ocean water that the player can traverse.
  *
  */
 public class Surf extends ShallowWater {

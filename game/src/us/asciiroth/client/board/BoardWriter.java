@@ -26,12 +26,12 @@ import java.util.Set;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Direction;
-import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.ui.Log;
 
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.json.client.JSONArray;
 import com.google.gwt.json.client.JSONNumber;
 import com.google.gwt.json.client.JSONObject;
@@ -44,25 +44,33 @@ import com.google.gwt.json.client.JSONValue;
  */
 public class BoardWriter extends WriterBase {
     public String write(Board board, boolean preserveMetadata) {
+        Log.get().debug("1");
         JSONObject b = new JSONObject();
+        Log.get().debug("2");
         
         // Metadata
         int len = Direction.getMapDirections().size();
         for (int i=0; i < len; i++) {
             Direction dir = (Direction)Direction.getMapDirections().get(i);
-            addString(b, dir.getName(), 
-                 (preserveMetadata) ? board.getAdjacentBoard(dir) : "");
+            addString(b, dir.getName(), (preserveMetadata) ? board.getAdjacentBoard(dir) : "");
         }
+        Log.get().debug("3");
         addBoolean(b, BoardReader.OUTSIDE_MAP, board.outside);
+        Log.get().debug("4");
         addNumber(b, BoardReader.START_X_KEY, board.startX);
+        Log.get().debug("5");
         addNumber(b, BoardReader.START_Y_KEY, board.startY);
+        Log.get().debug("6");
         addString(b, BoardReader.START_INVENTORY, board.startInventory);
+        Log.get().debug("7");
         addString(b, BoardReader.MUSIC, board.music);
+        Log.get().debug("8");
         
         Set<JSONObject> pieceSet = new HashSet<JSONObject>();
         Map<Terrain, String> terrain = new HashMap<Terrain, String>();
         int asciiCode = 35; // skipping " character, which is an issue
         
+        Log.get().debug("9");
         // Map
         JSONArray array = new JSONArray();
         for (int mapY=0; mapY < Board.ROWS; mapY++) {
@@ -101,6 +109,7 @@ public class BoardWriter extends WriterBase {
             array.set(mapY, new JSONString(sb.toString()));
         }
         b.put(BoardReader.DIAGRAM_KEY, array);
+        Log.get().debug("10");
         
         // Terrain legend
         JSONObject legend = new JSONObject();
@@ -110,6 +119,7 @@ public class BoardWriter extends WriterBase {
             legend.put(sym, new JSONString(Registry.get().getKey(piece)));
         }
         b.put(BoardReader.TERRAIN_KEY, legend);
+        Log.get().debug("11");
         
         array = new JSONArray();
         List<JSONObject> pieceList = new ArrayList<JSONObject>(pieceSet);
@@ -117,57 +127,9 @@ public class BoardWriter extends WriterBase {
             array.set(i, (JSONValue)pieceList.get(i));
         }
         b.put(BoardReader.PIECES_KEY, array);
-
-        // TODO: Remove, as well as the view null check in BoardReader
-        // This is very slow and doesn't seem to be proving anything anyway, ergh.
-        // verifyBoardCorrect(board, b.toString());
-        // GWT.log(b.toString(), null);
+        Log.get().debug("12");
+        
+        GWT.log(b.toString(), null);
         return b.toString();
-    }
-    
-    /**
-     * Obviously, this is a real performance killer, but the boards are not 
-     * getting saved correctly, and I can't pin it down. This should hopefully
-     * catch when this happens.
-     *
-     */
-    private void verifyBoardCorrect(Board oldBoard, String json) {
-        Player player = new Player(null);
-        Board newBoard = new Board();
-        BoardReader reader = new BoardReader();
-        reader.read(Game.get().getBoardView(), player, newBoard, json, null);
-        
-        InfoVisitor oldInfo = new InfoVisitor();
-        oldBoard.visit(oldInfo);
-        
-        InfoVisitor newInfo = new InfoVisitor();
-        oldBoard.visit(newInfo);
-        
-        if (oldInfo.agentHash != newInfo.agentHash) {
-            Log.get().debug(json);
-            throw new RuntimeException("Agents were not saved correctly...");
-        }
-        if (oldInfo.itemHash != newInfo.itemHash) {
-            Log.get().debug(json);
-            throw new RuntimeException("Items were not saved correctly...");
-        }
-    }
-    
-    public class InfoVisitor implements BoardVisitor {
-        public int agentHash;
-        public int itemHash;
-        public boolean visit(Cell cell, int range) {
-            if (cell.getAgent() != null) {
-                // agentHash += 1;
-                agentHash += cell.getAgent().getName().hashCode();
-            }
-            List<Bag<Item>.Entry<Item>> entries = cell.getBag().asEntryList();
-            for (int i=0; i < entries.size(); i++) {
-                Bag.Entry entry = entries.get(i);
-                itemHash += entry.getCount();
-                itemHash += entry.getPiece().getName().hashCode();
-            }
-            return false;
-        }
     }
 }

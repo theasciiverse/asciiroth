@@ -28,9 +28,11 @@ import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.util.Util;
 
 /**
- * The equipper is a utility terrain that decorates another terrain and when it 
- * receives a color event, it adds the indicated item to the players inventory. 
- * You can use this to equip a player at the beginning of a scenario, for example. 
+ * A utility terrain. When it receives a color event, it adds the indicated item 
+ * to the players inventory. (It doesn't matter if the player already has an 
+ * item of this type). You do not have to use this piece to equip a player at the
+ * beginning of a scenario; boards allow you to set starting items for a player if
+ * he/she starts the game at that board. 
  *
  */
 public class Equipper extends Decorator {

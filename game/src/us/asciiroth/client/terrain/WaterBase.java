@@ -24,7 +24,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.items.BlueRing;
 import us.asciiroth.client.util.Util;
 
-/** Base class for water terrains. */
+/** Base class for water terrain. */
 public class WaterBase extends LowImpassableTerrain {
     
     /**

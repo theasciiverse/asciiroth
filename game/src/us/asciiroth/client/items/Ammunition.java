@@ -19,9 +19,6 @@ package us.asciiroth.client.items;
  * A marker interface that indicates the item is a form of ammunition. 
  * All this really means is that the item, when it lands after flying, 
  * is removed from the map.
- * <p>
- * The getName method is there simply because it appears, if it is not, 
- * that GWT compiles away the interface...
  *
  */
 public interface Ammunition {}

@@ -20,6 +20,10 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
+/**
+ * Scrub (decorative).
+ *
+ */
 public class Scrub extends Grass {
     
     /** Constructor. */

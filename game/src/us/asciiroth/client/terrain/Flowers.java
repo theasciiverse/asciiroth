@@ -24,7 +24,8 @@ import us.asciiroth.client.core.Symbol;
 
 /**
  * For my daughter, a purely decorative terrain indicating flowers. 
- * They can be created in many colors. 
+ * They can be created in many colors. Actually, they are kind of cool (but 
+ * only vaguely resemble tulips... if I find a better symbol I'll use it). 
  *
  */
 public class Flowers extends FlatTerrain {

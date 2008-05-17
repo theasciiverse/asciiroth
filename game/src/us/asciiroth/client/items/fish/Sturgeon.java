@@ -22,6 +22,10 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
+/**
+ * When eaten, sturgeon make the player resistant to paralysis attacks. 
+ *
+ */
 public class Sturgeon extends Fish {
 
     /** Constructor. */

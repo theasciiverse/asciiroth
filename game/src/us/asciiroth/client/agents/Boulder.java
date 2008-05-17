@@ -27,8 +27,8 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * The stupidest possible agent: when touched, it gets out of the 
- * way (if it can).
+ * A large rock that blocks movement onto a square. It can be pushed by the 
+ * player, and will fill pits, Sudoko-style. 
  */
 public class Boulder extends AbstractAgent {
 

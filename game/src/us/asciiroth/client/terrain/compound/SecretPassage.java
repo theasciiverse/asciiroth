@@ -24,10 +24,12 @@ import us.asciiroth.client.terrain.Floor;
 import us.asciiroth.client.terrain.Wall;
 
 /**
- * A very commonly-requested kind of mimic, by my son, Corwin. ;-) 
- * It looks like wall but actually it's a corridor. I would like to 
- * introduce a complementary piece to actually find these secret passages
- * somehow, but the game doesn't provide any obvious mechanic to do this.
+ * A very commonly-requested kind of mimic, by my son, Corwin. ;-) It looks like 
+ * wall but actually it's a corridor. 
+ * <p>
+ * TODO: I would like to introduce a complementary piece to actually find these 
+ * secret passages somehow, but the game doesn't provide any obvious mechanic to 
+ * do this.
  */
 public class SecretPassage extends Mimic {
 

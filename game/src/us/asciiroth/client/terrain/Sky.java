@@ -21,7 +21,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * Blue sky.
+ * Blue sky. Items can be thrown across it but it is not traversable.
  *
  */
 public class Sky extends LowImpassableTerrain {

@@ -10,7 +10,9 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 
 /**
- * A paralyzed agent.
+ * A StandIn decorator that renders the decorated agent paralyzed. 
+ * <p>
+ * TODO: Test that this can be saved and restored properly.
  */
 public class Paralyzed extends StandIn implements Effect {
 

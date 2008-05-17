@@ -20,7 +20,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
-/** Deep, uncrossable terrain. */
+/** Water that is too deep to walk across. */
 public class Water extends WaterBase {
     
     /** Constructor. Public so it can be used in examples. */

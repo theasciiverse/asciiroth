@@ -22,7 +22,8 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.terrain.FlatTerrain;
 
 /**
- * Grass that you can walk on.
+ * Grass that you can walk on. There are various grasses for decorative 
+ * purposes but all are simple passable terrains.
  *
  */
 public class Grass extends FlatTerrain {

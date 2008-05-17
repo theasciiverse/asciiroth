@@ -22,7 +22,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * A Cypress tree (whatever that is).
+ * A Cypress tree (whatever that is). Player cannot pass through trees.
  */
 public class Cypress extends ImmobileAgent {
     /** Constructor. */

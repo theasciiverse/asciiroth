@@ -24,8 +24,8 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.InFlightItem;
 
 /**
- * An impassable but low terrain like lava and water, that objects can be 
- * thrown over. Items that land on this kind of terrain disappear. 
+ * An impassable but low terrain like sky, lava or water, that objects can be 
+ * thrown over. <em>Items that land on this kind of terrain disappear.</em> 
  *
  */
 public abstract class LowImpassableTerrain extends Impassable {

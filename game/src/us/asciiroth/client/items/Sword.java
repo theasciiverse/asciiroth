@@ -16,10 +16,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class Sword extends AbstractItem implements Weapon {
 
-    /**
-     * Constructor.
-     *
-     */
+    /** Constructor. */
     private Sword() {
         super("Sword", new Symbol("&dagger;", Color.WHITE).setOutside(Color.BLACK));
     }

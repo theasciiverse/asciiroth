@@ -22,7 +22,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * A spruce tree.
+ * A spruce tree. Player cannot pass through trees.
  *
  */
 public class Spruce extends ImmobileAgent {

@@ -26,9 +26,9 @@ import us.asciiroth.client.terrain.ChalkedFloor;
 import us.asciiroth.client.terrain.Floor;
 
 /**
- * The player can use the chalk to mark chalkedFloor terrain (and only chalkedFloor terrain). 
- * Presumably this could be big help in navigating large, mazelike areas of a
- * scenario.  
+ * The player can use the chalk to mark <code>ChalkedFloor</code> terrain (and only 
+ * <code>ChalkedFloor</code> terrain). Presumably this could be big help in 
+ * navigating large, mazelike areas of a scenario.  
  */
 public class Chalk extends AbstractItem {
 

@@ -35,7 +35,9 @@ import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.util.Util;
 
 /**
- * 
+ * A special kind of <code>AgentCreator</code> that creates bees when it receives 
+ * a color event, presumably fired from the death of another <code>KillerBee</code>
+ * on the board. 
  *
  */
 public class BeeHive extends Impassable implements ColorListener {

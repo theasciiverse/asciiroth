@@ -26,7 +26,8 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * Mackerels... everyone knows a mackerel makes a great weapon.
+ * Mackerels... everyone knows a mackerel makes a great weapon when wielded, 
+ * as good as a sword.
  *
  */
 public class Mackerel extends Fish {

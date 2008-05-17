@@ -22,7 +22,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * A fir tree.
+ * A fir tree. Player cannot pass through trees.
  */
 public class Fir extends ImmobileAgent {
     /** Constructor. */

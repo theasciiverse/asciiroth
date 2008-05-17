@@ -13,8 +13,12 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 
 /**
- * Farthapod. Small bug thing, small bite, they come with nests and a good 
- * attention span, very annoying.
+ * A small bug thing that moves relatively quickly and has a good bite; 
+ * farthapods will also track the player. Farthapods fire a color event when 
+ * they die; this should be linked to a Farthapod Nest where a new Farthapod
+ * can be regenerated.
+ * 
+ * @see us.asciiroth.client.terrain.FarthapodNest
  *
  */
 public class Farthapod extends AbstractAgent implements Animated {
@@ -24,9 +28,6 @@ public class Farthapod extends AbstractAgent implements Animated {
         .moveRandomly()
         .trackPlayer();
 
-    private Farthapod() {
-        this(Color.NONE);
-    }
     private Farthapod(Color color) {
         super("Farthapod", color, CombatStats.FARTHAPOD_CTBH, 
             new Symbol("&curren;", Color.SILVER).setOutside(Color.DARKSLATEBLUE));
@@ -51,18 +52,16 @@ public class Farthapod extends AbstractAgent implements Animated {
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<Farthapod>() {
         public Farthapod create(String[] args) {
-            return (args.length == 2) ?
-                new Farthapod(Color.byName(args[1])) :
-                new Farthapod();
+            return new Farthapod(Color.byName(args[1]));
         }
         public Farthapod example() {
-            return new Farthapod();
+            return new Farthapod(Color.NONE);
         }
         public String store(Farthapod f) {
-            return (f.color == Color.NONE) ? "Farthapod" : "Farthapod|"+f.color.getName();
+            return "Farthapod|"+f.color.getName();
         }
         public String template(String type) {
-            return "Farthapod|{color?}";
+            return "Farthapod|{color}";
         }
     };
 }

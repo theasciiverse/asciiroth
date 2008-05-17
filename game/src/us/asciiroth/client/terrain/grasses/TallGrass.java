@@ -21,7 +21,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * Tall grass.
+ * Tall grass (decorative).
  *
  */
 public class TallGrass extends Grass {

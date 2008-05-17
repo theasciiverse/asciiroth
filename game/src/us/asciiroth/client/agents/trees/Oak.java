@@ -22,7 +22,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * An oak tree.
+ * An oak tree. Player cannot pass through trees.
  */
 public class Oak extends ImmobileAgent {
     /** Constructor. */

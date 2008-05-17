@@ -16,8 +16,7 @@ import us.asciiroth.client.terrain.LowImpassableTerrain;
 
 /**
  * A grenade that can be thrown and that explodes just like a fireball. 
- * In fact the code is virtuall the same and the Fireball probably ought
- * to subclass grenade to add animation.
+ * These are really quite deadly and should be available in sparse quantities.
  *
  */
 public class Grenade extends AbstractItem implements Weapon {
@@ -29,7 +28,6 @@ public class Grenade extends AbstractItem implements Weapon {
         super(name, symbol);
         this.fire = (Fire)Registry.get().getPiece(Fire.class);
     }
-    
     /** Constructor. */
     public Grenade() {
         super("Grenade", new Symbol("&sigma", Color.OLIVE));

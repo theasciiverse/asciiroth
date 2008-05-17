@@ -40,19 +40,22 @@ import us.asciiroth.client.util.Util;
  * insofar as it doesn't change the behavior of either terrain (except for 
  * the <code>ColorListener</code> interface which it implements: color events
  * will switch the dual terrain, and if the newly activated terrain implements 
- * the <code>ColorListener</code> inteface, it will fire that as well. The 
+ * the <code>ColorListener</code> inteface, it will fire that as well). The 
  * inactive terrain is simply ignored, but knowledge of its presence at the 
- * given cell continues to exist. The DualTerrain exposes a method, 
- * switchTerrains(), that will change the current terrain, and the onTrigger() 
- * method will do this as well.
+ * given cell continues to exist. 
  * <p>
- * DualTerrain does implement TerrainProxy so that in the map editor, it is
- * correctly marked as a compound-style terrain (otherwise it would be 
- * indistinguishable from its active terrain).
+ * The DualTerrain exposes a method, <code>switchTerrains()</code>, that will 
+ * change the current terrain, and the <code>onTrigger()</code> method will 
+ * do this as well.
+ * <p>
+ * <code>DualTerrain</code> does implement <code>TerrainProxy</code> so that 
+ * in the map editor, it is correctly marked as a compound-style terrain 
+ * (otherwise it would be indistinguishable from its active terrain).
  * <p>
  * TODO: There are issues with this type of terrain, in particular, if one
  * of the included terrains transforms a cell, it will actually wipe out the
- * DualTerrain. This terrain is not tested.
+ * DualTerrain. 
+ * 
  *
  */
 public class DualTerrain implements TerrainProxy, Terrain, ColorListener {

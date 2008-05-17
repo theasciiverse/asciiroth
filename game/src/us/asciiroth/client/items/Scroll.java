@@ -26,8 +26,8 @@ import us.asciiroth.client.util.Util;
 /**
  * A scroll that will display an HTML page in a modal dialog. The url you provide
  * should be relative to the scenario URL (the text must be distributed as part
- * of the scenario). This is the only thing I've decided to name... books would
- * be the same.
+ * of the scenario). Scrolls have a name in order to distinguish them since their
+ * contents differ. 
  *
  */
 public class Scroll extends AbstractItem {

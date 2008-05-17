@@ -24,9 +24,13 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.State;
 
 /**
- * Talking NPCs. This adds a flag that will determine whether or not "talk" 
- * with an NPC (when you walk into one without a weapon) will either display
- * a failure message, or fire a color event. 
+ * An NPC that fires an event when touched peacefully by the player. The event fired
+ * depends on whether or not the player possesses a given flag. 
+ * 
+ * TODO: The NPC classes are experimental and going into greater complication than
+ * I intended for this game. The goal is to have some unique combat behavior (a 
+ * group of agents that are peaceful but can all go hostile together), some of whom
+ * can impart information or perform other work by firing a color event. 
  */
 public abstract class TalkingNPC extends NPC implements Animated {
 
@@ -40,7 +44,7 @@ public abstract class TalkingNPC extends NPC implements Animated {
         this.success = success;
     }
     /**
-     * When touched by the player, if the touch is not hostilie (not involving 
+     * When touched by the player, if the touch is not hostile (not involving 
      * a weapon), then we check to see if the player has the indicated flag and
      * fire either a failure color event or a success color event.
      */

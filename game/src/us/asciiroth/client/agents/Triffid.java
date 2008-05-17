@@ -49,11 +49,6 @@ public class Triffid extends AbstractAgent implements Agent, Animated {
     
     private final PoisonDart dart;
     
-    /** Constructor. Public access so it can be used in example pieces. */
-    public Triffid() {
-        this(Color.NONE);
-    }
-    
     public Triffid(Color color) {
         super("A Triffid", color, CombatStats.TRIFFID_CTBH, new Symbol("&#165;", Color.DARKGREEN));
         this.dart = (PoisonDart)Registry.get().getPiece(PoisonDart.class);
@@ -83,16 +78,16 @@ public class Triffid extends AbstractAgent implements Agent, Animated {
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<Triffid>() {
         public Triffid create(String[] args) {
-            return new Triffid((args.length == 2) ? Color.byName(args[1]) : Color.NONE);
+            return new Triffid(Color.byName(args[1]));
         }
         public Triffid example() {
-            return new Triffid();
+            return new Triffid(Color.NONE);
         }
         public String store(Triffid t) {
             return "Triffid|"+t.color.getName();
         }
         public String template(String type) {
-            return "Triffid|{color?}";
+            return "Triffid|{color}";
         }
     };
 

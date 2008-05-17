@@ -30,9 +30,8 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.items.Fireball;
 
 /**
- * A beholder or floating eye, a la Nethack. It freezes the player just like the 
- * Nethack variant, but in a manner more in keeping with the arcade-like nature of
- * Asciiroth. These guys can be deadly. 
+ * A fire-breathing behemoth with very good range and tracking but short firing range.
+ * Also it is currently pretty slow. Fires a color event when killed.
  *
  */
 public class Thermadon extends AbstractAgent implements Agent, Animated {
@@ -46,10 +45,6 @@ public class Thermadon extends AbstractAgent implements Agent, Animated {
     
     private final Fireball bullet;
     
-    /** Constructor. Public access so it can be used in example pieces. */
-    public Thermadon() {
-        this(Color.NONE);
-    }
     /**
      * Constructor.
      * @param color
@@ -82,16 +77,16 @@ public class Thermadon extends AbstractAgent implements Agent, Animated {
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<Thermadon>() {
         public Thermadon create(String[] args) {
-            return new Thermadon((args.length == 2) ? Color.byName(args[1]) : Color.NONE);
+            return new Thermadon(Color.byName(args[1]));
         }
         public Thermadon example() {
-            return new Thermadon();
+            return new Thermadon(Color.NONE);
         }
         public String store(Thermadon t) {
             return "Thermadon|"+t.color.getName();
         }
         public String template(String type) {
-            return "Thermadon|{color?}";
+            return "Thermadon|{color}";
         }
     };
 }
