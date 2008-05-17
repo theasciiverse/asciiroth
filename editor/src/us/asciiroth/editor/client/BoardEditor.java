@@ -89,7 +89,9 @@ public class BoardEditor extends BoardView implements MouseCellListener {
                 } else if (piece instanceof Item) {
                     cell.getBag().remove((Item)piece);
                 } else if (piece instanceof Agent) {
-                    cell.removeAgent((Agent)piece);
+                    if (cell.getAgent() == piece) {
+                        cell.removeAgent((Agent)piece);    
+                    }
                 }
             }
         }
