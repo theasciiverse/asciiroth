@@ -20,6 +20,9 @@ import java.util.Map;
 
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.items.MirrorShield;
+import us.asciiroth.client.items.Parabullet;
+import us.asciiroth.client.items.Stoneray;
 import us.asciiroth.client.ui.InputManager;
 import us.asciiroth.client.util.Util;
 
@@ -150,6 +153,14 @@ public class Player implements Agent, Animated {
         event.cancel();
     }
     public void onHitBy(Event event, Cell itemLoc, Item item) {
+        Item selected = getBag().getSelected();
+        if ((item instanceof Parabullet || item instanceof Stoneray) && selected instanceof MirrorShield) {
+            event.setDirection(event.getDirection().getReverseDirection());
+            Game.get().shootItem(event, itemLoc, item, this);
+            // Cancel event after shooting or else shooting doesn't work because
+            // of the cancelled event.
+            event.cancel(); 
+        }
     }
     public void onDie(Event event, Cell agentLoc) {
         // TODO: game over should be called from here.

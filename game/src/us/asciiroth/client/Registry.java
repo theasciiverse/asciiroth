@@ -66,6 +66,7 @@ import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.Gun;
 import us.asciiroth.client.items.Healer;
 import us.asciiroth.client.items.Key;
+import us.asciiroth.client.items.MirrorShield;
 import us.asciiroth.client.items.Parabullet;
 import us.asciiroth.client.items.Paralyzer;
 import us.asciiroth.client.items.PoisonDart;
@@ -73,7 +74,7 @@ import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.RedRing;
 import us.asciiroth.client.items.Rock;
 import us.asciiroth.client.items.Scroll;
-import us.asciiroth.client.items.Stoner;
+import us.asciiroth.client.items.Stoneray;
 import us.asciiroth.client.items.Sword;
 import us.asciiroth.client.items.fish.Bass;
 import us.asciiroth.client.items.fish.Carp;
@@ -307,6 +308,7 @@ public class Registry {
         add(Gun.class, Gun.SERIALIZER);
         add(Healer.class, Healer.SERIALIZER);
         add(Key.class, Key.SERIALIZER);
+        add(MirrorShield.class, MirrorShield.SERIALIZER);
         add(Parabullet.class, Parabullet.SERIALIZER);
         add(Paralyzer.class, Paralyzer.SERIALIZER);
         add(PoisonDart.class, PoisonDart.SERIALIZER);
@@ -314,7 +316,7 @@ public class Registry {
         add(RedRing.class, RedRing.SERIALIZER);
         add(Rock.class, Rock.SERIALIZER);
         add(Scroll.class, Scroll.SERIALIZER);
-        add(Stoner.class, Stoner.SERIALIZER);
+        add(Stoneray.class, Stoneray.SERIALIZER);
         add(Sword.class, Sword.SERIALIZER);
         
         // Fish

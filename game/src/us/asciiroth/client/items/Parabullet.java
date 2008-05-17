@@ -17,7 +17,6 @@ package us.asciiroth.client.items;
 
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.agents.Paralyzed;
-import us.asciiroth.client.agents.StandIn;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;

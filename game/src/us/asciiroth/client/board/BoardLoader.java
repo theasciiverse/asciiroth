@@ -17,7 +17,6 @@ package us.asciiroth.client.board;
 
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.ui.BoardView;
-import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
 import com.google.gwt.http.client.Request;

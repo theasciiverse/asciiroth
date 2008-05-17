@@ -31,10 +31,10 @@ import com.google.gwt.user.client.Random;
 
 /**
  * A bullet that will turn its target to stone. For the player that's pretty
- * much Game Over. However, paralysis resistance will prevent being turned 
- * to stone.
+ * much <em>Game Over</em>. However, paralysis resistance will prevent being 
+ * turned to stone.
  */
-public class Stoner extends AbstractItem implements Ammunition {
+public class Stoneray extends AbstractItem implements Ammunition {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
         new Symbol("&times;", Color.LIGHTBLUE).setOutside(Color.BLUE),
@@ -42,7 +42,7 @@ public class Stoner extends AbstractItem implements Ammunition {
     };
     
     /** Constructor. */
-    Stoner() {
+    Stoneray() {
         super("Stoning Bullet", SYMBOLS[0]);
     }
     @Override
@@ -65,9 +65,9 @@ public class Stoner extends AbstractItem implements Ammunition {
     }
 
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Stoner>() {
-        public Stoner create(String[] args) {
-            return new Stoner();
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<Stoneray>() {
+        public Stoneray create(String[] args) {
+            return new Stoneray();
         }
     };
 }
