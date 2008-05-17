@@ -16,13 +16,10 @@
 package us.asciiroth.client.items;
 
 import us.asciiroth.client.agents.AgentUtils;
-import us.asciiroth.client.agents.Statue;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Flags;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -47,17 +44,7 @@ public class Stoneray extends AbstractItem implements Ammunition {
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
-        Player player = event.getPlayer();
-        if (agent == player) {
-            if (AgentUtils.testResistance(player, Flags.PARALYSIS_RESISTANT)) {
-                return;
-            }
-        }
-        if (!(agent instanceof Statue)) {
-            // TODO: What about caching?
-            Statue s = new Statue(agent, Color.NONE);
-            agentLoc.setAgent(s);
-        }
+        AgentUtils.turnToStone(agentLoc, agent, Color.NONE);
     }
     @Override
     public Symbol getSymbol() {

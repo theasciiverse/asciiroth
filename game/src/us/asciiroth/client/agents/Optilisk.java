@@ -38,7 +38,7 @@ import us.asciiroth.client.items.Parabullet;
  * really then go in for the kill.
  *
  */
-public class Optilisk extends AbstractAgent implements Agent, Animated {
+public class Optilisk extends AbstractAgent implements Animated {
 
     private static final Targeting shootTargeting = new Targeting()
         .attackPlayer(10);
@@ -73,7 +73,7 @@ public class Optilisk extends AbstractAgent implements Agent, Animated {
         event.getBoard().fireColorEvent(event, color);
     }
     public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick % 10 == 0) {
+        if (tick % 8 == 0) {
             Game.get().shootItem(cell, this, bullet, shootTargeting);
         } else if (tick % 5 == 0) {
             Game.get().agentMove(cell, this, moveTargeting);

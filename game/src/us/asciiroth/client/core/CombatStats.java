@@ -32,6 +32,7 @@ package us.asciiroth.client.core;
 public class CombatStats {
     public static final int INDESTRUCTIBLE =        -500;
 
+    public static final int CEPHALID_CTH =          0;
     public static final int CORVID_CTH =            30;
     public static final int FARTHAPOD_CTBH =        20;
     public static final int HOOLOOVOO_CTH =         -10;
@@ -75,5 +76,5 @@ public class CombatStats {
     public static final int HOOLOOVOO_DAMAGE =      20;
     public static final int ROCK_DAMAGE =           5;
     public static final int SWORD_DAMAGE =          10;
-    
+
 }

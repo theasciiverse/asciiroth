@@ -18,6 +18,7 @@ package us.asciiroth.client.agents;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
@@ -41,6 +42,19 @@ public class AgentUtils {
     
     private static int[] LEFT_FIRST = new int[] {-1, 1, -2, 2, -3, 3};
     private static int[] RIGHT_FIRST = new int[] {1, -1, 2, -2, 3, -3};
+
+    public static void turnToStone(Cell agentLoc, Agent agent, Color color) {
+        if (!(agent instanceof Statue)) {
+            if (agent instanceof Player) {
+                Player player = (Player)agent;
+                if (testResistance(player, Flags.PARALYSIS_RESISTANT)) {
+                    return;
+                }
+            }
+            Statue s = new Statue(agent, color);
+            agentLoc.setAgent(s);
+        }
+    }
     
     public static void heal(Event event, Item healer, int amount) {
         Player player = event.getPlayer();
