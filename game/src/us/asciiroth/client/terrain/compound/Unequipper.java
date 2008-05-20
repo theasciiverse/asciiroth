@@ -59,7 +59,7 @@ public class Unequipper extends Decorator {
             return new Unequipper(new Wall(), Color.STEELBLUE, new Bow());
         }
         public String store(Unequipper u) {
-            return Util.format("Equipper|{0}|{1}|{2}", esc(u.terrain), u.color.getName(), esc(u.item));
+            return Util.format("Unequipper|{0}|{1}|{2}", esc(u.terrain), u.color.getName(), esc(u.item));
         }
         public String template(String type) {
             return "Unequipper|{terrain}|{color}|{item}";

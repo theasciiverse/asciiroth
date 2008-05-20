@@ -57,7 +57,7 @@ public class Unflagger extends Decorator {
             return new Unflagger(new Wall(), Color.STEELBLUE, "test");
         }
         public String store(Unflagger f) {
-            return Util.format("Flagger|{0}|{1}|{2}|{3}", esc(f.terrain), f.color.getName(), f.flag);
+            return Util.format("Unflagger|{0}|{1}|{2}", esc(f.terrain), f.color.getName(), f.flag);
         }
         public String template(String type) {
             return "Unflagger|{terrain}|{color}|{flag}";
