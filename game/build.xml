@@ -117,7 +117,7 @@
     </target>
     -->
     
-    <target name="air" depends="prepare, compile">
+    <target name="air" depends="prepare, compile, stamp">
         <java jar="${AIR_HOME}/lib/adt.jar" fork="true" failonerror="true">
             <arg value="-package"/>
             <arg value="-storetype"/>
@@ -128,14 +128,21 @@
             <arg value="4ntw3rp"/>
             
             <arg value="${app.dir}/${app.filename}.air"/>
-            <arg value="src/application.xml"/>
+            <arg value="${dist.dir}/${app.filename}/application.xml"/>
             <arg value="-C"/>
             <arg value="${app.dir}/${app.entry.class}"/>
             <arg value="."/>
         </java>    
     </target>
-    
+
+    <!-- TODO: For some reason this takes forever, just because I added the 
+        first copy task... -->
     <target name="stamp">
+        <copy todir="${dist.dir}/${app.filename}">
+            <fileset dir="${src.dir}">
+                <include name="application.xml"/>
+            </fileset>
+        </copy>
         <replace dir="${dist.dir}" token="@app.version@" value="${app.version}">
             <include name="**/*.html"/>
             <include name="**/*.xml"/>
