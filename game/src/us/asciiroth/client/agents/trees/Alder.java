@@ -27,7 +27,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Alder extends ImmobileAgent {
     /** Constructor. */
     private Alder() {
-        super("Alder Tree", new Symbol("&#978;", Color.FOREST));
+        super("Alder Tree", new Symbol("&upsih;", Color.FOREST));
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<Alder>() {

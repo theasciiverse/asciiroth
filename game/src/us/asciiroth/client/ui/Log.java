@@ -40,6 +40,8 @@ public class Log {
             logToFirebug(message);
         } else if (profile.isAirProvided()) {
             logToAir(message);
+        } else if (profile.isOpera()) {
+            logToOpera(message);
         }
 	}
 	
@@ -48,5 +50,8 @@ public class Log {
 	}-*/;
     private native void logToAir(String message) /*-{
         $wnd.air.trace(message);
+    }-*/;
+    private native void logToOpera(String message) /*-{
+        $wnd.opera.postError(message);
     }-*/;
 }

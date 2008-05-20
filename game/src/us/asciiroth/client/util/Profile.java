@@ -22,12 +22,14 @@ public class Profile {
     private boolean fireBugProvided;
     private boolean airProvided;
     private boolean gearsProvided;
+    private boolean operaProvided;
     private String testURL;
     private String testBoardID;
 
     public Profile() {
         fireBugProvided = detectIsFireBug();
         airProvided = detectIsAir();
+        operaProvided = detectIsOpera();
         gearsProvided = detectGearsProvided();
         testURL = detectTestScenarioURL();
         testBoardID = detectTestBoardID();
@@ -43,6 +45,9 @@ public class Profile {
     }
     public boolean isGearsProvided() {
         return gearsProvided;
+    }
+    public boolean isOpera() {
+        return operaProvided;
     }
     public boolean isPersistenceProvided() {
         return (airProvided || gearsProvided);
@@ -83,6 +88,9 @@ public class Profile {
     }-*/;
     private native boolean detectIsAir() /*-{
         return (typeof $wnd.runtime != "undefined");
+    }-*/;
+    private native boolean detectIsOpera() /*-{
+        return (typeof $wnd.opera != "undefined");
     }-*/;
     private native boolean detectGearsProvided() /*-{
         return (typeof $wnd.google != "undefined" && typeof $wnd.google.gears != "undefined");

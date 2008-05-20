@@ -42,7 +42,9 @@ public class InputManager extends FocusPanel implements GameListener {
 	public static final int KEY_RETURN = 	    13;
 	public static final int KEY_ESC = 		    27;
 	public static final int KEY_COMMA = 	    188;
+    public static final int KEY_COMMA_OPERA =   44;
 	public static final int KEY_PERIOD = 	    190;
+    public static final int KEY_PERIOD_OPERA =  46;
 
     public static final int KEY_A =            65;
     public static final int KEY_B =            66;
@@ -215,8 +217,10 @@ public class InputManager extends FocusPanel implements GameListener {
     private Event handleSpecialCommand(int charCode) {
         switch(charCode) {
         case KEY_COMMA: // less than
+        case KEY_COMMA_OPERA:
             return Game.get().move(Direction.UP);
         case KEY_PERIOD: // greater than
+        case KEY_PERIOD_OPERA: // greater than
             return Game.get().move(Direction.DOWN);
         case KEY_K:
         // case KEY_I:
@@ -272,6 +276,7 @@ public class InputManager extends FocusPanel implements GameListener {
             return Game.get().dropSelectedItem();
         case KEY_NUM_5:
         case KEY_PERIOD:
+        case KEY_PERIOD_OPERA:
         case KEY_C:
             return Game.get().pickupItem(0);
         case KEY_E:
