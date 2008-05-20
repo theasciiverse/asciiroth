@@ -133,7 +133,22 @@ public class BoardEditor extends BoardView implements MouseCellListener {
         
         if (editor != null) {
             Piece piece = editor.getPiece();
-            if (piece != null) {
+            if (piece == null) {
+                // This behavior is just mysterious to first time users. They select a piece
+                // in the editor and immediatly try and draw on the board and that works less
+                // and less often as pieces get more complicated.
+                Util.showError(
+                    "The piece in the editor is not complete.<br/>"+
+                    "Replace all <code>{token}</code> instances with values:<br/>"+
+                    "<code>{color}</code> &rarr; HTML color word like 'Orchid' or 'Red'<br/>"+
+                    "<code>{direction}</code> &rarr; North, South, East, etc.<br/>"+
+                    "<code>{state}</code> &rarr; 'on' or 'off'<br/><br/>"+
+                    "The piece will display on the left when the key is valid.<br/><br/>"+
+                    "Embedded pieces (items, terrains) that have multiple parts must be escaped with ^.<br/>"+
+                    "Triffids have keys like this: 'Triffid|Blue', so when embedded use<br/>"+
+                    "'AgentCreator|Triffid^Blue' not 'AgentCreator|Triffid|Blue'.<br/>"+
+                    "See the map-making guide for full details.");
+            } else {
                 editor.setLastPaintedPiece();
                 if (piece instanceof Terrain) {
                     paintTerrain(cell, (Terrain)piece);

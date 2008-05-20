@@ -173,11 +173,15 @@ public class Editor implements HasBoard {
     };
     
     public void testBoard() {
-        if (isDirty()) {
-            String json = boardWriter.write(board, true);
-            store.saveBoard(boardFilePath, json, LOAD_TEST_BOARD);
+        if (boardFilePath == null) {
+            Util.showError("You must save the board first.");
         } else {
-            LOAD_TEST_BOARD.execute();
+            if (isDirty()) {
+                String json = boardWriter.write(board, true);
+                store.saveBoard(boardFilePath, json, LOAD_TEST_BOARD);
+            } else {
+                LOAD_TEST_BOARD.execute();
+            }
         }
     }
     

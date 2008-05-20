@@ -125,14 +125,14 @@ public class ApplicationBar extends HorizontalPanel {
         add(button);
         
         button = new Button("<img src='icons/help.png'/>");
-        button.setTitle("About the editor");
+        button.setTitle("Editor Help");
         button.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
                 if (help == null) {
                     help = new HTMLDialog();
-                    help.setWidth("300px");
+                    help.setWidth("400px");
                 }
-                help.displayHTML("about.html");
+                help.displayHTML("help.html");
             }
         });
         add(button);
