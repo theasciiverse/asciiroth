@@ -153,10 +153,7 @@ public class Board {
      * @param piece
      */
     void addAnimated(int x, int y, Animated piece) {
-        if (piece instanceof Animated) {
-            animated.add(new AnimationProxy(x, y, piece));    
-        }
-        
+        animated.add(new AnimationProxy(x, y, piece));
     }
     /**
      * Remove the <code>AnimationProxy</code> for a piece on the board. 
@@ -165,13 +162,11 @@ public class Board {
      * @param piece
      */
     void removeAnimated(int x, int y, Animated piece) {
-        if (piece instanceof Animated) {
-            for (int i=0, len = animated.size(); i < len; i++) {
-                AnimationProxy proxy = animated.get(i);
-                if (proxy.proxyFor(x, y, piece)) {
-                    animated.remove(proxy);
-                    return;
-                }
+        for (int i=0, len = animated.size(); i < len; i++) {
+            AnimationProxy proxy = animated.get(i);
+            if (proxy.proxyFor(x, y, piece)) {
+                animated.remove(proxy);
+                return;
             }
         }
     }

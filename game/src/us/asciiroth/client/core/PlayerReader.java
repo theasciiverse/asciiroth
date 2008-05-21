@@ -26,15 +26,15 @@ import com.google.gwt.json.client.JSONValue;
 
 public class PlayerReader {
 
-    public static String BAG_KEY            = "bag";
-    public static String EMPTY_HANDED_KEY   = "EmptyHanded";
-    public static String FLAGS_KEY          = "flags";
-    public static String HEALTH_KEY         = "health";
-    public static String NAME_KEY           = "name";
-    public static String BASE_KEY           = "base";
-    public static String URL_KEY            = "url";
-    public static String X_KEY              = "x";
-    public static String Y_KEY              = "y";
+    public static final String BAG_KEY            = "bag";
+    public static final String EMPTY_HANDED_KEY   = "EmptyHanded";
+    public static final String FLAGS_KEY          = "flags";
+    public static final String HEALTH_KEY         = "health";
+    public static final String NAME_KEY           = "name";
+    public static final String BASE_KEY           = "base";
+    public static final String URL_KEY            = "url";
+    public static final String X_KEY              = "x";
+    public static final String Y_KEY              = "y";
     
     public Player read(InputManager inputManager, String json) {
         Player player = new Player(inputManager);

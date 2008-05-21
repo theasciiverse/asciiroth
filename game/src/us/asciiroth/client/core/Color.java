@@ -39,7 +39,7 @@ public class Color {
     private int blue;
     
     public Color(String name, String color) {
-        if (color != "" && (color == null || color.length() != 7)) {
+        if ("".equals(color) && (color == null || color.length() != 7)) {
             throw new RuntimeException("Color must be in hex format");
         }
         this.name = name;

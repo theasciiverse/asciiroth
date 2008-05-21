@@ -49,9 +49,6 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      */
     public Decorator(Terrain terrain, Color color, Symbol symbol) {
         super(terrain.getName(), color, symbol);
-        if (terrain == null) {
-            throw new RuntimeException("Decorator must be created with a terrain");
-        }
         this.terrain = terrain;
     }
     public Decorator(Terrain terrain, Symbol symbol) {

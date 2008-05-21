@@ -94,7 +94,9 @@
     </target>
     
     <!-- Not actually useful, at least when using Eclipse. The Eclipse project files
-        just include asciiroth as a dependent project of asciiroth-editor
+        just include asciiroth as a dependent project of asciiroth-editor -->
+        
+    <!-- Useful for running FindBugs on the project. -->
     <target name="jar" depends="prepare, compile">
         <javac srcdir="${src.dir}" destdir="${bin.dir}" debug="on" source="1.5">
             <classpath refid="classpath"/>
@@ -105,6 +107,7 @@
         </jar>    
     </target>
 
+    <!--
     <target name="cert">
         <java jar="${AIR_HOME}/lib/adt.jar" fork="true" failonerror="true">
             <arg value="-certificate"/>

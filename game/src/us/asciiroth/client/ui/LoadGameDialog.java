@@ -87,7 +87,7 @@ public class LoadGameDialog extends CenteredPopupPanel {
         for (int i=0; i < games.size(); i++) {
             String game = games.get(i);
             list.addItem(game);
-            if (player != null && player.getName() == game) {
+            if (player != null && player.getName().equals(game)) {
                 list.setItemSelected(i, true);
             }
         }
