@@ -395,17 +395,17 @@ public class Cell {
             Item item = (!isBagEmpty()) ? getBag().last() : null;
             sym.addPiece(item, outside);
         }
-        if (piece instanceof Effect) {
-            sym.addSymbol(symbol, outside);
-        } else {
-            Effect effect = (!hasNoEffects()) ? getEffects().last() : null;
-            sym.addPiece(effect, outside);
-        }
         if (piece instanceof Agent) {
             sym.addSymbol(symbol, outside);
         } else {
             Agent agent = getAgent();
             sym.addPiece(agent, outside);
+        }
+        if (piece instanceof Effect) {
+            sym.addSymbol(symbol, outside);
+        } else {
+            Effect effect = (!hasNoEffects()) ? getEffects().last() : null;
+            sym.addPiece(effect, outside);
         }
         return sym;
     }

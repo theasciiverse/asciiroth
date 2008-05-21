@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.agents.trees;
 
-import us.asciiroth.client.agents.ImmobileAgent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -24,7 +23,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /**
  * A maple tree. Player cannot pass through trees.
  */
-public class Maple extends ImmobileAgent {
+public class Maple extends Tree {
     /** Constructor. */
     private Maple() {
         super("Maple Tree", new Symbol("&#9827;", Color.GRASS));

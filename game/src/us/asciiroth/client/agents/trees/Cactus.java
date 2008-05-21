@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.agents.trees;
 
-import us.asciiroth.client.agents.ImmobileAgent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -24,7 +23,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /**
  * An saguaro-style cactus tree. Player cannot pass through cactii.
  */
-public class Cactus extends ImmobileAgent {
+public class Cactus extends Tree {
     /** Constructor. */
     private Cactus() {
         super("Cactus", new Symbol("&psi;", Color.DARKOLIVEGREEN));

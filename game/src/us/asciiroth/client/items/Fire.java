@@ -15,8 +15,11 @@
  */
 package us.asciiroth.client.items;
 
+import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.Thermadon;
 import us.asciiroth.client.agents.npc.NPC;
+import us.asciiroth.client.agents.trees.Stump;
+import us.asciiroth.client.agents.trees.Tree;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
@@ -26,13 +29,19 @@ import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Game;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.terrain.Ice;
+import us.asciiroth.client.terrain.Snow;
 
 /**
  * Fire that usually comes as a side-effect of an exploding fireball.
+ * As well as doing a lot of damage to most agents, including the player
+ * (exceptions include LavaWorms and Thermadons), fire will also melt snow
+ * and ice, and burn up trees into tree stumps. 
  *
  */
 public class Fire extends AbstractPiece implements Animated, Effect {
@@ -51,8 +60,8 @@ public class Fire extends AbstractPiece implements Animated, Effect {
         return true;
     }
     public void onTick(Context ctx, Cell cell, int tick) {
+        Agent agent = cell.getAgent();
         if (tick < 5) {
-            Agent agent = cell.getAgent();
             if (agent != null && 
                 !(agent instanceof Thermadon) && 
                 !(agent instanceof NPC)) {
@@ -61,6 +70,26 @@ public class Fire extends AbstractPiece implements Animated, Effect {
             Events.get().fireRerender(cell, this, SYMBOLS[tick%4]);
         } else {
             cell.getEffects().remove(this);
+            
+            // Fire causes some further changes to terrain.
+            if (agent instanceof Tree) {
+                cell.removeAgent(agent);
+                cell.setAgent((Stump)Registry.get().getPiece(Stump.class));
+            }
+            if (cell.getTerrain() instanceof Ice) {
+                Ice ice = (Ice)cell.getTerrain();
+                // In order to prevent the player in water, the player's square
+                // just won't melt. He/she gets a little iceberg.
+                if (agent != null && !(agent instanceof Player)) {
+                    cell.removeAgent(agent);
+                }
+                if (cell.getAgent() == null) {
+                    cell.setTerrain(ice.getTerrain());    
+                }
+            } else if (cell.getTerrain() instanceof Snow) {
+                Snow snow = (Snow)cell.getTerrain();
+                cell.setTerrain(snow.getTerrain());
+            }
         }
     }
     /** Type serializer. */

@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.agents.trees;
 
-import us.asciiroth.client.agents.ImmobileAgent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -24,7 +23,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /**
  * A fir tree. Player cannot pass through trees.
  */
-public class Fir extends ImmobileAgent {
+public class Fir extends Tree {
     /** Constructor. */
     private Fir() {
         super("Fir Tree", new Symbol("&#9824;", Color.FOREST));

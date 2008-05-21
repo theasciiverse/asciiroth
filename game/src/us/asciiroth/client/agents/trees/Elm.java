@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.agents.trees;
 
-import us.asciiroth.client.agents.ImmobileAgent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -24,7 +23,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /**
  * An elm tree. Player cannot pass through trees.
  */
-public class Elm extends ImmobileAgent {
+public class Elm extends Tree {
     /** Constructor. */
     private Elm() {
         super("Elm Tree", new Symbol("&#9827;", Color.BUSHES));

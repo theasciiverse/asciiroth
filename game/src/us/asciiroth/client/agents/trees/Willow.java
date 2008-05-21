@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.agents.trees;
 
-import us.asciiroth.client.agents.ImmobileAgent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -24,7 +23,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /**
  * A willow tree. Player cannot pass through trees.
  */
-public class Willow extends ImmobileAgent {
+public class Willow extends Tree {
     /** Constructor. */
     private Willow() {
         super("Willow Tree", new Symbol("&#978;", Color.BUSHES));

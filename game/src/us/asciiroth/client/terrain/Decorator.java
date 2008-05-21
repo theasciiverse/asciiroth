@@ -52,7 +52,7 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
         this.terrain = terrain;
     }
     public Decorator(Terrain terrain, Symbol symbol) {
-        this(terrain, Color.NONE, terrain.getSymbol());
+        this(terrain, Color.NONE, symbol);
     }
     public Decorator(Terrain terrain, Color color) {
         this(terrain, color, terrain.getSymbol());

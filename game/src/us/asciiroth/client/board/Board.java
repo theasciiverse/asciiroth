@@ -284,6 +284,34 @@ public class Board {
     }
     
     /**
+     * Starting at a specific cell, test adjacent cells with the selector
+     * and continue finding and selecting adjacent cells until no adjacent
+     * cells match.
+     * @param start
+     * @param selector
+     * @return  list of cells that matched the selector
+     */
+    public List<Cell> findAdjacent(Cell start, BoardSelector selector) {
+        List<Cell> found = new ArrayList<Cell>();
+        if (start != null) {
+            if (selector.matches(start)) {
+                found.add(start);
+            }
+            for (int i=0; i < found.size(); i++) {
+                Cell current = found.get(i);
+                List<Cell> adjs = current.getAdjacentCells(null);
+                for (int j=0; j < adjs.size(); j++) {
+                    Cell adj = adjs.get(j);
+                    if (selector.matches(adj) && !found.contains(adj)) {
+                        found.add(adj);
+                    }
+                }
+            }
+        }
+        return found;
+    }
+    
+    /**
      * Given a location on the board and a direction, get the adjacent cell.
      * 
      * @param x     the x location of the starting cell

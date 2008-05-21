@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.agents.trees;
 
-import us.asciiroth.client.agents.ImmobileAgent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -24,7 +23,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /**
  * An alder tree. Player cannot pass through trees.
  */
-public class Alder extends ImmobileAgent {
+public class Alder extends Tree {
     /** Constructor. */
     private Alder() {
         super("Alder Tree", new Symbol("&upsih;", Color.FOREST));

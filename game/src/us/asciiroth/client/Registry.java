@@ -48,6 +48,7 @@ import us.asciiroth.client.agents.trees.Hemlock;
 import us.asciiroth.client.agents.trees.Maple;
 import us.asciiroth.client.agents.trees.Oak;
 import us.asciiroth.client.agents.trees.Spruce;
+import us.asciiroth.client.agents.trees.Stump;
 import us.asciiroth.client.agents.trees.Willow;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Piece;
@@ -109,6 +110,7 @@ import us.asciiroth.client.terrain.ForceField;
 import us.asciiroth.client.terrain.Forest;
 import us.asciiroth.client.terrain.Fountain;
 import us.asciiroth.client.terrain.HighRocks;
+import us.asciiroth.client.terrain.Ice;
 import us.asciiroth.client.terrain.ImpassableCliffs;
 import us.asciiroth.client.terrain.KeySwitch;
 import us.asciiroth.client.terrain.Lava;
@@ -122,6 +124,7 @@ import us.asciiroth.client.terrain.Sand;
 import us.asciiroth.client.terrain.ShallowWater;
 import us.asciiroth.client.terrain.Shooter;
 import us.asciiroth.client.terrain.Sky;
+import us.asciiroth.client.terrain.Snow;
 import us.asciiroth.client.terrain.StairsDown;
 import us.asciiroth.client.terrain.StairsUp;
 import us.asciiroth.client.terrain.Surf;
@@ -364,6 +367,7 @@ public class Registry {
         add(Forest.class, Forest.SERIALIZER);
         add(Grass.class, Grass.SERIALIZER);
         add(HighRocks.class, HighRocks.SERIALIZER);
+        add(Ice.class, Ice.SERIALIZER);
         add(ImpassableCliffs.class, ImpassableCliffs.SERIALIZER);
         add(KeySwitch.class, KeySwitch.SERIALIZER);
         add(Lava.class, Lava.SERIALIZER);
@@ -379,6 +383,7 @@ public class Registry {
         add(ShallowWater.class, ShallowWater.SERIALIZER);
         add(Shooter.class, Shooter.SERIALIZER);
         add(Sky.class, Sky.SERIALIZER);
+        add(Snow.class, Snow.SERIALIZER);
         add(StairsDown.class, StairsDown.SERIALIZER);
         add(StairsUp.class, StairsUp.SERIALIZER);
         add(Surf.class, Surf.SERIALIZER);
@@ -406,6 +411,7 @@ public class Registry {
         add(Pillar.class, Pillar.SERIALIZER);
         add(Squeaky.class, Squeaky.SERIALIZER);
         add(Statue.class, Statue.SERIALIZER);
+        add(Stump.class, Stump.SERIALIZER);
         add(Thermadon.class, Thermadon.SERIALIZER);
         add(Triffid.class, Triffid.SERIALIZER);
         // NPCs

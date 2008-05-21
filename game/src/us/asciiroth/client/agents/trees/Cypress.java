@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.agents.trees;
 
-import us.asciiroth.client.agents.ImmobileAgent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -24,7 +23,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /**
  * A Cypress tree (whatever that is). Player cannot pass through trees.
  */
-public class Cypress extends ImmobileAgent {
+public class Cypress extends Tree {
     /** Constructor. */
     private Cypress() {
         super("Cypress Tree", new Symbol("&#978;", Color.GRASS));
