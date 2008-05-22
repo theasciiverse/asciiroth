@@ -61,8 +61,8 @@ public class Turnstile extends AbstractPiece implements Animated, ColorListener,
             throw new RuntimeException("Turnstiles must specify west/east travel");
         }
         this.coloredSymbol = (direction == Direction.WEST) ?
-            new Symbol("&#171;", color) :
-            new Symbol("&#187;", color);
+            new Symbol("&#171;", color).setOutside(color, Color.BUILDING_FLOOR) :
+            new Symbol("&#187;", color).setOutside(color, Color.BUILDING_FLOOR);
         this.direction = direction;
     }
     public void onColorEvent(Context ctx, Cell cell) {

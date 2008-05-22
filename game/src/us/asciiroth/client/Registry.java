@@ -111,7 +111,6 @@ import us.asciiroth.client.terrain.Forest;
 import us.asciiroth.client.terrain.Fountain;
 import us.asciiroth.client.terrain.Frozen;
 import us.asciiroth.client.terrain.HighRocks;
-import us.asciiroth.client.terrain.Ice;
 import us.asciiroth.client.terrain.ImpassableCliffs;
 import us.asciiroth.client.terrain.KeySwitch;
 import us.asciiroth.client.terrain.Lava;
@@ -125,7 +124,6 @@ import us.asciiroth.client.terrain.Sand;
 import us.asciiroth.client.terrain.ShallowWater;
 import us.asciiroth.client.terrain.Shooter;
 import us.asciiroth.client.terrain.Sky;
-import us.asciiroth.client.terrain.Snow;
 import us.asciiroth.client.terrain.StairsDown;
 import us.asciiroth.client.terrain.StairsUp;
 import us.asciiroth.client.terrain.Surf;
@@ -263,6 +261,19 @@ public class Registry {
     }
     
     /**
+     * Use the provided piece as an example to retrieve the cached version of this 
+     * piece instance. Any time a piece is created, it should be passed to the registry
+     * in this manner and the returned version should be used, in order to ensure that
+     * equality holds between all piece instances (e.g. two Triffids with the color Red 
+     * must be equals == to one another).   
+     * @param piece
+     * @return  the piece instance as it exists in the cache
+     */
+    public Piece cache(Piece piece) {
+        return getPiece( getKey(piece) );
+    }
+    
+    /**
      * Get the templates for all available pieces; used by the editor to create a library of 
      * types from which individual instances can be created.
      * 
@@ -369,7 +380,6 @@ public class Registry {
         add(Frozen.class, Frozen.SERIALIZER);
         add(Grass.class, Grass.SERIALIZER);
         add(HighRocks.class, HighRocks.SERIALIZER);
-        add(Ice.class, Ice.SERIALIZER);
         add(ImpassableCliffs.class, ImpassableCliffs.SERIALIZER);
         add(KeySwitch.class, KeySwitch.SERIALIZER);
         add(Lava.class, Lava.SERIALIZER);
@@ -385,7 +395,6 @@ public class Registry {
         add(ShallowWater.class, ShallowWater.SERIALIZER);
         add(Shooter.class, Shooter.SERIALIZER);
         add(Sky.class, Sky.SERIALIZER);
-        add(Snow.class, Snow.SERIALIZER);
         add(StairsDown.class, StairsDown.SERIALIZER);
         add(StairsUp.class, StairsUp.SERIALIZER);
         add(Surf.class, Surf.SERIALIZER);

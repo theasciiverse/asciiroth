@@ -23,6 +23,7 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.InFlightItem;
+import us.asciiroth.client.items.Grenade;
 
 /**
  * A terrain that is impassable. Items cannot be thrown across it.
@@ -67,9 +68,14 @@ public abstract class Impassable extends AbstractTerrain {
     }
     @Override
     public void onDrop(Event event, Cell cell, Item item) {
+        // These do explode as normal, they don't just fall into the water
+        // or lava or whatever.
+        if (item instanceof Grenade) {
+            return;
+        }
         // This actually happens when you throw something into a pit, 
         // and it's forced to land there, it just disappears. 
-        // TODO: If messages are every completely revised, Pit should
+        // TODO: If messages are ever completely revised, Pit should
         // really tell the user "Your whatever just fell into the pit..."
         event.cancel();
     }

@@ -16,6 +16,10 @@ import us.asciiroth.client.effects.InFlightItem;
  * but its behavior is not an augmentation of the underlying terrain, so it cannot
  * be a subclass of Decorator. Fire causes this piece to thaw out and become the 
  * encompassing terrain. 
+ * <p>
+ * The appearance isn't perfect... for example, grass ends up darker than rocks, 
+ * which it is, but that looks much better when grass is green and rocks are 
+ * gray.
  *
  */
 public class Frozen extends AbstractTerrain {
@@ -26,9 +30,9 @@ public class Frozen extends AbstractTerrain {
         super(
             (terrain instanceof WaterBase) ? "Ice" : "Snow",
             new Symbol("&#160;", null, 
-                (terrain instanceof WaterBase) ? Color.ALICEBLUE : terrain.getSymbol().getBackground(false).getFrozenColor()
+                (terrain instanceof WaterBase) ? Color.LIGHTBLUE : terrain.getSymbol().getBackground(false).getFrozenColor()
             ).setOutside(null, 
-                (terrain instanceof WaterBase) ? Color.ALICEBLUE : terrain.getSymbol().getBackground(true).getFrozenColor()));
+                (terrain instanceof WaterBase) ? Color.LIGHTBLUE : terrain.getSymbol().getBackground(true).getFrozenColor()));
         this.terrain = terrain;
     }
     public Terrain getTerrain() {

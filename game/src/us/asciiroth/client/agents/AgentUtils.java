@@ -123,8 +123,7 @@ public class AgentUtils {
     public static Direction findPathToTarget(final Cell agentLoc, final Agent agent, final Targeting targeting) {
         Direction dir = null;
         if (targeting.targetsPlayerOnly()) {
-            dir = fastDirectionToPlayer(agentLoc, agentLoc.getBoard().getCurrentCell(), 
-                targeting.getRange());
+            dir = fastDirectionToPlayer(agentLoc, agentLoc.getBoard().getCurrentCell(), targeting);
         } else {
             visitor.init(targeting);
             agentLoc.getBoard().visitRange(agentLoc, targeting.getRange(), visitor);
@@ -157,6 +156,20 @@ public class AgentUtils {
             }
         }
         return null;
+    }
+    
+    /**
+     * When agents fire weapons they are always trying to hit the player, regardless of intervening
+     * terrain, so this simpler method is more accurate (e.g., they'll shoot over lava and water).
+     * @param agentLoc
+     * @param agent
+     * @param targeting
+     * @return
+     */
+    public static Direction findShootingPathToTarget(final Cell agentLoc, final Agent agent, final Targeting targeting) {
+        Direction dir = fastDirectionToPlayer(agentLoc, agentLoc.getBoard().getCurrentCell(), targeting);
+        return dir;
+                
     }
     
     /**
@@ -243,9 +256,10 @@ public class AgentUtils {
         return Direction.getAdjacentDirections().get(side);
     }
     
-    private static Direction fastDirectionToPlayer(Cell agentLoc, Cell target, int distance) {
+    public static Direction fastDirectionToPlayer(Cell agentLoc, Cell target, Targeting targeting) {
         // TODO: This formula doesn't actually figure out the distance... you have to 
         // take the square root or something.
+        int distance = targeting.getRange();
         
         distance *= distance;
         int x1 = agentLoc.getX();
