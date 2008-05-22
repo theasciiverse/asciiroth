@@ -75,7 +75,7 @@ public class BoardView implements CellListener {
     }-*/;
     
     // TODO: I don't have a lot of proof this is faster, because GWT compiles the app very differently
-    // depending on which render method you use. It feels a little less jerky.
+    // depending on which render method you use. It feels a little less jerky, however.
     protected native void render(Element td, String html) /*-{
         td.innerHTML = html;
     }-*/;

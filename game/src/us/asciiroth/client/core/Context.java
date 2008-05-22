@@ -17,6 +17,13 @@ package us.asciiroth.client.core;
 
 import us.asciiroth.client.board.Board;
 
+/**
+ * This could almost just be an interface that both Game and Event
+ * implement, and then HasBoard could be removed, and only this 
+ * interface could be exposed when event is used for certain methods.
+ * 
+ *
+ */
 public class Context {
 
     private final Player player;
