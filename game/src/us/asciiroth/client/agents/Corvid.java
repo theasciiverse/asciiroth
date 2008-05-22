@@ -44,8 +44,8 @@ import us.asciiroth.client.util.Util;
 public class Corvid extends Flier implements Animated {
     
     private static final Symbol[] SYMBOLS = new Symbol[] {
-        new Symbol("&#8743;", Color.POWDERBLUE).setOutside(Color.MIDNIGHTBLUE),
-        new Symbol("&#8744;", Color.POWDERBLUE).setOutside(Color.MIDNIGHTBLUE)
+        new Symbol("&and;", Color.POWDERBLUE).setOutside(Color.MIDNIGHTBLUE),
+        new Symbol("&or;", Color.POWDERBLUE).setOutside(Color.MIDNIGHTBLUE)
     };
     
     private static final Targeting stealing = new Targeting()

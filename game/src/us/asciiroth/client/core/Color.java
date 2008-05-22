@@ -78,6 +78,10 @@ public class Color {
     public int getBlue() {
         return blue;
     }
+    public Color getFrozenColor() {
+        int avg = (int)((red+green+blue)/3)+150;
+        return new Color(avg, avg, avg);
+    }
     @Override
     public String toString() {
         return color;

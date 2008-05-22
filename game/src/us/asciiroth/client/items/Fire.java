@@ -34,8 +34,8 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.terrain.Ice;
-import us.asciiroth.client.terrain.Snow;
+import us.asciiroth.client.terrain.Frozen;
+import us.asciiroth.client.terrain.WaterBase;
 
 /**
  * Fire that usually comes as a side-effect of an exploding fireball.
@@ -76,19 +76,18 @@ public class Fire extends AbstractPiece implements Animated, Effect {
                 cell.removeAgent(agent);
                 cell.setAgent((Stump)Registry.get().getPiece(Stump.class));
             }
-            if (cell.getTerrain() instanceof Ice) {
-                Ice ice = (Ice)cell.getTerrain();
-                // In order to prevent the player in water, the player's square
-                // just won't melt. He/she gets a little iceberg.
-                if (agent != null && !(agent instanceof Player)) {
-                    cell.removeAgent(agent);
+            if (cell.getTerrain() instanceof Frozen) {
+                Frozen frozen = (Frozen)cell.getTerrain();
+                if (frozen.getTerrain() instanceof WaterBase) {
+                    if (agent != null && !(agent instanceof Player)) {
+                        cell.removeAgent(agent);
+                    }
+                    if (cell.getAgent() == null) {
+                        cell.setTerrain(frozen.getTerrain());    
+                    }
+                } else {
+                    cell.setTerrain(frozen.getTerrain());
                 }
-                if (cell.getAgent() == null) {
-                    cell.setTerrain(ice.getTerrain());    
-                }
-            } else if (cell.getTerrain() instanceof Snow) {
-                Snow snow = (Snow)cell.getTerrain();
-                cell.setTerrain(snow.getTerrain());
             }
         }
     }

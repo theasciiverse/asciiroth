@@ -60,16 +60,19 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
     }
     public void display(final Element td, final Cell cell) {
         StringBuffer sb = new StringBuffer();
-        sb.append(Util.renderSymbolAndLabel(cell.getBoard().isOutside(), cell.getTerrain(), 1));
+        // sb.append(Util.renderSymbolAndLabel(cell.getBoard().isOutside(), cell.getTerrain(), 1));
+        sb.append(Util.renderSymbolAndLabel(false, cell.getTerrain(), 1));
         if (cell.getAgent() != null) {
             sb.append("<br/>");
-            sb.append(Util.renderSymbolAndLabel(cell.getBoard().isOutside(), cell.getAgent(), 1));
+            // sb.append(Util.renderSymbolAndLabel(cell.getBoard().isOutside(), cell.getAgent(), 1));
+            sb.append(Util.renderSymbolAndLabel(false, cell.getAgent(), 1));
         }
         if (!cell.getBag().isEmpty()) {
             Item item = cell.getBag().last();
             int count = cell.getBag().getCount(item); 
             sb.append("<br/>");
-            sb.append(Util.renderSymbolAndLabel(cell.getBoard().isOutside(), item, count));
+            // sb.append(Util.renderSymbolAndLabel(cell.getBoard().isOutside(), item, count));
+            sb.append(Util.renderSymbolAndLabel(false, item, count));
         }
         content.setHTML(sb.toString());
         setPopupPositionAndShow(new PopupPanel.PositionCallback() {

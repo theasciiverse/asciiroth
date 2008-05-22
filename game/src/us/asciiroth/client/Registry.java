@@ -109,6 +109,7 @@ import us.asciiroth.client.terrain.Flowers;
 import us.asciiroth.client.terrain.ForceField;
 import us.asciiroth.client.terrain.Forest;
 import us.asciiroth.client.terrain.Fountain;
+import us.asciiroth.client.terrain.Frozen;
 import us.asciiroth.client.terrain.HighRocks;
 import us.asciiroth.client.terrain.Ice;
 import us.asciiroth.client.terrain.ImpassableCliffs;
@@ -365,6 +366,7 @@ public class Registry {
         add(Fountain.class, Fountain.SERIALIZER);
         add(ForceField.class, ForceField.SERIALIZER);
         add(Forest.class, Forest.SERIALIZER);
+        add(Frozen.class, Frozen.SERIALIZER);
         add(Grass.class, Grass.SERIALIZER);
         add(HighRocks.class, HighRocks.SERIALIZER);
         add(Ice.class, Ice.SERIALIZER);

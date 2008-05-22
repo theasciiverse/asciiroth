@@ -28,7 +28,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Stump extends ImmobileAgent {
 
     public Stump() {
-        super("Stump", new Symbol("&perp;", Color.BURNTWOOD).setOutside(Color.SADDLEBROWN));
+        super("Stump", new Symbol("&perp;", Color.SADDLEBROWN).setOutside(Color.BURNTWOOD));
     }
 
     /** Type serializer. */

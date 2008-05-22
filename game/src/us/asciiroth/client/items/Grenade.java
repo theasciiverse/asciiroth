@@ -12,6 +12,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.terrain.FlatTerrain;
+import us.asciiroth.client.terrain.Frozen;
 import us.asciiroth.client.terrain.LowImpassableTerrain;
 
 /**
@@ -51,12 +52,9 @@ public class Grenade extends AbstractItem implements Weapon {
         for (int i=0; i < len; i++) {
             Direction dir = Direction.getAdjacentDirections().get(i);
             Cell adj = cell.getAdjacentCell(dir);
-            if (adj != null) {
-                // TODO: this terrain/apparent terrain stuff sure is going to be buggy.
-                if (adj.getApparentTerrain() instanceof FlatTerrain || 
-                    adj.getApparentTerrain() instanceof LowImpassableTerrain) {
-                    adj.getEffects().add(this.fire);    
-                }
+            // Using the player here as the only convenient agent we have to call this method
+            if (adj != null && adj.getApparentTerrain().canEnter(event.getPlayer(), event.getDirection(), cell, adj)) {
+                adj.getEffects().add(this.fire);
             }
         }
         cell.getEffects().add(this.fire);
