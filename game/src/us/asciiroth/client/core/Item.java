@@ -76,6 +76,15 @@ public interface Item extends Piece {
      */
     public void onDrop(Event event, Cell cell);
     /**
+     * Notification that the user is trying to select the item. Cancelling
+     * the event has no effect because it creates an odd game experience, 
+     * but you can undertake work in this method if the item changes 
+     * the environment
+     * @param context
+     * @param cell
+     */
+    public void onSelect(Context context, Cell cell);
+    /**
      * Notification that the user is trying to deselect the item. Cancelling
      * the event prevents the item from being deselected.
      * @param event
@@ -84,5 +93,4 @@ public interface Item extends Piece {
     public void onDeselect(Event event, Cell cell);
     
     // onPickup
-    // onSelect
 }

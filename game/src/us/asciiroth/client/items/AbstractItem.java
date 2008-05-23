@@ -19,6 +19,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Symbol;
@@ -58,6 +59,8 @@ public abstract class AbstractItem extends AbstractPiece implements Item {
     public void onHit(Event event, Cell cell, Agent agent) {
     }
     public void onUse(Event event) {
+    }
+    public void onSelect(Context context, Cell cell) {
     }
     public void onDeselect(Event event, Cell cell) {
     }

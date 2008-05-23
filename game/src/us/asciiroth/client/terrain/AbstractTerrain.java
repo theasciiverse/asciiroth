@@ -4,6 +4,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Symbol;
@@ -39,5 +40,9 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
     public void onExit(Event event, Agent agent, Cell from, Cell to) {
     }
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
+    }
+    public void onAdjacentTo(Context context, Cell cell) {
+    }
+    public void onNotAdjacentTo(Context context, Cell cell) {
     }
 }

@@ -67,6 +67,7 @@ import us.asciiroth.client.items.FishingPole;
 import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.Gun;
 import us.asciiroth.client.items.Healer;
+import us.asciiroth.client.items.GlassEye;
 import us.asciiroth.client.items.Key;
 import us.asciiroth.client.items.MirrorShield;
 import us.asciiroth.client.items.Parabullet;
@@ -330,6 +331,7 @@ public class Registry {
         add(Grenade.class, Grenade.SERIALIZER);
         add(Gun.class, Gun.SERIALIZER);
         add(Healer.class, Healer.SERIALIZER);
+        add(GlassEye.class, GlassEye.SERIALIZER);
         add(Key.class, Key.SERIALIZER);
         add(MirrorShield.class, MirrorShield.SERIALIZER);
         add(Parabullet.class, Parabullet.SERIALIZER);

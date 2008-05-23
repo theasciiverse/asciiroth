@@ -16,10 +16,15 @@
 package us.asciiroth.client.terrain.compound;
 
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Context;
+import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TypeOnlySerializer;
+import us.asciiroth.client.event.Events;
+import us.asciiroth.client.items.GlassEye;
 import us.asciiroth.client.terrain.Floor;
 import us.asciiroth.client.terrain.Wall;
 
@@ -44,7 +49,17 @@ public class SecretPassage extends Mimic {
             Color.NONE
         );
     }
-    
+    @Override
+    public void onAdjacentTo(Context context, Cell cell) {
+        Item item = context.getPlayer().getBag().getSelected();
+        if (item instanceof GlassEye) {
+            Events.get().fireRerender(cell, this, terrain.getSymbol());    
+        }
+    }
+    @Override
+    public void onNotAdjacentTo(Context context, Cell cell) {
+        Events.get().fireRerender(cell, this, appearsAs.getSymbol());
+    }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<SecretPassage>() {
         public SecretPassage create(String[] args) {

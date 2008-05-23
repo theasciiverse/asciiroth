@@ -97,4 +97,20 @@ public interface Terrain extends Piece {
      * @param item
      */
     public void onDrop(Event event, Cell cell, Item item);
+    
+    /**
+     * This terrain is adjacent to the player. It may render differently
+     * under these circumstances.
+     * @param context
+     * @param cell
+     */
+    public void onAdjacentTo(Context context, Cell cell);
+    
+    /**
+     * This terrain is no longer adjacent to the player. It may render 
+     * differently under these circumstances.
+     * @param context
+     * @param cell
+     */
+    public void onNotAdjacentTo(Context context, Cell cell);
 }

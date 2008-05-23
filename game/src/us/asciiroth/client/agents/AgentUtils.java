@@ -19,6 +19,7 @@ import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
@@ -43,6 +44,22 @@ public class AgentUtils {
     private static int[] LEFT_FIRST = new int[] {-1, 1, -2, 2, -3, 3};
     private static int[] RIGHT_FIRST = new int[] {1, -1, 2, -2, 3, -3};
 
+    /**
+     * The player has done something that will change perception of the
+     * adjacent cells. Call onAdjacent.
+     * 
+     * @param context
+     */
+    public static void changePerception(Context context) {
+        Cell current = context.getBoard().getCurrentCell();
+        current.getTerrain().onNotAdjacentTo(context, current);
+        current.getTerrain().onAdjacentTo(context, current);
+        for (Cell adj : current.getAdjacentCells(null)) {
+            adj.getTerrain().onNotAdjacentTo(context, adj);
+            adj.getTerrain().onAdjacentTo(context, adj);
+        }
+    }
+    
     public static void turnToStone(Cell agentLoc, Agent agent, Color color) {
         if (!(agent instanceof Statue)) {
             if (agent instanceof Player) {

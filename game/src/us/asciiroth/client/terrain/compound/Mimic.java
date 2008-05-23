@@ -36,7 +36,7 @@ import us.asciiroth.client.util.Util;
  */
 public class Mimic extends Decorator implements TerrainProxy {
 
-    private final Terrain appearsAs;
+    protected final Terrain appearsAs;
     
     /**
      * Constructor

@@ -426,6 +426,7 @@ public class Game implements HasBoard {
             return event;
         }
         player.getBag().remove(item);
+        item.onDeselect(event, current);
         current.getEffects().addInFlightItem(flier);
         return event;
     }
@@ -488,6 +489,9 @@ public class Game implements HasBoard {
         Cell current = board.getCurrentCell();
         if (current != null) { // which is the case when using the map editor...
             Event event = Game.get().createEvent(null, true);
+            for (Cell adj : current.getAdjacentCells(null)) {
+                adj.getTerrain().onAdjacentTo(event, current);    
+            }
             current.getTerrain().onEnter(event, player, current, current);
             Events.get().fireDisplayMessages(null);
         }
@@ -521,7 +525,15 @@ public class Game implements HasBoard {
                 return event;
             }
         }
+        origin.getTerrain().onNotAdjacentTo(event, origin);
+        for (Cell adj : origin.getAdjacentCells(null)) {
+            adj.getTerrain().onNotAdjacentTo(event, adj);    
+        }
         origin.moveAgentTo(target, player);
+        target.getTerrain().onAdjacentTo(event, target);
+        for (Cell adj : target.getAdjacentCells(null)) {
+            adj.getTerrain().onAdjacentTo(event, adj);    
+        }
         return event;
     }
     /**
@@ -581,7 +593,8 @@ public class Game implements HasBoard {
         Item item = player.getBag().getSelected();
         item.onDeselect(event, board.getCurrentCell());
         if (!event.isCancelled()) {
-            player.getBag().selectUp();    
+            player.getBag().selectUp();
+            player.getBag().getSelected().onSelect(event, board.getCurrentCell());
         }
         return event;
     }
@@ -590,7 +603,8 @@ public class Game implements HasBoard {
         Item item = player.getBag().getSelected();
         item.onDeselect(event, board.getCurrentCell());
         if (!event.isCancelled()) {
-            player.getBag().selectDown();    
+            player.getBag().selectDown();
+            player.getBag().getSelected().onSelect(event, board.getCurrentCell());
         }
         return event;
     }
@@ -600,6 +614,7 @@ public class Game implements HasBoard {
         item.onDeselect(event, board.getCurrentCell());
         if (!event.isCancelled()) {
             player.getBag().selectEmptyHanded();
+            player.getBag().getSelected().onSelect(event, board.getCurrentCell());
         }
         return event;
     }
@@ -615,12 +630,15 @@ public class Game implements HasBoard {
         Cell cell = board.getCurrentCell();
         Item item = (Item)cell.getBag().get(index);
         if (item != null) {
-            player.getBag().add(item);
             cell.getBag().remove(item);
+            player.getBag().add(item);
         }
         return event;
     }
     public Event dropSelectedItem() {
+        // TODO: 
+        // The item dropped is not onDeselected, but the item that ends up
+        // selected receives onSelected. That doesn't seem right.
         Event event = createEvent(null, true);
         Item item = player.getBag().getSelected();
         if (item == PlayerBag.EMPTY_HANDED) {
@@ -633,6 +651,8 @@ public class Game implements HasBoard {
             return event;
         }
         player.getBag().remove(item);
+        item.onDeselect(event, current);
+        player.getBag().getSelected().onSelect(event, current);
         
         // If terrain cancels event, it does not fall to floor. 
         current.getTerrain().onDrop(event, current, item);

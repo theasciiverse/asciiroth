@@ -91,6 +91,14 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
         terrain.onDrop(event, cell, item);
         onDropInternal(event, cell, item);
     }
+    public void onAdjacentTo(Context context, Cell cell) {
+        terrain.onAdjacentTo(context, cell);
+        onAdjacentToInternal(context, cell);
+    }
+    public void onNotAdjacentTo(Context context, Cell cell) {
+        terrain.onNotAdjacentTo(context, cell);
+        onNotAdjacentToInternal(context, cell);
+    }
     /**
      * Override this method in subclasses in order to augment the onEnter 
      * behavior of the decorated terrain.
@@ -136,5 +144,21 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      * @param cell
      */
     public void onColorEventInternal(Context ctx, Cell cell) {
+    }
+    /**
+     * Override this method in subclasses in order to augment the onAdjacentTo
+     * behavior of the decorated terrain.
+     * @param context
+     * @param cell
+     */
+    protected void onAdjacentToInternal(Context context, Cell cell) {
+    }
+    /**
+     * Override this method in subclasses in order to augment the onNotAdjacentTo
+     * behavior of the decorated terrain.
+     * @param context
+     * @param cell
+     */
+    protected void onNotAdjacentToInternal(Context context, Cell cell) {
     }
 }

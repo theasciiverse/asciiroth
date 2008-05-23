@@ -138,6 +138,20 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
             terrain2.onFlyOver(event, cell, flier);
         }
     }
+    public void onAdjacentTo(Context context, Cell cell) {
+        if (state.isOn()) {
+            terrain1.onAdjacentTo(context, cell);
+        } else {
+            terrain2.onAdjacentTo(context, cell);
+        }
+    }
+    public void onNotAdjacentTo(Context context, Cell cell) {
+        if (state.isOn()) {
+            terrain1.onNotAdjacentTo(context, cell);
+        } else {
+            terrain2.onNotAdjacentTo(context, cell);
+        }
+    }
     public void switchTerrains(Cell cell) {
         Terrain flippedDualTerrain = TerrainUtils.getTerrainOtherState(this, state);
         cell.setTerrain(flippedDualTerrain);
