@@ -68,6 +68,7 @@ public class CombatStats {
     // I think a big hammer ought to do more than this...
     public static final int ARROW_DAMAGE =          10;
     public static final int BIG_HAMMER_DAMAGE =     0;
+    public static final int CROWBAR_DAMAGE =        0;
     public static final int BULLET_DAMAGE =         10;
     public static final int DART_DAMAGE =           5;
     public static final int FIRE_DAMAGE =           30;

@@ -28,6 +28,8 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /**
  * Big hammer, really more like a warhammer, a useful weapon but also able to 
  * break open crates.  
+ * <p>
+ * TODO: Delete.
  *
  */
 public class BigHammer extends AbstractItem implements Weapon {

@@ -27,7 +27,6 @@ import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.items.BigHammer;
 import us.asciiroth.client.items.Rock;
 import us.asciiroth.client.util.Util;
 
@@ -76,6 +75,7 @@ public class Statue extends StandIn implements ColorListener {
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent) {
         event.cancel();
+        /* This is neat but it just makes the game too easy. 
         Player player = (Player)agent;
         Item item = player.getBag().getSelected();
         if (item instanceof BigHammer) {
@@ -85,6 +85,7 @@ public class Statue extends StandIn implements ColorListener {
                 agentLoc.getBag().add((Rock)Registry.get().getPiece(Rock.class));    
             }
         }
+        */
     }
     @Override
     public void onTick(Context ctx, Cell cell, int tick) {

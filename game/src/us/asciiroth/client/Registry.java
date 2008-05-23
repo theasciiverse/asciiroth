@@ -55,11 +55,11 @@ import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.items.Ammunition;
 import us.asciiroth.client.items.Arrow;
-import us.asciiroth.client.items.BigHammer;
 import us.asciiroth.client.items.BlueRing;
 import us.asciiroth.client.items.Bow;
 import us.asciiroth.client.items.Bullet;
 import us.asciiroth.client.items.Chalk;
+import us.asciiroth.client.items.Crowbar;
 import us.asciiroth.client.items.EuclideanShard;
 import us.asciiroth.client.items.Fire;
 import us.asciiroth.client.items.Fireball;
@@ -311,11 +311,11 @@ public class Registry {
         /* ITEMS */
         /* --------------------------------------------------------------------- */
         add(Arrow.class, Arrow.SERIALIZER);
-        add(BigHammer.class, BigHammer.SERIALIZER);
         add(BlueRing.class, BlueRing.SERIALIZER);
         add(Bow.class, Bow.SERIALIZER);
         add(Bullet.class, Bullet.SERIALIZER);
         add(Chalk.class, Chalk.SERIALIZER);
+        add(Crowbar.class, Crowbar.SERIALIZER);
         add(EuclideanShard.class, EuclideanShard.SERIALIZER);
         add(Farthapod.class, Farthapod.SERIALIZER);
         add(Fireball.class, Fireball.SERIALIZER);

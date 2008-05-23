@@ -26,7 +26,7 @@ import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
-import us.asciiroth.client.items.BigHammer;
+import us.asciiroth.client.items.Crowbar;
 
 /**
  * A large box that can be broken open with a large hammer, to reveal an item. 
@@ -53,17 +53,17 @@ public class Crate extends AbstractTerrain {
         event.cancel();
         if (agent == event.getPlayer()) {
             Item item = event.getPlayer().getBag().getSelected();
-            if (item instanceof BigHammer) {
+            if (item instanceof Crowbar) {
                 if (this.item == null) {
-                    event.addMessage(to, "You smash open the crate, but nothing is inside it");                    
+                    event.addMessage(to, "You pry open the crate, but nothing is inside it");                    
                     to.setTerrain((Terrain)Registry.get().getPiece(Floor.class));
                 } else {
-                    event.addMessage(to, "You smash open the crate and find a "+this.item.getName()+" inside");
+                    event.addMessage(to, "You pry open the crate and find a "+this.item.getName()+" inside");
                     to.getBag().add(this.item);
                     to.setTerrain((Terrain)Registry.get().getPiece(Floor.class));
                 }
             } else {
-                event.addMessage(to, "A large crate. It cannot be moved but could be broken open");
+                event.addMessage(to, "A large crate. It cannot be moved but it could be pried open");
             }
         }
     }
