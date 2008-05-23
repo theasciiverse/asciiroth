@@ -44,7 +44,7 @@ public class Squeaky extends AbstractAgent implements Animated {
      * Constructor.
      * @param color
      */
-    private Squeaky(Color color) {
+    public Squeaky(Color color) {
         super("Squeaky", color, CombatStats.SQUEAKY_CTBH, 
             new Symbol("&amp;", Color.WHITE).setOutside(Color.BLACK));
     }

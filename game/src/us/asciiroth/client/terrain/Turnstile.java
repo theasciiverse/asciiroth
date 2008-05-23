@@ -16,7 +16,6 @@
 package us.asciiroth.client.terrain;
 
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
@@ -37,11 +36,9 @@ import us.asciiroth.client.util.Util;
  * straight on, like a door, but once inside, you must move east or west, and 
  * you can't go back the way you came. Pushables can be pushed through a 
  * turnstile, but they follow the same rules. Flashes its trigger color.
- * <p>
- * TODO: Should subclass AbstractTerrain
  *
  */
-public class Turnstile extends AbstractPiece implements Animated, ColorListener, Terrain {
+public class Turnstile extends AbstractTerrain implements Animated, ColorListener {
 
     private final Direction direction;
     private final Symbol coloredSymbol;
@@ -85,21 +82,25 @@ public class Turnstile extends AbstractPiece implements Animated, ColorListener,
         // this.direction must be EAST or WEST
         return (this.direction == direction);
     }
+    @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to) {
         if (!canEnter(agent, event.getDirection(), from, to)) {
             event.cancel();
         }
     }
+    @Override
     public void onExit(Event event, Agent agent, Cell from, Cell to) {
         if (!canExit(agent, event.getDirection(), from, to)) {
             event.cancel();
         }
     }
+    @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
         if (!canEnter(null, event.getDirection(), null, null)) {
             event.cancel();
         }
     }
+    @Override
     public void onDrop(Event event, Cell cell, Item item) {
     }
     public void onTick(Context ctx, Cell cell, int tick) {

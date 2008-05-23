@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.agents;
 
-import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -23,11 +22,8 @@ import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Item;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.items.Rock;
 import us.asciiroth.client.util.Util;
 
 /**

@@ -10,9 +10,11 @@ import com.google.gwt.user.client.Random;
 /**
  * A good old exploding fireball that does massive amounts of damage.
  * This is a grenade that implements ammunition (and thus is transient),
- * as well as some further animation. 
+ * as well as some further animation.
+ * 
+ * TODO: Need to verify that this can be saved.
  */
-public class Fireball extends Grenade implements Ammunition {
+public class Fireball extends Grenade {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
         new Symbol("*", Color.RED),

@@ -130,6 +130,7 @@ import us.asciiroth.client.terrain.Surf;
 import us.asciiroth.client.terrain.Switch;
 import us.asciiroth.client.terrain.Teleporter;
 import us.asciiroth.client.terrain.Turnstile;
+import us.asciiroth.client.terrain.VineWall;
 import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.terrain.Water;
 import us.asciiroth.client.terrain.WoodPiling;
@@ -254,8 +255,7 @@ public class Registry {
             // One common occurrence of this exception is when a subclass has not implemented getTypeName(), 
             // you get a more abstract type that's never expected to be on the board like Decorator, that 
             // has no serializer registered.
-            throw new RuntimeException("Could not find serializer for: " + type + 
-                " (subclass may not have implemented getTypeName())");
+            throw new RuntimeException("Could not find serializer for: " + type);
         }
         return ser.store(piece);
     }
@@ -269,9 +269,16 @@ public class Registry {
      * @param piece
      * @return  the piece instance as it exists in the cache
      */
-    public Piece cache(Piece piece) {
-        return getPiece( getKey(piece) );
+    @SuppressWarnings("unchecked") // Cause I don't know how to fix it.
+    public <T extends Piece> T cache(T piece) {
+        // TODO: Not actually correct
+        return (T)getPiece( getKey(piece) );
     }
+    
+    /*
+    public static final <T> Set<T> emptySet() {
+    return (Set<T>) EMPTY_SET;
+    }     */
     
     /**
      * Get the templates for all available pieces; used by the editor to create a library of 
@@ -404,6 +411,7 @@ public class Registry {
         add(Turnstile.class, Turnstile.SERIALIZER);
         add(Unequipper.class, Unequipper.SERIALIZER);
         add(Unflagger.class, Unflagger.SERIALIZER);
+        add(VineWall.class, VineWall.SERIALIZER);
         add(Wall.class, Wall.SERIALIZER);
         add(Water.class, Water.SERIALIZER);
         add(WoodPiling.class, WoodPiling.SERIALIZER);

@@ -31,7 +31,7 @@ import com.google.gwt.user.client.Random;
  * much <em>Game Over</em>. However, paralysis resistance will prevent being 
  * turned to stone.
  */
-public class Stoneray extends AbstractItem implements Ammunition {
+public class Stoneray extends Ammunition {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
         new Symbol("&times;", Color.LIGHTBLUE).setOutside(Color.BLUE),

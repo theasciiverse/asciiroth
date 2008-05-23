@@ -434,7 +434,10 @@ public class Game implements HasBoard {
         Event event = createEvent(direction, true);
         Item item = player.getBag().getSelected();
         Cell current = board.getCurrentCell();
-        item.onFire(event, current);
+        Ammunition ammo = item.onFire();
+        if (ammo != null) {
+            shootItem(event, current, (Item)ammo, event.getPlayer());            
+        }
         return event;
     }
     

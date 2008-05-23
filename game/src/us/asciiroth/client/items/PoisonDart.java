@@ -32,7 +32,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * If this dart hits the player, the player is poisoned, and cannot heal
  * until the poisoning is removed. 
  */
-public class PoisonDart extends AbstractItem implements Ammunition {
+public class PoisonDart extends Ammunition {
 
     /** Constructor. */
     private PoisonDart() {

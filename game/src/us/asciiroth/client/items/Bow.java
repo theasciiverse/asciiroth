@@ -16,10 +16,8 @@
 package us.asciiroth.client.items;
 
 import us.asciiroth.client.Registry;
-import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -37,8 +35,8 @@ public class Bow extends AbstractItem implements Weapon {
         this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
     }
     @Override
-    public void onFire(Event event, Cell cell) {
-        Game.get().shootItem(event, event.getBoard().getCurrentCell(), arrow, event.getPlayer());
+    public Ammunition onFire() {
+        return arrow;
     }
     @Override
     public void onUse(Event event) {

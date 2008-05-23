@@ -15,10 +15,20 @@
  */
 package us.asciiroth.client.items;
 
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Symbol;
+
 /**
  * A marker interface that indicates the item is a form of ammunition. 
  * All this really means is that the item, when it lands after flying, 
  * is removed from the map.
  *
  */
-public interface Ammunition {}
+public class Ammunition extends AbstractItem {
+    public Ammunition(String name, Color color, Symbol symbol) {
+        super(name, color, symbol);
+    }
+    public Ammunition(String name, Symbol symbol) {
+        super(name, symbol);
+    }
+}

@@ -51,7 +51,7 @@ public class AgentUtils {
                     return;
                 }
             }
-            Statue s = new Statue(agent, color);
+            Statue s = Registry.get().cache(new Statue(agent, color));
             agentLoc.setAgent(s);
         }
     }
@@ -164,7 +164,7 @@ public class AgentUtils {
      * @param agentLoc
      * @param agent
      * @param targeting
-     * @return
+     * @return  direction toward which to fire
      */
     public static Direction findShootingPathToTarget(final Cell agentLoc, final Agent agent, final Targeting targeting) {
         Direction dir = fastDirectionToPlayer(agentLoc, agentLoc.getBoard().getCurrentCell(), targeting);

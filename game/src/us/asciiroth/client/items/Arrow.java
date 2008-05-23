@@ -28,7 +28,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /**
  * An arrow.
  */
-public class Arrow extends AbstractItem implements Ammunition {
+public class Arrow extends Ammunition {
 
     /** Constructor. */
     Arrow() {

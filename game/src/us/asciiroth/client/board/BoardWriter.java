@@ -87,7 +87,6 @@ public class BoardWriter extends WriterBase {
                 }
                 
                 // Items
-                // TODO: It would be more efficient to record the counts as props
                 for (Bag<Item>.Entry<Item> entry : cell.getBag().asEntryList()) {
                     for (int j=0; j < entry.getCount(); j++) {
                         JSONObject obj = new JSONObject();

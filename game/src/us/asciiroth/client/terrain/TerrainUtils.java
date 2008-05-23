@@ -60,8 +60,7 @@ public class TerrainUtils {
      * Get this terrain piece but with its state toggled.If a piece is supplied that
      * does not have state, it will simply be returned by this method. The new terrain 
      * piece is cached by the Registry, but this method does not change the board.
-     * <p>
-     * TODO: This would be more straightforward if there was a HasState interface...
+     *
      * @param terrain
      * @param state
      * @return      the new terrain piece with its state toggled on/off
@@ -80,11 +79,7 @@ public class TerrainUtils {
      * Given a cell with a terrain that has a direction, and the current 
      * direction of that terrain, this method creates and caches a terrain
      * piece with an opposite direction. It does not change the board. 
-     * <p>
-     * TODO: This would be more straightforward if there were a HasDirection 
-     * interface, although I'm not sure I want to create one of these for every
-     * bit of state that terrain can have.
-     * <p>
+     * 
      * @param cell  the target cell
      * @param dir   the current direction of the terrain
      * @return      the new terrain piece with its direction reversed

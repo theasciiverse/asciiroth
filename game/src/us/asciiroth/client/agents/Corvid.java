@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
+import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -91,8 +92,7 @@ public class Corvid extends Flier implements Animated {
                 Cell cell = agentLoc.getAdjacentCell(event.getDirection().getReverseDirection());
                 cell.removeAgent(this);
                 
-                // TODO: Caching... this needs to be easy, but also only lead to one piece
-                Corvid newOne = new Corvid(color, item);
+                Corvid newOne = Registry.get().cache(new Corvid(color, item));
                 cell.setAgent(newOne);
             } else {
                 Game.get().damage(agentLoc, agent, CombatStats.CORVID_DAMAGE);

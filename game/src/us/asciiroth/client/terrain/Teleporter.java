@@ -19,11 +19,6 @@ import com.google.gwt.user.client.Command;
  * When the player enters this terrain, he or she is teleported to the indicated 
  * map and position. Be careful because this class does no error checking and the 
  * game will fail if the map is not valid. 
- * <p>
- * TODO: Somewhat wierd is that if you throw something over the teleporter, it 
- * just disappears. Good? Bad?
- * <p>
- * TODO: Turn teleporter on/off?
  *
  */
 public class Teleporter extends LowImpassableTerrain implements Animated {

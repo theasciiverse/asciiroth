@@ -16,6 +16,7 @@
 package us.asciiroth.client.ui;
 
 import com.google.gwt.user.client.ui.FlexTable;
+import com.google.gwt.user.client.ui.HorizontalPanel;
 import com.google.gwt.user.client.ui.Widget;
 
 public class AttributesPalette extends Palette {
@@ -25,13 +26,16 @@ public class AttributesPalette extends Palette {
     public AttributesPalette() {
         super();
         attributes = new FlexTable();
+        
         attributes.setStyleName("paddingTable");
         attributes.setCellPadding(2);
         setBodyWidget(attributes);
     }
     public void setAttribute(String name, Widget w) {
         int row = attributes.getRowCount();
+        attributes.getCellFormatter().setVerticalAlignment(row, 0, HorizontalPanel.ALIGN_MIDDLE);
         attributes.setText(row, 0, name);
+        attributes.getCellFormatter().setVerticalAlignment(row, 1, HorizontalPanel.ALIGN_MIDDLE);
         attributes.setWidget(row, 1, w);
     }
 }

@@ -169,7 +169,6 @@ public class FishPool extends WaterBase implements Animated {
             // Turn this cell into water or ocean. 
             cell.setTerrain(terrain);
             
-            // TODO: If we had HasState, we wouldn't have to pass in state.
             Terrain off = TerrainUtils.getTerrainOtherState(this, state);
             to.setTerrain(off);
         }

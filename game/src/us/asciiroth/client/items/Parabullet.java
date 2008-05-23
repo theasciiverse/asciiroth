@@ -33,7 +33,7 @@ import com.google.gwt.user.client.Random;
  * A bullet that will paralyze an agent when hit, if the agent isn't resistant
  * to paralysis. 
  */
-public class Parabullet extends AbstractItem implements Ammunition {
+public class Parabullet extends Ammunition {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
         new Symbol("&#8901;", Color.DARKVIOLET),
@@ -54,9 +54,7 @@ public class Parabullet extends AbstractItem implements Ammunition {
             }
         }
         if (!(agent instanceof Paralyzed)) {
-            // TODO: What about caching?
-            Paralyzed p = new Paralyzed(agent);
-            agentLoc.setAgent(p);
+            agentLoc.setAgent(new Paralyzed(agent));
         }
     }
     @Override
