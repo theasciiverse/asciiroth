@@ -43,5 +43,8 @@ public class Perch extends Fish {
         public Perch create(String[] args) {
             return new Perch();
         }
+        public String getTag() {
+            return "Fish";
+        }
     };
 }

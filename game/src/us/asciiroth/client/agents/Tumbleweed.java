@@ -116,5 +116,8 @@ public class Tumbleweed extends AbstractAgent implements Animated {
         public String template(String type) {
             return "Tumbleweed|{direction}";
         }
+        public String getTag() {
+            return "Outside Terrain";
+        }
     };
 }

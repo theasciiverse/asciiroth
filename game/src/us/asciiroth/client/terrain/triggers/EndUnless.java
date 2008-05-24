@@ -81,5 +81,8 @@ public class EndUnless extends Decorator {
         public String template(String type) {
             return "EndUnless|{terrain}|{testValue}|{url}";
         }
+        public String getTag() {
+            return "Triggers";
+        }
     };
 }

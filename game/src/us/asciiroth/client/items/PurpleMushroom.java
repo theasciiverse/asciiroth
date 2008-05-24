@@ -41,6 +41,9 @@ public class PurpleMushroom extends AbstractItem {
         public PurpleMushroom create(String[] args) {
             return new PurpleMushroom();
         }
+        public String getTag() {
+            return "Power-Ups";
+        }
     };
     
 }

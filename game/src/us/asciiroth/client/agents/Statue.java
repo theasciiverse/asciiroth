@@ -98,5 +98,8 @@ public class Statue extends StandIn implements ColorListener {
         public String template(String type) {
             return "Statue|{agent}|{color}";
         }
+        public String getTag() {
+            return "Miscellaneous";
+        }
     };
 }

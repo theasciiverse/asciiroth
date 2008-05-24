@@ -33,5 +33,8 @@ public class Surf extends ShallowWater {
         public Surf create(String[] args) {
             return new Surf();
         }
+        public String getTag() {
+            return "Water Terrain";
+        }
     };
 }

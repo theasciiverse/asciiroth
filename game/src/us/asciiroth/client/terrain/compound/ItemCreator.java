@@ -51,5 +51,8 @@ public class ItemCreator extends Decorator {
         public String template(String type) {
             return "ItemCreator|{terrain}|{color}|{item}";
         }
+        public String getTag() {
+            return "Utility Terrain";
+        }
     };
 }

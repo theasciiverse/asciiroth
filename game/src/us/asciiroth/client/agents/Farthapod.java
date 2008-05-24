@@ -64,5 +64,8 @@ public class Farthapod extends AbstractAgent implements Animated {
         public String template(String type) {
             return "Farthapod|{color}";
         }
+        public String getTag() {
+            return "Agents";
+        }
     };
 }

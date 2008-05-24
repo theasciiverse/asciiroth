@@ -53,5 +53,8 @@ public class Bass extends Fish {
         public Bass create(String[] args) {
             return new Bass();
         }
+        public String getTag() {
+            return "Fish";
+        }
     };
 }

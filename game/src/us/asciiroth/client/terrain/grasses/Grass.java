@@ -45,5 +45,8 @@ public class Grass extends FlatTerrain {
         public Grass create(String[] args) {
             return new Grass();
         }
+        public String getTag() {
+            return "Outside Terrain";
+        }
     };
 }

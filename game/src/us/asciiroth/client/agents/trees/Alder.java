@@ -33,6 +33,9 @@ public class Alder extends Tree {
         public Alder create(String[] args) {
             return new Alder();
         }
+        public String getTag() {
+            return "Tree";
+        }
     };
     
 }

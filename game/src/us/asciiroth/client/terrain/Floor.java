@@ -33,5 +33,8 @@ public class Floor extends FlatTerrain {
         public Floor create(String[] args) {
             return new Floor();
         }
+        public String getTag() {
+            return "Terrain";
+        }        
     };
 }

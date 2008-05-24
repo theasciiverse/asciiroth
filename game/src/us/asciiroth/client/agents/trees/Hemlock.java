@@ -33,6 +33,9 @@ public class Hemlock extends Tree {
         public Hemlock create(String[] args) {
             return new Hemlock();
         }
+        public String getTag() {
+            return "Tree";
+        }
     };
     
 }

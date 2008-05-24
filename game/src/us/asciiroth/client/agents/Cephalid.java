@@ -86,5 +86,8 @@ public class Cephalid extends AbstractAgent implements Animated {
         public String template(String type) {
             return "Cephalid|{color}";
         }
+        public String getTag() {
+            return "Agents";
+        }
     };
 }

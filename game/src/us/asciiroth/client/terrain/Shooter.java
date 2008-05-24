@@ -110,5 +110,8 @@ public class Shooter extends Impassable implements Terrain, Animated, ColorListe
         public String template(String key) {
             return "Shooter|{direction?}|{color}|{state}";
         }
+        public String getTag() {
+            return "Puzzle Terrain";
+        }
     };
 }

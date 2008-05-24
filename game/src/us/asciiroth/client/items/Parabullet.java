@@ -67,5 +67,8 @@ public class Parabullet extends Ammunition {
         public Parabullet create(String[] args) {
             return new Parabullet();
         }
+        public String getTag() {
+            return "Ammunition";
+        }
     };
 }

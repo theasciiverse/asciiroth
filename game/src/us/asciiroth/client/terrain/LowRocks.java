@@ -35,5 +35,8 @@ public class LowRocks extends FlatTerrain {
         public LowRocks create(String[] args) {
             return new LowRocks();
         }
+        public String getTag() {
+            return "Outside Terrain";
+        }
     };
 }

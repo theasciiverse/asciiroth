@@ -131,5 +131,8 @@ public class Door extends AbstractTerrain implements ColorListener {
         public String template(String key) {
             return "Door|{color}|{state}";
         }
+        public String getTag() {
+            return "Puzzle Terrain";
+        }
     };    
 }

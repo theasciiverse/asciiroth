@@ -49,21 +49,13 @@ public class SecretPassage extends Mimic {
             Color.NONE
         );
     }
-    @Override
-    public void onAdjacentTo(Context context, Cell cell) {
-        Item item = context.getPlayer().getBag().getSelected();
-        if (item instanceof GlassEye) {
-            Events.get().fireRerender(cell, this, terrain.getSymbol());    
-        }
-    }
-    @Override
-    public void onNotAdjacentTo(Context context, Cell cell) {
-        Events.get().fireRerender(cell, this, appearsAs.getSymbol());
-    }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<SecretPassage>() {
         public SecretPassage create(String[] args) {
             return new SecretPassage();
+        }
+        public String getTag() {
+            return "Puzzle Terrain";
         }
     };
 }

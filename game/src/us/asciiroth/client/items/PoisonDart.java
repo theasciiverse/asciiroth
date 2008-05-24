@@ -53,5 +53,8 @@ public class PoisonDart extends Ammunition {
         public PoisonDart create(String[] args) {
             return new PoisonDart();
         }
+        public String getTag() {
+            return "Ammunition";
+        }
     };
 }

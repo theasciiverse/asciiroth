@@ -71,5 +71,8 @@ public class Frozen extends AbstractTerrain {
         public String template(String type) {
             return "Frozen|{terrain}";
         }
+        public String getTag() {
+            return "Outside Terrain";
+        }
     };
 }

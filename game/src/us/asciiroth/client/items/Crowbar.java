@@ -45,5 +45,8 @@ public class Crowbar extends AbstractItem implements Weapon {
         public Crowbar create(String[] args) {
             return new Crowbar();
         }
+        public String getTag() {
+            return "Tools";
+        }
     };
 }

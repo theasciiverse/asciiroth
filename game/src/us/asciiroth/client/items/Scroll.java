@@ -60,5 +60,8 @@ public class Scroll extends AbstractItem {
         public String template(String type) {
             return "Scroll|{name}|{url}";
         }
+        public String getTag() {
+            return "Tools";
+        }
     };
 }

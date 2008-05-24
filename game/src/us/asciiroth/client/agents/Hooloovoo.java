@@ -113,5 +113,8 @@ public class Hooloovoo extends AbstractAgent implements Animated {
         public String template(String type) {
             return "Hooloovoo|{color}";
         }
+        public String getTag() {
+            return "Agents";
+        }
     };
 }

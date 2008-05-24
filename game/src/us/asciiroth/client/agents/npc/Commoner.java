@@ -82,5 +82,8 @@ public class Commoner extends TalkingNPC {
         public String template(String type) {
             return "Commoner|{state}|{color}|{flag}|{successColor}";
         }
+        public String getTag() {
+            return "People";
+        }
     };
 }

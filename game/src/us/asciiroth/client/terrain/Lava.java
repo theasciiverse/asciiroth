@@ -33,5 +33,8 @@ public class Lava extends LavaBase {
         public Lava create(String[] args) {
             return new Lava();
         }
+        public String getTag() {
+            return "Miscellaneous";
+        }
     };
 }

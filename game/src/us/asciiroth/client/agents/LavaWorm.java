@@ -84,5 +84,8 @@ public class LavaWorm extends AbstractAgent implements Animated {
         public String template(String type) {
             return "LavaWorm|{color}";
         }
+        public String getTag() {
+            return "Agents";
+        }
     };
 }

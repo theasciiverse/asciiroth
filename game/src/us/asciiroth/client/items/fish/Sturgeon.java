@@ -53,5 +53,8 @@ public class Sturgeon extends Fish {
         public Sturgeon create(String[] args) {
             return new Sturgeon();
         }
+        public String getTag() {
+            return "Fish";
+        }
     };
 }

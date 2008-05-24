@@ -34,5 +34,8 @@ public class SwampGrass extends Grass {
         public SwampGrass create(String[] args) {
             return new SwampGrass();
         }
+        public String getTag() {
+            return "Grasses";
+        }
     };
 }

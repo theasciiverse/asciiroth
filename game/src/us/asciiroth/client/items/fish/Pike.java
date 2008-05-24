@@ -42,5 +42,8 @@ public class Pike extends Fish {
         public Pike create(String[] args) {
             return new Pike();
         }
+        public String getTag() {
+            return "Fish";
+        }
     };
 }

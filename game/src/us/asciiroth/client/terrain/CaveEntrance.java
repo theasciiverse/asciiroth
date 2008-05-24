@@ -66,5 +66,8 @@ public class CaveEntrance extends FlatTerrain {
         public CaveEntrance create(String[] args) {
             return new CaveEntrance();
         }
+        public String getTag() {
+            return "Outside Terrain";
+        }
     };
 }

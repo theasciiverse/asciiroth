@@ -62,5 +62,8 @@ public class BlueRing extends AbstractItem {
         public BlueRing create(String[] args) {
             return new BlueRing();
         }
+        public String getTag() {
+            return "Power-Ups";
+        }
     };
 }

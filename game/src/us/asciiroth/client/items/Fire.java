@@ -96,6 +96,9 @@ public class Fire extends AbstractPiece implements Animated, Effect {
         public Fire create(String[] args) {
             return new Fire();
         }
+        public String getTag() {
+            return "Ammunition";
+        }
     };
 
 }

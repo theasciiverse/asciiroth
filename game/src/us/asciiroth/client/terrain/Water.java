@@ -33,5 +33,8 @@ public class Water extends WaterBase {
         public Water create(String[] args) {
             return new Water();
         }
+        public String getTag() {
+            return "Water Terrain";
+        }
     };
 }

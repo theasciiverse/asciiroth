@@ -35,5 +35,8 @@ public class BeachGrass extends Grass {
         public BeachGrass create(String[] args) {
             return new BeachGrass();
         }
+        public String getTag() {
+            return "Grasses";
+        }
     };
 }

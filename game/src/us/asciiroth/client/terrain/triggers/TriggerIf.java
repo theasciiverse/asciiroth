@@ -89,5 +89,8 @@ public class TriggerIf extends Trigger {
         public String template(String type) {
             return "TriggerIf|{terrain}|{testValue}|{color}|{message?}";
         }
+        public String getTag() {
+            return "Triggers";
+        }
     };
 }

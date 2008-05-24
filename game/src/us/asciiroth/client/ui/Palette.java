@@ -17,7 +17,6 @@ package us.asciiroth.client.ui;
 
 import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.FlowPanel;
-import com.google.gwt.user.client.ui.FocusPanel;
 import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.Widget;
 
@@ -30,7 +29,7 @@ import com.google.gwt.user.client.ui.Widget;
 public class Palette extends Composite {
 
     private FlowPanel title;
-    private FocusPanel content;
+    private FlowPanel content;
     
     /** Constructor. */
     public Palette() {
@@ -39,8 +38,9 @@ public class Palette extends Composite {
         title = new FlowPanel();
         title.setStyleName("title");
         panel.add(title);
-        content = new FocusPanel();
+        content = new FlowPanel();
         content.setStyleName("content");
+        
         panel.add(content);
         initWidget(panel);
     }

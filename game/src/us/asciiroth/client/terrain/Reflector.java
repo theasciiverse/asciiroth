@@ -156,5 +156,8 @@ public class Reflector extends AbstractTerrain implements ColorListener {
         public String template(String type) {
             return "Reflector|{direction}|{color}";
         }
+        public String getTag() {
+            return "Puzzle Terrain";
+        }
     };
 }

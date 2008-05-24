@@ -66,5 +66,8 @@ public class Flagger extends Decorator {
         public String template(String type) {
             return "Flagger|{terrain}|{color}|{flag}|{visible}";
         }
+        public String getTag() {
+            return "Utility Terrain";
+        }
     };
 }

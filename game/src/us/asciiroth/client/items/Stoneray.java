@@ -56,5 +56,8 @@ public class Stoneray extends Ammunition {
         public Stoneray create(String[] args) {
             return new Stoneray();
         }
+        public String getTag() {
+            return "Ammunition";
+        }
     };
 }

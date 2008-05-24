@@ -59,5 +59,8 @@ public class Exchanger extends Impassable {
         public Exchanger create(String[] args) {
             return new Exchanger();
         }
+        public String getTag() {
+            return "Puzzle Terrain";
+        }
     };
 }

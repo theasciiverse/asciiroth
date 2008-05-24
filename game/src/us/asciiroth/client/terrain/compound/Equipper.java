@@ -67,5 +67,8 @@ public class Equipper extends Decorator {
         public String template(String type) {
             return "Equipper|{terrain}|{color}|{item}";
         }
+        public String getTag() {
+            return "Utility Terrain";
+        }
     };
 }

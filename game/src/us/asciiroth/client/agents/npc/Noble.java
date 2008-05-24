@@ -95,5 +95,8 @@ public class Noble extends TalkingNPC {
         public String template(String type) {
             return "Noble|{state}|{color}|{flag}|{successColor}|{item}";
         }
+        public String getTag() {
+            return "People";
+        }
     };
 }

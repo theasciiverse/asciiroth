@@ -34,5 +34,8 @@ public class Mud extends FlatTerrain {
         public Mud create(String[] args) {
             return new Mud();
         }
+        public String getTag() {
+            return "Outside Terrain";
+        }
     };
 }

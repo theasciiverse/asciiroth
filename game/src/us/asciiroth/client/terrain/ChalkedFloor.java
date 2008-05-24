@@ -38,5 +38,8 @@ public class ChalkedFloor extends FlatTerrain {
         public ChalkedFloor create(String[] args) {
             return new ChalkedFloor();
         }
+        public String getTag() {
+            return "Miscellaneous";
+        }
     };
 }

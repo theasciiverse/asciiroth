@@ -48,5 +48,8 @@ public class BigHammer extends AbstractItem implements Weapon {
         public BigHammer create(String[] args) {
             return new BigHammer();
         }
+        public String getTag() {
+            return "Weapon";
+        }
     };
 }

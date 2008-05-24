@@ -79,5 +79,8 @@ public class Salmon extends Fish {
         public Salmon create(String[] args) {
             return new Salmon();
         }
+        public String getTag() {
+            return "Fish";
+        }
     };
 }

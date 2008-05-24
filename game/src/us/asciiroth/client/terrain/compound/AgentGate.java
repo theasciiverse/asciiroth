@@ -74,5 +74,8 @@ public class AgentGate extends Decorator {
         public String template(String type) {
             return "AgentGate|{terrain}";
         }
+        public String getTag() {
+            return "Utility Terrain";
+        }
     };
 }

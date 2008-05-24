@@ -49,5 +49,8 @@ public class Mackerel extends Fish {
         public Mackerel create(String[] args) {
             return new Mackerel();
         }
+        public String getTag() {
+            return "Fish";
+        }
     };
 }

@@ -90,6 +90,9 @@ public class Triffid extends AbstractAgent implements Agent, Animated {
         public String template(String type) {
             return "Triffid|{color}";
         }
+        public String getTag() {
+            return "Agents";
+        }
     };
 
 }

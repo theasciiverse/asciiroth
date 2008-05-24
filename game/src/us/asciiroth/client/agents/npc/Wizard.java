@@ -92,10 +92,13 @@ public class Wizard extends TalkingNPC {
         }
         public String store(Wizard w) {
             return Util.format("Wizard|{0}|{1}|{2}|{3}", 
-                w.state.getName(), w.color.getName(), w.flag, w.color.getName());
+                w.state.getName(), w.color.getName(), w.flag, w.success.getName());
         }
         public String template(String type) {
             return "Wizard|{state}|{color}|{flag}|{successColor}";
+        }
+        public String getTag() {
+            return "People";
         }
     };
 }

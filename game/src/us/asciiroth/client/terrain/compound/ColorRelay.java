@@ -66,5 +66,8 @@ public class ColorRelay extends Decorator {
         public String template(String type) {
             return "ColorRelay|{terrain}|{fromColor}|{toColor}";
         }
+        public String getTag() {
+            return "Utility Terrain";
+        }
     };
 }

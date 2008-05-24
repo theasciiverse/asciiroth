@@ -41,5 +41,8 @@ public class Cloud extends FlatTerrain {
         public Cloud create(String[] args) {
             return new Cloud();
         }
+        public String getTag() {
+            return "Outside Terrain";
+        }
     };
 }

@@ -85,5 +85,8 @@ public class FarthapodNest extends Impassable implements ColorListener {
         public String template(String type) {
             return "FarthapodNest|{color}";
         }
+        public String getTag() {
+            return "Agents";
+        }
     };
 }

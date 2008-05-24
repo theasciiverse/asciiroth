@@ -43,5 +43,8 @@ public class Bullet extends Ammunition {
         public Bullet create(String[] args) {
             return new Bullet();
         }
+        public String getTag() {
+            return "Ammunition";
+        }
     };
 }

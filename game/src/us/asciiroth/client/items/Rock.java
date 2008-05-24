@@ -44,5 +44,8 @@ public class Rock extends AbstractItem {
         public Rock create(String[] args) {
             return new Rock();
         }
+        public String getTag() {
+            return "Weapon";
+        }
     };
 }

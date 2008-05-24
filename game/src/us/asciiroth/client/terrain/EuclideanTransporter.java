@@ -96,5 +96,8 @@ public class EuclideanTransporter extends AbstractTerrain implements Animated {
         public String template(String type) {
             return "EuclideanTransporter|{boardID}|{x}|{y}|{state}";
         }
-    };
+        public String getTag() {
+            return "Puzzle Terrain";
+        }
+};
 }

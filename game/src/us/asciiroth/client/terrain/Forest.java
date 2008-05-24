@@ -34,6 +34,9 @@ public class Forest extends FlatTerrain {
         public Forest create(String[] args) {
             return new Forest();
         }
+        public String getTag() {
+            return "Outside Terrain";
+        }
     };
 
 }

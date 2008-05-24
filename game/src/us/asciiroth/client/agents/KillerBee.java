@@ -66,5 +66,8 @@ public class KillerBee extends Flier implements Animated {
         public String template(String type) {
             return "KillerBee|{color}";
         }
+        public String getTag() {
+            return "Agents";
+        }
     };
 }

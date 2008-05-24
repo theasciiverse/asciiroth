@@ -80,5 +80,8 @@ public class Teleporter extends LowImpassableTerrain implements Animated {
         public String template(String type) {
             return "Teleporter|{boardID}|{x}|{y}";
         }
+        public String getTag() {
+            return "Miscellaneous";
+        }
     };
 }

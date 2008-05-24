@@ -82,5 +82,8 @@ public class Squeaky extends AbstractAgent implements Animated {
         public String template(String type) {
             return "Squeaky|{color}";
         }
+        public String getTag() {
+            return "Agents";
+        }
     };
 }

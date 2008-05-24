@@ -83,5 +83,8 @@ public class EndIf extends Decorator {
         public String template(String type) {
             return "EndIf|{terrain}|{testValue}|{url}";
         }
+        public String getTag() {
+            return "Triggers";
+        }
     };
 }

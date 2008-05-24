@@ -54,4 +54,10 @@ public interface Serializer<T extends Piece> {
      * @return  a key-like template that can be used in the editor
      */
     public String template(String type);
+    
+    /**
+     * A category to file this piece under in the editor.
+     * @return string
+     */
+    public String getTag();
 }

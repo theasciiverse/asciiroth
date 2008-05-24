@@ -184,5 +184,8 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
         public String template(String type) {
             return "DualTerrain|{terrain}|{terrain}|{state}|{color}";
         }
+        public String getTag() {
+            return "Utility Terrain";
+        }
     };
 }

@@ -97,5 +97,8 @@ public class TriggerUnless extends Trigger {
         public String template(String type) {
             return "TriggerUnless|{terrain}|{testValue}|{color}|{message?}";
         }
+        public String getTag() {
+            return "Triggers";
+        }
     };
 }

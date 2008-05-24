@@ -64,5 +64,8 @@ public class Unequipper extends Decorator {
         public String template(String type) {
             return "Unequipper|{terrain}|{color}|{item}";
         }
+        public String getTag() {
+            return "Utility Terrain";
+        }
     };
 }

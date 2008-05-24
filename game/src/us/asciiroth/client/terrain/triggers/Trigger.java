@@ -96,5 +96,8 @@ public class Trigger extends Decorator {
         public String template(String type) {
             return "Trigger|{terrain}|{color}|{message?}";
         }
+        public String getTag() {
+            return "Triggers";
+        }
     };
 }

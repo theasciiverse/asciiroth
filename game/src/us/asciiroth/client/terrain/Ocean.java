@@ -49,5 +49,8 @@ public class Ocean extends LowImpassableTerrain {
         public Ocean create(String[] args) {
             return new Ocean();
         }
+        public String getTag() {
+            return "Water Terrain";
+        }
     };
 }

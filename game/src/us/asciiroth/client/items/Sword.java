@@ -30,5 +30,8 @@ public class Sword extends AbstractItem implements Weapon {
         public Sword create(String[] args) {
             return new Sword();
         }
+        public String getTag() {
+            return "Weapon";
+        }
     };
 }

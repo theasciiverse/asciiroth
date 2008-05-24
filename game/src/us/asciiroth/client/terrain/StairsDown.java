@@ -42,5 +42,8 @@ public class StairsDown extends FlatTerrain {
         public StairsDown create(String[] args) {
             return new StairsDown();
         }
+        public String getTag() {
+            return "Miscellaneous";
+        }
     };
 }

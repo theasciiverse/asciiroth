@@ -34,5 +34,8 @@ public class TallGrass extends Grass {
         public TallGrass create(String[] args) {
             return new TallGrass();
         }
+        public String getTag() {
+            return "Grasses";
+        }
     };
 }

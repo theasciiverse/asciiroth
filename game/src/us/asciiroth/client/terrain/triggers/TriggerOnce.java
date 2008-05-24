@@ -101,5 +101,8 @@ public class TriggerOnce extends Trigger {
         public String template(String type) {
             return "TriggerOnce|{terrain}|{color}|{message}";
         }
+        public String getTag() {
+            return "Triggers";
+        }
     };
 }

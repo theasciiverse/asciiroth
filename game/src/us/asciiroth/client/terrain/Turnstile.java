@@ -124,5 +124,8 @@ public class Turnstile extends AbstractTerrain implements Animated, ColorListene
         public String template(String key) {
             return "Turnstile|{direction}|{color}";
         }
+        public String getTag() {
+            return "Puzzle Terrain";
+        }
     };
 }

@@ -51,5 +51,8 @@ public class Key extends AbstractItem {
         public String template(String key) {
             return "Key|{color}";
         }
+        public String getTag() {
+            return "Puzzle Terrain";
+        }
     };
 }

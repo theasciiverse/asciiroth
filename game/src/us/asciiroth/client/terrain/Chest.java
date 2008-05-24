@@ -90,5 +90,8 @@ public class Chest extends AbstractTerrain {
         public String template(String type) {
             return "Chest|{item?}|{color}";
         }
+        public String getTag() {
+            return "Puzzle Terrain";
+        }
     };
 }

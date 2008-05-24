@@ -45,5 +45,8 @@ public class ImpassableCliffs extends Impassable {
         public ImpassableCliffs create(String[] args) {
             return new ImpassableCliffs();
         }
+        public String getTag() {
+            return "Outside Terrain";
+        }
     };
 }

@@ -193,5 +193,8 @@ public class FishPool extends WaterBase implements Animated {
         public String template(String type) {
             return "FishPool|{terrain}|{state}";
         }
+        public String getTag() {
+            return "Water Terrain";
+        }
     };
 }

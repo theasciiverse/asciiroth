@@ -98,5 +98,8 @@ public class TriggerOnceIfNot extends TriggerOnce {
         public String template(String type) {
             return "TriggerOnceIfNot|{terrain}|{testValue}|{color}|{message?}";
         }
-    };
+        public String getTag() {
+            return "Triggers";
+        }
+};
 }

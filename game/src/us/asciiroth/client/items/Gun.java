@@ -47,5 +47,8 @@ public class Gun extends AbstractItem implements Weapon {
         public Gun create(String[] args) {
             return new Gun();
         }
+        public String getTag() {
+            return "Weapon";
+        }
     };
 }

@@ -34,5 +34,8 @@ public class BunchGrass extends Grass {
         public BunchGrass create(String[] args) {
             return new BunchGrass();
         }
+        public String getTag() {
+            return "Grasses";
+        }
     };
 }

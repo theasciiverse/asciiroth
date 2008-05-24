@@ -34,6 +34,9 @@ public class Sky extends LowImpassableTerrain {
         public Sky create(String[] args) {
             return new Sky();
         }
+        public String getTag() {
+            return "Outside Terrain";
+        }
     };
 
 }

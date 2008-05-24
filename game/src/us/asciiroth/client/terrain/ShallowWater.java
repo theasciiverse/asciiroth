@@ -39,5 +39,8 @@ public class ShallowWater extends FlatTerrain {
         public ShallowWater create(String[] args) {
             return new ShallowWater();
         }
-    };
+        public String getTag() {
+            return "Water Terrain";
+        }
+};
 }

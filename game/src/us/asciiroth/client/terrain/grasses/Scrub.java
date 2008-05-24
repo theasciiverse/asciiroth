@@ -35,6 +35,9 @@ public class Scrub extends Grass {
         public Scrub create(String[] args) {
             return new Scrub();
         }
+        public String getTag() {
+            return "Grasses";
+        }
     };
 
 }

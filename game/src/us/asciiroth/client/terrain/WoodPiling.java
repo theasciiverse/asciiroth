@@ -35,5 +35,8 @@ public class WoodPiling extends Impassable {
         public WoodPiling create(String[] args) {
             return new WoodPiling();
         }
+        public String getTag() {
+            return "Walls";
+        }
     };
 }

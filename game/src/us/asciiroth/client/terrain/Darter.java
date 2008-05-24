@@ -106,5 +106,8 @@ public class Darter extends Impassable implements Terrain, Animated, ColorListen
         public String template(String key) {
             return "Darter|{direction?}|{color}|{state}";
         }
+        public String getTag() {
+            return "Puzzle Terrain";
+        }
     };
 }

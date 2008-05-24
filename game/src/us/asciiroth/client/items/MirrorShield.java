@@ -35,5 +35,8 @@ public class MirrorShield extends AbstractItem {
         public MirrorShield create(String[] args) {
             return new MirrorShield();
         }
+        public String getTag() {
+            return "Power-Ups";
+        }
     };
 }

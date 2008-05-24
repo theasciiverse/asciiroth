@@ -40,5 +40,8 @@ public class FishingPole extends AbstractItem {
         public FishingPole create(String[] args) {
             return new FishingPole();
         }
+        public String getTag() {
+            return "Tools";
+        }
     };
 }

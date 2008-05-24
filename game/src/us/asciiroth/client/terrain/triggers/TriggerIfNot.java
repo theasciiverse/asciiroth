@@ -94,5 +94,8 @@ public class TriggerIfNot extends Trigger {
         public String template(String type) {
             return "TriggerIfNot|{terrain}|{testValue}|{color}|{message?}";
         }
+        public String getTag() {
+            return "Triggers";
+        }
     };
 }

@@ -43,5 +43,8 @@ public class Arrow extends Ammunition {
         public Arrow create(String[] args) {
             return new Arrow();
         }
+        public String getTag() {
+            return "Ammunition";
+        }
     };
 }

@@ -34,5 +34,8 @@ public class Bushes extends FlatTerrain {
         public Bushes create(String[] args) {
             return new Bushes();
         }
+        public String getTag() {
+            return "Outside Terrain";
+        }
     };
 }

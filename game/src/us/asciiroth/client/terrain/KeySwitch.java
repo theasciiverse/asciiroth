@@ -89,5 +89,8 @@ public class KeySwitch extends Impassable {
         public String template(String key) {
             return "KeySwitch|{color}|{state}";
         }
+        public String getTag() {
+            return "Puzzle Terrain";
+        }
     };
 }

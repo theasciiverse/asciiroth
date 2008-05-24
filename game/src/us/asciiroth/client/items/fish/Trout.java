@@ -51,5 +51,8 @@ public class Trout extends Fish {
         public Trout create(String[] args) {
             return new Trout();
         }
+        public String getTag() {
+            return "Fish";
+        }
     };
 }

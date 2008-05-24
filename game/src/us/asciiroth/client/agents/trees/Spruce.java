@@ -34,5 +34,8 @@ public class Spruce extends Tree {
         public Spruce create(String[] args) {
             return new Spruce();
         }
+        public String getTag() {
+            return "Tree";
+        }
     };
 }

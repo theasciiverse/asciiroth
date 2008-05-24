@@ -123,5 +123,8 @@ public class BeeHive extends Impassable implements ColorListener {
         public String template(String type) {
             return "BeeHive|{color}";
         }
+        public String getTag() {
+            return "Agents";
+        }
     };
 }

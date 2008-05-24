@@ -40,5 +40,8 @@ public class Healer extends AbstractItem {
         public Healer create(String[] args) {
             return new Healer();
         }
+        public String getTag() {
+            return "Power-Ups";
+        }
     };
 }

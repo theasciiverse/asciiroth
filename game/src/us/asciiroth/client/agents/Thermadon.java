@@ -89,5 +89,8 @@ public class Thermadon extends AbstractAgent implements Agent, Animated {
         public String template(String type) {
             return "Thermadon|{color}";
         }
+        public String getTag() {
+            return "Agents";
+        }
     };
 }

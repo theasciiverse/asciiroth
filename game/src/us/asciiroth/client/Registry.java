@@ -16,7 +16,6 @@
 package us.asciiroth.client;
 
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.Map;
 
 import us.asciiroth.client.agents.Boulder;
@@ -64,10 +63,10 @@ import us.asciiroth.client.items.EuclideanShard;
 import us.asciiroth.client.items.Fire;
 import us.asciiroth.client.items.Fireball;
 import us.asciiroth.client.items.FishingPole;
+import us.asciiroth.client.items.GlassEye;
 import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.Gun;
 import us.asciiroth.client.items.Healer;
-import us.asciiroth.client.items.GlassEye;
 import us.asciiroth.client.items.Key;
 import us.asciiroth.client.items.MirrorShield;
 import us.asciiroth.client.items.Parabullet;
@@ -276,18 +275,33 @@ public class Registry {
         return (T)getPiece( getKey(piece) );
     }
     
-    /*
-    public static final <T> Set<T> emptySet() {
-    return (Set<T>) EMPTY_SET;
-    }     */
-    
     /**
      * Get the templates for all available pieces; used by the editor to create a library of 
      * types from which individual instances can be created.
      * 
      * @return  a Map of keys and their associated templates
      */
-    public Map<String, String> getTemplates() {
+    public Map<String, Map<String, String>> getSerializersByTags() {
+        Map<String, Map<String, String>> map = new HashMap<String, Map<String, String>>();
+        
+        for (Map.Entry<String, Serializer> entry : sers.entrySet()) {
+            String key = entry.getKey();
+            Serializer s = entry.getValue();
+            if ((s.example() instanceof Ammunition) || 
+                (s.example() instanceof Fish) || 
+                (s.example() instanceof Effect))  {
+                    continue;    
+            }
+            
+            Map<String, String> entries = map.get(s.getTag());
+            if (entries == null) {
+                entries = new HashMap<String, String>();
+                map.put(s.getTag(), entries);
+            }
+            entries.put(key, s.template(key));
+        }
+        return map;
+        /*
         Map<String, String> templates = new HashMap<String, String>();
         for (Iterator i = sers.keySet().iterator(); i.hasNext();) {
             String key = (String)i.next();
@@ -301,6 +315,7 @@ public class Registry {
             }
         }
         return templates;
+        */
     }
     /**
      * Get an example instance for the given type. These are used by the editor to illustrate

@@ -53,5 +53,8 @@ public class Fountain extends Impassable implements Animated {
         public Fountain create(String[] args) {
             return new Fountain();
         }
+        public String getTag() {
+            return "Water Terrain";
+        }
     };
 }

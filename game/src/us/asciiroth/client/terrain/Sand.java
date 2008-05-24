@@ -34,5 +34,8 @@ public class Sand extends FlatTerrain {
         public Sand create(String[] args) {
             return new Sand();
         }
+        public String getTag() {
+            return "Outside Terrain";
+        }
     };
 }

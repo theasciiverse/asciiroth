@@ -68,7 +68,9 @@ public class Cliff extends Decorator {
         public String template(String type) {
             return "Cliff|{terrain}";
         }
-        
+        public String getTag() {
+            return "Outside Terrain";
+        }
     };
     
 }

@@ -39,5 +39,8 @@ public class Wall extends Impassable implements Terrain {
         public Wall create(String[] args) {
             return new Wall();
         }
+        public String getTag() {
+            return "Walls";
+        }
     };
 }

@@ -62,5 +62,8 @@ public class Unflagger extends Decorator {
         public String template(String type) {
             return "Unflagger|{terrain}|{color}|{flag}";
         }
+        public String getTag() {
+            return "Utility Terrain";
+        }
     };
 }

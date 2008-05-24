@@ -47,5 +47,8 @@ public class Bow extends AbstractItem implements Weapon {
         public Bow create(String[] args) {
             return new Bow();
         }
+        public String getTag() {
+            return "Weapon";
+        }
     };
 }

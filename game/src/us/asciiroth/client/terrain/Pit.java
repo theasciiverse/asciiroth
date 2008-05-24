@@ -61,5 +61,8 @@ public class Pit extends LowImpassableTerrain implements Terrain {
         public Pit create(String[] args) {
             return new Pit();
         }
+        public String getTag() {
+            return "Puzzle Terrain";
+        }
     };
 }

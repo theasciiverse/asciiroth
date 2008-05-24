@@ -55,11 +55,16 @@ public abstract class TalkingNPC extends NPC implements Animated {
         super.onHitBy(event, agentLoc, agent, dir);
         // Assuming NPC is not hostile... which means player isn't wielding
         // a weapon at this NPC
+        
+        // TODO: This doesn't work, because the agent is replaced and then 
+        // the rest of the method executes, and this peaceful NPC, now off the
+        // board, fires a color event. There's many things about NPCs that 
+        
         if (state.isOff() && (agent instanceof Player)) {
             if (event.getPlayer().getFlags().is(flag)){
-                event.getBoard().fireColorEvent(event, color);
-            } else {
                 event.getBoard().fireColorEvent(event, success);
+            } else {
+                event.getBoard().fireColorEvent(event, color);
             }
         }
     }

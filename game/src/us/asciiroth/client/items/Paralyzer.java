@@ -48,5 +48,8 @@ public class Paralyzer extends AbstractItem implements Weapon {
         public Paralyzer create(String[] args) {
             return new Paralyzer();
         }
+        public String getTag() {
+            return "Weapon";
+        }
     };
 }

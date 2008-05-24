@@ -30,5 +30,8 @@ public class VineWall extends Impassable {
         public VineWall create(String[] args) {
             return new VineWall();
         }
+        public String getTag() {
+            return "Walls";
+        }
     };
 }

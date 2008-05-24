@@ -36,5 +36,8 @@ public class Fireball extends Grenade {
         public Fireball create(String[] args) {
             return new Fireball();
         }
+        public String getTag() {
+            return "Weapon";
+        }
     };
 }

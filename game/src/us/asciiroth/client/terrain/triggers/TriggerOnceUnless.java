@@ -99,5 +99,8 @@ public class TriggerOnceUnless extends TriggerOnce {
         public String template(String type) {
             return "TriggerOnceUnless|{terrain}|{testValue}|{color}|{message?}";
         }
+        public String getTag() {
+            return "Triggers";
+        }
     };
 }

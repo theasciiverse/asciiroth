@@ -35,5 +35,8 @@ public class Pier extends FlatTerrain {
         public Pier create(String[] args) {
             return new Pier();
         }
+        public String getTag() {
+            return "Outside Terrain";
+        }
     };
 }

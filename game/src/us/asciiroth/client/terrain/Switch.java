@@ -97,5 +97,9 @@ public class Switch extends Impassable {
         public String template(String key) {
             return "Switch|{color}|{state}";
         }
+        public String getTag() {
+            return "Puzzle Terrain";
+        }
+        
     };
 }

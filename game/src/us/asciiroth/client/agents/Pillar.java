@@ -41,5 +41,8 @@ public class Pillar extends ImmobileAgent {
         public Pillar create(String[] args) {
             return new Pillar();
         }
+        public String getTag() {
+            return "Miscellaneous";
+        }
     };
 }

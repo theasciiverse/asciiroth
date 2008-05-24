@@ -148,5 +148,8 @@ public class Corvid extends Flier implements Animated {
         public String template(String type) {
             return "Corvid|{color}|{item?}";
         }
+        public String getTag() {
+            return "Agents";
+        }
     };
 }

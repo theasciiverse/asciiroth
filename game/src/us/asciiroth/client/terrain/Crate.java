@@ -83,5 +83,8 @@ public class Crate extends AbstractTerrain {
         public String template(String type) {
             return "Crate|{item}";
         }
+        public String getTag() {
+            return "Puzzle Terrain";
+        }
     };
 }

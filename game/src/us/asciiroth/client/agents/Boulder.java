@@ -56,5 +56,8 @@ public class Boulder extends AbstractAgent {
         public Boulder create(String[] args) {
             return new Boulder();
         }
+        public String getTag() {
+            return "Puzzle Terrain";
+        }
     };
 }

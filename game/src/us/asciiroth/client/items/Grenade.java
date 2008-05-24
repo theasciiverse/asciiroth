@@ -54,5 +54,8 @@ public class Grenade extends AbstractItem implements Weapon {
         public Grenade create(String[] args) {
             return new Grenade();
         }
+        public String getTag() {
+            return "Weapon";
+        }
     };
 }

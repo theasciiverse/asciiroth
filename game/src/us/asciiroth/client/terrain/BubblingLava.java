@@ -94,5 +94,8 @@ public class BubblingLava extends LavaBase implements Animated {
         public BubblingLava create(String[] args) {
             return new BubblingLava();
         }
+        public String getTag() {
+            return "Miscellaneous";
+        }
     };
 }

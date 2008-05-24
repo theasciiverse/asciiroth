@@ -59,6 +59,9 @@ public class GlassEye extends AbstractItem {
         public GlassEye create(String[] args) {
             return new GlassEye();
         }
+        public String getTag() {
+            return "Power-Ups";
+        }
     };
 
 }

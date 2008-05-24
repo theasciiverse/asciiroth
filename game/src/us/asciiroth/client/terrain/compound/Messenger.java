@@ -62,5 +62,8 @@ public class Messenger extends Decorator {
         public String template(String type) {
             return "Messenger|{terrain}|{color}|{message}";
         }
+        public String getTag() {
+            return "Utility Terrain";
+        }
     };
 }

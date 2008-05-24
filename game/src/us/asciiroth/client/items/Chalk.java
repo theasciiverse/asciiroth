@@ -58,5 +58,8 @@ public class Chalk extends AbstractItem {
         public Chalk create(String[] args) {
             return new Chalk();
         }
+        public String getTag() {
+            return "Tools";
+        }
     };
 }

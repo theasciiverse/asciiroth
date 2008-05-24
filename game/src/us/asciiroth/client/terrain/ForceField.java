@@ -134,5 +134,8 @@ public class ForceField extends AbstractTerrain implements ColorListener, Animat
         public String template(String type) {
             return "ForceField|{direction}|{color}|{state}";
         }
+        public String getTag() {
+            return "Puzzle Terrain";
+        }
     };
 }

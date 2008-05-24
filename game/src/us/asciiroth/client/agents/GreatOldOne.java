@@ -82,5 +82,8 @@ public class GreatOldOne extends AbstractAgent implements Animated {
         public String template(String type) {
             return "GreatOldOne|{color}";
         }
+        public String getTag() {
+            return "Agents";
+        }
     };
 }

@@ -45,5 +45,8 @@ public class EuclideanShard extends AbstractItem {
         public String template(String type) {
             return "EuclideanShard|{color}";
         }
+        public String getTag() {
+            return "Puzzle Terrain";
+        }
     };
 }

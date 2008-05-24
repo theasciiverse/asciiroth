@@ -55,5 +55,8 @@ public class Flowers extends FlatTerrain {
         public String template(String type) {
             return "Flowers|{color}";
         }
+        public String getTag() {
+            return "Outside Terrain";
+        }
     };
 }

@@ -43,5 +43,8 @@ public class StairsUp extends FlatTerrain {
         public StairsUp create(String[] args) {
             return new StairsUp();
         }
+        public String getTag() {
+            return "Miscellaneous";
+        }
     };
 }

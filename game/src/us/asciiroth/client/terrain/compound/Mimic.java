@@ -19,11 +19,15 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
+import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TerrainProxy;
+import us.asciiroth.client.event.Events;
+import us.asciiroth.client.items.GlassEye;
 import us.asciiroth.client.terrain.Decorator;
 import us.asciiroth.client.terrain.Floor;
 import us.asciiroth.client.terrain.Wall;
@@ -70,6 +74,17 @@ public class Mimic extends Decorator implements TerrainProxy {
     public Symbol getSymbol() {
         return appearsAs.getSymbol();
     }
+    @Override
+    public void onAdjacentTo(Context context, Cell cell) {
+        Item item = context.getPlayer().getBag().getSelected();
+        if (item instanceof GlassEye) {
+            Events.get().fireRerender(cell, this, terrain.getSymbol());    
+        }
+    }
+    @Override
+    public void onNotAdjacentTo(Context context, Cell cell) {
+        Events.get().fireRerender(cell, this, appearsAs.getSymbol());
+    }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<Mimic>() {
         public Mimic create(String[] args) {
@@ -87,6 +102,9 @@ public class Mimic extends Decorator implements TerrainProxy {
         }
         public String template(String type) {
             return "Mimic|{appearsAsTerrain}|{actualTerrain}|{color}";
+        }
+        public String getTag() {
+            return "Utility Terrain";
         }
     };
     

@@ -52,5 +52,8 @@ public class AgentCreator extends Decorator {
         public String template(String type) {
             return "AgentCreator|{terrain}|{color}|{agent}";
         }
+        public String getTag() {
+            return "Utility Terrain";
+        }
     };
 }

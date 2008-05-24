@@ -33,6 +33,9 @@ public class Maple extends Tree {
         public Maple create(String[] args) {
             return new Maple();
         }
+        public String getTag() {
+            return "Tree";
+        }
     };
     
 }

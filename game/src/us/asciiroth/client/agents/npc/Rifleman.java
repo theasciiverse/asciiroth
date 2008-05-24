@@ -99,5 +99,8 @@ public class Rifleman extends NPC {
         public String template(String type) {
             return "Rifleman|{state}|{color}";
         }
+        public String getTag() {
+            return "People";
+        }
     };
 }

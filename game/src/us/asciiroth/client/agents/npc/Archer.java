@@ -100,5 +100,8 @@ public class Archer extends NPC {
         public String template(String type) {
             return "Archer|{state}|{color}";
         }
+        public String getTag() {
+            return "People";
+        }
     };
 }

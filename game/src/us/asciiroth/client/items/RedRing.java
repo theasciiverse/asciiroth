@@ -63,6 +63,9 @@ public class RedRing extends AbstractItem {
         public RedRing create(String[] args) {
             return new RedRing();
         }
+        public String getTag() {
+            return "Power-Ups";
+        }
     };
 
 }

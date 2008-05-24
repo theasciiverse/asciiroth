@@ -42,5 +42,8 @@ public class Carp extends Fish {
         public Carp create(String[] args) {
             return new Carp();
         }
+        public String getTag() {
+            return "Fish";
+        }
     };
 }

@@ -126,5 +126,8 @@ public class EuclideanEngine extends AbstractTerrain implements Animated {
         public String template(String type) {
             return "EuclideanEngine|{color}|{state}";
         }
+        public String getTag() {
+            return "Puzzle Terrain";
+        }
     };
 }

@@ -33,6 +33,9 @@ public class Cactus extends Tree {
         public Cactus create(String[] args) {
             return new Cactus();
         }
+        public String getTag() {
+            return "Tree";
+        }
     };
     
 }

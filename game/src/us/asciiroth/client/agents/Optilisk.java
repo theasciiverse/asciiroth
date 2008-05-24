@@ -95,6 +95,9 @@ public class Optilisk extends AbstractAgent implements Animated {
         public String template(String type) {
             return "Optilisk|{color}";
         }
+        public String getTag() {
+            return "Agents";
+        }
     };
 
 }

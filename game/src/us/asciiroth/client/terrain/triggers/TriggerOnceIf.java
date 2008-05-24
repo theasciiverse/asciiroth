@@ -89,6 +89,9 @@ public class TriggerOnceIf extends TriggerOnce {
         public String template(String type) {
             return "TriggerOnceIf|{terrain}|{testValue}|{color}|{message?}";
         }
+        public String getTag() {
+            return "Triggers";
+        }
     };
 
 }
