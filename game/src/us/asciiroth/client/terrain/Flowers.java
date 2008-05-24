@@ -34,11 +34,11 @@ public class Flowers extends FlatTerrain {
         super("Flowers", color, new Symbol("&#969;", color, Color.GRASS));
     }
     @Override
-    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         return true;
     }
     @Override
-    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         return true;
     }
     /** Type serializer. */

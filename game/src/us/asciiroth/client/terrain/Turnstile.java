@@ -74,29 +74,29 @@ public class Turnstile extends AbstractTerrain implements Animated, ColorListene
     public Direction getDirection() {
         return direction;
     }
-    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         // this.direction must be EAST or WEST
         return (this.direction == direction);
     }
-    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         // this.direction must be EAST or WEST
         return (this.direction == direction);
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
-        if (!canEnter(agent, event.getDirection(), from, to)) {
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        if (!canEnter(agent, from, to, dir)) {
             event.cancel();
         }
     }
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to) {
-        if (!canExit(agent, event.getDirection(), from, to)) {
+    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        if (!canExit(agent, from, to, dir)) {
             event.cancel();
         }
     }
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
-        if (!canEnter(null, event.getDirection(), null, null)) {
+        if (!canEnter(null, null, null, flier.getDirection())) {
             event.cancel();
         }
     }

@@ -61,14 +61,14 @@ public class EuclideanEngine extends AbstractTerrain implements Animated {
             };
         }
     }
-    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         return false;
     }
-    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         return false;
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         event.cancel();
         if (state.isOff()) {
             Item item = event.getPlayer().getBag().getSelected();

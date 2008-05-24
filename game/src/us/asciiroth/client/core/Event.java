@@ -26,38 +26,15 @@ import us.asciiroth.client.event.Events;
  */
 public class Event extends Context {
 
-    /**
-     * Not every event involves a direction, but so many do that it is baked into 
-     * the event class. It is rather odd, since so much else is passed alongside
-     * the event object to the event callback methods; but removing it would 
-     * cause many headaches.
-     */
-    private Direction direction;
     private boolean cancelled;
     
     /**
      * 
      * @param player
      * @param board
-     * @param direction
      */
-    public Event(Player player, Board board, Direction direction) {
+    public Event(Player player, Board board) {
         super(player, board);
-        this.direction = direction;
-    }
-    /**
-     * Get the direction invovled in this event, if any.
-     * @return  the direction of the current event (or null if there is no direction).
-     */
-    public Direction getDirection() {
-        return direction;
-    }
-    /**
-     * Set a new direction.
-     * @param direction
-     */
-    public void setDirection(Direction direction) {
-        this.direction = direction;
     }
     /**
      * Cancel this event. Usually this means the originally intended action is prevented,

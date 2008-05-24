@@ -19,6 +19,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.State;
@@ -49,9 +50,9 @@ public abstract class TalkingNPC extends NPC implements Animated {
      * fire either a failure color event or a success color event.
      */
     @Override
-    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
+    public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         // Handles attack, and conversion to hostility
-        super.onHitBy(event, agentLoc, agent);
+        super.onHitBy(event, agentLoc, agent, dir);
         // Assuming NPC is not hostile... which means player isn't wielding
         // a weapon at this NPC
         if (state.isOff() && (agent instanceof Player)) {

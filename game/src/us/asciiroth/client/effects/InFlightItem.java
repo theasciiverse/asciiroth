@@ -76,47 +76,47 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick <= squares) {
-            inFlight(Game.get().createEvent(direction), cell);    
+            inFlight(Game.get().createEvent(), cell);
         } else {
-            endFlight(Game.get().createEvent(direction), cell);
+            endFlight(Game.get().createEvent(), cell);
         }
     }
-    private void inFlight(Event event, Cell cell) {
+    private void inFlight(Event e, Cell cell) {
         // Try to move to the next square, and then deal with the consequences.
-        Cell next = cell.getAdjacentCell(event.getDirection());
+        Cell next = cell.getAdjacentCell(direction);
         if (next != null) {
             // Some agents it makes sense for an item to fall next to them,
             // but it looks odd to me when you throw something like the hammer.
             // It's okay for now though.
             Agent agent = next.getAgent();
             if (agent != null) {
-                Player player = event.getPlayer();
+                Player player = e.getPlayer();
                 // Agent cannot hit self, and non-player agents cannot hit other non-players.
                 if (originator != agent && (player == originator || player == agent)) {
-                    agent.onHitBy(event, next, item);
-                    if (!event.isCancelled()) {
-                        item.onHit(event, next, agent);    
+                    agent.onHitBy(e, next, item, direction);
+                    if (!e.isCancelled()) {
+                        item.onHit(e, next, agent);    
                     }
                 }
-                event.cancel();
+                e.cancel();
             } else {
-                next.getTerrain().onFlyOver(event, next, this);
+                next.getTerrain().onFlyOver(e, next, this);
             }
         } else {
-            event.cancel();
+            e.cancel();
         }
-        if (event.isCancelled()) {
-            endFlight(event, cell);
+        if (e.isCancelled()) {
+            endFlight(e, cell);
         } else {
             cell.getEffects().moveEffectTo(next, this);
         }
     }
     
-    protected void endFlight(Event event, Cell cell) {
+    protected void endFlight(Event e, Cell cell) {
         cell.getEffects().remove(this);
         // TODO: item.onFall() is similar to Ammunition... but Ammunition is 
         // important as a marker interface as it's how we determine a piece is
         // transient and shouldn't be saved on the board.
-        Game.get().drop(event, cell, item);
+        Game.get().drop(e, cell, item);
     }
 }

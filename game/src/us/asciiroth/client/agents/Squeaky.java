@@ -22,6 +22,7 @@ import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
@@ -50,11 +51,11 @@ public class Squeaky extends AbstractAgent implements Animated {
     }
     
     @Override
-    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
+    public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         event.cancel();
     }
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent) {
+    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.SQUEAKY_DAMAGE);
     }
     @Override

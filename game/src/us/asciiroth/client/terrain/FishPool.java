@@ -82,7 +82,7 @@ public class FishPool extends WaterBase implements Animated {
     }
 
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         Player player = event.getPlayer();
         Item item = event.getPlayer().getBag().getSelected();
         if (state.isOn()) {
@@ -90,7 +90,7 @@ public class FishPool extends WaterBase implements Animated {
                 catchFish(event, player, to);
             }
         }
-        super.onEnter(event, agent, from, to);
+        super.onEnter(event, agent, from, to, dir);
     }
     
     private void catchFish(Event event, Player player, Cell to) {

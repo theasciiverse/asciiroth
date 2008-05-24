@@ -5,6 +5,7 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
@@ -47,7 +48,7 @@ public class Teleporter extends LowImpassableTerrain implements Animated {
         this.y = y;
     }
     @Override
-    public void onEnter(final Event event, Agent agent, final Cell from, final Cell to) {
+    public void onEnter(final Event event, Agent agent, final Cell from, final Cell to, Direction dir) {
         // TODO: Duplicated in cave entrance...
         event.cancel();
         if (agent == event.getPlayer()) {

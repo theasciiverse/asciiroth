@@ -50,7 +50,7 @@ public interface Agent extends Piece {
      * @param to
      * @return  true if the agent can enter the terrain moving between the 
      *          two cells using the indicated direction
-     * @see us.asciiroth.client.core.Terrain#canEnter(Agent, Direction, Cell, Cell)
+     * @see us.asciiroth.client.core.Terrain#canEnter(Agent, Cell, Cell, Direction)
      */
     public boolean canEnter(Terrain terrain, Direction direction, Cell from, Cell to);
     /**
@@ -61,8 +61,9 @@ public interface Agent extends Piece {
      * @param event
      * @param agentLoc
      * @param agent
+     * @param dir
      */
-    public void onHit(Event event, Cell agentLoc, Agent agent);
+    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir);
     
     /**
      * Called when this agent is hit by another agent (another agent collides 
@@ -72,8 +73,9 @@ public interface Agent extends Piece {
      * @param event
      * @param agentLoc
      * @param agent
+     * @param dir
      */
-    public void onHitBy(Event event, Cell agentLoc, Agent agent);
+    public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir);
     
     /**
      * Called when this agent is hit by another item, either by being thrown, 
@@ -81,8 +83,9 @@ public interface Agent extends Piece {
      * @param event
      * @param itemLoc
      * @param item
+     * @param dir
      */
-    public void onHitBy(Event event, Cell itemLoc, Item item);
+    public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir);
     
     /**
      * Called when the agent dies on a given cell.

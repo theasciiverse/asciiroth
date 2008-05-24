@@ -39,11 +39,11 @@ public abstract class LowImpassableTerrain extends Impassable {
         super(name, symbol);
     }
     @Override
-    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         return (agent instanceof Flier);
     }
     @Override
-    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         return (agent instanceof Flier);
     }
     @Override
@@ -51,17 +51,17 @@ public abstract class LowImpassableTerrain extends Impassable {
         // No event cancel.
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         // Fliers can go over low impassable terrain, others cannot.
         if (!(agent instanceof Flier)) {
-            super.onEnter(event, agent, from, to);    
+            super.onEnter(event, agent, from, to, dir);    
         }
     }
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to) {
+    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         // Fliers can go over low impassable terrain, others cannot.
         if (!(agent instanceof Flier)) {
-            super.onExit(event, agent, from, to);    
+            super.onExit(event, agent, from, to, dir);
         }
     }
 }

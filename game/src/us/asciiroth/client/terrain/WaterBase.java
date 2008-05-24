@@ -17,6 +17,7 @@ package us.asciiroth.client.terrain;
 
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
@@ -38,7 +39,7 @@ public class WaterBase extends LowImpassableTerrain {
     }
     
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         Player player = event.getPlayer();
         Item item = player.getBag().getSelected();
         if (item instanceof BlueRing) {
@@ -49,15 +50,15 @@ public class WaterBase extends LowImpassableTerrain {
             }
             return;
         }
-        super.onEnter(event, agent, from, to);
+        super.onEnter(event, agent, from, to, dir);
     }
 
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to) {
+    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         Item item = event.getPlayer().getBag().getSelected();
         if (item instanceof BlueRing) {
             return;
         }
-        super.onExit(event, agent, from, to);
+        super.onExit(event, agent, from, to, dir);
     }
 }

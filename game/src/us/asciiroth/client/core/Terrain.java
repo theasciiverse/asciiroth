@@ -33,28 +33,28 @@ public interface Terrain extends Piece {
      * the cell. Error on the side of caution and return false if the answer
      * is ambiguous. 
      * @param agent
-     * @param direction
      * @param from
      * @param to
+     * @param direction
      * @return  true if the agent can enter the terrain moving between the 
      *          two cells using the indicated direction
      * @see us.asciiroth.client.board.Cell#canEnter(Cell, Agent, Direction, boolean)
      */
-    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to);
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction);
     /**
      * Can the agent exit this terrain? Without regard to side effects, 
      * this method should determine if the agent can actually move into 
      * the cell. Error on the side of caution and return false if the answer
      * is ambiguous. 
      * @param agent
-     * @param direction
      * @param from
      * @param to
+     * @param direction
      * @return  true if the agent can leave this cell going in the indicated 
      *          direction
      * @see us.asciiroth.client.board.Cell#canEnter(Cell, Agent, Direction, boolean)
      */
-    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to);
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction);
     
     /**
      * Agent attempting to leave the <code>from</code> cell, heading 
@@ -66,8 +66,9 @@ public interface Terrain extends Piece {
      * @param agent
      * @param from
      * @param to
+     * @param dir
      */
-    public void onEnter(Event event, Agent agent, Cell from, Cell to);
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir);
     /**
      * Agent attempting to exit the <code>from</code> cell, heading 
      * toward the <code>to</code> cell. If the event is cancelled at 
@@ -78,8 +79,9 @@ public interface Terrain extends Piece {
      * @param agent
      * @param from
      * @param to
+     * @param dir
      */
-    public void onExit(Event event, Agent agent, Cell from, Cell to);
+    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir);
     /**
      * Terrain has an item flying over it. If the event is cancelled
      * at this point, the item will fall to the ground on this cell.

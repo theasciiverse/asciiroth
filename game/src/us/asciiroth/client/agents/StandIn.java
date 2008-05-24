@@ -53,14 +53,14 @@ public abstract class StandIn implements Agent, Animated {
     public void onDie(Event event, Cell agentLoc) {
         agent.onDie(event, agentLoc);
     }
-    public void onHit(Event event, Cell agentLoc, Agent agent) {
-        agent.onHit(event, agentLoc, agent);
+    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+        agent.onHit(event, agentLoc, agent, dir);
     }
-    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
-        agent.onHitBy(event, agentLoc, agent);
+    public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
+        agent.onHitBy(event, agentLoc, agent, dir);
     }
-    public void onHitBy(Event event, Cell itemLoc, Item item) {
-        agent.onHitBy(event, itemLoc, item);
+    public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir) {
+        agent.onHitBy(event, itemLoc, item, dir);
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (agent instanceof Animated) {

@@ -44,15 +44,15 @@ public abstract class FlatTerrain extends AbstractTerrain {
     public FlatTerrain(String name, Color color, Symbol symbol) {
         super(name, color, symbol);
     }
-    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         return (!direction.isVertical());
     }
-    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         return (!direction.isVertical());
     }
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to) {
-        if (event.getDirection().isVertical()) {
+    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        if (dir.isVertical()) {
             event.cancel();
         }
     }

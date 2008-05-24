@@ -18,6 +18,7 @@ package us.asciiroth.client.terrain;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.PlayerBag;
@@ -40,10 +41,10 @@ public class Exchanger extends Impassable {
             .setOutside(Color.DARKSLATEGRAY, Color.BUILDING_WALL));
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         event.cancel();
         if (event.getPlayer() == agent) {
-            Cell otherSide = to.getAdjacentCell(event.getDirection());
+            Cell otherSide = to.getAdjacentCell(dir);
             Item otherItem = (Item)otherSide.getBag().last();
             Item selected = event.getPlayer().getBag().getSelected();
             if (selected != PlayerBag.EMPTY_HANDED && otherItem != null) {

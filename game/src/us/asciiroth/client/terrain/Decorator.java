@@ -69,19 +69,19 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
     public Terrain getProxiedTerrain() {
         return terrain;
     }
-    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
-        return terrain.canEnter(agent, direction, from, to);
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
+        return terrain.canEnter(agent, from, to, direction);
     }
-    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
-        return terrain.canExit(agent, direction, from, to);
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
+        return terrain.canExit(agent, from, to, direction);
     }
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
-        terrain.onEnter(event, agent, from, to);
-        onEnterInternal(event, agent, from, to);    
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        terrain.onEnter(event, agent, from, to, dir);
+        onEnterInternal(event, agent, from, to, dir);    
     }
-    public void onExit(Event event, Agent agent, Cell from, Cell to) {
-        terrain.onExit(event, agent, from, to);
-        onExitInternal(event, agent, from, to);
+    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        terrain.onExit(event, agent, from, to, dir);
+        onExitInternal(event, agent, from, to, dir);
     }
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
         terrain.onFlyOver(event, cell, flier);
@@ -106,8 +106,9 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      * @param agent
      * @param from
      * @param to
+     * @param dir
      */
-    public void onEnterInternal(Event event, Agent agent, Cell from, Cell to) {
+    public void onEnterInternal(Event event, Agent agent, Cell from, Cell to, Direction dir) {
     }
     /**
      * Override this method in subclasses in order to augment the onExit 
@@ -116,8 +117,9 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      * @param agent
      * @param from
      * @param to
+     * @param dir
      */
-    public void onExitInternal(Event event, Agent agent, Cell from, Cell to) {
+    public void onExitInternal(Event event, Agent agent, Cell from, Cell to, Direction dir) {
     }
     /**
      * Override this method in subclasses in order to augment the onFlyOver 

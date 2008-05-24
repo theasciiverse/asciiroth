@@ -23,6 +23,7 @@ import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
@@ -53,12 +54,12 @@ public class Rifleman extends NPC {
         this.bullet = (Bullet)Registry.get().getPiece(Bullet.class);
     }
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent) {
+    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.RIFLEMAN_DAMAGE);
     }
     @Override
-    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
-        super.onHitBy(event, agentLoc, agent);
+    public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
+        super.onHitBy(event, agentLoc, agent, dir);
         // Assuming NPC is not hostile... which means player isn't wielding
         // a weapon at this NPC. The problem is that this code executes
         // even if you just removed this archer...

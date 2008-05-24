@@ -33,8 +33,8 @@ public class StairsUp extends FlatTerrain {
             .setOutside(Color.BLACK, Color.BUILDING_FLOOR));
     }
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to) {
-        if (event.getDirection() == Direction.DOWN) {
+    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        if (dir == Direction.DOWN) {
             event.cancel();
         }
     }

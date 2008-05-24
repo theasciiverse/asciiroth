@@ -45,16 +45,16 @@ public class ColorTransformer extends FlatTerrain {
         this.toColor = toColor;
     }
     @Override
-    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         return true;
     }
     @Override
-    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         return true;
     }
     
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         if (event.getPlayer() == agent) {
             StringBuffer sb = new StringBuffer();
             for (Bag<Item>.Entry<Item> entry : event.getPlayer().getBag().asEntryList()) {

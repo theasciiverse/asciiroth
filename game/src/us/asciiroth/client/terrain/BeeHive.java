@@ -63,23 +63,23 @@ public class BeeHive extends Impassable implements ColorListener {
         }
     }
     @Override
-    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
-        return super.canEnter(agent, direction, from, to);
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
+        return super.canEnter(agent, from, to, direction);
     }
     @Override
-    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         if (agent instanceof KillerBee) {
             return true;
         }
-        return super.canExit(agent, direction, from, to);
+        return super.canExit(agent, from, to, direction);
     }
     
     /**
      * You really shouldn't walk into a bee hive. These bees fight to the death.
      */
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
-        super.onEnter(event, agent, from, to);
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        super.onEnter(event, agent, from, to, dir);
         annoyHive(to);
     }
     @Override
@@ -105,7 +105,7 @@ public class BeeHive extends Impassable implements ColorListener {
      * The bees can get out, however.
      */
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to) {
+    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         
     }
     public static final Serializer SERIALIZER = new BaseSerializer<BeeHive>() {

@@ -241,7 +241,7 @@ public class AgentUtils {
         if (next == null) {
             return false;
         }
-        if (!from.getTerrain().canExit(agent, dir, from, next)) {
+        if (!from.getTerrain().canExit(agent, from, next, dir)) {
             return false;
         }
         if (!next.canEnter(next, agent, dir, targetPlayer)) {

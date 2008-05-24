@@ -42,17 +42,17 @@ public class CaveEntrance extends FlatTerrain {
             .setOutside(Color.NEARBLACK, Color.LOW_ROCKS));
     }
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to) {
+    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         // Don't allow movement up/down that's not in the right direction given 
         // orientation of the cave.
-        if ((event.getBoard().isOutside() && event.getDirection() == Direction.UP) || 
-            (!event.getBoard().isOutside() && event.getDirection() == Direction.DOWN)) {
+        if ((event.getBoard().isOutside() && dir == Direction.UP) || 
+            (!event.getBoard().isOutside() && dir == Direction.DOWN)) {
             event.cancel();
         }
     }
     @Override
-    public void onEnter(final Event event, Agent agent, final Cell from, final Cell to) {
-        super.onEnter(event, agent, from, to);
+    public void onEnter(final Event event, Agent agent, final Cell from, final Cell to, final Direction dir) {
+        super.onEnter(event, agent, from, to, dir);
         if (event.getPlayer() == agent) {
             if (event.getBoard().isOutside()) {
                 Events.get().fireMessage(to, "Use the '>' key to enter the cave");    

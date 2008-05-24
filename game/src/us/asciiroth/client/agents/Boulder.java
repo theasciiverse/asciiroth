@@ -19,6 +19,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
@@ -37,16 +38,16 @@ public class Boulder extends AbstractAgent {
         super("Boulder", Color.NONE, CombatStats.INDESTRUCTIBLE, new Symbol("O", Color.DARKGOLDENROD));
     }
     @Override
-    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
+    public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         // For the moment, only the player can push the boulder.
         if (agent == event.getPlayer()) {
-            Game.get().agentMove(event, agentLoc, this);
+            Game.get().agentMove(event, agentLoc, this, dir);
         } else {
             event.cancel();
         }
     }
     @Override
-    public void onHitBy(Event event, Cell itemLoc, Item item) {
+    public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir) {
         // Boulders are so big that when you throw things, they bounce off.
         event.cancel();
     }

@@ -3,6 +3,7 @@ package us.asciiroth.client.terrain;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -20,8 +21,8 @@ public class Mud extends FlatTerrain {
     }
 
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to) {
-        super.onExit(event, agent, from, to);
+    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        super.onExit(event, agent, from, to, dir);
         // It's more likely you'll get stuck in the middle of the mud...
         int chanceToExit = (to.getApparentTerrain() instanceof Mud) ? 70 : 30;
         if (Random.nextInt(100) < chanceToExit) {

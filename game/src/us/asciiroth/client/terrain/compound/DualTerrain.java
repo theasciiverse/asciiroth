@@ -98,17 +98,17 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
     public Terrain getProxiedTerrain() {
         return (state.isOn()) ? terrain1 : terrain2;
     }
-    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         if (state.isOn()) {
-            return terrain1.canEnter(agent, direction, from, to);
+            return terrain1.canEnter(agent, from, to, direction);
         }
-        return terrain2.canEnter(agent, direction, from, to);
+        return terrain2.canEnter(agent, from, to, direction);
     }
-    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         if (state.isOn()) {
-            return terrain1.canExit(agent, direction, from, to);
+            return terrain1.canExit(agent, from, to, direction);
         }
-        return terrain2.canExit(agent, direction, from, to);
+        return terrain2.canExit(agent, from, to, direction);
     }
     public void onDrop(Event event, Cell cell, Item item) {
         if (state.isOn()) {
@@ -117,18 +117,18 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
             terrain2.onDrop(event, cell, item);
         }
     }
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         if (state.isOn()) {
-            terrain1.onEnter(event, agent, from, to);
+            terrain1.onEnter(event, agent, from, to, dir);
         } else {
-            terrain2.onEnter(event, agent, from, to);
+            terrain2.onEnter(event, agent, from, to, dir);
         }
     }
-    public void onExit(Event event, Agent agent, Cell from, Cell to) {
+    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         if (state.isOn()) {
-            terrain1.onExit(event, agent, from, to);
+            terrain1.onExit(event, agent, from, to, dir);
         } else {
-            terrain2.onExit(event, agent, from, to);
+            terrain2.onExit(event, agent, from, to, dir);
         }
     }
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {

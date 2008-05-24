@@ -21,6 +21,7 @@ import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Context;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -69,19 +70,8 @@ public class Statue extends StandIn implements ColorListener {
         return symbol;
     }
     @Override
-    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
+    public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         event.cancel();
-        /* This is neat but it just makes the game too easy. 
-        Player player = (Player)agent;
-        Item item = player.getBag().getSelected();
-        if (item instanceof BigHammer) {
-            event.addMessage(agentLoc, "The statue smashes into little itty bitty rocks...");
-            agentLoc.removeAgent(this);
-            for (int i=0; i < 3; i++) {
-                agentLoc.getBag().add((Rock)Registry.get().getPiece(Rock.class));    
-            }
-        }
-        */
     }
     @Override
     public void onTick(Context ctx, Cell cell, int tick) {

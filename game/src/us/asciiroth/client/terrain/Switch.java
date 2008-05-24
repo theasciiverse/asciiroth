@@ -18,6 +18,7 @@ package us.asciiroth.client.terrain;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
@@ -58,9 +59,9 @@ public class Switch extends Impassable {
         return state;
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
-        super.onEnter(event, agent, from, to);
-        if (event.getDirection().isDiagonal()) {
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        super.onEnter(event, agent, from, to, dir);
+        if (dir.isDiagonal()) {
             Events.get().fireMessage(to, "You must use it square on");
             return;
         }

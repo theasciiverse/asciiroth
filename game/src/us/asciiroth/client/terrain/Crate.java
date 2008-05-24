@@ -43,14 +43,14 @@ public class Crate extends AbstractTerrain {
             .setOutside(Color.BLACK, Color.BUILDING_FLOOR));
         this.item = item;
     }
-    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         return false;
     }
-    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         return false;
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         event.cancel();
         if (agent == event.getPlayer()) {
             Item item = event.getPlayer().getBag().getSelected();

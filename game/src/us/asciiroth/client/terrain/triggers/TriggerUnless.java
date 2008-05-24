@@ -19,6 +19,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
@@ -61,7 +62,7 @@ public class TriggerUnless extends Trigger {
         return test;
     }
     @Override
-    public void onEnterInternal(Event event, Agent agent, Cell from, Cell to) {
+    public void onEnterInternal(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         Player player = event.getPlayer();
         if (player.getFlags().not(test) && player.getBag().getByName(test) == null) {
             event.getBoard().fireColorEvent(event, color);

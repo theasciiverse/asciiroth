@@ -20,6 +20,7 @@ import us.asciiroth.client.agents.Boulder;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -40,7 +41,7 @@ public class Pit extends LowImpassableTerrain implements Terrain {
             .setOutside(Color.BLACK, Color.BUILDING_FLOOR));
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         if (agent instanceof Boulder) {
             from.removeAgent(agent);
             Terrain floor = (Terrain)Registry.get().getPiece(Floor.class);

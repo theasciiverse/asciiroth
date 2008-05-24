@@ -72,10 +72,10 @@ public class ForceField extends AbstractTerrain implements ColorListener, Animat
     public void onColorEvent(Context ctx, Cell cell) {
         TerrainUtils.toggleCellState(cell, state);
     }
-    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         return true;
     }
-    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         return true;
     }
     public void onTick(Context ctx, Cell cell, int tick) {
@@ -89,7 +89,7 @@ public class ForceField extends AbstractTerrain implements ColorListener, Animat
         }
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         if (state.isOff() || event.getPlayer().getBag().size() == 1) {
             return;
         }

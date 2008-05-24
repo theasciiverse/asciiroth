@@ -23,6 +23,7 @@ import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
@@ -60,7 +61,7 @@ public class Wizard extends TalkingNPC {
         
     }
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent) {
+    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.WIZARD_DAMAGE);
     }
     public void onTick(Context ctx, Cell cell, int tick) {

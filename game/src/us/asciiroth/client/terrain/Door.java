@@ -64,15 +64,15 @@ public class Door extends AbstractTerrain implements ColorListener {
     public State getState() {
         return state;
     }
-    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         return (state.isOn() && !direction.isDiagonal() && !direction.isVertical());
     }
-    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         return (!direction.isDiagonal() && !direction.isVertical());
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
-        if (event.getDirection().isDiagonal() || event.getDirection().isVertical()) {
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        if (dir.isDiagonal() || dir.isVertical()) {
             event.cancel();
         } else if (agent == event.getPlayer()) {
             PlayerBag bag = event.getPlayer().getBag();
@@ -90,14 +90,14 @@ public class Door extends AbstractTerrain implements ColorListener {
         }
     }
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to) {
-        if (event.getDirection().isDiagonal() || event.getDirection().isVertical()) {
+    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        if (dir.isDiagonal() || dir.isVertical()) {
             event.cancel();
         }
     }
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
-        if (state.isOff() || event.getDirection().isDiagonal()) {
+        if (state.isOff() || flier.getDirection().isDiagonal()) {
             event.cancel();
         }
     }

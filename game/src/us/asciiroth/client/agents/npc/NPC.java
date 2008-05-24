@@ -18,11 +18,12 @@ package us.asciiroth.client.agents.npc;
 import us.asciiroth.client.agents.AbstractAgent;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Board;
-import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
@@ -80,7 +81,7 @@ public abstract class NPC extends AbstractAgent implements Animated {
      * attack mode the same way.
      */
     @Override
-    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
+    public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         event.cancel();
         if (state.isOn() || !(agent instanceof Player)) {
             return; // We're already all hostile.
@@ -92,7 +93,7 @@ public abstract class NPC extends AbstractAgent implements Animated {
         }
     }
     @Override
-    public void onHitBy(Event event, Cell itemLoc, Item item) {
+    public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir) {
         if (state.isOn()) {
             return;
         }

@@ -32,8 +32,8 @@ public class StairsDown extends FlatTerrain {
         super("Stairs Down", new Symbol("&gt;", Color.WHITE).setOutside(Color.BLACK, Color.BUILDING_FLOOR));
     }
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to) {
-        if (event.getDirection() == Direction.UP) {
+    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        if (dir == Direction.UP) {
             event.cancel();
         }
     }

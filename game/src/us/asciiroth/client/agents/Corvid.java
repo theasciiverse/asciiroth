@@ -23,6 +23,7 @@ import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Game;
@@ -76,7 +77,7 @@ public class Corvid extends Flier implements Animated {
     }
     
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent) {
+    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         if (agent instanceof Player) {
             Player player = event.getPlayer();
             Item item = player.getBag().getSelected();
@@ -89,7 +90,7 @@ public class Corvid extends Flier implements Animated {
                 
                 // TODO: As in killer been, this is about as odd as it gets; we should know 
                 // where this agent is!
-                Cell cell = agentLoc.getAdjacentCell(event.getDirection().getReverseDirection());
+                Cell cell = agentLoc.getAdjacentCell(dir.getReverseDirection());
                 cell.removeAgent(this);
                 
                 Corvid newOne = Registry.get().cache(new Corvid(color, item));
@@ -100,12 +101,12 @@ public class Corvid extends Flier implements Animated {
         }
     }
     @Override
-    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
+    public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         event.cancel();
     }
     @Override
-    public void onHitBy(Event event, Cell itemLoc, Item item) {
-        super.onHitBy(event, itemLoc, item);
+    public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir) {
+        super.onHitBy(event, itemLoc, item, dir);
     }
     @Override
     public void onDie(Event event, Cell agentLoc) {

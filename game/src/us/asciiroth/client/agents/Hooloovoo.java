@@ -22,6 +22,7 @@ import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Game;
@@ -57,7 +58,7 @@ public class Hooloovoo extends AbstractAgent implements Animated {
     }
     
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent) {
+    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         // Currently this is the only optino
         Player player = event.getPlayer();
         if (player.getBag().size() > 1) {
@@ -76,15 +77,14 @@ public class Hooloovoo extends AbstractAgent implements Animated {
         }
     }
     @Override
-    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
+    public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         event.cancel();
     }
     @Override
-    public void onHitBy(Event event, Cell itemLoc, Item item) {
+    public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir) {
         // Ammo bounces of a Hooloovoo and becomes dangerous to the player
         if (item instanceof Ammunition) {
-            event.setDirection(event.getDirection().getReverseDirection());
-            Game.get().shootItem(event, itemLoc, item, this);
+            Game.get().shootItem(event, itemLoc, this, item, dir.getReverseDirection());
             // Cancel event after shooting or else shooting doesn't work because
             // of the cancelled event.
             event.cancel(); 

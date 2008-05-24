@@ -16,7 +16,6 @@
 package us.asciiroth.client.ui;
 
 import us.asciiroth.client.core.Direction;
-import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.event.GameListener;
@@ -155,24 +154,25 @@ public class InputManager extends FocusPanel implements GameListener {
         charCode = -1;
         
         Events.get().fireHideMessages();
-        Event e = null;
+        Direction d = null;
         if (isThrowCommand) {
-            e = handleThrow(tempCharCode);
+            d = handleThrow(tempCharCode);
         } else if (isSpecialCommand) {
-            e = handleSpecialCommand(tempCharCode);
+            d = handleSpecialCommand(tempCharCode);
         } else {
-            e = handleCommand(tempCharCode);
+            d = handleCommand(tempCharCode);
         }
         if (tempCharCode != KEY_T) {
             isThrowCommand = false;
         }
         if (tempCharCode != KEY_ESC) {
-            // Sigh...
-            Events.get().fireDisplayMessages((e == null) ? null : e.getDirection());
+            // Sigh... all this work and it turns out that where you display messages
+            // depends on knowledge of the direction of an event...
+            Events.get().fireDisplayMessages(d);
         }
     }
     
-    private Event handleThrow(int charCode) {
+    private Direction handleThrow(int charCode) {
         switch(charCode) {
         case KEY_K:
         // case KEY_I:
@@ -214,7 +214,7 @@ public class InputManager extends FocusPanel implements GameListener {
         return null;
     }
     
-    private Event handleSpecialCommand(int charCode) {
+    private Direction handleSpecialCommand(int charCode) {
         switch(charCode) {
         case KEY_COMMA: // less than
         case KEY_COMMA_OPERA:
@@ -261,34 +261,41 @@ public class InputManager extends FocusPanel implements GameListener {
         }
         return null;
     }
-	private Event handleCommand(int charCode) {
+	private Direction handleCommand(int charCode) {
         switch(charCode) {
         case KEY_ESC:
             Game.get().mainMenu();
             break;
         case KEY_A:
         // case KEY_PAGEUP:
-            return Game.get().selectUp();
+            Game.get().selectUp();
+            break;
         case KEY_S:
         // case KEY_PAGEDOWN:
-            return Game.get().selectDown();
+            Game.get().selectDown();
+            break;
         case KEY_D:
-            return Game.get().dropSelectedItem();
+            Game.get().dropSelectedItem();
+            break;
         case KEY_NUM_5:
         case KEY_PERIOD:
         case KEY_PERIOD_OPERA:
         case KEY_C:
-            return Game.get().pickupItem(0);
+            Game.get().pickupItem(0);
+            break;
         case KEY_E:
-            return Game.get().selectEmptyHanded();
+            Game.get().selectEmptyHanded();
+            break;
         case KEY_R:
             Game.get().rotateItems();
             break;
         case KEY_T:
             isThrowCommand = true;
-            return Game.get().setToShoot();
+            Game.get().setToShoot();
+            break;
         case KEY_RETURN:
-            return Game.get().useSelectedItem();
+            Game.get().useSelectedItem();
+            break;
         case KEY_1:
         case KEY_2:
         case KEY_3:
@@ -299,9 +306,11 @@ public class InputManager extends FocusPanel implements GameListener {
         case KEY_8:
         case KEY_9:
             int index = charCode-49; // 1 == 49 == index 0
-            return Game.get().pickupItem(index);
+            Game.get().pickupItem(index);
+            break;
         case KEY_0:
-            return Game.get().pickupItem(9);
+            Game.get().pickupItem(9);
+            break;
 		// case KEY_I:
         case KEY_K:
 		case KEY_UP:

@@ -54,11 +54,11 @@ public class LavaWorm extends AbstractAgent implements Animated {
         return (terrain instanceof LavaBase); // only moves in Lava.
     }
     @Override
-    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
+    public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         event.cancel();
     }
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent) {
+    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.LAVA_WORM_DAMAGE);
     }
     @Override

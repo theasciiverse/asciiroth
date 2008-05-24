@@ -43,17 +43,17 @@ public class LavaBase extends LowImpassableTerrain {
     }
     
     @Override
-    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         return (agent instanceof LavaWorm);
     }
     
     @Override
-    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         return (agent instanceof LavaWorm);
     }
     
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         Player player = event.getPlayer();
         if (agent == player) {
             Item item = event.getPlayer().getBag().getSelected();
@@ -65,24 +65,24 @@ public class LavaBase extends LowImpassableTerrain {
                 }
                 return;
             } else {
-                super.onEnter(event, agent, from, to);
+                super.onEnter(event, agent, from, to, dir);
             }
         } else if (!(agent instanceof LavaWorm)) {
-            super.onEnter(event, agent, from, to);    
+            super.onEnter(event, agent, from, to, dir);
         }
     }
     
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to) {
+    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         if (agent == event.getPlayer()) {
             Item item = event.getPlayer().getBag().getSelected();
             if (item instanceof RedRing) {
                 return;
             } else {
-                super.onExit(event, agent, from, to);
+                super.onExit(event, agent, from, to, dir);
             }
         } else if (!(agent instanceof LavaWorm)) {
-            super.onExit(event, agent, from, to);    
+            super.onExit(event, agent, from, to, dir);
         }
     }
 }

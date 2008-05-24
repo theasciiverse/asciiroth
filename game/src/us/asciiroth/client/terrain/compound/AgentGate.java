@@ -46,19 +46,19 @@ public class AgentGate extends Decorator {
     }
     
     @Override
-    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         // If the to cell has the player in it, the move is an attack, so do it.
         if (!(agent instanceof Player) && !(to.getAgent() instanceof Player)) {
             return false;
         }
-        return super.canEnter(agent, direction, from, to);
+        return super.canEnter(agent, from, to, direction);
     }
     @Override
-    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         if (!(agent instanceof Player)) {
             return false;
         }
-        return super.canExit(agent, direction, from, to);
+        return super.canExit(agent, from, to, direction);
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<AgentGate>() {

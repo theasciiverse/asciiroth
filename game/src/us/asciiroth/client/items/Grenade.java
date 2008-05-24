@@ -2,7 +2,9 @@ package us.asciiroth.client.items;
 
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.board.CellFilter;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -34,14 +36,17 @@ public class Grenade extends AbstractItem implements Weapon {
             "Just throw a grenade to use it, but stand back");
     }
     @Override
-    public void onThrowEnd(Event event, Cell cell) {
+    public void onThrowEnd(final Event event, Cell cell) {
         event.cancel();
-        for (Cell adj : cell.getAdjacentCells(null)) {
-            // Using the player here as the only convenient agent we have to call this method
-            if (adj.getApparentTerrain().canEnter(event.getPlayer(), event.getDirection(), cell, adj)) {
-                adj.getEffects().add(this.fire);
+        // A bit of a cheat...
+        cell.getAdjacentCells(new CellFilter() {
+            public boolean matches(Cell cell, Direction from) {
+                if (cell.getApparentTerrain().canEnter(event.getPlayer(), cell, cell, from)) {
+                    cell.getEffects().add(fire);        
+                }
+                return false;
             }
-        }
+        });
         cell.getEffects().add(this.fire);
     }
     /** Type serializer. */

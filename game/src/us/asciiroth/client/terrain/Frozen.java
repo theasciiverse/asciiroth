@@ -39,19 +39,19 @@ public class Frozen extends AbstractTerrain {
         return terrain;
     }
 
-    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         if (terrain instanceof WaterBase) {
             return true;
         }
         // High rocks and similar still block movement.
-        return terrain.canEnter(agent, direction, from, to);
+        return terrain.canEnter(agent, from, to, direction);
     }
-    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         if (terrain instanceof WaterBase) {
             return true;
         }
         // High rocks and similar still block movement
-        return terrain.canExit(agent, direction, from, to);
+        return terrain.canExit(agent, from, to, direction);
     }
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {

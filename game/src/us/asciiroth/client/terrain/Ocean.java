@@ -18,6 +18,7 @@ package us.asciiroth.client.terrain;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
@@ -35,12 +36,12 @@ public class Ocean extends LowImpassableTerrain {
     }
     
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         Item item = event.getPlayer().getBag().getSelected();
         if (item instanceof BlueRing) {
             Events.get().fireMessage(to, "You can breathe underwater with the ring on, but the cold, the dark and the pressure are too much to continue");
         }
-        super.onEnter(event, agent, from, to);
+        super.onEnter(event, agent, from, to, dir);
     }
     
     /** Type serializer. */

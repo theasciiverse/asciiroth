@@ -50,15 +50,15 @@ public class FarthapodNest extends Impassable implements ColorListener {
         this.farthapod = (Farthapod)Registry.get().getPiece("Farthapod|"+color.getName());
     }
     @Override
-    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
-        return super.canEnter(agent, direction, from, to);
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
+        return super.canEnter(agent, from, to, direction);
     }
     @Override
-    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         if (agent instanceof Farthapod) {
             return true;
         }
-        return super.canExit(agent, direction, from, to);
+        return super.canExit(agent, from, to, direction);
     }
     public void onColorEvent(Context ctx, Cell cell) {
         if (cell.getAgent() == null) {
@@ -69,7 +69,7 @@ public class FarthapodNest extends Impassable implements ColorListener {
      * The bees can get out, however.
      */
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to) {
+    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         
     }
     public static final Serializer SERIALIZER = new BaseSerializer<FarthapodNest>() {

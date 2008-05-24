@@ -83,9 +83,9 @@ public class Darter extends Impassable implements Terrain, Animated, ColorListen
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 5 == 0 && state.isOn()) {
-            Event event = Game.get().createEvent((direction == null) ? 
-                TerrainUtils.getRandomDirection(Direction.getAdjacentDirections()) : direction);
-            Game.get().shootItem(event, cell, this.dart, null);
+            Direction dir = (direction == null) ? 
+                TerrainUtils.getRandomDirection(Direction.getAdjacentDirections()) : direction;
+            Game.get().shootItem(Game.get().createEvent(), cell, null, this.dart, dir);
         }
     }
     /** Type serializer. */

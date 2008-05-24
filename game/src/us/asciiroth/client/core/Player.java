@@ -145,18 +145,17 @@ public class Player implements Agent, Animated {
     public boolean canEnter(Terrain terrain, Direction direction, Cell from, Cell to) {
         return true;
     }
-    public void onHit(Event event, Cell agentLoc, Agent agent) {
+    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Item item = getBag().getSelected();
         item.onHit(event, agentLoc, agent);
     }
-    public void onHitBy(Event event, Cell agentLoc, Agent agent) {
+    public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         event.cancel();
     }
-    public void onHitBy(Event event, Cell itemLoc, Item item) {
+    public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir) {
         Item selected = getBag().getSelected();
         if ((item instanceof Parabullet || item instanceof Stoneray) && selected instanceof MirrorShield) {
-            event.setDirection(event.getDirection().getReverseDirection());
-            Game.get().shootItem(event, itemLoc, item, this);
+            Game.get().shootItem(event, itemLoc, this, item, dir.getReverseDirection());
             // Cancel event after shooting or else shooting doesn't work because
             // of the cancelled event.
             event.cancel(); 

@@ -67,14 +67,14 @@ public class Reflector extends AbstractTerrain implements ColorListener {
     public void onColorEvent(Context ctx, Cell cell) {
         rotate(cell);
     }
-    public boolean canEnter(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         return false;
     }
-    public boolean canExit(Agent agent, Direction direction, Cell from, Cell to) {
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         return false;
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to) {
+    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         event.cancel();
         if (agent == event.getPlayer()) {
             rotate(to);
@@ -82,7 +82,7 @@ public class Reflector extends AbstractTerrain implements ColorListener {
     }
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
-        Direction reflected = reflectedDirection(event.getDirection());
+        Direction reflected = reflectedDirection(flier.getDirection());
         flier.setDirection(reflected);
     }
     // TODO: See, if I were really clever, I'd see a pattern here. And I do, but the
