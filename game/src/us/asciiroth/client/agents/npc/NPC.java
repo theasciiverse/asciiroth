@@ -18,7 +18,7 @@ package us.asciiroth.client.agents.npc;
 import us.asciiroth.client.agents.AbstractAgent;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Board;
-import us.asciiroth.client.board.BoardVisitor;
+import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -107,14 +107,13 @@ public abstract class NPC extends AbstractAgent implements Animated {
     }
     
     protected void alliesBecomeHostile(Board board) {
-        board.visit(new BoardVisitor() {
-            public boolean visit(Cell cell, int range) {
+        board.visit(new CellVisitor() {
+            public void visit(Cell cell, int range) {
                 Agent agent = cell.getAgent();
                 if (agent != null && agent instanceof NPC && agent.getColor() == color) {
                     cell.removeAgent(agent);
                     cell.setAgent(AgentUtils.getAgentOtherState(agent, State.OFF));
                 }
-                return false;
             }
         });
     }

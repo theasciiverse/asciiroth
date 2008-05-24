@@ -26,6 +26,7 @@ import us.asciiroth.client.board.BoardLoader;
 import us.asciiroth.client.board.BoardReader;
 import us.asciiroth.client.board.BoardWriter;
 import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.effects.Hit;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
@@ -426,7 +427,6 @@ public class Game implements HasBoard {
             return event;
         }
         player.getBag().remove(item);
-        item.onDeselect(event, current);
         current.getEffects().addInFlightItem(flier);
         return event;
     }
@@ -497,7 +497,7 @@ public class Game implements HasBoard {
         }
     }
     public Event move(Direction direction) {
-        Event event = createEvent(direction, true);
+        final Event event = createEvent(direction, true);
         Cell origin = board.getCurrentCell();
         Cell target = origin.getAdjacentCell(event.getDirection());
         
@@ -529,11 +529,18 @@ public class Game implements HasBoard {
         for (Cell adj : origin.getAdjacentCells(null)) {
             adj.getTerrain().onNotAdjacentTo(event, adj);    
         }
+        
+        board.visitRange(origin, 3, true, new CellVisitor() {
+            public void visit(Cell cell, int range) {
+                cell.getTerrain().onNotAdjacentTo(event, cell);
+            }
+        });
         origin.moveAgentTo(target, player);
-        target.getTerrain().onAdjacentTo(event, target);
-        for (Cell adj : target.getAdjacentCells(null)) {
-            adj.getTerrain().onAdjacentTo(event, adj);    
-        }
+        board.visitRange(target, 3, true, new CellVisitor() {
+            public void visit(Cell cell, int range) {
+                cell.getTerrain().onAdjacentTo(event, cell);
+            }
+        });
         return event;
     }
     /**
@@ -590,31 +597,22 @@ public class Game implements HasBoard {
     }
     public Event selectUp() {
         Event event = createEvent(null, true);
-        Item item = player.getBag().getSelected();
-        item.onDeselect(event, board.getCurrentCell());
         if (!event.isCancelled()) {
             player.getBag().selectUp();
-            player.getBag().getSelected().onSelect(event, board.getCurrentCell());
         }
         return event;
     }
     public Event selectDown() {
         Event event = createEvent(null, true);
-        Item item = player.getBag().getSelected();
-        item.onDeselect(event, board.getCurrentCell());
         if (!event.isCancelled()) {
             player.getBag().selectDown();
-            player.getBag().getSelected().onSelect(event, board.getCurrentCell());
         }
         return event;
     }
     public Event selectEmptyHanded() {
         Event event = createEvent(null, true);
-        Item item = player.getBag().getSelected();
-        item.onDeselect(event, board.getCurrentCell());
         if (!event.isCancelled()) {
             player.getBag().selectEmptyHanded();
-            player.getBag().getSelected().onSelect(event, board.getCurrentCell());
         }
         return event;
     }
@@ -636,9 +634,6 @@ public class Game implements HasBoard {
         return event;
     }
     public Event dropSelectedItem() {
-        // TODO: 
-        // The item dropped is not onDeselected, but the item that ends up
-        // selected receives onSelected. That doesn't seem right.
         Event event = createEvent(null, true);
         Item item = player.getBag().getSelected();
         if (item == PlayerBag.EMPTY_HANDED) {
@@ -651,8 +646,6 @@ public class Game implements HasBoard {
             return event;
         }
         player.getBag().remove(item);
-        item.onDeselect(event, current);
-        player.getBag().getSelected().onSelect(event, current);
         
         // If terrain cancels event, it does not fall to floor. 
         current.getTerrain().onDrop(event, current, item);

@@ -17,6 +17,7 @@ package us.asciiroth.client.agents;
 
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
@@ -46,18 +47,17 @@ public class AgentUtils {
 
     /**
      * The player has done something that will change perception of the
-     * adjacent cells. Call onAdjacent.
+     * adjacent cells. This is essentially like "moving in place".
      * 
      * @param context
      */
-    public static void changePerception(Context context) {
-        Cell current = context.getBoard().getCurrentCell();
-        current.getTerrain().onNotAdjacentTo(context, current);
-        current.getTerrain().onAdjacentTo(context, current);
-        for (Cell adj : current.getAdjacentCells(null)) {
-            adj.getTerrain().onNotAdjacentTo(context, adj);
-            adj.getTerrain().onAdjacentTo(context, adj);
-        }
+    public static void changePerception(final Context context) {
+        context.getBoard().visitRange(context.getBoard().getCurrentCell(), 3, true, new CellVisitor() {
+            public void visit(Cell cell, int range) {
+                cell.getTerrain().onNotAdjacentTo(context, cell);
+                cell.getTerrain().onAdjacentTo(context, cell);
+            }
+        });
     }
     
     public static void turnToStone(Cell agentLoc, Agent agent, Color color) {
@@ -143,7 +143,7 @@ public class AgentUtils {
             dir = fastDirectionToPlayer(agentLoc, agentLoc.getBoard().getCurrentCell(), targeting);
         } else {
             visitor.init(targeting);
-            agentLoc.getBoard().visitRange(agentLoc, targeting.getRange(), visitor);
+            agentLoc.getBoard().visitRange(agentLoc, targeting.getRange(), false, visitor);
             dir = getDirectionTowardTarget(agentLoc, visitor.getTargetedCell());
         }
         if (dir != null) {

@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
-import us.asciiroth.client.board.BoardVisitor;
+import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Player;
 
@@ -27,7 +27,7 @@ import us.asciiroth.client.core.Player;
  * @see us.asciiroth.client.agents.AgentUtils
  *
  */
-class TargetingVisitor implements BoardVisitor {
+class TargetingVisitor implements CellVisitor {
 
     private Cell mostRecentlyVisited;
     private Cell targeted;
@@ -48,18 +48,15 @@ class TargetingVisitor implements BoardVisitor {
     Cell getMostRecentlyVisitedCell() {
         return this.mostRecentlyVisited;
     }
-    public boolean visit(Cell cell, int range) {
+    public void visit(Cell cell, int range) {
         if ((targeting.getFleePlayer() || targeting.getAttackPlayer()) && cell.getAgent() instanceof Player) {
             distance = range;
             targeted = cell;
-            return true; // simply to stop iteration
-        }
-        if (range == 1 && targeting.getTrackPlayer() && cell.getVisited() != 0) {
+        } else if (range == 1 && targeting.getTrackPlayer() && cell.getVisited() != 0) {
             if (mostRecentlyVisited == null || 
                 cell.getVisited() > mostRecentlyVisited.getVisited()) {
                 mostRecentlyVisited = cell;
             }
         }
-        return false;
     }
 }

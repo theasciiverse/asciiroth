@@ -222,16 +222,12 @@ public class Board {
      * Visit every cell on the board, for whatever reason.
      * @param visitor
      */
-    public Cell visit(BoardVisitor visitor) {
-        Cell cell = null;
+    public void visit(CellVisitor visitor) {
         for (int y=0; y < Board.ROWS; ++y) {
             for (int x=0; x < Board.COLUMNS; ++x) {
-                if (visitor.visit( cells[x][y], -1 )) {
-                    return cell;
-                }
+                visitor.visit( cells[x][y], -1 );
             }
         }
-        return cell;
     }
     
     /**
@@ -241,41 +237,43 @@ public class Board {
      * cell to the visitor, if the visitor returns a cell, it is immediately 
      * returned, otherwise, all cells are traversed.
      */
-    public Cell visitRange(Cell center, int range, BoardVisitor visitor) {
+    public void visitRange(Cell center, int range, boolean includeCenter, CellVisitor visitor) {
         int startX = center.getX();
         int startY = center.getY();
         
         Cell cell = null;
+        if (includeCenter) {
+            visitor.visit(center, 0);
+        }
         for (int dist = 1; dist < range; dist++) {
             for (int y = -dist; y <= dist; y++) {
                 if (y == -dist|| y == dist) {
                     // At top and bottom, get every cell along x axis
                     for (int x = -dist; x <= dist; x++) {
                         cell = getCellAt(startX+x,startY+y);
-                        if (cell != null && visitor.visit(cell, dist)) {
-                            return cell;
+                        if (cell != null) {
+                            visitor.visit(cell, dist);
                         }
                     }
                 } else {
                     // Just the edges
                     cell = getCellAt(startX+dist,startY+y);
-                    if (cell != null && visitor.visit(cell, dist)) {
-                        return cell;
+                    if (cell != null) {
+                        visitor.visit(cell, dist);
                     }
                     cell = getCellAt(startX-dist,startY+y);
-                    if (cell != null && visitor.visit(cell, dist)) {
-                        return cell;
+                    if (cell != null) {
+                        visitor.visit(cell, dist);
                     }
                 }
             }
         }
-        return null;
     }
     
-    public Cell find(BoardSelector selector) {
+    public Cell find(CellFilter filter) {
         for (int y=0; y < Board.ROWS; ++y) {
             for (int x=0; x < Board.COLUMNS; ++x) {
-                if (selector.matches( cells[x][y] )) {
+                if (filter.matches( cells[x][y], null )) {
                     return cells[x][y];
                 }
             }
@@ -288,22 +286,20 @@ public class Board {
      * and continue finding and selecting adjacent cells until no adjacent
      * cells match.
      * @param start
-     * @param selector
+     * @param filter
      * @return  list of cells that matched the selector
      */
-    public List<Cell> findAdjacent(Cell start, BoardSelector selector) {
+    public List<Cell> findAdjacent(Cell start, CellFilter filter) {
         List<Cell> found = new ArrayList<Cell>();
         if (start != null) {
-            if (selector.matches(start)) {
+            if (filter.matches(start, null)) {
                 found.add(start);
             }
             for (int i=0; i < found.size(); i++) {
                 Cell current = found.get(i);
-                List<Cell> adjs = current.getAdjacentCells(null);
-                for (int j=0; j < adjs.size(); j++) {
-                    Cell adj = adjs.get(j);
-                    if (selector.matches(adj) && !found.contains(adj)) {
-                        found.add(adj);
+                for (Cell cell : current.getAdjacentCells(filter)) {
+                    if (!found.contains(cell)) {
+                        found.add(cell);
                     }
                 }
             }

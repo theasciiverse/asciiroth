@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.terrain;
 
-import us.asciiroth.client.board.BoardSelector;
 import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.board.CellFilter;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
@@ -95,8 +95,8 @@ public class EuclideanEngine extends AbstractTerrain implements Animated {
     private void powerEuclideanTransporter(Event event, Cell lastActivated) {
         Flags flags = event.getPlayer().getFlags();
         if (flags.is(Flags.EUCLIDEAN_THREE)) {
-            Cell cell = event.getBoard().find(new BoardSelector() {
-                public boolean matches(Cell cell) {
+            Cell cell = event.getBoard().find(new CellFilter() {
+                public boolean matches(Cell cell, Direction dir) {
                     return (cell.getTerrain() instanceof EuclideanTransporter);
                 }
             });

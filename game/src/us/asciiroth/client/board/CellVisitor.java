@@ -7,12 +7,11 @@ package us.asciiroth.client.board;
  * end, otherwise, it continues. 
  *
  */
-public interface BoardVisitor {
+public interface CellVisitor {
     /**
      * Visit this cell. Returning true will cause the visit method to immediately
      * return this cell to the caller.
      * @param cell
-     * @return      true to immediately return this cell to the caller
      */
-    public boolean visit(Cell cell, int range);
+    public void visit(Cell cell, int range);
 }

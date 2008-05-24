@@ -50,7 +50,7 @@ public class PlayerBag extends Bag<Item> {
     }
     /** Select the empty handed item in the bag. */
     public void selectEmptyHanded() {
-        selected = entries.get(0);
+        changeSelection(0);
         Events.get().fireInventoryChanged(this);
     }
     /** 
@@ -113,11 +113,12 @@ public class PlayerBag extends Bag<Item> {
             sel = selected.getPiece();
             remove(selected.getPiece());
             add(item);
-            selected = entries.get( getIndex(item) );
+            changeSelection(getIndex(item));
             Events.get().fireInventoryChanged(this);
         }
         return sel;
     }
+    
     private void changeIndex(int delta) {
         int index = entries.indexOf(selected);
         index += delta;
@@ -126,7 +127,20 @@ public class PlayerBag extends Bag<Item> {
         } else if (index > (entries.size()-1)) {
             index = 0;
         }
-        selected = entries.get(index);
+        changeSelection(index);
         Events.get().fireInventoryChanged(this);
+    }
+    
+    /**
+     * Handles events surrounding the change selection of items
+     * in inventory. 
+     * @param newIndex
+     */
+    private void changeSelection(int newIndex) {
+        Event event = Game.get().createEvent(null, false);
+        Item old = selected.getPiece();
+        selected = entries.get(newIndex);
+        old.onDeselect(event, event.getBoard().getCurrentCell());
+        selected.getPiece().onSelect(event, event.getBoard().getCurrentCell());
     }
 }
