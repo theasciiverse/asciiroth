@@ -58,7 +58,7 @@ public class AnimationManager extends Timer implements GameListener {
      */
     @Override
     public void run() {
-        Event evt = Game.get().createEvent(null);
+        Event evt = Game.get().createEvent();
         if (evt.getBoard() == null) {
             return;
         }

@@ -28,7 +28,9 @@ public class Event extends Context {
 
     /**
      * Not every event involves a direction, but so many do that it is baked into 
-     * the event class. 
+     * the event class. It is rather odd, since so much else is passed alongside
+     * the event object to the event callback methods; but removing it would 
+     * cause many headaches.
      */
     private Direction direction;
     private boolean cancelled;

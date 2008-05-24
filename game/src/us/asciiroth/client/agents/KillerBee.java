@@ -43,7 +43,7 @@ public class KillerBee extends Flier implements Animated {
         Game.get().damage(agentLoc, agent, CombatStats.KILLER_BEE_DAMAGE);
         // TODO: This is truly goofy. Any event with a direction should cough this up. In fact
         // all the relevant cells are derivable from the information in event, and from that,
-        // the agent, etc.
+        // the agent, etc.  
         Cell beeCell = agentLoc.getAdjacentCell(event.getDirection().getReverseDirection());
         Game.get().die(beeCell, this);
     }

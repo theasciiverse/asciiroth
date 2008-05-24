@@ -33,7 +33,7 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
     protected AbstractTerrain(String name, Color color, Symbol symbol) {
         super(name, color, symbol);
     }
-    public void onDrop(Event event, Cell cell, Item item) {
+    public void onDrop(Event event, Cell itemLoc, Item item) {
     }
     public void onEnter(Event event, Agent agent, Cell from, Cell to) {
     }

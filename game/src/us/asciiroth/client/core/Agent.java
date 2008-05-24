@@ -87,7 +87,7 @@ public interface Agent extends Piece {
     /**
      * Called when the agent dies on a given cell.
      * @param event
-     * @param agentLoc
+     * @param cell
      */
-    public void onDie(Event event, Cell agentLoc);
+    public void onDie(Event event, Cell cell);
 }

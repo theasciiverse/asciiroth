@@ -69,6 +69,6 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
     }
     public void onHitBy(Event event, Cell itemLoc, Item item) {
     }
-    public void onDie(Event event, Cell agentLoc) {
+    public void onDie(Event event, Cell cell) {
     }
 }

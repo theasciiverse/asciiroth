@@ -137,7 +137,7 @@ public class PlayerBag extends Bag<Item> {
      * @param newIndex
      */
     private void changeSelection(int newIndex) {
-        Event event = Game.get().createEvent(null);
+        Event event = Game.get().createEvent();
         Item old = selected.getPiece();
         selected = entries.get(newIndex);
         old.onDeselect(event, event.getBoard().getCurrentCell());

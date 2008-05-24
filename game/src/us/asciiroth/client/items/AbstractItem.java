@@ -56,7 +56,7 @@ public abstract class AbstractItem extends AbstractPiece implements Item {
     }
     public void onThrowEnd(Event event, Cell cell) {
     }
-    public void onHit(Event event, Cell cell, Agent agent) {
+    public void onHit(Event event, Cell agentLoc, Agent agent) {
     }
     public void onUse(Event event) {
     }

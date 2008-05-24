@@ -80,7 +80,7 @@ public class LoadGameDialog extends CenteredPopupPanel {
     
     public void updateSavedGamesList() {
         // Hack!
-        Event event = Game.get().createEvent(null);
+        Event event = Game.get().createEvent();
         Player player = event.getPlayer();
         list.clear();
         List<String> games = Game.get().getSavedGames();

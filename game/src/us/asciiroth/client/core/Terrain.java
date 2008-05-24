@@ -93,10 +93,10 @@ public interface Terrain extends Piece {
      * if cancelled at this point, then the item will simply disappear
      * from the board.
      * @param event
-     * @param cell
+     * @param itemLoc
      * @param item
      */
-    public void onDrop(Event event, Cell cell, Item item);
+    public void onDrop(Event event, Cell itemLoc, Item item);
     
     /**
      * This terrain is adjacent to the player. It may render differently

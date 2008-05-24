@@ -47,10 +47,10 @@ public interface Item extends Piece {
      * agent, or as a result of the player walking into the agent while holding
      * the item. Cancelling the event within this method has no effect. 
      * @param event
-     * @param cell
+     * @param agentLoc
      * @param agent
      */
-    public void onHit(Event event, Cell cell, Agent agent);
+    public void onHit(Event event, Cell agentLoc, Agent agent);
     /**
      * Notification that this item, having been thrown, has fallen to the ground
      * at the indicated cell. If you cancel the event, the item will disappear
