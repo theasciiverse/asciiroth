@@ -29,3 +29,8 @@
 .n-appBar button.gwt-Button { border: none; background: none; }
 
 #makeName { color: blue; }
+
+.gwt-DisclosurePanel { width: 100%; }
+.gwt-DisclosurePanel a { width: 100%; background-color: #333; text-decoration: none;
+	font-weight: bold; border-top: 1px solid black; }
+.gwt-DisclosurePanel td { vertical-align: middle ! important; }

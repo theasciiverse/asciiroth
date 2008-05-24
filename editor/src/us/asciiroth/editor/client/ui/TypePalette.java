@@ -17,7 +17,7 @@ package us.asciiroth.editor.client.ui;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Iterator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -28,6 +28,7 @@ import us.asciiroth.client.util.Util;
 import us.asciiroth.editor.client.Editor;
 
 import com.google.gwt.user.client.ui.ClickListener;
+import com.google.gwt.user.client.ui.DisclosurePanel;
 import com.google.gwt.user.client.ui.HTML;
 import com.google.gwt.user.client.ui.RootPanel;
 import com.google.gwt.user.client.ui.ScrollPanel;
@@ -36,9 +37,10 @@ import com.google.gwt.user.client.ui.Widget;
 
 public class TypePalette extends Palette {
 
-    private List<String> templates;
-    private VerticalPanel types;
     private HTML selectedType;
+    private Map<Widget, String> widgetToTemplate;
+    private Map<String, DisclosurePanel> tagToDpanel;
+    
     private ClickListener listener = new ClickListener() {
         public void onClick(Widget sender) {
             if (selectedType != null) {
@@ -47,8 +49,7 @@ public class TypePalette extends Palette {
             selectedType = (HTML)sender;
             selectedType.setStyleName("selectedItem");
             
-            int index = getIndexOfType();
-            String template = (String)templates.get(index);
+            String template = (String)widgetToTemplate.get(selectedType);
             Editor.get().getInstancePalette().createInstance(template);
         }
     };
@@ -62,42 +63,52 @@ public class TypePalette extends Palette {
         panel.setWidth("100%");
         panel.setHeight("250px");
         
-        types = new VerticalPanel();
-        types.setWidth("100%");
-        types.setHeight("100%");
-        
-        templates = new ArrayList<String>();
-        Map<String, String> map = Registry.get().getTemplates();
-        List<String> keys = new ArrayList<String>();
-        keys.addAll(map.keySet());
-        Collections.sort(keys);
-        HTML label = null;
-        for (Iterator i = keys.iterator(); i.hasNext();) {
-            String key = (String)i.next();
+        VerticalPanel outerVpanel = new VerticalPanel();
+        outerVpanel.setWidth("100%");
+        panel.add(outerVpanel);
+
+        widgetToTemplate = new HashMap<Widget, String>();
+        tagToDpanel = new HashMap<String, DisclosurePanel>();
+
+        for (Map.Entry<String, Map<String, String>> entry : 
+             Registry.get().getSerializersByTags().entrySet()) {
             
-            Piece piece = Registry.get().getExample(key);
-            String descr = Util.renderSymbolForTypePalette(piece);
-            
-            label = new HTML(descr);
-            label.setStyleName("notSelectedItem");
-            label.addClickListener(listener);
-            types.add(label);
-            templates.add(map.get(key));
+            String tag = entry.getKey();
+            List<String> types = getSortedListOfTypes(entry.getValue());
+            for (String type : types) {
+                String template = entry.getValue().get(type);
+                HTML paletteItem = createPaletteItem(type, template);
+                DisclosurePanel dpanel = (DisclosurePanel)tagToDpanel.get(tag);
+                if (dpanel == null) {
+                    dpanel = new DisclosurePanel(tag, false);
+                    VerticalPanel vpanel = new VerticalPanel();
+                    vpanel.setWidth("100%");
+                    vpanel.setHeight("100%");
+                    dpanel.setContent(vpanel);
+                    outerVpanel.add(dpanel);
+                    tagToDpanel.put(tag, dpanel);
+                }
+                ((VerticalPanel)dpanel.getContent()).add(paletteItem);
+            }
         }
-        
-        panel.add(types);
         setBodyWidget(panel);
         RootPanel.get("sideViews").add(this);
     }
     
-    
-    private int getIndexOfType() {
-        for (int i=0; i < types.getWidgetCount(); i++) {
-            if (types.getWidget(i) == selectedType) {
-                return i;
-            }
-        }
-        return -1;
+    private HTML createPaletteItem(String type, String template) {
+        Piece piece = Registry.get().getExample(type);
+        String descr = Util.renderSymbolForTypePalette(piece);
+        
+        HTML paletteItem = new HTML(descr);
+        paletteItem.setStyleName("notSelectedItem");
+        paletteItem.addClickListener(listener);
+        widgetToTemplate.put(paletteItem, template);
+        return paletteItem;
     }
-    
+
+    private List<String> getSortedListOfTypes(Map<String, String> map) {
+        List<String> keys = new ArrayList<String>(map.keySet());
+        Collections.sort(keys);
+        return keys;
+    }
 }

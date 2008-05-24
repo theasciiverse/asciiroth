@@ -18,54 +18,55 @@ package us.asciiroth.editor.client.ui;
 import us.asciiroth.client.ui.AttributesPalette;
 
 import com.google.gwt.user.client.ui.ClickListener;
+import com.google.gwt.user.client.ui.HorizontalPanel;
 import com.google.gwt.user.client.ui.Label;
+import com.google.gwt.user.client.ui.RadioButton;
 import com.google.gwt.user.client.ui.RootPanel;
-import com.google.gwt.user.client.ui.TextBox;
 import com.google.gwt.user.client.ui.Widget;
 
 public class BrushPalette extends AttributesPalette {
 
     private Label position;
-    private TextBox brushSize;
+    private int brushSize;
     
     public BrushPalette() {
         super();
         setTitle("Brush Options");
         
         position = new Label();
-        brushSize = new TextBox();
-        brushSize.setWidth("30px");
-        brushSize.setText("1");
-        brushSize.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
-                brushSize.selectAll(); 
-            }
-        });
+        
+        HorizontalPanel hp = new HorizontalPanel();
+        hp.setVerticalAlignment(HorizontalPanel.ALIGN_MIDDLE);
+        createBrushOption(hp, "1");
+        createBrushOption(hp, "2");
+        createBrushOption(hp, "5");
+        createBrushOption(hp, "10");
+        createBrushOption(hp, "20");
         
         setAttribute("X/Y:", position);
-        setAttribute("Brush:", brushSize);
+        setAttribute("Brush:", hp);
         
         RootPanel.get("sideViews").add(this);
+    }
+
+    private void createBrushOption(HorizontalPanel hp, final String size) {
+        final int s = Integer.parseInt(size);
+        RadioButton radio = new RadioButton("brushSize");
+        radio.setText(size);
+        radio.addClickListener(new ClickListener() {
+            public void onClick(Widget sender) { brushSize = s; }
+        });
+        if ("1".equals(size)) {
+            radio.setChecked(true);
+        }
+        hp.add(radio);
     }
     
     public void setXY(int x, int y) {
         position.setText(Integer.toString(x) +" / "+ Integer.toString(y));
     }
-    public void setBrushSize(int size) {
-        if (size < 1) {
-            size = 1;
-        } else if (size > 20) {
-            size = 20;
-        }
-        brushSize.setText(Integer.toString(size));
-    }
-    public int getBrushSize() {
-        int i = 1;
-        try {
-            i = Integer.parseInt(brushSize.getText());
-        } catch(NumberFormatException nfe) {
-        }
-        return i;
-    }
     
+    public int getBrushSize() {
+        return brushSize;
+    }
 }
