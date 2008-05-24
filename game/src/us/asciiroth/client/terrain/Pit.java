@@ -25,6 +25,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TypeOnlySerializer;
+import us.asciiroth.client.event.Events;
 
 /**
  * Impassable but items can be thrown across it. If an item lands such that 
@@ -44,7 +45,7 @@ public class Pit extends LowImpassableTerrain implements Terrain {
             from.removeAgent(agent);
             Terrain floor = (Terrain)Registry.get().getPiece(Floor.class);
             to.setTerrain(floor);
-            event.addMessage(to, "The pit is filled by the boulder");
+            Events.get().fireMessage(to, "The pit is filled by the boulder");
         } else {
             event.cancel(to, "This pit is too big to cross");
         }

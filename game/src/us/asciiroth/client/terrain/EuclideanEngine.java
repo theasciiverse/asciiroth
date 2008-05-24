@@ -78,10 +78,10 @@ public class EuclideanEngine extends AbstractTerrain implements Animated {
                     TerrainUtils.toggleCellState(to, state);
                     powerEuclideanTransporter(event, to);
                 } else {
-                    event.addMessage(to, "The shard is not the right color for this engine");
+                    Events.get().fireMessage(to, "The shard is not the right color for this engine");
                 }
             } else if (!(item instanceof EmptyHanded)) {
-                event.addMessage(to, "It isn't working, and the " + item.getName() + " doesn't seem to help");
+                Events.get().fireMessage(to, "It isn't working, and the " + item.getName() + " doesn't seem to help");
             }
         }
     }
@@ -100,7 +100,7 @@ public class EuclideanEngine extends AbstractTerrain implements Animated {
                     return (cell.getTerrain() instanceof EuclideanTransporter);
                 }
             });
-            event.addMessage(lastActivated, 
+            Events.get().fireMessage(lastActivated, 
                 "As the last engine starts, the Euclidean Transporter also powers up.");
             TerrainUtils.toggleCellState(cell, State.OFF);
         } else if (flags.is(Flags.EUCLIDEAN_TWO)) {

@@ -21,6 +21,7 @@ import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
+import us.asciiroth.client.event.Events;
 
 /**
  * When eaten, makes the player resistant to poisoning.
@@ -38,12 +39,12 @@ public class Bass extends Fish {
         super.onUse(event);
         Flags flags = event.getPlayer().getFlags();
         if (flags.is(Flags.POISON_RESISTANT)) {
-            event.addMessage(event.getBoard().getCurrentCell(), 
+            Events.get().fireMessage(event.getBoard().getCurrentCell(), 
                 "This fish would impart poison resistance, but you already have this ability");
         } else {
             flags.remove(Flags.POISONED);
             flags.add(Flags.POISON_RESISTANT, true);
-            event.addMessage(event.getBoard().getCurrentCell(),
+            Events.get().fireMessage(event.getBoard().getCurrentCell(),
                 "You feel insanely healthy...");
         }
     }

@@ -23,6 +23,7 @@ import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Key;
 import us.asciiroth.client.util.Util;
 
@@ -58,7 +59,7 @@ public class KeySwitch extends Impassable {
     public void onEnter(Event event, Agent agent, Cell from, Cell to) {
         event.cancel();
         if (event.getDirection().isDiagonal()) {
-            event.addMessage(to, "You must use it square on");
+            Events.get().fireMessage(to, "You must use it square on");
             return;
         }
         Item item = event.getPlayer().getBag().getSelected();
@@ -67,10 +68,10 @@ public class KeySwitch extends Impassable {
                 TerrainUtils.toggleCellState(to, state);
                 event.getBoard().fireColorEvent(event, color);
             } else {
-                event.addMessage(to, "That key is the wrong color");
+                Events.get().fireMessage(to, "That key is the wrong color");
             }
         } else {
-            event.addMessage(to, "This switch requires a key to operate");
+            Events.get().fireMessage(to, "This switch requires a key to operate");
         }
     }
     /** Type serializer. */

@@ -22,6 +22,7 @@ import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.terrain.Decorator;
 import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.util.Util;
@@ -66,7 +67,7 @@ public class Trigger extends Decorator {
     public void onEnterInternal(Event event, Agent agent, Cell from, Cell to) {
         event.getBoard().fireColorEvent(event, color);
         if (Util.isNotBlank(message)) {
-            event.addMessage(to, message);
+            Events.get().fireMessage(to, message);
         }
     }
     /** Type serializer. */

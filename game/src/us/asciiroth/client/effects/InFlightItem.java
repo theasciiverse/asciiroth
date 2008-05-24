@@ -76,9 +76,9 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick <= squares) {
-            inFlight(Game.get().createEvent(direction, false), cell);    
+            inFlight(Game.get().createEvent(direction), cell);    
         } else {
-            endFlight(Game.get().createEvent(direction, false), cell);
+            endFlight(Game.get().createEvent(direction), cell);
         }
     }
     private void inFlight(Event event, Cell cell) {

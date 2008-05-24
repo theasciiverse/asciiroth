@@ -71,7 +71,7 @@ public class EuclideanTransporter extends AbstractTerrain implements Animated {
                 to.getEffects().add(fade);
             }
         } else {
-            event.addMessage(to, "You're standing on a complex device");
+            Events.get().fireMessage(to, "You're standing on a complex device");
         }
     }
 

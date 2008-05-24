@@ -107,7 +107,7 @@ public class ForceField extends AbstractTerrain implements ColorListener, Animat
                 }
             }
         }
-        event.addModalMessage( 
+        Events.get().fireModalMessage( 
             "All your stuff gets flung from your body. It's kind of embarassing");
     }
     @Override

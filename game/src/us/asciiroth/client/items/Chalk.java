@@ -22,6 +22,7 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.terrain.ChalkedFloor;
 import us.asciiroth.client.terrain.Floor;
 
@@ -46,10 +47,10 @@ public class Chalk extends AbstractItem {
         Cell current = event.getBoard().getCurrentCell();
         if (current.getTerrain() instanceof Floor) {
             current.setTerrain(chalkedFloor);
-            event.addMessage(current, "You mark the floor");
+            Events.get().fireMessage(current, "You mark the floor");
         } else if (current.getTerrain() instanceof ChalkedFloor) {
             current.setTerrain(floor);
-            event.addMessage(current, "You wipe the chalk off the floor");
+            Events.get().fireMessage(current, "You wipe the chalk off the floor");
         }
     }
     

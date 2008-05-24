@@ -23,6 +23,7 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.util.Util;
 
@@ -67,7 +68,7 @@ public class TriggerUnless extends Trigger {
         } else {
             String message = getMessage();
             if (Util.isNotBlank(message)) {
-                event.addMessage(to, message);
+                Events.get().fireMessage(to, message);
             }
         }
     }

@@ -23,6 +23,7 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
+import us.asciiroth.client.event.Events;
 
 /**
  * A cave entrance, that acts like either up stairs or down stairs depending on whether
@@ -54,9 +55,9 @@ public class CaveEntrance extends FlatTerrain {
         super.onEnter(event, agent, from, to);
         if (event.getPlayer() == agent) {
             if (event.getBoard().isOutside()) {
-                event.addMessage(to, "Use the '>' key to enter the cave");    
+                Events.get().fireMessage(to, "Use the '>' key to enter the cave");    
             } else {
-                event.addMessage(to, "Use the '<' key to exit the cave");
+                Events.get().fireMessage(to, "Use the '<' key to exit the cave");
             }
         }
     }

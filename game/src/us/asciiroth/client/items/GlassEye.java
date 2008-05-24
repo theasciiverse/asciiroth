@@ -35,19 +35,19 @@ public class GlassEye extends AbstractItem {
     @Override
     public void onSelect(Context context, Cell cell) {
         // TODO: Message
-        AgentUtils.changePerception(context);
+        AgentUtils.updateAdjacent(context);
     }
     @Override
     public void onDeselect(Event event, Cell cell) {
-        AgentUtils.changePerception(event);
+        AgentUtils.updateAdjacent(event);
     }
     @Override
     public void onDrop(Event event, Cell cell) {
-        AgentUtils.changePerception(event);
+        AgentUtils.updateAdjacent(event);
     }
     @Override
     public void onThrow(Event event, Cell cell) {
-        AgentUtils.changePerception(event);
+        AgentUtils.updateAdjacent(event);
     }
     @Override
     public void onUse(Event event) {

@@ -68,7 +68,7 @@ public class ColorTransformer extends FlatTerrain {
                 }
             }
             if (sb.length() > 0) {
-                event.addModalMessage(sb.toString());
+                Events.get().fireModalMessage(sb.toString());
             }
         }
     }

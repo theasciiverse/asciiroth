@@ -23,6 +23,7 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.RedRing;
 import us.asciiroth.client.util.Util;
 
@@ -60,7 +61,7 @@ public class LavaBase extends LowImpassableTerrain {
                 String flag = Util.getType(RedRing.class);
                 if (player.getFlags().not(flag)) {
                     player.getFlags().add(flag, false);
-                    event.addModalMessage("Ai! Hot! No matter what, don't take that red ring off!");
+                    Events.get().fireModalMessage("Ai! Hot! No matter what, don't take that red ring off!");
                 }
                 return;
             } else {

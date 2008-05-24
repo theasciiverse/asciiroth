@@ -7,6 +7,7 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
+import us.asciiroth.client.event.Events;
 
 /**
  * A grenade that can be thrown and that explodes just like a fireball. 
@@ -29,7 +30,7 @@ public class Grenade extends AbstractItem implements Weapon {
     }
     @Override
     public void onUse(Event event) {
-        event.addMessage(event.getBoard().getCurrentCell(), 
+        Events.get().fireMessage(event.getBoard().getCurrentCell(), 
             "Just throw a grenade to use it, but stand back");
     }
     @Override

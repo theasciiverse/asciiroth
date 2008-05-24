@@ -23,6 +23,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.InFlightItem;
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.util.Util;
 
 /**
@@ -60,7 +61,7 @@ public class Switch extends Impassable {
     public void onEnter(Event event, Agent agent, Cell from, Cell to) {
         super.onEnter(event, agent, from, to);
         if (event.getDirection().isDiagonal()) {
-            event.addMessage(to, "You must use it square on");
+            Events.get().fireMessage(to, "You must use it square on");
             return;
         }
         TerrainUtils.toggleCellState(to, state);

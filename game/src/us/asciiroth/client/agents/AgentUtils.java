@@ -29,6 +29,7 @@ import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.effects.InFlightItem;
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.fish.Fish;
 
@@ -51,7 +52,7 @@ public class AgentUtils {
      * 
      * @param context
      */
-    public static void changePerception(final Context context) {
+    public static void updateAdjacent(final Context context) {
         context.getBoard().visitRange(context.getBoard().getCurrentCell(), 3, true, new CellVisitor() {
             public void visit(Cell cell, int range) {
                 cell.getTerrain().onNotAdjacentTo(context, cell);
@@ -86,7 +87,7 @@ public class AgentUtils {
             }
         } else {
             int newValue = player.changeHealth(-50);
-            event.addMessage(event.getBoard().getCurrentCell(),
+            Events.get().fireMessage(event.getBoard().getCurrentCell(),
                 "Healed " + (newValue-currentValue) + " points.");
             player.getBag().remove(healer);
         }
@@ -102,7 +103,7 @@ public class AgentUtils {
             }
         } else {
             player.getFlags().remove(Flags.POISONED);
-            event.addModalMessage("The sick feeling goes away. ");
+            Events.get().fireModalMessage("The sick feeling goes away. ");
             player.getBag().remove(healer);
         }
     }

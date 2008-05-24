@@ -201,8 +201,8 @@ public class Game implements HasBoard {
     public Profile getProfile() {
         return profile;
     }
-    public Event createEvent(Direction direction, boolean forPlayer) {
-        return new Event(player, board, direction, forPlayer);
+    public Event createEvent(Direction direction) {
+        return new Event(player, board, direction);
     }
     
     /* --------------------------------------------------------------------- */
@@ -379,8 +379,8 @@ public class Game implements HasBoard {
     /* --------------------------------------------------------------------- */
     
     public Event setToShoot() {
-        Event event = createEvent(null, true);
-        event.addMessage(board.getCurrentCell(), "Throw in what direction?");
+        Event event = createEvent(null);
+        Events.get().fireMessage(board.getCurrentCell(), "Throw in what direction?");
         return event;
     }
     
@@ -388,7 +388,7 @@ public class Game implements HasBoard {
         Direction found = AgentUtils.fastDirectionToPlayer(
             agentLoc, agentLoc.getBoard().getCurrentCell(), targeting);
         if (found != null) {
-            Event event = createEvent(found, (player == agent));
+            Event event = createEvent(found);
             shootItem(event, agentLoc, item, agent, 100);
         }
     }
@@ -411,7 +411,7 @@ public class Game implements HasBoard {
     // Currently nothing directly uses this, but it's on my plate to consider limiting
     // how far the player can throw things. But that might happen within this method.
     public Event throwItem(Direction direction, int squares) {
-        Event event = createEvent(direction, true);
+        Event event = createEvent(direction);
         Item item = player.getBag().getSelected();
         if (item == PlayerBag.EMPTY_HANDED) {
             return event;
@@ -432,7 +432,7 @@ public class Game implements HasBoard {
     }
     
     public Event fireItem(Direction direction) {
-        Event event = createEvent(direction, true);
+        Event event = createEvent(direction);
         Item item = player.getBag().getSelected();
         Cell current = board.getCurrentCell();
         Ammunition ammo = item.onFire();
@@ -445,7 +445,7 @@ public class Game implements HasBoard {
     public void agentMove(Cell agentLoc, Agent agent, Targeting targeting) {
         Direction direction = AgentUtils.findPathToTarget(agentLoc, agent, targeting);
         if (direction != null) {
-            Event event = createEvent(direction, false);
+            Event event = createEvent(direction);
             agentMove(event, agentLoc, agent);
         }
     }
@@ -488,7 +488,7 @@ public class Game implements HasBoard {
         Events.get().fireHideMessages();
         Cell current = board.getCurrentCell();
         if (current != null) { // which is the case when using the map editor...
-            Event event = Game.get().createEvent(null, true);
+            Event event = Game.get().createEvent(null);
             for (Cell adj : current.getAdjacentCells(null)) {
                 adj.getTerrain().onAdjacentTo(event, current);    
             }
@@ -497,7 +497,7 @@ public class Game implements HasBoard {
         }
     }
     public Event move(Direction direction) {
-        final Event event = createEvent(direction, true);
+        final Event event = createEvent(direction);
         Cell origin = board.getCurrentCell();
         Cell target = origin.getAdjacentCell(event.getDirection());
         
@@ -570,7 +570,7 @@ public class Game implements HasBoard {
         }
     }
     public void die(Cell cell, Agent agent) {
-        Event event = createEvent(null, agent == player);
+        Event event = createEvent(null);
         agent.onDie(event, cell);
         if (!event.isCancelled()) {
             cell.removeAgent(agent);
@@ -596,35 +596,35 @@ public class Game implements HasBoard {
         }
     }
     public Event selectUp() {
-        Event event = createEvent(null, true);
+        Event event = createEvent(null);
         if (!event.isCancelled()) {
             player.getBag().selectUp();
         }
         return event;
     }
     public Event selectDown() {
-        Event event = createEvent(null, true);
+        Event event = createEvent(null);
         if (!event.isCancelled()) {
             player.getBag().selectDown();
         }
         return event;
     }
     public Event selectEmptyHanded() {
-        Event event = createEvent(null, true);
+        Event event = createEvent(null);
         if (!event.isCancelled()) {
             player.getBag().selectEmptyHanded();
         }
         return event;
     }
     public Event useSelectedItem() {
-        Event event = createEvent(null, true);
+        Event event = createEvent(null);
         player.getBag().getSelected().onUse(event);
         return event;
     }
     public Event pickupItem(int index) {
         // don't currently use event but the onDrop event is 
         // analogous to this so it's likely to be implemented.
-        Event event = createEvent(null, true);
+        Event event = createEvent(null);
         Cell cell = board.getCurrentCell();
         Item item = (Item)cell.getBag().get(index);
         if (item != null) {
@@ -634,7 +634,7 @@ public class Game implements HasBoard {
         return event;
     }
     public Event dropSelectedItem() {
-        Event event = createEvent(null, true);
+        Event event = createEvent(null);
         Item item = player.getBag().getSelected();
         if (item == PlayerBag.EMPTY_HANDED) {
             return event;

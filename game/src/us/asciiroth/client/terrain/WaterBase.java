@@ -21,6 +21,7 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.BlueRing;
 import us.asciiroth.client.util.Util;
 
@@ -44,7 +45,7 @@ public class WaterBase extends LowImpassableTerrain {
             String flag = Util.getType(BlueRing.class);
             if (player.getFlags().not(flag)) {
                 player.getFlags().add(flag, false);
-                event.addModalMessage("Gulp... you can breathe! But whatever you do, don't take that ring off!");
+                Events.get().fireModalMessage("Gulp... you can breathe! But whatever you do, don't take that ring off!");
             }
             return;
         }

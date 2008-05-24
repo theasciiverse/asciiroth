@@ -49,7 +49,7 @@ public class Tumbleweed extends AbstractAgent implements Animated {
         Direction dir = AgentUtils.findPathInDirection(agentLoc, agent, event.getDirection(), targeting);
         if (dir != null) {
             // Can't use the targeting version, it doesn't work.
-            Event e = Game.get().createEvent(dir, false);
+            Event e = Game.get().createEvent(dir);
             Game.get().agentMove(e, agentLoc, agent);
         } else {
             event.cancel();
@@ -68,7 +68,7 @@ public class Tumbleweed extends AbstractAgent implements Animated {
                 next = cell.getAdjacentCell(dir);
                 if (next != null) {
                     if (next.canEnter(cell, this, dir, false)) {
-                        Event event = Game.get().createEvent(dir, false);
+                        Event event = Game.get().createEvent(dir);
                         Game.get().agentMove(event, cell, this);
                     }
                 }

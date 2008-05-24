@@ -21,6 +21,7 @@ import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
+import us.asciiroth.client.event.Events;
 
 /**
  * When eaten, sturgeon make the player resistant to paralysis attacks. 
@@ -38,12 +39,12 @@ public class Sturgeon extends Fish {
         super.onUse(event);
         Flags flags = event.getPlayer().getFlags();
         if (flags.is(Flags.PARALYSIS_RESISTANT)) {
-            event.addMessage(event.getBoard().getCurrentCell(), 
+            Events.get().fireMessage(event.getBoard().getCurrentCell(), 
                 "(You can already resist paralysis)");
         } else {
             // TODO: Remove paralysis?
             flags.add(Flags.PARALYSIS_RESISTANT, true);
-            event.addMessage(event.getBoard().getCurrentCell(),
+            Events.get().fireMessage(event.getBoard().getCurrentCell(),
                 "You feel unstoppable...");
         }
     }

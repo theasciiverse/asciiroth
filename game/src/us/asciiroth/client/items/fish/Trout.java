@@ -21,6 +21,7 @@ import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
+import us.asciiroth.client.event.Events;
 
 /**
  * When eaten, trout make the player resistant to theft attacks. 
@@ -38,11 +39,11 @@ public class Trout extends Fish {
         super.onUse(event);
         Flags flags = event.getPlayer().getFlags();
         if (flags.is(Flags.THEFT_RESISTANT)) {
-            event.addMessage(event.getBoard().getCurrentCell(), 
+            Events.get().fireMessage(event.getBoard().getCurrentCell(), 
                 "(You are already theft resistant)");
         } else {
             flags.add(Flags.THEFT_RESISTANT, true);
-            event.addMessage(event.getBoard().getCurrentCell(), "You feel untouchable...");
+            Events.get().fireMessage(event.getBoard().getCurrentCell(), "You feel untouchable...");
         }
     }
     /** Type serializer. */

@@ -32,21 +32,16 @@ public class Event extends Context {
      */
     private Direction direction;
     private boolean cancelled;
-    private boolean forPlayer;
     
     /**
      * 
      * @param player
      * @param board
      * @param direction
-     * @param forPlayer     Is this event for a player-initiated event? Only this kind
-     *                      of event will record messages for display to the player; 
-     *                      events for other agents just occur without messaging
      */
-    public Event(Player player, Board board, Direction direction, boolean forPlayer) {
+    public Event(Player player, Board board, Direction direction) {
         super(player, board);
         this.direction = direction;
-        this.forPlayer = forPlayer;
     }
     /**
      * Get the direction invovled in this event, if any.
@@ -108,39 +103,5 @@ public class Event extends Context {
      */
     public void suppressCancel() {
         cancelled = false;
-    }
-    // TODO: DOES NOT WORK. Or rather it does, but if the event is not cancelled, 
-    // "current" and "target" are adjusted for the successful move, then the 
-    // messages for this event are displayed, and at that time, the original 
-    // "current" doesn't point to one of the two squares where a message would be 
-    // shown. The to/target cell will work, so the message method below with the
-    // correct cell is okay. Not sure what, if anything we want to do about this.
-    // If moving the player is the only case of this, show messages then? 
-    /*
-    public void addMessage(String message) {
-        Cell cell = board.getCurrentCell();
-        addMessage(cell, message);
-    }
-    */
-    /**
-     * Add a message, with the indicated cell as the target of the message, but 
-     * do not cancel the event. Allow the original action to occur successfully.
-     * @param cell      the cell that is the locus of the message
-     * @param message   a message to display to the player
-     */
-    public void addMessage(Cell cell, String message) {
-        if (forPlayer) {
-            Events.get().fireMessage(cell, message);
-        }
-    }
-    /**
-     * Add a message, with the indicated cell as the target of the message, that
-     * should stay until the user dismisses the message.
-     * @param message
-     */
-    public void addModalMessage(String message) {
-        if (forPlayer) {
-            Events.get().fireModalMessage(message);
-        }
     }
 }

@@ -84,8 +84,7 @@ public class Shooter extends Impassable implements Terrain, Animated, ColorListe
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 5 == 0 && state.isOn()) {
             Event event = Game.get().createEvent((direction == null) ? 
-                TerrainUtils.getRandomDirection(Direction.getAdjacentDirections()) : direction,
-                false);
+                TerrainUtils.getRandomDirection(Direction.getAdjacentDirections()) : direction);
             Game.get().shootItem(event, cell, this.bullet, null);
         }
     }

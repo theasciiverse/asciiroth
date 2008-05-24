@@ -33,6 +33,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.FishingPole;
 import us.asciiroth.client.items.fish.Bass;
 import us.asciiroth.client.items.fish.Carp;
@@ -95,7 +96,7 @@ public class FishPool extends WaterBase implements Animated {
     private void catchFish(Event event, Player player, Cell to) {
         Item fish = selectFish();
         player.getBag().add(fish);
-        event.addMessage(to, "You caught a "+fish.getName().toLowerCase()+"!");
+        Events.get().fireMessage(to, "You caught a "+fish.getName().toLowerCase()+"!");
         if ((Random.nextInt(100) < chanceToReplenish)) {
             turnOff(to);
         } else {

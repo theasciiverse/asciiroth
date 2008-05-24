@@ -21,6 +21,7 @@ import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.AbstractItem;
 
 import com.google.gwt.user.client.Random;
@@ -40,7 +41,7 @@ public abstract class Fish extends AbstractItem {
     }
     @Override
     public void onUse(Event event) {
-        event.addMessage(event.getBoard().getCurrentCell(), RESPONSES[Random.nextInt(RESPONSES.length)]);
+        Events.get().fireMessage(event.getBoard().getCurrentCell(), RESPONSES[Random.nextInt(RESPONSES.length)]);
         event.getPlayer().getBag().remove(this);
     }
     @Override

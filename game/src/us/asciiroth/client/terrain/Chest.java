@@ -26,6 +26,7 @@ import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Key;
 import us.asciiroth.client.util.Util;
 
@@ -55,18 +56,18 @@ public class Chest extends AbstractTerrain {
             if (item instanceof Key) {
                 if (item.getColor() == this.color) {
                     if (this.item == null) {
-                        event.addMessage(to, "You unlock the chest, but it is empty");                    
+                        Events.get().fireMessage(to, "You unlock the chest, but it is empty");                    
                         to.setTerrain((Terrain)Registry.get().getPiece(Floor.class));
                     } else {
-                        event.addMessage(to, "You unlock the chest, and find a "+this.item.getName()+" inside");
+                        Events.get().fireMessage(to, "You unlock the chest, and find a "+this.item.getName()+" inside");
                         to.getBag().add(this.item);
                         to.setTerrain((Terrain)Registry.get().getPiece(Floor.class));
                     }
                 } else {
-                    event.addMessage(to, "The key is not the right color");
+                    Events.get().fireMessage(to, "The key is not the right color");
                 }
             } else {
-                event.addMessage(to, "A large locked chest blocks your way");
+                Events.get().fireMessage(to, "A large locked chest blocks your way");
             }
         }
     }
