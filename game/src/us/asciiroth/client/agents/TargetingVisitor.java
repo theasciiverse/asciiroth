@@ -29,14 +29,15 @@ import us.asciiroth.client.core.Player;
  */
 class TargetingVisitor implements CellVisitor {
 
-    private Cell mostRecentlyVisited;
     private Cell targeted;
+    private Cell mostRecentlyVisited;
     private int distance;
     private Targeting targeting;
     
     void init(Targeting targeting) {
         this.targeted = null;
         this.mostRecentlyVisited = null;
+        this.distance = 0;
         this.targeting = targeting;
     }
     Cell getTargetedCell() {
@@ -45,7 +46,7 @@ class TargetingVisitor implements CellVisitor {
     int getTargetedCellDistance() {
         return distance;
     }
-    Cell getMostRecentlyVisitedCell() {
+    Cell getAdjacentVisitedCell() {
         return this.mostRecentlyVisited;
     }
     public void visit(Cell cell, int range) {

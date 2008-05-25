@@ -28,6 +28,7 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.items.MirrorShield;
 import us.asciiroth.client.items.Stoneray;
 
 /**
@@ -69,7 +70,10 @@ public class Cephalid extends AbstractAgent implements Animated {
         if (tick % 5 == 0) {
             Game.get().agentMove(cell, this, moveTargeting);
         } else if (tick % 7 == 0) {
-            Game.get().shootItem(cell, this, stoneray, shootTargeting);
+            // Smart enough to stop shooting when player is holding mirror shield.
+            if (!(ctx.getPlayer().getBag().getSelected() instanceof MirrorShield)) {
+                Game.get().shootItem(cell, this, stoneray, shootTargeting);    
+            }
         }
     }
     /** Type serializer. */

@@ -16,9 +16,9 @@
 package us.asciiroth.client.agents;
 
 /**
- * This would be more efficient if it used bitflags, but some of these choices
- * also need to be parameterized, with a range, usually. The only reason this 
- * class is public is that Java has lame packaging mechanics.
+ * A parameter object that describes how an agent wants to find a target. 
+ * The only reason this class is public is that Java has lame packaging 
+ * mechanics.
  *
  */
 public class Targeting {
@@ -35,7 +35,7 @@ public class Targeting {
     }
     /** 
      * Does this targeting specification only includes moving toward the player?
-     * If so, we can use a fast algorythm for this. 
+     * If so, we can use a faster algorythm for targeting. 
      * @return  true if this targeting specification only includes directly 
      *          moving toward the player and no other targeting strategy
      */
@@ -77,7 +77,6 @@ public class Targeting {
         this.distance = distance;
         return this;
     }
-    
     boolean getFleePlayer() {
         return fleePlayer;
     }

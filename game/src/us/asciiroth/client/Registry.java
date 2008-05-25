@@ -289,7 +289,8 @@ public class Registry {
             Serializer s = entry.getValue();
             if ((s.example() instanceof Ammunition) || 
                 (s.example() instanceof Fish) || 
-                (s.example() instanceof Effect))  {
+                (s.example() instanceof Effect || 
+                (s.example() instanceof Fireball)))  {
                     continue;    
             }
             

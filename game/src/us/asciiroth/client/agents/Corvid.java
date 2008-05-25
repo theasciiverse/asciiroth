@@ -93,8 +93,7 @@ public class Corvid extends Flier implements Animated {
                 Cell cell = agentLoc.getAdjacentCell(dir.getReverseDirection());
                 cell.removeAgent(this);
                 
-                Corvid newOne = Registry.get().cache(new Corvid(color, item));
-                cell.setAgent(newOne);
+                cell.setAgent(Registry.get().cache(new Corvid(color, item)));
             } else {
                 Game.get().damage(agentLoc, agent, CombatStats.CORVID_DAMAGE);
             }

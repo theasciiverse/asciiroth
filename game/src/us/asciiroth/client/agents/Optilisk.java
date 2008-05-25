@@ -28,6 +28,7 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.items.MirrorShield;
 import us.asciiroth.client.items.Parabullet;
 
 /**
@@ -75,7 +76,10 @@ public class Optilisk extends AbstractAgent implements Animated {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 8 == 0) {
-            Game.get().shootItem(cell, this, bullet, shootTargeting);
+            // Smart enough to stop shooting at player when holding mirror shield
+            if (!(ctx.getPlayer().getBag().getSelected() instanceof MirrorShield)) {
+                Game.get().shootItem(cell, this, bullet, shootTargeting);
+            }
         } else if (tick % 5 == 0) {
             Game.get().agentMove(cell, this, moveTargeting);
         }
