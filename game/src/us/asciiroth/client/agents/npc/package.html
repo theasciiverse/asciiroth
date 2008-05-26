@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <title>Non-Player Characters</title>
+  <meta name="generator" content="Amaya, see http://www.w3.org/Amaya/" />
+</head>
+
+<body>
+<h1>Non-Player Characters</h1>
+
+<p><em>Note: NPC classes exist but they are in the process of being revised
+based on experience using the first attempt to model quests in Asciiroth.
+This is actually a proposal for how they will work... I'm considering
+trade-offs to make them simpler. They are more complicated than the game was
+initially designed to accommodate.</em></p>
+
+<p>NPCs are, by a good stretch, the most complicated pieces in the game. In
+particular, there is a lot of state in an NPCs key and a lot of behavior
+behind this state. Here is the full NPC key:</p>
+
+<p><code>Type|Name|color|state|failureFirstMsg|failureRestMsg|flag|successFirstMsg|successRestMsg</code></p>
+
+<p>This package document describes all this state and how it works in
+detail.</p>
+
+<p>All NPCs have a name that must be unique throughout the scenario. The name
+is important both to identify the NPC, and to create flags that indicate what
+interaction the player has had so far with the NPC.</p>
+
+<p>NPCs can either be "on" or "off". Off is their normal state; they will not
+attack the player in this state. However, if the player attacks any NPC on a
+board with a melee weapon, or kills any NPC on a board, then all the NPCs on
+that board will go to the "on" state, and become hostile to the player. This
+is not reversible, and will prevent the player from talking to any of the
+NPCs on the board.</p>
+
+<p>In addition, NPCs have color like all other agents and they fire a color
+event when they die.</p>
+
+<p>When a player first approaches an NPC, he or she will get the
+"failureFirstMessage". The message might, for example, explain a quest or
+task for the player to undertake (there's no way to decline the quest). A
+flag, based on the NPC's name, will be set, ("<em>Name</em> Contacted"), and
+a failure color event will be fired. The color event can be used with utility
+terrains to set up any additional state that's necessary for the quest (for
+example, "...please take this chicken to my brother..." requires a chicken in
+the player's inventory). </p>
+
+<p>Subsequent contacts with the NPC, assuming the player does not have the
+indicated success falg, generate the "failureRestMessage".</p>
+
+<p>The player can presumably go off at this point and acquire either an item
+or a flag that matches this NPC's success flag (remember that triggers,
+including NPCs, can look for either a flag or an item in the player's
+inventory as a trigger condition). If the player returns and contacts the
+NPC, the agent will then show the "successFirstMessage", flag the player with
+the flag "<em>Name</em> Quest Done", and fire the success color event
+("...thanks for delivering the chicken, here's a purple mushroom I found in
+the forest.") Thereafter if the player approaches the NPC, he/she will get
+the "successRestMessage".</p>
+
+<p>To reiterate, given the NPC named "Dave", Dave's behavior will be driven
+by three flags: "Dave Contacted", a quest flag or item, and "Dave Quest
+Done". The NPC-specific flags are invisible to the player.</p>
+
+<h2>Simple NPCs</h2>
+
+<p>There is a version of the NPC key that creates "simple" NPCs, such as
+guards, that always give the same message when contacted and aren't intended
+to deliver quests to the player: </p>
+
+<p><code>Type|failureMessage</code></p>
+
+<p>This expands out to the following key:</p>
+
+<p><code>Type|Type|off|failureMessage|failureMessage|nada||</code></p>
+
+<p>This NPC can be aggravated into attacking, but is generically named (e.g.
+"Bowman"), always repeats the same message when contacted (e.g. "I'm on
+patrol, can't talk right now"), and cannot get into a success state (assuming
+"nada" is never used as a flag).</p>
+
+<h2>Death of NPCs</h2>
+
+<p>Unlike other agents, NPCs do not have a color that they fire as a color
+event when they die. The only behavior that can be triggered by this is the
+aggravation of other NPCs on the map.</p>
+</body>
+</html>
