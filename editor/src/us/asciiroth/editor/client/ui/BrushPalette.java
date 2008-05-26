@@ -16,6 +16,7 @@
 package us.asciiroth.editor.client.ui;
 
 import us.asciiroth.client.ui.AttributesPalette;
+import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.HorizontalPanel;
@@ -58,6 +59,7 @@ public class BrushPalette extends AttributesPalette {
         });
         if ("1".equals(size)) {
             radio.setChecked(true);
+            brushSize = 1;
         }
         hp.add(radio);
     }
@@ -67,6 +69,7 @@ public class BrushPalette extends AttributesPalette {
     }
     
     public int getBrushSize() {
+        Log.get().debug("Brush size: " + brushSize);
         return brushSize;
     }
 }
