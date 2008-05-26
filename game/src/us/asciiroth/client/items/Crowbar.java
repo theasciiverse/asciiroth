@@ -29,7 +29,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * A crowbar, can be used to open crates, and can also be used as a hammer.
  *
  */
-public class Crowbar extends AbstractItem implements Weapon {
+public class Crowbar extends AbstractItem implements MeleeWeapon {
 
     private Crowbar() {
         super("Crowbar", new Symbol("&int;", Color.WHITE).setOutside(Color.BLACK));

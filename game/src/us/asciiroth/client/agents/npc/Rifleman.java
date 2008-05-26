@@ -32,7 +32,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Bullet;
-import us.asciiroth.client.items.Weapon;
+import us.asciiroth.client.items.MeleeWeapon;
 import us.asciiroth.client.util.Util;
 
 public class Rifleman extends NPC {
@@ -66,7 +66,7 @@ public class Rifleman extends NPC {
         if (state.isOff() && (agent instanceof Player)) {
             // The problem 
             Item item = event.getPlayer().getBag().getSelected();
-            if (!(item instanceof Weapon)) {
+            if (!(item instanceof MeleeWeapon)) {
                 Events.get().fireModalMessage("Not now, I'm on patrol!");    
             }
         }

@@ -135,10 +135,6 @@ public class Cell {
      */
     public boolean hasNoEffects() {
         EffectBag effects = (EffectBag)board.effects.get(this);
-        // Not ideal but it cleans up empty bags; this is called when rendering exit cell
-        if (effects != null && effects.isEmpty()) {
-            board.effects.remove(this);
-        }
         return (effects == null || effects.isEmpty());
     }
     /**

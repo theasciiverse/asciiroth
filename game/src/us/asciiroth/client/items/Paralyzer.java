@@ -26,7 +26,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * A gun that shoots parabullets, a kind of bullet that paralyzes its target but does 
  * not kill it. 
  */
-public class Paralyzer extends AbstractItem implements Weapon {
+public class Paralyzer extends AbstractItem implements RangedWeapon {
 
     private Parabullet bullet;
     

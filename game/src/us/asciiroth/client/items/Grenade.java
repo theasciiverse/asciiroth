@@ -16,7 +16,7 @@ import us.asciiroth.client.event.Events;
  * These are really quite deadly and should be available in sparse quantities.
  *
  */
-public class Grenade extends AbstractItem implements Weapon {
+public class Grenade extends AbstractItem implements RangedWeapon {
 
     /** Fire that explodes into adjacent cells upon a hit. */
     protected final Fire fire;

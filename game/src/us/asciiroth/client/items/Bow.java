@@ -25,7 +25,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /** 
  * A bow that shoots arrows. 
  */
-public class Bow extends AbstractItem implements Weapon {
+public class Bow extends AbstractItem implements RangedWeapon {
 
     private Arrow arrow;
     

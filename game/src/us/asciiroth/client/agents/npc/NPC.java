@@ -30,7 +30,7 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.items.Ammunition;
-import us.asciiroth.client.items.Weapon;
+import us.asciiroth.client.items.MeleeWeapon;
 
 /**
  * Support for very simple NPC-like behavior. These pieces are currenty experimental.
@@ -88,7 +88,7 @@ public abstract class NPC extends AbstractAgent implements Animated {
         }
         // If state were on then presumably they are all already hostile
         Item item = event.getPlayer().getBag().getSelected();
-        if (item instanceof Weapon) {
+        if (item instanceof MeleeWeapon) {
             alliesBecomeHostile(event.getBoard());    
         }
     }
@@ -101,7 +101,7 @@ public abstract class NPC extends AbstractAgent implements Animated {
         // hit, the new piece is frozen and invisible on the cell. When the
         // NPCs are first going to hostile, just cancel the attack.
         event.cancel();
-        if (item instanceof Weapon || item instanceof Ammunition) {
+        if (item instanceof MeleeWeapon || item instanceof Ammunition) {
             // TODO: Here again and absurdly, we don't know where this agent is...
             alliesBecomeHostile(event.getBoard());
         }

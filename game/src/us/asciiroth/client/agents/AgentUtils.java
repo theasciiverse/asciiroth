@@ -31,6 +31,7 @@ import us.asciiroth.client.core.State;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.PurpleMushroom;
+import us.asciiroth.client.items.RangedWeapon;
 import us.asciiroth.client.items.fish.Fish;
 
 import com.google.gwt.user.client.Random;
@@ -146,12 +147,15 @@ public class AgentUtils {
      */
     public static Direction findPathToTarget(final Cell agentLoc, final Agent agent, final Targeting targeting) {
         Direction dir = null;
+        Cell targetCell = null;
         if (targeting.targetsPlayerOnly()) {
             dir = fastDirectionToPlayer(agentLoc, agentLoc.getBoard().getCurrentCell(), targeting);
+            targetCell = agentLoc.getBoard().getCurrentCell();
         } else {
             visitor.init(targeting);
             agentLoc.getBoard().visitRange(agentLoc, targeting.getRange(), false, visitor);
             dir = getDirectionTowardTarget(agentLoc, visitor.getTargetedCell());
+            targetCell = visitor.getTargetedCell();
         }
         if (dir != null) {
             // Agent is either trying to flee target or is trying to stay at least a 
@@ -163,7 +167,7 @@ public class AgentUtils {
                 dir = dir.getReverseDirection();
             }
             // Now find a viable path to the target and return it
-            dir = findPathInDirection(agentLoc, agent, dir, targeting);
+            dir = findPathInDirection(agentLoc, agent, targetCell, dir, targeting);
             if (dir != null) {
                 return dir;
             }
@@ -171,14 +175,14 @@ public class AgentUtils {
         // Cannot find a path toward (or away from) the target. Can we track?
         if (targeting.getTrackPlayer()) {
             dir = getDirectionTowardTarget(agentLoc, visitor.getAdjacentVisitedCell());
-            if (dir != null && isMoveViable(agentLoc, agent, dir, targeting.getAttackPlayer())) {
+            if (dir != null && isMoveViable(agentLoc, agent, targetCell, dir, targeting.getAttackPlayer())) {
                 return dir;
             }
         }
         // If nothing else, move randomly.
         if (targeting.getMoveRandom()) {
             dir = getRandomDirection();
-            if (dir != null && isMoveViable(agentLoc, agent, dir, targeting.getAttackPlayer())) {
+            if (dir != null && isMoveViable(agentLoc, agent, targetCell, dir, targeting.getAttackPlayer())) {
                 return dir;
             }
         }
@@ -208,15 +212,17 @@ public class AgentUtils {
      * @param targeting
      * @return          the closest direction to the indicated direction that the agent is able to move 
      */
-    public static Direction findPathInDirection(Cell agentLoc, Agent agent, Direction direction, Targeting targeting) {
-        if (isMoveViable(agentLoc, agent, direction, targeting.getAttackPlayer())) {
+    public static Direction findPathInDirection(Cell agentLoc, Agent agent, Cell targetCell, 
+        Direction direction, Targeting targeting) {
+        
+        if (isMoveViable(agentLoc, agent, targetCell, direction, targeting.getAttackPlayer())) {
             return direction;
         }
         int[] pathways = (Random.nextInt(2) == 0) ? LEFT_FIRST : RIGHT_FIRST;
         Direction sideways = null;
         for (int i=0; i < pathways.length; i++) {
             sideways = getDirectionToSide(agentLoc, direction, pathways[i]);
-            if (isMoveViable(agentLoc, agent, sideways, targeting.getAttackPlayer())) {
+            if (isMoveViable(agentLoc, agent, targetCell, sideways, targeting.getAttackPlayer())) {
                 return sideways;
             }
         }
@@ -239,13 +245,16 @@ public class AgentUtils {
      * you  wouldn't need this method.
      * @param from
      * @param agent
+     * @param targetCell    the ultimate target of the move. Can be null, if it is 
+     *                      no attempt will be made to avoid moving into a straight
+     *                      line relative to the target
      * @param dir
      * @param targetPlayer
      * @return  true if the agent can move in the indicated direction, including a move
      *          into the player to attack, if relevant to the agent's targeting; false
      *          otherwise
      */
-    private static boolean isMoveViable(Cell from, Agent agent, Direction dir, boolean targetPlayer) {
+    private static boolean isMoveViable(Cell from, Agent agent, Cell targetCell, Direction dir, boolean targetPlayer) {
         Cell next = from.getAdjacentCell(dir);
         if (next == null) {
             return false;
@@ -256,9 +265,18 @@ public class AgentUtils {
         if (!next.canEnter(next, agent, dir, targetPlayer)) {
             return false;
         }
-        // How well does this work? The cell isn't always occupied by ammunition.
-        // But every once in awhile this causes an agent to do something brilliant: 
-        // it will step to the side of the line of fire.
+        // Tumbleweeds do not supply a target cell. The target cell currently is always the player,
+        // but this will not always be the case (e.g. bones).
+        if (targetCell != null && targetCell.getAgent() instanceof Player) {
+            // If the player is wielding a ranged weapon, don't move into the line of fire.
+            Player player = (Player)targetCell.getAgent();
+            if (player.getBag().getSelected() instanceof RangedWeapon && 
+                isStraightPath(next, targetCell)) {
+                return false;
+            }
+        }
+        // TODO: With the above test, this may be redundant but seems quick to examine
+        // most of the time, and may prevent an agent from wandering into a bullet.
         if (!next.hasNoEffects()) {
             for (int i=0; i < next.getEffects().size(); i++) {
                 Effect e = next.getEffects().get(i);
@@ -285,15 +303,7 @@ public class AgentUtils {
     
     public static Direction fastDirectionToPlayer(Cell agentLoc, Cell target, Targeting targeting) {
         int distance = targeting.getRange();
-        
-        int x1 = agentLoc.getX();
-        int y1 = agentLoc.getY();
-        int x2 = target.getX();
-        int y2 = target.getY();
-        int disX = x2 - x1;
-        int disY = y2 - y1;
-        
-        double d = (Math.sqrt( Math.pow(disX, 2) + Math.pow(disY, 2)) );
+        double d = getDistance(agentLoc, target);
         /*
         Log.get().debug(
                 Util.format(
@@ -302,27 +312,36 @@ public class AgentUtils {
         return (d <= distance) ? getDirectionTowardTarget(agentLoc, target) : null;
     }
     
+    public static double getDistance(Cell cell1, Cell cell2) {
+        int diffX = (cell2.getX() - cell1.getX());
+        int diffY = (cell2.getY() - cell1.getY());
+        return (Math.sqrt( Math.pow(diffX, 2) + Math.pow(diffY, 2)));
+    }
+    
+    /**
+     * Test if the two cells are in a "straight path" between one another
+     * (horizontal, vertical, or diagonal). 
+     * @param cell1
+     * @param cell2
+     * @return  true if there's a line of fire between the two cells
+     */
+    public static boolean isStraightPath(Cell cell1, Cell cell2) {
+        double d = getDistance(cell1, cell2);
+        if (d > 1) {
+            return (cell1.getX() == cell2.getX() || 
+                    cell1.getY() == cell2.getY() || 
+                   (cell1.getX() - cell2.getX()) == (cell1.getY() - cell2.getY()));
+        }
+        // Ignore this when very close to the player, because by the point you
+        // touch the player, every square is a straight line between the cells.
+        return false;
+    }
+    
     // The fastest version of this I can come up with.
     public static Direction getDirectionTowardTarget(Cell agentLoc, Cell target) {
         if (target == null) {
             return null;
         }
-        /* Pointless.
-        double shortest = Double.MAX_VALUE;
-        Direction found = null;
-        for (Direction dir : Direction.getAdjacentDirections()) {
-            Cell adj = agentLoc.getAdjacentCell(dir);
-            int disX = adj.getX() - target.getX();
-            int disY = adj.getY() - target.getY();
-            double d = (Math.sqrt( Math.pow(disX, 2) + Math.pow(disY, 2)) );
-            if (d < shortest) {
-                found = dir;
-                shortest = d;
-            }
-        }
-        Log.get().debug(found.toString());
-        return found;
-        */
         int x1 = agentLoc.getX();
         int y1 = agentLoc.getY();
         

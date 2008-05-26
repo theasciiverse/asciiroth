@@ -46,7 +46,7 @@ public class Tumbleweed extends AbstractAgent implements Animated {
     }
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        Direction newDir = AgentUtils.findPathInDirection(agentLoc, agent, dir, targeting);
+        Direction newDir = AgentUtils.findPathInDirection(agentLoc, agent, null, dir, targeting);
         if (newDir != null) {
             Game.get().agentMove(event, agentLoc, agent, newDir);
         } else {
@@ -62,7 +62,7 @@ public class Tumbleweed extends AbstractAgent implements Animated {
             Cell next = cell.getAdjacentCell(direction);
             if (next != null) {
                 // Now allow normal pathfinding around obstacles to occur.
-                Direction dir = AgentUtils.findPathInDirection(cell, this, direction, targeting);
+                Direction dir = AgentUtils.findPathInDirection(cell, this, null, direction, targeting);
                 next = cell.getAdjacentCell(dir);
                 if (next != null) {
                     if (next.canEnter(cell, this, dir, false)) {
@@ -86,7 +86,7 @@ public class Tumbleweed extends AbstractAgent implements Animated {
                 // Now in theory, this method will move the piece laterally, because it can 
                 // tell that the direction in question leads to a null cell... in fact it 
                 // doesn't seem to work.
-                Direction dir = AgentUtils.findPathInDirection(cell, this, direction, targeting);
+                Direction dir = AgentUtils.findPathInDirection(cell, this, null, direction, targeting);
                 // Then use that direction to move the tumbleweed...
                 next = cell.getAdjacentCell(dir);
                 // And use that position to find hopefully unblocked position on board

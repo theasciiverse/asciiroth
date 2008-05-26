@@ -30,6 +30,7 @@ import com.google.gwt.user.client.ui.Widget;
 public class NewGameDialog extends CenteredPopupPanel {
     
     private final TextBox name;
+    private final Label noNameError;
     private final Label nameTakenError;
     
     public NewGameDialog() {
@@ -45,10 +46,16 @@ public class NewGameDialog extends CenteredPopupPanel {
         name.addKeyboardListener(new KeyboardListenerAdapter() {
             @Override
             public void onKeyUp(Widget sender, char keyCode, int modifiers) {
+                noNameError.setVisible(false);
                 nameTakenError.setVisible(false);
             }
         });
         addComponent(name);
+        
+        noNameError = new Label("Please enter a name.");
+        noNameError.setStyleName("n-error");
+        noNameError.setVisible(false);
+        addComponent(noNameError);
         
         nameTakenError = new Label("That name is already being used.");
         nameTakenError.setStyleName("n-error");
@@ -71,6 +78,7 @@ public class NewGameDialog extends CenteredPopupPanel {
         addButton(new MousyButton("5em", "Play", new ClickListener() {
             public void onClick(Widget sender) {
                 if (name.getText() == null || name.getText().length() == 0) {
+                    noNameError.setVisible(true);
                     return;
                 }
                 if (Game.get().getSavedGames().contains(name.getText())) {
@@ -97,6 +105,7 @@ public class NewGameDialog extends CenteredPopupPanel {
     @Override
     public void display() {
         name.setText("");
+        noNameError.setVisible(false);
         nameTakenError.setVisible(false);
         super.display();
         name.setFocus(true);

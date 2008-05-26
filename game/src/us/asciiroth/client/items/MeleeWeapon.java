@@ -15,11 +15,6 @@
  */
 package us.asciiroth.client.items;
 
-/**
- * Marker interface for weapons. There are one or two cases where
- * these must be distinguished as a type. We include both melee and
- * ranged weapons, although in the game this is slightly odd. For example,
- * NPCs go hostile if you touch them with a bow, even though this isn't
- * exactly an attack.
- */
-public interface Weapon {}
+public interface MeleeWeapon {
+
+}

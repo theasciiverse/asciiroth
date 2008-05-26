@@ -14,7 +14,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * A sword.
  *
  */
-public class Sword extends AbstractItem implements Weapon {
+public class Sword extends AbstractItem implements MeleeWeapon {
 
     /** Constructor. */
     private Sword() {
