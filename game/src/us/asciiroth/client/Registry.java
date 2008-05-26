@@ -58,6 +58,7 @@ import us.asciiroth.client.items.BlueRing;
 import us.asciiroth.client.items.Bow;
 import us.asciiroth.client.items.Bullet;
 import us.asciiroth.client.items.Chalk;
+import us.asciiroth.client.items.CopperPill;
 import us.asciiroth.client.items.Crowbar;
 import us.asciiroth.client.items.EuclideanShard;
 import us.asciiroth.client.items.Fire;
@@ -339,6 +340,7 @@ public class Registry {
         add(Bow.class, Bow.SERIALIZER);
         add(Bullet.class, Bullet.SERIALIZER);
         add(Chalk.class, Chalk.SERIALIZER);
+        add(CopperPill.class, CopperPill.SERIALIZER);
         add(Crowbar.class, Crowbar.SERIALIZER);
         add(EuclideanShard.class, EuclideanShard.SERIALIZER);
         add(Farthapod.class, Farthapod.SERIALIZER);

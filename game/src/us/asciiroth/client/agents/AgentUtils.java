@@ -44,6 +44,7 @@ public class AgentUtils {
     
     private static TargetingVisitor visitor = new TargetingVisitor();
     
+    // SFAICT, you never really get to the 3s.
     private static int[] LEFT_FIRST = new int[] {-1, 1, -2, 2, -3, 3};
     private static int[] RIGHT_FIRST = new int[] {1, -1, 2, -2, 3, -3};
 
@@ -117,7 +118,7 @@ public class AgentUtils {
 
     public static boolean testResistance(Player player, String resistance) {
         if (player.getFlags().is(resistance)) {
-            if (Random.nextInt(100) < 20) {
+            if (Random.nextInt(100) < 5) {
                 player.getFlags().remove(resistance);
             }
             return true;
@@ -148,6 +149,12 @@ public class AgentUtils {
     public static Direction findPathToTarget(final Cell agentLoc, final Agent agent, final Targeting targeting) {
         Direction dir = null;
         Cell targetCell = null;
+        if (targeting.getTrackPlayer()) {
+            dir = getDirectionToCell(agentLoc, visitor.getAdjacentVisitedCell());
+            if (dir != null && isMoveViable(agentLoc, agent, targetCell, dir, targeting.getAttackPlayer())) {
+                return dir;
+            }
+        }
         if (targeting.targetsPlayerOnly()) {
             dir = getDirectionToCellRangeLimited(agentLoc, agentLoc.getBoard().getCurrentCell(), targeting);
             targetCell = agentLoc.getBoard().getCurrentCell();
@@ -173,6 +180,8 @@ public class AgentUtils {
             }
         }
         // Cannot find a path toward (or away from) the target. Can we track?
+        // TODO: This really doesn't do anything useful. In fact, it doesn't even seem 
+        // to work.
         if (targeting.getTrackPlayer()) {
             dir = getDirectionToCell(agentLoc, visitor.getAdjacentVisitedCell());
             if (dir != null && isMoveViable(agentLoc, agent, targetCell, dir, targeting.getAttackPlayer())) {

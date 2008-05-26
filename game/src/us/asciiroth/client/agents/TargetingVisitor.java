@@ -54,8 +54,7 @@ class TargetingVisitor implements CellVisitor {
             distance = range;
             targeted = cell;
         } else if (range == 1 && targeting.getTrackPlayer() && cell.getVisited() != 0) {
-            if (mostRecentlyVisited == null || 
-                cell.getVisited() > mostRecentlyVisited.getVisited()) {
+            if (mostRecentlyVisited == null || cell.getVisited() > mostRecentlyVisited.getVisited()) {
                 mostRecentlyVisited = cell;
             }
         }

@@ -27,6 +27,7 @@ public class Targeting {
     private int distance;
     private boolean fleePlayer;
     private boolean attackPlayer;
+    private boolean avoidLOF;
     private boolean moveRandomly;
     private boolean trackPlayer;
     
@@ -63,6 +64,18 @@ public class Targeting {
         return this;
     }
     /**
+     * Avoid any cell that has a direct line-of-fire between the player and the
+     * agent. Generally agents that shoot things need to get directly in the 
+     * LOF to hit the agent, at the cost of being easier to hit by the player, 
+     * while agents that approach the player to do direct damage usually don't 
+     * want to walk into the LOF of the player. 
+     * @return      Targeting
+     */
+    public Targeting avoidLOF() {
+        this.avoidLOF = true;
+        return this;
+    }
+    /**
      * Track the player. If the agent moves to within one square of a cell that
      * the player has visited during the current load of the board, and no 
      * better target presents itself, the agent will start following the player's
@@ -85,6 +98,9 @@ public class Targeting {
     }
     boolean getMoveRandom() {
         return moveRandomly;
+    }
+    boolean getAvoidLOF() {
+        return avoidLOF;
     }
     public Targeting moveRandomly() {
         this.moveRandomly = true;
