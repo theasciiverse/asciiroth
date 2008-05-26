@@ -149,12 +149,12 @@ public class AgentUtils {
         Direction dir = null;
         Cell targetCell = null;
         if (targeting.targetsPlayerOnly()) {
-            dir = fastDirectionToPlayer(agentLoc, agentLoc.getBoard().getCurrentCell(), targeting);
+            dir = getDirectionToCellRangeLimited(agentLoc, agentLoc.getBoard().getCurrentCell(), targeting);
             targetCell = agentLoc.getBoard().getCurrentCell();
         } else {
             visitor.init(targeting);
             agentLoc.getBoard().visitRange(agentLoc, targeting.getRange(), false, visitor);
-            dir = getDirectionTowardTarget(agentLoc, visitor.getTargetedCell());
+            dir = getDirectionToCell(agentLoc, visitor.getTargetedCell());
             targetCell = visitor.getTargetedCell();
         }
         if (dir != null) {
@@ -163,7 +163,7 @@ public class AgentUtils {
             // exception built in here is that we ignore this if the distance between
             // agent and target is 1... then it should give up and attack.
             int tcd = visitor.getTargetedCellDistance();
-            if (targeting.getFleePlayer() || (tcd > 1 && tcd <= targeting.getDistance())) {
+            if (targeting.getFleePlayer() || tcd <= targeting.getDistance()) {
                 dir = dir.getReverseDirection();
             }
             // Now find a viable path to the target and return it
@@ -174,7 +174,7 @@ public class AgentUtils {
         }
         // Cannot find a path toward (or away from) the target. Can we track?
         if (targeting.getTrackPlayer()) {
-            dir = getDirectionTowardTarget(agentLoc, visitor.getAdjacentVisitedCell());
+            dir = getDirectionToCell(agentLoc, visitor.getAdjacentVisitedCell());
             if (dir != null && isMoveViable(agentLoc, agent, targetCell, dir, targeting.getAttackPlayer())) {
                 return dir;
             }
@@ -190,20 +190,6 @@ public class AgentUtils {
     }
     
     /**
-     * When agents fire weapons they are always trying to hit the player, regardless of intervening
-     * terrain, so this simpler method is more accurate (e.g., they'll shoot over lava and water).
-     * @param agentLoc
-     * @param agent
-     * @param targeting
-     * @return  direction toward which to fire
-     */
-    public static Direction findShootingPathToTarget(final Cell agentLoc, final Agent agent, final Targeting targeting) {
-        Direction dir = fastDirectionToPlayer(agentLoc, agentLoc.getBoard().getCurrentCell(), targeting);
-        return dir;
-                
-    }
-    
-    /**
      * Given targeting information and a desired direction to move in, return a direction that is the 
      * closes the agent can get to moving in the desired direction. 
      * @param agentLoc
@@ -214,7 +200,6 @@ public class AgentUtils {
      */
     public static Direction findPathInDirection(Cell agentLoc, Agent agent, Cell targetCell, 
         Direction direction, Targeting targeting) {
-        
         if (isMoveViable(agentLoc, agent, targetCell, direction, targeting.getAttackPlayer())) {
             return direction;
         }
@@ -254,7 +239,8 @@ public class AgentUtils {
      *          into the player to attack, if relevant to the agent's targeting; false
      *          otherwise
      */
-    private static boolean isMoveViable(Cell from, Agent agent, Cell targetCell, Direction dir, boolean targetPlayer) {
+    private static boolean isMoveViable(Cell from, Agent agent, Cell targetCell, Direction dir, 
+        boolean targetPlayer) {
         Cell next = from.getAdjacentCell(dir);
         if (next == null) {
             return false;
@@ -301,7 +287,7 @@ public class AgentUtils {
         return Direction.getAdjacentDirections().get(side);
     }
     
-    public static Direction fastDirectionToPlayer(Cell agentLoc, Cell target, Targeting targeting) {
+    public static Direction getDirectionToCellRangeLimited(Cell agentLoc, Cell target, Targeting targeting) {
         int distance = targeting.getRange();
         double d = getDistance(agentLoc, target);
         /*
@@ -309,10 +295,10 @@ public class AgentUtils {
                 Util.format(
                 "Distance between ({0},{1}) and ({2},{3}): " + d, x1, y1, x2, y2));
         */
-        return (d <= distance) ? getDirectionTowardTarget(agentLoc, target) : null;
+        return (d <= distance) ? getDirectionToCell(agentLoc, target) : null;
     }
     
-    public static double getDistance(Cell cell1, Cell cell2) {
+    private static double getDistance(Cell cell1, Cell cell2) {
         int diffX = (cell2.getX() - cell1.getX());
         int diffY = (cell2.getY() - cell1.getY());
         return (Math.sqrt( Math.pow(diffX, 2) + Math.pow(diffY, 2)));
@@ -325,7 +311,7 @@ public class AgentUtils {
      * @param cell2
      * @return  true if there's a line of fire between the two cells
      */
-    public static boolean isStraightPath(Cell cell1, Cell cell2) {
+    private static boolean isStraightPath(Cell cell1, Cell cell2) {
         double d = getDistance(cell1, cell2);
         if (d > 1) {
             return (cell1.getX() == cell2.getX() || 
@@ -338,7 +324,7 @@ public class AgentUtils {
     }
     
     // The fastest version of this I can come up with.
-    public static Direction getDirectionTowardTarget(Cell agentLoc, Cell target) {
+    public static Direction getDirectionToCell(Cell agentLoc, Cell target) {
         if (target == null) {
             return null;
         }

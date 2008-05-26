@@ -384,7 +384,7 @@ public class Game implements HasBoard {
     }
     
     public void shootItem(Cell agentLoc, Agent agent, Item item, Targeting targeting) {
-        Direction found = AgentUtils.fastDirectionToPlayer(
+        Direction found = AgentUtils.getDirectionToCellRangeLimited(
             agentLoc, agentLoc.getBoard().getCurrentCell(), targeting);
         if (found != null) {
             Event event = createEvent();
