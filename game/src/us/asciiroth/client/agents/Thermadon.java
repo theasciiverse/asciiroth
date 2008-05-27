@@ -40,6 +40,7 @@ public class Thermadon extends AbstractAgent implements Agent, Animated {
     private static final Targeting shootTargeting = new Targeting()
         .attackPlayer(6);
     private static final Targeting moveTargeting = new Targeting()
+        .avoidLOF()
         .attackPlayer(14)
         .moveRandomly()
         .trackPlayer();

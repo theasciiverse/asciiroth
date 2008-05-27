@@ -33,6 +33,7 @@ import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.RangedWeapon;
 import us.asciiroth.client.items.fish.Fish;
+import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
 
@@ -149,12 +150,6 @@ public class AgentUtils {
     public static Direction findPathToTarget(final Cell agentLoc, final Agent agent, final Targeting targeting) {
         Direction dir = null;
         Cell targetCell = null;
-        if (targeting.getTrackPlayer()) {
-            dir = getDirectionToCell(agentLoc, visitor.getAdjacentVisitedCell());
-            if (dir != null && isMoveViable(agentLoc, agent, targetCell, dir, targeting.getAttackPlayer())) {
-                return dir;
-            }
-        }
         if (targeting.targetsPlayerOnly()) {
             dir = getDirectionToCellRangeLimited(agentLoc, agentLoc.getBoard().getCurrentCell(), targeting);
             targetCell = agentLoc.getBoard().getCurrentCell();
@@ -180,18 +175,25 @@ public class AgentUtils {
             }
         }
         // Cannot find a path toward (or away from) the target. Can we track?
-        // TODO: This really doesn't do anything useful. In fact, it doesn't even seem 
-        // to work.
+        // TODO: This really doesn't do anything useful, since it's overridden by the 
+        // presence of the player/target. But if the player runs to another part of the
+        // board out of range of the agent, this can cause the agent to pursue the player,
+        // once in awhile.
         if (targeting.getTrackPlayer()) {
+            Cell t = visitor.getAdjacentVisitedCell();
+            if (t != null) {
+                Log.get().debug("Agent tracks player and finds cell ("+t.getX()+","+t.getY()+")");    
+            }
             dir = getDirectionToCell(agentLoc, visitor.getAdjacentVisitedCell());
-            if (dir != null && isMoveViable(agentLoc, agent, targetCell, dir, targeting.getAttackPlayer())) {
+            if (dir != null && isMoveViable(agentLoc, agent, targetCell, dir, targeting)) {
+                Log.get().debug("Move viable in direction: " + dir.toString());
                 return dir;
             }
         }
         // If nothing else, move randomly.
         if (targeting.getMoveRandom()) {
             dir = getRandomDirection();
-            if (dir != null && isMoveViable(agentLoc, agent, targetCell, dir, targeting.getAttackPlayer())) {
+            if (dir != null && isMoveViable(agentLoc, agent, targetCell, dir, targeting)) {
                 return dir;
             }
         }
@@ -209,14 +211,14 @@ public class AgentUtils {
      */
     public static Direction findPathInDirection(Cell agentLoc, Agent agent, Cell targetCell, 
         Direction direction, Targeting targeting) {
-        if (isMoveViable(agentLoc, agent, targetCell, direction, targeting.getAttackPlayer())) {
+        if (isMoveViable(agentLoc, agent, targetCell, direction, targeting)) {
             return direction;
         }
         int[] pathways = (Random.nextInt(2) == 0) ? LEFT_FIRST : RIGHT_FIRST;
         Direction sideways = null;
         for (int i=0; i < pathways.length; i++) {
             sideways = getDirectionToSide(agentLoc, direction, pathways[i]);
-            if (isMoveViable(agentLoc, agent, targetCell, sideways, targeting.getAttackPlayer())) {
+            if (isMoveViable(agentLoc, agent, targetCell, sideways, targeting)) {
                 return sideways;
             }
         }
@@ -243,13 +245,13 @@ public class AgentUtils {
      *                      no attempt will be made to avoid moving into a straight
      *                      line relative to the target
      * @param dir
-     * @param targetPlayer
+     * @param targeting
      * @return  true if the agent can move in the indicated direction, including a move
      *          into the player to attack, if relevant to the agent's targeting; false
      *          otherwise
      */
     private static boolean isMoveViable(Cell from, Agent agent, Cell targetCell, Direction dir, 
-        boolean targetPlayer) {
+        Targeting targeting ) { // 
         Cell next = from.getAdjacentCell(dir);
         if (next == null) {
             return false;
@@ -257,16 +259,16 @@ public class AgentUtils {
         if (!from.getTerrain().canExit(agent, from, next, dir)) {
             return false;
         }
-        if (!next.canEnter(next, agent, dir, targetPlayer)) {
+        if (!next.canEnter(next, agent, dir, targeting.getAttackPlayer())) {
             return false;
         }
-        // Tumbleweeds do not supply a target cell. The target cell currently is always the player,
-        // but this will not always be the case (e.g. bones).
-        if (targetCell != null && targetCell.getAgent() instanceof Player) {
+        // If avoiding LOF, and there's a target cell (Tumbleweed doesn't provide one), 
+        // and the target cell's agent is the player...
+        if (targeting.getAvoidLOF() && targetCell != null && targetCell.getAgent() instanceof Player) {
             // If the player is wielding a ranged weapon, don't move into the line of fire.
             Player player = (Player)targetCell.getAgent();
-            if (player.getBag().getSelected() instanceof RangedWeapon && 
-                isStraightPath(next, targetCell)) {
+            Item selected = player.getBag().getSelected();
+            if (selected instanceof RangedWeapon && isStraightPath(next, targetCell)) {
                 return false;
             }
         }

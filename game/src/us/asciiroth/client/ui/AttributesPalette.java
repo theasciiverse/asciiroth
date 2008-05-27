@@ -33,6 +33,11 @@ public class AttributesPalette extends Palette {
     }
     public void setAttribute(String name, Widget w) {
         int row = attributes.getRowCount();
+        attributes.setText(row, 0, name);
+        attributes.setWidget(row, 1, w);
+    }
+    public void setAttributeAlignMiddle(String name, Widget w) {
+        int row = attributes.getRowCount();
         attributes.getCellFormatter().setVerticalAlignment(row, 0, HorizontalPanel.ALIGN_MIDDLE);
         attributes.setText(row, 0, name);
         attributes.getCellFormatter().setVerticalAlignment(row, 1, HorizontalPanel.ALIGN_MIDDLE);

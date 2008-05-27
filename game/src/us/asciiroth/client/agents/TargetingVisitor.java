@@ -15,9 +15,10 @@
  */
 package us.asciiroth.client.agents;
 
-import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Player;
+import us.asciiroth.client.ui.Log;
 
 /**
  * For more intensive searches for targets, this visitor identifies the
@@ -50,12 +51,21 @@ class TargetingVisitor implements CellVisitor {
         return this.mostRecentlyVisited;
     }
     public void visit(Cell cell, int range) {
+        // Player or some other target has been found.
+        if (targeted != null) {
+            return;
+        }
+        // If the target is the player (either to attack or flee from), you've found it
         if ((targeting.getFleePlayer() || targeting.getAttackPlayer()) && cell.getAgent() instanceof Player) {
-            distance = range;
             targeted = cell;
-        } else if (range == 1 && targeting.getTrackPlayer() && cell.getVisited() != 0) {
+            distance = range;
+        } else if (targeting.getTrackPlayer() && range == 1) {
+            Log.get().debug("Do track player and examining cell next to agent");
+            // This prevents an NPE
             if (mostRecentlyVisited == null || cell.getVisited() > mostRecentlyVisited.getVisited()) {
+                Log.get().debug("Most recently visited: " + cell.getVisited());
                 mostRecentlyVisited = cell;
+                distance = range;
             }
         }
     }

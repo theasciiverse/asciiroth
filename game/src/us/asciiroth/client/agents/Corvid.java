@@ -51,10 +51,10 @@ public class Corvid extends Flier implements Animated {
     };
     
     private static final Targeting stealing = new Targeting()
-        .attackPlayer(12).moveRandomly();
+        .attackPlayer(12).moveRandomly().avoidLOF();
     
     private static final Targeting running = new Targeting()
-        .fleePlayer(12);
+        .fleePlayer(12).avoidLOF();
     
     private final Item item;
     

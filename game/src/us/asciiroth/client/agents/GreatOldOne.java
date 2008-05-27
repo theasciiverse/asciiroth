@@ -38,6 +38,7 @@ import us.asciiroth.client.core.Symbol;
 public class GreatOldOne extends AbstractAgent implements Animated {
 
     private static final Targeting targeting = new Targeting()
+        .avoidLOF()
         .attackPlayer(12)
         .moveRandomly()
         .trackPlayer();

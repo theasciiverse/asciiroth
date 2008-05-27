@@ -23,6 +23,11 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
 
+/**
+ * A consumable item that gives the player resistance to paralysis. This form of 
+ * resistance has a small chance of wearing off every time it is used.
+ *
+ */
 public class CopperPill extends AbstractItem {
 
     public CopperPill() {

@@ -37,6 +37,7 @@ import us.asciiroth.client.core.Symbol;
 public class Squeaky extends AbstractAgent implements Animated {
     
     private static final Targeting targeting = new Targeting()
+        .avoidLOF()
         .attackPlayer(10)
         .moveRandomly()
         .trackPlayer();
