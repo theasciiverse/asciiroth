@@ -45,7 +45,7 @@ public class BrushPalette extends AttributesPalette {
         createBrushOption(hp, "20");
         
         setAttribute("X/Y:", position);
-        setAttribute("Brush:", hp);
+        setAttributeAlignMiddle("Brush:", hp);
         
         RootPanel.get("sideViews").add(this);
     }
