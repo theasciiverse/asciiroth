@@ -33,7 +33,6 @@ import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.RangedWeapon;
 import us.asciiroth.client.items.fish.Fish;
-import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
 

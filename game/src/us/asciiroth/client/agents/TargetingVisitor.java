@@ -60,10 +60,8 @@ class TargetingVisitor implements CellVisitor {
             targeted = cell;
             distance = range;
         } else if (targeting.getTrackPlayer() && range == 1) {
-            Log.get().debug("Do track player and examining cell next to agent");
             // This prevents an NPE
             if (mostRecentlyVisited == null || cell.getVisited() > mostRecentlyVisited.getVisited()) {
-                Log.get().debug("Most recently visited: " + cell.getVisited());
                 mostRecentlyVisited = cell;
                 distance = range;
             }

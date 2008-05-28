@@ -70,12 +70,20 @@ public class TriggerOnce extends Trigger {
      * @return  true if the trigger has never been fired, false otherwise  
      */
     protected boolean hasNotHappened(Event event) {
+        String key = Integer.toString(Registry.get().getKey(this).hashCode());
+        boolean hasNotHappened = (event.getPlayer().getFlags().not(key));
+        if (hasNotHappened) {
+            event.getPlayer().getFlags().add(key, false);
+        }
+        return hasNotHappened;
+        /*
         String key = Registry.get().getKey(this);
         boolean hasNotHappened = (event.getPlayer().getFlags().not(key));
         if (hasNotHappened) {
             event.getPlayer().getFlags().add(key, false);    
         }
         return hasNotHappened;
+        */
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<TriggerOnce>() {
