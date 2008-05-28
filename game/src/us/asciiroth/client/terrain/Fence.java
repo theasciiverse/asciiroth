@@ -39,6 +39,9 @@ public class Fence extends ImmobileAgent {
             (direction == Direction.NORTH) ? "I" :
             "&Dagger;", Color.BURNTWOOD));
         this.direction = direction;
+        if (direction != Direction.NORTH && direction != Direction.EAST && direction != Direction.NONE) {
+            throw new RuntimeException("Fence direction must be north, east or none.");
+        }
     }
     @Override
     public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir) {

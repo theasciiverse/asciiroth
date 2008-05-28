@@ -98,7 +98,9 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
                         item.onHit(e, next, agent);    
                     }
                 }
-                e.cancel();
+                // No, agent must cancel event itself in the onHitBy method, this is not automatic.
+                // Ghosts might allow bullets to pass through, fences are short, etc.
+                // e.cancel();
             } else {
                 next.getTerrain().onFlyOver(e, next, this);
             }

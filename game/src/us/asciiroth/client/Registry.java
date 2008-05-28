@@ -105,6 +105,7 @@ import us.asciiroth.client.terrain.EuclideanEngine;
 import us.asciiroth.client.terrain.EuclideanTransporter;
 import us.asciiroth.client.terrain.Exchanger;
 import us.asciiroth.client.terrain.FarthapodNest;
+import us.asciiroth.client.terrain.Fence;
 import us.asciiroth.client.terrain.FishPool;
 import us.asciiroth.client.terrain.Floor;
 import us.asciiroth.client.terrain.Flowers;
@@ -399,6 +400,7 @@ public class Registry {
         add(EuclideanTransporter.class, EuclideanTransporter.SERIALIZER);
         add(Exchanger.class, Exchanger.SERIALIZER);
         add(FarthapodNest.class, FarthapodNest.SERIALIZER);
+        add(Fence.class, Fence.SERIALIZER);
         add(FishPool.class, FishPool.SERIALIZER);
         add(Flagger.class, Flagger.SERIALIZER);
         add(Floor.class, Floor.SERIALIZER);

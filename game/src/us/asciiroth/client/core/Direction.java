@@ -156,6 +156,8 @@ public class Direction {
     public static List<Direction> getAdjacentDirections() {
         return adjDirections;
     }
+    /** No direction indicated. */
+    public static final Direction NONE      = new Direction("none", 0, 0, "none");
     /** North. */
     public static final Direction NORTH     = new Direction("north", 0, -1, "south");
     /** South. */

@@ -337,7 +337,7 @@ public class Game implements HasBoard {
         }
         if (gameOverDialog == null) {
             gameOverDialog = new GameOverDialog();
-            gameOverDialog.setWidth("300px");
+            gameOverDialog.setWidth("19em");
         }
         gameOverDialog.displayHTML(url);        
     }
@@ -372,7 +372,7 @@ public class Game implements HasBoard {
      * @param url
      */
     public void displayDialog(String url) {
-        displaySystemDialog("300px", player.getScenarioURL()+url);
+        displaySystemDialog("19em", player.getScenarioURL()+url);
     }
     
     /* --------------------------------------------------------------------- */

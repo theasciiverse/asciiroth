@@ -42,7 +42,7 @@ public class HTMLDialog extends CenteredPopupPanel {
         setStyleName("n-dialog n-scrollDialog");
         spanel = new ScrollPanel();
         spanel.setStyleName("scroller");
-        spanel.setHeight("300px");
+        spanel.setHeight("19em");
         addComponent(spanel);
         
         final HTMLDialog that = this;

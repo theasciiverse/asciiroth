@@ -47,6 +47,8 @@ public class Player implements Agent, Animated {
 	private int startY;
     private int damageCountDown;
     private int healCountDown;
+    
+    private PlayerSymbol symbol;
 	
 	public Player(InputManager inputManager) {
         this.inputManager = inputManager;
@@ -54,6 +56,7 @@ public class Player implements Agent, Animated {
         this.flags = new Flags();
         this.health = MAX_HEALTH;
         this.unsavedMaps = new HashMap<String, String>();
+        this.symbol = new PlayerSymbol();
 	}
     
     // The player as game state store
@@ -130,6 +133,8 @@ public class Player implements Agent, Animated {
     
     // Agent
     public Symbol getSymbol() {
+        return symbol;
+        /*
         boolean outside = Game.get().getBoard().isOutside();
         Color healthColor = (outside) ? 
                 new Color(MAX_HEALTH-health, 0, 0) : new Color(MAX_HEALTH, health, health);
@@ -141,6 +146,7 @@ public class Player implements Agent, Animated {
             return new Symbol("@", healthColor, Color.RED);
         }
         return new Symbol("@", healthColor);
+        */
     }
     public boolean canEnter(Terrain terrain, Direction direction, Cell from, Cell to) {
         return true;
@@ -181,4 +187,43 @@ public class Player implements Agent, Animated {
         }
         inputManager.processNextAction();
     }
+    
+    private class PlayerSymbol extends Symbol {
+        private PlayerSymbol() {
+            super("@", Color.WHITE);
+        }
+        @Override
+        public Color getColor(boolean outside) {
+            return (outside) ? 
+                new Color(MAX_HEALTH-health, 0, 0) : new Color(MAX_HEALTH, health, health);
+        }
+        @Override
+        public Color getBackground(boolean outside) {
+            if (healCountDown > 0) {
+                return Color.GREEN;
+            } else if (damageCountDown > 0) {
+                return Color.RED;
+            }
+            return null;
+        }
+        @Override
+        public String getEntity() {
+            return "@";
+        }
+        /*
+        
+        boolean outside = Game.get().getBoard().isOutside();
+        Color healthColor = (outside) ? 
+                new Color(MAX_HEALTH-health, 0, 0) : new Color(MAX_HEALTH, health, health);
+        if (healCountDown > 0) {
+            return new Symbol("@", healthColor, Color.GREEN);
+            // return new Symbol("&#x263B;", healthColor, Color.GREEN);
+        }
+        if (damageCountDown > 0) {
+            return new Symbol("@", healthColor, Color.RED);
+        }
+        return new Symbol("@", healthColor);
+         */
+    }
+
 }

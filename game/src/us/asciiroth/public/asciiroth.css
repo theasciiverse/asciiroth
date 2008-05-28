@@ -150,6 +150,6 @@ button {
 * { user-select: none; }
 
 /* Used to mark (or not) the terrain as rendered on the grid. */
-.s { font-family: "Liberation Mono", "Courier New", "Courier", monospace; }
+.s { font: 11pt/10.5pt "Liberation Mono", "Courier New", "Courier", monospace; }
 /* The color white is immediately overridden by the explicit color. */
-.sc { font-family: "Liberation Mono", "Courier New", "Courier", monospace; background: transparent url(icons/decorator.gif) bottom right no-repeat; }
+.sc { font: 11pt/10.5pt "Liberation Mono", "Courier New", "Courier", monospace; background: transparent url(icons/decorator.gif) bottom right no-repeat; }

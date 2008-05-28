@@ -74,7 +74,7 @@ public class MainMenu extends CenteredPopupPanel {
         }
         addComponent(new MousyButton("10em", "About", new ClickListener() {
             public void onClick(Widget sender) {
-                Game.get().displaySystemDialog("400px", "about.html");
+                Game.get().displaySystemDialog("25em", "about.html");
             }
         }));
         if (Game.get().getProfile().isAirProvided()) {

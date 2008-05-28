@@ -180,13 +180,8 @@ public class AgentUtils {
         // board out of range of the agent, this can cause the agent to pursue the player,
         // once in awhile.
         if (targeting.getTrackPlayer()) {
-            Cell t = visitor.getAdjacentVisitedCell();
-            if (t != null) {
-                Log.get().debug("Agent tracks player and finds cell ("+t.getX()+","+t.getY()+")");    
-            }
             dir = getDirectionToCell(agentLoc, visitor.getAdjacentVisitedCell());
             if (dir != null && isMoveViable(agentLoc, agent, targetCell, dir, targeting)) {
-                Log.get().debug("Move viable in direction: " + dir.toString());
                 return dir;
             }
         }
