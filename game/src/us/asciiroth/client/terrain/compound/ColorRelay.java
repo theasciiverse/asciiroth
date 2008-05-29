@@ -46,6 +46,9 @@ public class ColorRelay extends Decorator {
         super(terrain, color);
         this.relayTo = relayTo;
     }
+    public Terrain proxy(Terrain terrain) {
+        return new ColorRelay(terrain, color, relayTo);
+    }
     @Override
     public void onColorEventInternal(Context ctx, Cell cell) {
         cell.getBoard().fireColorEvent(ctx, relayTo);

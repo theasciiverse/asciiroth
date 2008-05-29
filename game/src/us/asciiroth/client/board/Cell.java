@@ -323,13 +323,21 @@ public class Cell {
     }
     
     /**
-     * Set terrain for this cell. There's no events involved with changing 
-     * terrain at this point, it's a simple operation and can't be stopped
-     * if triggered.
+     * Set the terrain for this cell. If the new terrain is not a proxy, and 
+     * the existing terrain is a proxy, then the final terrain will be a proxy 
+     * with the same behavior, but the new terrain will be the proxied terrain.
+     * From the player's perspective, the terrain will have changed but the 
+     * decorated behavior will remain. If the new terrain is a proxy, then 
+     * it will simply replace the existing terrain, whatever it is. But replacing 
+     * one proxy with another proxy can be considered an error.
      * 
      * @param newTerrain
      */
     public void setTerrain(Terrain newTerrain) {
+        if (terrain instanceof TerrainProxy && !(newTerrain instanceof TerrainProxy)) {
+            newTerrain = ((TerrainProxy)terrain).proxy(newTerrain);
+        }
+        
         // Remove terrain or the terrain it wraps, if either is animated.
         if (terrain instanceof Animated) {
             board.removeAnimated(x, y, (Animated)terrain);

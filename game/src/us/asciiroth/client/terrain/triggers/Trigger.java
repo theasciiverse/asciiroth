@@ -53,6 +53,9 @@ public class Trigger extends Decorator {
     Trigger(Terrain terrain, Color color) {
         this(terrain, color, null);
     }
+    public Terrain proxy(Terrain terrain) {
+        return new Trigger(terrain, color, message);
+    }
     /** 
      * Get the message or URL for this trigger. Can either be the text itself 
      * (will be displayed inline) or an URL to an HTML file that will be 

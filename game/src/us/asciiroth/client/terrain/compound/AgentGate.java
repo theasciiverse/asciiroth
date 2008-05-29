@@ -44,7 +44,9 @@ public class AgentGate extends Decorator {
     public AgentGate(Terrain terrain) {
         super(terrain);
     }
-    
+    public Terrain proxy(Terrain terrain) {
+        return new AgentGate(terrain);
+    }
     @Override
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         // If the to cell has the player in it, the move is an attack, so do it.

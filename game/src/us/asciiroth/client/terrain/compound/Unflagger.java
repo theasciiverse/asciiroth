@@ -44,6 +44,9 @@ public class Unflagger extends Decorator {
         super(terrain, color);
         this.flag = flag;
     }
+    public Terrain proxy(Terrain terrain) {
+        return new Unflagger(terrain, color, flag);
+    }
     @Override
     public void onColorEventInternal(Context ctx, Cell cell) {
         ctx.getPlayer().getFlags().remove(flag);

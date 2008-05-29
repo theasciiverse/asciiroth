@@ -47,6 +47,9 @@ public class Flagger extends Decorator {
         this.flag = flag;
         this.visible = visible;
     }
+    public Terrain proxy(Terrain terrain) {
+        return new Flagger(terrain, color, flag, visible);
+    }
     @Override
     public void onColorEventInternal(Context ctx, Cell cell) {
         ctx.getPlayer().getFlags().add(flag, visible);

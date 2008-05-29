@@ -65,8 +65,10 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
     }
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
+        event.cancel();
     }
     public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir) {
+        event.cancel();
     }
     public void onDie(Event event, Cell cell) {
     }

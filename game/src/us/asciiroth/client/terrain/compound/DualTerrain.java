@@ -79,6 +79,16 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
         this.state = state;
         this.color = color;
     }
+    /**
+     * Will create a proxy with the terrain replacing the currently active
+     * terrain.
+     */
+    public Terrain proxy(Terrain terrain) {
+        if (state.isOn()) {
+            return new DualTerrain(terrain, terrain2, state, color);
+        }
+        return new DualTerrain(terrain1, terrain, state, color);
+    }
     public Color getColor() {
         return color;
     }

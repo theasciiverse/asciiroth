@@ -25,6 +25,9 @@ public class Cliff extends Decorator {
     public Cliff(Terrain terrain) {
         super(terrain);
     }
+    public Terrain proxy(Terrain terrain) {
+        return new Cliff(terrain);
+    }
     @Override
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         boolean b = super.canEnter(agent, from, to, direction);

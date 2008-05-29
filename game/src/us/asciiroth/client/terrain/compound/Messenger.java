@@ -44,6 +44,9 @@ public class Messenger extends Decorator {
         super(terrain, color);
         this.message = message;
     }
+    public Terrain proxy(Terrain terrain) {
+        return new Messenger(terrain, color, message);
+    }
     @Override
     public void onColorEventInternal(Context ctx, Cell cell) {
         Events.get().fireModalMessage(message);

@@ -49,6 +49,9 @@ public class Equipper extends Decorator {
         super(terrain, color, terrain.getSymbol());
         this.item = item;
     }
+    public Terrain proxy(Terrain terrain) {
+        return new Equipper(terrain, color, item);
+    }
     @Override
     public void onColorEventInternal(Context ctx, Cell cell) {
         ctx.getPlayer().getBag().add(item);

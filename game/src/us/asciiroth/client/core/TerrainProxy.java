@@ -26,4 +26,11 @@ public interface TerrainProxy {
      *  @return     the proxied terrain which will be used for rendering 
      */
     public Terrain getProxiedTerrain();
+    
+    /**
+     * 
+     * @return      a new proxy, with the same behavior but wrapping a 
+     *              different terrain
+     */
+    public Terrain proxy(Terrain terrain);
 }

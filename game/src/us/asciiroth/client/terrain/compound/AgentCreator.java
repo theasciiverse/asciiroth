@@ -31,6 +31,9 @@ public class AgentCreator extends Decorator {
         super(terrain, color);
         this.agent = agent;
     }
+    public Terrain proxy(Terrain terrain) {
+        return new AgentCreator(terrain, color, agent);
+    }
     @Override
     public void onColorEventInternal(Context ctx, Cell cell) {
         if (cell.getAgent() == null) {

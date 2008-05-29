@@ -33,6 +33,9 @@ public class ItemCreator extends Decorator {
         super(terrain, color);
         this.item = item;
     }
+    public Terrain proxy(Terrain terrain) {
+        return new ItemCreator(terrain, color, item);
+    }
     @Override
     public void onColorEventInternal(Context ctx, Cell cell) {
         cell.getBag().add(this.item);

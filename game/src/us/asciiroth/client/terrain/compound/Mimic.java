@@ -53,6 +53,13 @@ public class Mimic extends Decorator implements TerrainProxy {
         this.appearsAs = appearsAs;
     }
     /**
+     * Creates a proxy where the supplied terrain replaces the terrain
+     * the mimic appears as (it remains the same actual terrain).
+     */
+    public Terrain proxy(Terrain terrain) {
+        return new Mimic(terrain, this.terrain, color);
+    }
+    /**
      * Agents are fooled and treat terrain as it appears.
      */
     @Override

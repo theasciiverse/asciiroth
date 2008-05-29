@@ -54,6 +54,9 @@ public class EndIf extends Decorator {
             throw new RuntimeException("EndIf trigger does not specify an URL");
         }
     }
+    public Terrain proxy(Terrain terrain) {
+        return new EndIf(terrain, test, url);
+    }
     /**
      * A test value; there must be a flag or an item by this name in order for 
      * the trigger to fire.
