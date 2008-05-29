@@ -22,7 +22,7 @@ import com.google.gwt.user.client.Command;
  * for Euclidean Engines need to be activated on the board before this transporter will
  * switch from the off to the on state, and allow the player to transport).
  */
-public class EuclideanTransporter extends AbstractTerrain implements Animated {
+public class EuclideanTransporter extends FlatTerrain implements Animated {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
         new Symbol("&otimes;", Color.RED).setOutside(Color.RED, Color.BUILDING_FLOOR),

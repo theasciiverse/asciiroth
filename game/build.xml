@@ -29,7 +29,7 @@
     <target name="compile" depends="prepare"
         description="Produces JavaScript web site. Java only compiled for jar file">
         <java className="com.google.gwt.dev.GWTCompiler" fork="true">
-			<jvmarg value="-Xmx512m"/>
+	    <jvmarg value="-Xmx512m"/>
             <classpath refid="classpath"/>
             <arg value="-style"/>
             <arg value="OBF"/>

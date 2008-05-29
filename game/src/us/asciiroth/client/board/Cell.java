@@ -299,6 +299,15 @@ public class Cell {
         }
         return terrain;
     }
+    /* Frack.
+    public void setApparentTerrain(Terrain terrain) {
+        if (terrain instanceof TerrainProxy) {
+            setTerrain(proxied);
+        } else {
+            setTerrain(terrain);
+        }
+    }
+    */
     
     /**
      * Get the symbol for this terrain, accounting for terrain proxying 
@@ -357,7 +366,7 @@ public class Cell {
      */
     public boolean canEnter(Cell agentLoc, Agent agent, Direction dir, boolean targetPlayer) {
         // Failing as fast as possible here...
-        if (!agent.canEnter(terrain, dir, agentLoc, this)) {
+        if (!agent.canEnter(dir, agentLoc, this)) {
             return false;
         }
         if (!(getAgent() == null || ((getAgent() instanceof Player) && targetPlayer))) {
@@ -391,6 +400,12 @@ public class Cell {
             Item item = (!isBagEmpty()) ? getBag().last() : null;
             sym.addPiece(item, outside);
         }
+        
+        // TODO:  If you do effects last, then fire looks good (appears on top of trees);
+        // but bullets fly over and obscure agents, which is odd, and death effects
+        // sometimes don't happen. If you do agent last, then the bullet/death stuff
+        // is fixed, but you don't see fire on top of trees. You can't win.
+        
         if (piece instanceof Agent) {
             sym.addSymbol(symbol, outside);
         } else {

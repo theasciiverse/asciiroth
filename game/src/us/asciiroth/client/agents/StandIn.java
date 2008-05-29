@@ -9,7 +9,6 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.core.Terrain;
 
 /**
  * An agent decorator that can be subclassed to alter the behavior or appearance
@@ -44,8 +43,8 @@ public abstract class StandIn implements Agent, Animated {
     public Symbol getSymbol() {
         return agent.getSymbol();
     }
-    public boolean canEnter(Terrain terrain, Direction direction, Cell from, Cell to) {
-        return agent.canEnter(terrain, direction, from, to);
+    public boolean canEnter(Direction direction, Cell from, Cell to) {
+        return agent.canEnter(direction, from, to);
     }
     public int changeHealth(int value) {
         return agent.changeHealth(value);

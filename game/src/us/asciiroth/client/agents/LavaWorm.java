@@ -27,7 +27,6 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.terrain.LavaBase;
 
 /**
@@ -50,8 +49,9 @@ public class LavaWorm extends AbstractAgent implements Animated {
         super("Lava Worm", color, CombatStats.LAVA_WORM_CTH, new Symbol("&pound;", Color.RED));
     }
     @Override
-    public boolean canEnter(Terrain terrain, Direction direction, Cell from, Cell to) {
-        return (terrain instanceof LavaBase); // only moves in Lava.
+    public boolean canEnter(Direction direction, Cell from, Cell to) {
+        return (to.getApparentTerrain() instanceof LavaBase);
+        // return (terrain instanceof LavaBase); // only moves in Lava.
     }
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {

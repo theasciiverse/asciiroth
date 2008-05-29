@@ -28,7 +28,6 @@ import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.items.Bullet;
 import us.asciiroth.client.util.Util;
@@ -38,7 +37,7 @@ import us.asciiroth.client.util.Util;
  * is specified.
  *
  */
-public class Shooter extends Impassable implements Terrain, Animated, ColorListener {
+public class Shooter extends Impassable implements Animated, ColorListener {
 
     private final Direction direction;
     private final State state;

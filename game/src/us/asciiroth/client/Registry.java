@@ -213,7 +213,7 @@ public class Registry {
      * @return          a piece instance
      */
     public Piece getPiece(String key) {
-        Piece p = (Piece)cache.get(key);
+        Piece p = cache.get(key);
         if (p == null) {
             p = create(key);
             if (p != null) {
@@ -236,7 +236,7 @@ public class Registry {
      *                  piece, otherwise use the string key for the piece).      
      * @return          a piece instance
      */
-    public Piece getPiece(Class c) {
+    public Piece getPiece(Class<?> c) {
         return getPiece(Util.getType(c));
     }
     
@@ -251,9 +251,9 @@ public class Registry {
      * @return          a String representation of the piece and its state
      */
     @SuppressWarnings("unchecked")
-    public String getKey(Piece piece) {
+    public <T extends Piece> String getKey(T piece) {
         String type = Util.getType(piece);
-        Serializer ser = sers.get(type);
+        Serializer<T> ser = sers.get(type);
         if (ser == null) {
             // One common occurrence of this exception is when a subclass has not implemented getTypeName(), 
             // you get a more abstract type that's never expected to be on the board like Decorator, that 
@@ -272,7 +272,7 @@ public class Registry {
      * @param piece
      * @return  the piece instance as it exists in the cache
      */
-    @SuppressWarnings("unchecked") // Cause I don't know how to fix it.
+    @SuppressWarnings("unchecked")
     public <T extends Piece> T cache(T piece) {
         // TODO: Not actually correct
         return (T)getPiece( getKey(piece) );
@@ -289,7 +289,7 @@ public class Registry {
         
         for (Map.Entry<String, Serializer> entry : sers.entrySet()) {
             String key = entry.getKey();
-            Serializer s = entry.getValue();
+            Serializer<?> s = entry.getValue();
             if ((s.example() instanceof Ammunition) || 
                 (s.example() instanceof Fish) || 
                 (s.example() instanceof Effect || 
@@ -329,7 +329,7 @@ public class Registry {
      * @return      an instance of that piece for illustration of the type in the editor
      */
     public Piece getExample(String type) {
-        Serializer s = (Serializer)sers.get(type);
+        Serializer<?> s = sers.get(type);
         return s.example();
     }
     
@@ -509,14 +509,14 @@ public class Registry {
 
         add(Fire.class, Fire.SERIALIZER);
     }
-    private void add(Class c, Serializer serializer) {
+    private void add(Class<?> c, Serializer<?> serializer) {
         sers.put(Util.getType(c), serializer);
     }
     
     private Piece create(String key) {
         try {
             String[] args = key.split(FIELD_DELIMITER);
-            Serializer serializer = (Serializer)sers.get(args[0]);
+            Serializer<?> serializer = sers.get(args[0]);
             if (serializer == null) {
                 throw new RuntimeException("Deserializer cannot be found for key: " + args[0]);
             }

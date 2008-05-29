@@ -37,7 +37,7 @@ public class AgentCreator extends Decorator {
             cell.setAgent(this.agent);
         }
     }
-
+    
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<AgentCreator>() {
         public AgentCreator create(String[] args) {

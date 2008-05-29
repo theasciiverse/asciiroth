@@ -18,7 +18,6 @@ package us.asciiroth.client.agents;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Player;
-import us.asciiroth.client.ui.Log;
 
 /**
  * For more intensive searches for targets, this visitor identifies the

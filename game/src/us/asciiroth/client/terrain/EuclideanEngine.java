@@ -38,7 +38,7 @@ import us.asciiroth.client.util.Util;
  * use of the Euclidean Transporter, a difficult-to-activate piece that is 
  * the endgame for the TOA scenario.
  */
-public class EuclideanEngine extends AbstractTerrain implements Animated {
+public class EuclideanEngine extends Impassable implements Animated {
     
     private final State state;
     private Symbol[] SYMBOLS; // not created until activated
@@ -60,12 +60,6 @@ public class EuclideanEngine extends AbstractTerrain implements Animated {
                 new Symbol("&diams;", color).setOutside(color, Color.BUILDING_FLOOR)
             };
         }
-    }
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return false;
-    }
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        return false;
     }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {

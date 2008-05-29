@@ -17,6 +17,8 @@ package us.asciiroth.client.core;
 
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.EmptyHanded;
+import us.asciiroth.client.items.MeleeWeapon;
+import us.asciiroth.client.items.RangedWeapon;
 
 /**
  * A bag that tracks the player's inventory. What makes the inventory
@@ -51,7 +53,6 @@ public class PlayerBag extends Bag<Item> {
     /** Select the empty handed item in the bag. */
     public void selectEmptyHanded() {
         changeSelection(0);
-        Events.get().fireInventoryChanged(this);
     }
     /** 
      * Is this entry selected
@@ -114,11 +115,43 @@ public class PlayerBag extends Bag<Item> {
             remove(selected.getPiece());
             add(item);
             changeSelection(getIndex(item));
-            Events.get().fireInventoryChanged(this);
         }
         return sel;
     }
-    
+    public void moveSelectedUp() {
+        if (selected.getPiece() != PlayerBag.EMPTY_HANDED) {
+            int index = entries.indexOf(selected);
+            Bag<Item>.Entry<Item> entry = entries.remove(index);
+            index -= 1;
+            if (index < 1) {
+                index = entries.size();
+            }
+            entries.add(index, entry);
+            Events.get().fireInventoryChanged(this); 
+        }
+    }
+    public void moveSelectedDown() {
+        if (selected.getPiece() != PlayerBag.EMPTY_HANDED) {
+            int index = entries.indexOf(selected);
+            Bag<Item>.Entry<Item> entry = entries.remove(index);
+            index += 1;
+            if (index > entries.size()) {
+                index = 1;
+            }
+            entries.add(index, entry);
+            Events.get().fireInventoryChanged(this); 
+        }
+    }
+    public void selectFirstWeapon() {
+        for (int i = 1; i < entries.size(); i++) {
+            Bag<Item>.Entry<Item> entry = entries.get(i);
+            if (entry.getPiece() instanceof MeleeWeapon || 
+                entry.getPiece() instanceof RangedWeapon) {
+                changeSelection(i);
+                break;
+            }
+        }
+    }
     private void changeIndex(int delta) {
         int index = entries.indexOf(selected);
         index += delta;
@@ -128,7 +161,6 @@ public class PlayerBag extends Bag<Item> {
             index = 0;
         }
         changeSelection(index);
-        Events.get().fireInventoryChanged(this);
     }
     
     /**
@@ -142,5 +174,6 @@ public class PlayerBag extends Bag<Item> {
         selected = entries.get(newIndex);
         old.onDeselect(event, event.getBoard().getCurrentCell());
         selected.getPiece().onSelect(event, event.getBoard().getCurrentCell());
+        Events.get().fireInventoryChanged(this);
     }
 }

@@ -635,6 +635,16 @@ public class Game implements HasBoard {
         }
         current.getBag().add(item);
     }
+    
+    public void moveSelectedUp() {
+        player.getBag().moveSelectedUp();
+    }
+    public void moveSelectedDown() {
+        player.getBag().moveSelectedDown();
+    }
+    public void selectFirstWeapon() {
+        player.getBag().selectFirstWeapon();
+    }
     /**
      * Although you can drop or throw things to the point where they are not
      * listed in the menu of ten items, you can then rotate the list to see

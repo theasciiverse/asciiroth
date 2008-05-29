@@ -44,7 +44,7 @@ import us.asciiroth.client.util.Util;
  * for example. 
  *
  */
-public class ForceField extends AbstractTerrain implements ColorListener, Animated {
+public class ForceField extends FlatTerrain implements ColorListener, Animated {
 
     private static final Symbol[] NORTH_SYMBOLS = new Symbol[] {
         new Symbol("|", Color.RED),
@@ -71,12 +71,6 @@ public class ForceField extends AbstractTerrain implements ColorListener, Animat
     }
     public void onColorEvent(Context ctx, Cell cell) {
         TerrainUtils.toggleCellState(cell, state);
-    }
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return true;
-    }
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        return true;
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (state.isOff()) {
@@ -112,10 +106,9 @@ public class ForceField extends AbstractTerrain implements ColorListener, Animat
     }
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
-        if (state.isOff()) {
-            return;
+        if (state.isOn()) {
+            event.cancel();
         }
-        event.cancel();
     }
     
     /** Type serializer. */

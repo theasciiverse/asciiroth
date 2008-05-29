@@ -66,8 +66,8 @@ public class InputManager extends FocusPanel implements GameListener {
     public static final int KEY_S =            83;
     public static final int KEY_T =            84;
     public static final int KEY_U =            85;
-    // private static final int KEY_V =            86;
-    // private static final int KEY_W =            87;
+    private static final int KEY_V =            86;
+    private static final int KEY_W =            87;
     // private static final int KEY_X =            88;
     public static final int KEY_Y =            89;
     // private static final int KEY_Z =            90;
@@ -277,10 +277,18 @@ public class InputManager extends FocusPanel implements GameListener {
         case KEY_D:
             Game.get().dropSelectedItem();
             break;
+        case KEY_C:
+            Game.get().moveSelectedUp();
+            break;
+        case KEY_V:
+            Game.get().moveSelectedDown();
+            break;
+        case KEY_W:
+            Game.get().selectFirstWeapon();
+            break;
         case KEY_NUM_5:
         case KEY_PERIOD:
         case KEY_PERIOD_OPERA:
-        case KEY_C:
             Game.get().pickupItem(0);
             break;
         case KEY_E:

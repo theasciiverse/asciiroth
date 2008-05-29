@@ -21,7 +21,8 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * Water an agent can walk through.
+ * Water an agent can walk through. It does not subclass <code>WaterBase</code>
+ * because it is inherently different in this respect.
  *
  */
 public class ShallowWater extends FlatTerrain {

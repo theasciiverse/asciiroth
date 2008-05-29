@@ -134,21 +134,8 @@ public class Player implements Agent, Animated {
     // Agent
     public Symbol getSymbol() {
         return symbol;
-        /*
-        boolean outside = Game.get().getBoard().isOutside();
-        Color healthColor = (outside) ? 
-                new Color(MAX_HEALTH-health, 0, 0) : new Color(MAX_HEALTH, health, health);
-        if (healCountDown > 0) {
-            return new Symbol("@", healthColor, Color.GREEN);
-            // return new Symbol("&#x263B;", healthColor, Color.GREEN);
-        }
-        if (damageCountDown > 0) {
-            return new Symbol("@", healthColor, Color.RED);
-        }
-        return new Symbol("@", healthColor);
-        */
     }
-    public boolean canEnter(Terrain terrain, Direction direction, Cell from, Cell to) {
+    public boolean canEnter(Direction direction, Cell from, Cell to) {
         return true;
     }
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
@@ -173,17 +160,12 @@ public class Player implements Agent, Animated {
 
     // Animated
     public void onTick(Context ctx, Cell cell, int tick) {
-        if (damageCountDown > 0) {
-            damageCountDown--;
-            if (damageCountDown == 0) {
-                Events.get().fireRerender(cell, this, getSymbol());
-            }
+        // While damage count down is positive, decrement and then at zero, rerender
+        if (damageCountDown > 0 && --damageCountDown == 0) {
+            Events.get().fireRerender(cell, this, getSymbol());
         }
-        if (healCountDown > 0) {
-            healCountDown--;
-            if (healCountDown == 0) {
-                Events.get().fireRerender(cell, this, getSymbol());
-            }
+        if (healCountDown > 0 && --healCountDown == 0) {
+            Events.get().fireRerender(cell, this, getSymbol());
         }
         inputManager.processNextAction();
     }
@@ -210,20 +192,5 @@ public class Player implements Agent, Animated {
         public String getEntity() {
             return "@";
         }
-        /*
-        
-        boolean outside = Game.get().getBoard().isOutside();
-        Color healthColor = (outside) ? 
-                new Color(MAX_HEALTH-health, 0, 0) : new Color(MAX_HEALTH, health, health);
-        if (healCountDown > 0) {
-            return new Symbol("@", healthColor, Color.GREEN);
-            // return new Symbol("&#x263B;", healthColor, Color.GREEN);
-        }
-        if (damageCountDown > 0) {
-            return new Symbol("@", healthColor, Color.RED);
-        }
-        return new Symbol("@", healthColor);
-         */
     }
-
 }

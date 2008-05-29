@@ -28,7 +28,7 @@ import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.BlueRing;
 
 /** Ocean. */
-public class Ocean extends LowImpassableTerrain {
+public class Ocean extends WaterBase {
     
     /** Constructor. */
     private Ocean() {

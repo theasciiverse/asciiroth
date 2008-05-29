@@ -23,7 +23,6 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
@@ -60,7 +59,7 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
         // is dead, 1 is not.
         return (Random.nextInt(100) <= test) ? 0 : 1;
     }
-    public boolean canEnter(Terrain terrain, Direction direction, Cell from, Cell to) {
+    public boolean canEnter(Direction direction, Cell from, Cell to) {
         return true;
     }
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {

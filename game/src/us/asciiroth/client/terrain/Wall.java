@@ -18,14 +18,13 @@ package us.asciiroth.client.terrain;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
  * A wall. Cannot be traversed in any way, ever.
  *
  */
-public class Wall extends Impassable implements Terrain {
+public class Wall extends Impassable {
     
     /** Constructor. This constructor is public so that it can be 
      * used to assembly decorator examples for the map editor.

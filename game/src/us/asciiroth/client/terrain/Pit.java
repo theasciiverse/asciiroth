@@ -33,7 +33,7 @@ import us.asciiroth.client.event.Events;
  * it should fall into a pit, it'll disappear. Boulders can be used to "plug" 
  * pits and turn them into passable <code>Floor</code> terrain. 
  */
-public class Pit extends LowImpassableTerrain implements Terrain {
+public class Pit extends LowImpassableTerrain {
 
     /** Constructor. */
     private Pit() {

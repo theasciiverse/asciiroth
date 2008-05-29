@@ -44,7 +44,6 @@ public interface Agent extends Piece {
      * for preventing agent movement in either place, depending on where it makes sense
      * in order to centralize it. NOTE: There is currently no <code>canExit</code> method
      * for agents, but it can be added if any piece ever needs it.  
-     * @param terrain
      * @param direction
      * @param from
      * @param to
@@ -52,7 +51,7 @@ public interface Agent extends Piece {
      *          two cells using the indicated direction
      * @see us.asciiroth.client.core.Terrain#canEnter(Agent, Cell, Cell, Direction)
      */
-    public boolean canEnter(Terrain terrain, Direction direction, Cell from, Cell to);
+    public boolean canEnter(Direction direction, Cell from, Cell to);
     /**
      * Fired when this agent collides with the player, or if this agent is the player,
      * when the player collides with another agent (in other words, this method will 

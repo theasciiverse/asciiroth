@@ -39,7 +39,7 @@ import us.asciiroth.client.util.Util;
  * current orientation of the reflector (this is easier seen than explained). 
  * 
  */
-public class Reflector extends AbstractTerrain implements ColorListener {
+public class Reflector extends Impassable implements ColorListener {
 
     private static final List<Direction> directions = new ArrayList<Direction>();
     static {
@@ -66,12 +66,6 @@ public class Reflector extends AbstractTerrain implements ColorListener {
     }
     public void onColorEvent(Context ctx, Cell cell) {
         rotate(cell);
-    }
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return false;
-    }
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        return false;
     }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {

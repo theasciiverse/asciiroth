@@ -45,6 +45,14 @@ public class Chalk extends AbstractItem {
     @Override
     public void onUse(Event event) {
         Cell current = event.getBoard().getCurrentCell();
+        // TODO: And if the player tries to mark the floor where a trigger
+        // is located? It doesn't work, because it's not an instance of Floor.
+        // And there's really no way to just change the apparent terrain.
+        /*
+        if (current.getApparentTerrain() instanceof Floor) {
+        } else if (current.getApparentTerrain() instanceof ChalkedFloor) {
+        }
+        */
         if (current.getTerrain() instanceof Floor) {
             current.setTerrain(chalkedFloor);
             Events.get().fireMessage(current, "You mark the floor");
