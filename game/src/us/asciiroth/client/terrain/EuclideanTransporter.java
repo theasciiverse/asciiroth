@@ -50,14 +50,6 @@ public class EuclideanTransporter extends FlatTerrain implements Animated {
         this.y = y;
         this.state = state;
     }
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        // Agents won't enter transporter.
-        return false;
-    }
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        // Agents won't exit transporter.
-        return false;
-    }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         if (state.isOn()) {

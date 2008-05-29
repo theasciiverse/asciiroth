@@ -33,7 +33,7 @@ import us.asciiroth.client.util.Util;
  * apart with a big hammer... I wonder about that. Might remove it.
  *
  */
-public class Statue extends StandIn implements ColorListener {
+public class Statue extends AgentProxy implements ColorListener {
 
     private final Color color;
     private final String name;

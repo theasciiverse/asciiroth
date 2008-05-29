@@ -12,7 +12,7 @@ import us.asciiroth.client.core.Symbol;
  * <p>
  * TODO: Test that this can be saved and restored properly.
  */
-public class Paralyzed extends StandIn implements Effect {
+public class Paralyzed extends AgentProxy implements Effect {
 
     private final Symbol symbol;
     

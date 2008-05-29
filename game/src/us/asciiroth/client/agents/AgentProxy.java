@@ -22,7 +22,7 @@ import us.asciiroth.client.core.Symbol;
  * because it's an agent.
  *
  */
-public abstract class StandIn implements Agent, Animated {
+public abstract class AgentProxy implements Agent, Animated {
 
     /** The agent being wrapped. */
     protected final Agent agent;
@@ -31,7 +31,7 @@ public abstract class StandIn implements Agent, Animated {
      * Constructor.
      * @param agent
      */
-    public StandIn(Agent agent) {
+    public AgentProxy(Agent agent) {
         this.agent = agent;
     }
     public String getName() {
