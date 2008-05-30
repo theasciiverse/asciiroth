@@ -8,6 +8,7 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
@@ -53,9 +54,10 @@ public class EuclideanTransporter extends FlatTerrain implements Animated {
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         if (state.isOn()) {
-            if (agent == event.getPlayer()) {
-                from.removeAgent(event.getPlayer());
-                final Fade fade = new Fade(event, new Command() {
+            if (to.containsPlayer()) {
+                Player player = event.getPlayer();
+                from.removeAgent(player);
+                final Fade fade = new Fade(player.getSymbol(), new Command() {
                     public void execute() {
                         Game.get().teleport(boardID, x, y);
                     }

@@ -444,6 +444,8 @@ public class Game implements HasBoard {
         }
     }
     
+    // TODO: I wonder if onEnter/onExit even have to be called for agents... do they
+    // ever interact with their environment in any way?
     public void agentMove(Event event, Cell agentLoc, Agent agent, Direction direction) {
         Cell next = agentLoc.getAdjacentCell(direction);
         agentLoc.getTerrain().onExit(event, agent, agentLoc, next, direction);

@@ -8,6 +8,7 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.Fade;
@@ -51,9 +52,10 @@ public class Teleporter extends LowImpassableTerrain implements Animated {
     public void onEnter(final Event event, Agent agent, final Cell from, final Cell to, Direction dir) {
         // TODO: Duplicated in cave entrance...
         event.cancel();
-        if (agent == event.getPlayer()) {
-            from.removeAgent(event.getPlayer());
-            final Fade fade = new Fade(event, new Command() {
+        Player player = event.getPlayer();
+        if (to.containsPlayer()) {
+            from.removeAgent(player);
+            final Fade fade = new Fade(player.getSymbol(), new Command() {
                 public void execute() {
                     Game.get().teleport(boardID, x, y);
                 }

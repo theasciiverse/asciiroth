@@ -45,8 +45,8 @@ public class Fade implements Animated, Effect {
      * @param event
      * @param command
      */
-    public Fade(Event event, Command command) {
-        this.symbol = event.getPlayer().getSymbol();
+    public Fade(Symbol symbol, Command command) {
+        this.symbol = symbol;
         this.command = command;
     }
     public Color getColor() {
@@ -69,13 +69,16 @@ public class Fade implements Animated, Effect {
             Events.get().fireRerender(cell, this, symbol);
         } else {
             cell.getEffects().remove(this);
+            command.execute();
+            /* Why?
             Timer timer = new Timer() {
                 @Override
                 public void run() {
-                    command.execute();        
+                    command.execute();
                 }
             };
             timer.schedule(1);
+            */
         }
     }
     private int adjust(int goal, int current, int inc) {
