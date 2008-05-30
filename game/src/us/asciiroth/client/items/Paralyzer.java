@@ -35,8 +35,7 @@ public class Paralyzer extends AbstractItem implements RangedWeapon {
         super("Paralyzer", new Symbol("&not;", Color.DARKVIOLET));
         this.bullet = (Parabullet)Registry.get().getPiece(Parabullet.class);
     }
-    @Override
-    public Ammunition onFire() {
+    public Ammunition getAmmunition() {
         return bullet;
     }
     @Override

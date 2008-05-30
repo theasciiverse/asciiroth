@@ -54,9 +54,9 @@ public class LavaBase extends LowImpassableTerrain {
     
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        Player player = event.getPlayer();
-        if (agent == player) {
-            Item item = event.getPlayer().getBag().getSelected();
+        if (from.containsPlayer()) {
+            Player player = event.getPlayer();
+            Item item = player.getBag().getSelected();
             if (item instanceof RedRing) {
                 String flag = Util.getType(RedRing.class);
                 if (player.getFlags().not(flag)) {

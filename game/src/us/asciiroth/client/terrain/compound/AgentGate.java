@@ -19,7 +19,6 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Direction;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.terrain.Decorator;
@@ -49,18 +48,12 @@ public class AgentGate extends Decorator {
     }
     @Override
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        // If the to cell has the player in it, the move is an attack, so do it.
-        if (!(agent instanceof Player) && !(to.getAgent() instanceof Player)) {
-            return false;
-        }
-        return super.canEnter(agent, from, to, direction);
+        // If the to cell has the player in it, the move is an attack, so do it, otherwise don't
+        return (to.containsPlayer());
     }
     @Override
     public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        if (!(agent instanceof Player)) {
-            return false;
-        }
-        return super.canExit(agent, from, to, direction);
+        return false;
     }
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<AgentGate>() {

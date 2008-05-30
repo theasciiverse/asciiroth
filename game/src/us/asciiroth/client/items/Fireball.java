@@ -14,7 +14,7 @@ import com.google.gwt.user.client.Random;
  * 
  * TODO: Need to verify that this can be saved.
  */
-public class Fireball extends Grenade {
+public class Fireball extends Grenade implements Ammunition {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
         new Symbol("*", Color.RED),
@@ -26,6 +26,9 @@ public class Fireball extends Grenade {
     /** Constructor. */
     private Fireball() {
         super("Fireball", SYMBOLS[0]);
+    }
+    public int getFlightDistance() {
+        return 14;
     }
     @Override
     public Symbol getSymbol() {

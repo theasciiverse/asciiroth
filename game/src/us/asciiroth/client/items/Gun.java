@@ -34,8 +34,7 @@ public class Gun extends AbstractItem implements RangedWeapon {
         super("Gun", new Symbol("&not;", Color.WHITE).setOutside(Color.BLACK));
         this.bullet = (Bullet)Registry.get().getPiece(Bullet.class);
     }
-    @Override
-    public Ammunition onFire() {
+    public Ammunition getAmmunition() {
         return bullet;
     }
     @Override
@@ -51,4 +50,5 @@ public class Gun extends AbstractItem implements RangedWeapon {
             return "Weapon";
         }
     };
+
 }

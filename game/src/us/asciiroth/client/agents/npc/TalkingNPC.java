@@ -21,7 +21,6 @@ import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.State;
 
 /**
@@ -60,7 +59,7 @@ public abstract class TalkingNPC extends NPC implements Animated {
         // the rest of the method executes, and this peaceful NPC, now off the
         // board, fires a color event. There's many things about NPCs that 
         
-        if (state.isOff() && (agent instanceof Player)) {
+        if (state.isOff() && agentLoc.containsPlayer()) {
             if (event.getPlayer().getFlags().is(flag)){
                 event.getBoard().fireColorEvent(event, success);
             } else {

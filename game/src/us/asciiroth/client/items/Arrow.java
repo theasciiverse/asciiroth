@@ -28,11 +28,14 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /**
  * An arrow.
  */
-public class Arrow extends Ammunition {
+public class Arrow extends AbstractItem implements Ammunition {
 
     /** Constructor. */
     Arrow() {
         super("Arrow", new Symbol("&#39;", Color.SADDLEBROWN));
+    }
+    public int getFlightDistance() {
+        return 14;
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {

@@ -69,7 +69,7 @@ public class Triffid extends AbstractAgent implements Agent, Animated {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 10 == 0) {
-            Game.get().shootItem(cell, this, dart, dartTargeting);
+            Game.get().shoot(cell, this, dart, dartTargeting);
         }
         if (tick % 40 == 0) {
             Game.get().agentMove(cell, this, moveTargeting);

@@ -27,6 +27,7 @@ import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.InFlightItem;
@@ -37,6 +38,8 @@ import us.asciiroth.client.util.Util;
  * given direction. When a projectile of some sort is thrown or shot at a reflector,
  * it will bounce off of it, reflected in another direction depending on the 
  * current orientation of the reflector (this is easier seen than explained). 
+ * Further, the flight is extended by another standard throw as if the object had
+ * picked up energy from the reflector.
  * 
  */
 public class Reflector extends Impassable implements ColorListener {
@@ -78,6 +81,7 @@ public class Reflector extends Impassable implements ColorListener {
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
         Direction reflected = reflectedDirection(flier.getDirection());
         flier.setDirection(reflected);
+        flier.setSquares(Player.THROW_DISTANCE);
     }
     // TODO: See, if I were really clever, I'd see a pattern here. And I do, but the
     // way Direction is modeled, there's no easy way to use it.

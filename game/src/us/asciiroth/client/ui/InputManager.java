@@ -299,7 +299,7 @@ public class InputManager extends FocusPanel implements GameListener {
             break;
         case KEY_T:
             isThrowCommand = true;
-            Game.get().setToShoot();
+            Game.get().setToThrowItem();
             break;
         case KEY_RETURN:
             Game.get().useSelectedItem();

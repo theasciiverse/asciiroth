@@ -15,8 +15,6 @@
  */
 package us.asciiroth.client.items;
 
-import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.Symbol;
 
 /**
  * A marker interface that indicates the item is a form of ammunition. 
@@ -24,11 +22,6 @@ import us.asciiroth.client.core.Symbol;
  * is removed from the map.
  *
  */
-public class Ammunition extends AbstractItem {
-    public Ammunition(String name, Color color, Symbol symbol) {
-        super(name, color, symbol);
-    }
-    public Ammunition(String name, Symbol symbol) {
-        super(name, symbol);
-    }
+public interface Ammunition {
+    public int getFlightDistance();
 }

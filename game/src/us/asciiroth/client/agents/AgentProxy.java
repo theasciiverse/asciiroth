@@ -43,6 +43,9 @@ public abstract class AgentProxy implements Agent, Animated {
     public Symbol getSymbol() {
         return agent.getSymbol();
     }
+    public Agent getAgent() {
+        return agent;
+    }
     public boolean canEnter(Direction direction, Cell from, Cell to) {
         return agent.canEnter(direction, from, to);
     }
@@ -50,16 +53,16 @@ public abstract class AgentProxy implements Agent, Animated {
         return agent.changeHealth(value);
     }
     public void onDie(Event event, Cell agentLoc) {
-        agent.onDie(event, agentLoc);
+        this.agent.onDie(event, agentLoc);
     }
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        agent.onHit(event, agentLoc, agent, dir);
+        this.agent.onHit(event, agentLoc, agent, dir);
     }
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        agent.onHitBy(event, agentLoc, agent, dir);
+        this.agent.onHitBy(event, agentLoc, agent, dir);
     }
     public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir) {
-        agent.onHitBy(event, itemLoc, item, dir);
+        this.agent.onHitBy(event, itemLoc, item, dir);
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (agent instanceof Animated) {

@@ -16,7 +16,6 @@
 package us.asciiroth.client.core;
 
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.items.Ammunition;
 
 /**
  * Items are objects that can be picked up, moved, thrown and/or used by 
@@ -34,14 +33,6 @@ public interface Item extends Piece {
      */
     public void onThrow(Event event, Cell cell);
     
-    /**
-     * Notification that the item is being fired. This method should simply
-     * do nothing if this isn't relevant. There isn't much point cancelling
-     * the event since the event must implement firing itself.
-     * 
-     * @return ammunition instance, or null if this item doesn't fire.
-     */
-    public Ammunition onFire();
     /**
      * Item has touched an agent either as a result of being thrown against the 
      * agent, or as a result of the player walking into the agent while holding

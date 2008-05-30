@@ -33,11 +33,8 @@ import us.asciiroth.client.items.Parabullet;
 
 /**
  * A beholder, or floating eye, similar to Nethack. It shoots a paralyzing bullet 
- * that will freeze the player, and fires a color event when it dies.
- * <p>
- * TODO: Optilisks used to attack the player but now they don't, and are considerably
- * less deadly as a result. On their own if they paralyze the player, they must
- * really then go in for the kill.
+ * that will freeze the player, then goes in for the kill. It fires a color event 
+ * when it dies.
  *
  */
 public class Optilisk extends AbstractAgent implements Animated {
@@ -75,11 +72,13 @@ public class Optilisk extends AbstractAgent implements Animated {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 8 == 0) {
-            // Smart enough to stop shooting at player when holding mirror shield
-            if (!(ctx.getPlayer().getBag().getSelected() instanceof MirrorShield)) {
-                Game.get().shootItem(cell, this, bullet, shootTargeting);
+            boolean disabled = (ctx.getBoard().getCurrentCell().getAgent() instanceof Paralyzed);
+            // Smart enough to stop shooting at player when holding mirror shield, or already disabled
+            if (!disabled && !(ctx.getPlayer().getBag().getSelected() instanceof MirrorShield)) {
+                Game.get().shoot(cell, this, bullet, shootTargeting);
             }
-        } else if (tick % 5 == 0) {
+        } 
+        if (tick % 12 == 0) {
             Game.get().agentMove(cell, this, moveTargeting);
         }
     }

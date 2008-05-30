@@ -15,6 +15,11 @@
  */
 package us.asciiroth.client.items;
 
-public interface RangedWeapon {
 
+public interface RangedWeapon {
+    /**
+     * Return the ammunition type for this weapon.
+     * @return
+     */
+    public Ammunition getAmmunition();
 }

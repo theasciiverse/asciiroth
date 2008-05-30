@@ -31,6 +31,7 @@ import us.asciiroth.client.effects.Hit;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Ammunition;
+import us.asciiroth.client.items.RangedWeapon;
 import us.asciiroth.client.store.AirStore;
 import us.asciiroth.client.store.GearsStore;
 import us.asciiroth.client.store.MemoryStore;
@@ -379,23 +380,20 @@ public class Game implements HasBoard {
     /* In-game actions
     /* --------------------------------------------------------------------- */
     
-    public void setToShoot() {
-        Events.get().fireMessage(board.getCurrentCell(), "Throw in what direction?");
+    public Direction fireItem(Direction dir) {
+        Item item = player.getBag().getSelected();
+        if (item instanceof RangedWeapon) {
+            RangedWeapon weapon = (RangedWeapon)item;
+            Event event = createEvent();
+            Cell current = board.getCurrentCell();
+            Ammunition ammo = weapon.getAmmunition();
+            shoot(event, current, player, ammo, dir);
+        }
+        return dir;
     }
     
-    public void shootItem(Cell agentLoc, Agent agent, Item item, Targeting targeting) {
-        Direction found = AgentUtils.getDirectionToCellRangeLimited(
-            agentLoc, agentLoc.getBoard().getCurrentCell(), targeting);
-        if (found != null) {
-            Event event = createEvent();
-            shootItem(event, agentLoc, agent, item, found, 100);
-        }
-    }
-    public void shootItem(Event event, Cell agentLoc, Agent agent, Item item, Direction direction) {
-        shootItem(event, agentLoc, agent, item, direction, 100);
-    }
-    public void shootItem(Event event, Cell agentLoc, Agent agent, Item item, Direction direction, int squares) {
-        InFlightItem flier = new InFlightItem(item, direction, agent, squares);
+    public void shoot(Event event, Cell agentLoc, Agent agent, Ammunition ammo, Direction dir) {
+        InFlightItem flier = new InFlightItem((Item)ammo, dir, agent, ammo.getFlightDistance());
         agentLoc.getTerrain().onFlyOver(event, agentLoc, flier);
         if (!event.isCancelled()) {
             agentLoc.getEffects().addInFlightItem(flier);
@@ -403,20 +401,27 @@ public class Game implements HasBoard {
         event.cancel();
     }
     
-    public Direction throwItem(Direction direction) {
-        return throwItem(direction, 100);
+    public void shoot(Cell agentLoc, Agent agent, Ammunition ammo, Targeting targeting) {
+        Direction found = AgentUtils.getDirectionToCellRangeLimited(
+            agentLoc, agentLoc.getBoard().getCurrentCell(), targeting);
+        if (found != null) {
+            Event event = createEvent();
+            shoot(event, agentLoc, agent, ammo, found);
+        }
+    }
+
+    public void setToThrowItem() {
+        Events.get().fireMessage(board.getCurrentCell(), "Throw in what direction?");
     }
     
-    // Currently nothing directly uses this, but it's on my plate to consider limiting
-    // how far the player can throw things. But that might happen within this method.
-    public Direction throwItem(Direction direction, int squares) {
+    public Direction throwItem(Direction direction) {
         Event event = createEvent();
         Item item = player.getBag().getSelected();
         if (item == PlayerBag.EMPTY_HANDED) {
             return direction;
         }
         Cell current = board.getCurrentCell();
-        InFlightItem flier = new InFlightItem(item, direction, player, squares);
+        InFlightItem flier = new InFlightItem(item, direction, player, Player.THROW_DISTANCE);
         current.getTerrain().onFlyOver(event, current, flier);
         if (event.isCancelled()) {
             return direction;
@@ -430,20 +435,10 @@ public class Game implements HasBoard {
         return direction;
     }
     
-    public Direction fireItem(Direction direction) {
-        Event event = createEvent();
-        Item item = player.getBag().getSelected();
-        Cell current = board.getCurrentCell();
-        Ammunition ammo = item.onFire();
-        if (ammo != null) {
-            shootItem(event, current, event.getPlayer(), (Item)ammo, direction);            
-        }
-        return direction;
-    }
-    
     public void agentMove(Cell agentLoc, Agent agent, Targeting targeting) {
         Direction direction = AgentUtils.findPathToTarget(agentLoc, agent, targeting);
         if (direction != null) {
+            
             Event event = createEvent();
             agentMove(event, agentLoc, agent, direction);
         }
@@ -468,7 +463,9 @@ public class Game implements HasBoard {
         // dies in the course of all this, or an NPE is thrown.
         Agent nextAgent = next.getAgent();
         if (nextAgent != null) {
-            if (nextAgent == player) {
+            if (next.containsPlayer()) { 
+            // can't do this, player might be paralyzed 
+            // if (nextAgent == player) {
                 agent.onHit(event, next, nextAgent, direction);    
             }
             nextAgent.onHitBy(event, agentLoc, agent, direction);

@@ -26,7 +26,6 @@ import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.items.Ammunition;
@@ -83,7 +82,7 @@ public abstract class NPC extends AbstractAgent implements Animated {
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         event.cancel();
-        if (state.isOn() || !(agent instanceof Player)) {
+        if (state.isOn() || !agentLoc.containsPlayer()) {
             return; // We're already all hostile.
         }
         // If state were on then presumably they are all already hostile

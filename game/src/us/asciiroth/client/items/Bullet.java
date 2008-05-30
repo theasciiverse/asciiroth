@@ -28,11 +28,14 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /**
  * A bullet.
  */
-public class Bullet extends Ammunition {
+public class Bullet extends AbstractItem implements Ammunition {
 
     /** Constructor. */
     Bullet() {
         super("Bullet", new Symbol("&bull;", Color.WHITE).setOutside(Color.BLACK));
+    }
+    public int getFlightDistance() {
+        return 22;
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {

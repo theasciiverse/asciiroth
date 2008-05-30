@@ -27,7 +27,6 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.event.Events;
@@ -63,7 +62,7 @@ public class Archer extends NPC {
         // Assuming NPC is not hostile... which means player isn't wielding
         // a weapon at this NPC. The problem is that this code executes
         // even if you just removed this archer...
-        if (state.isOff() && (agent instanceof Player)) {
+        if (state.isOff() && agentLoc.containsPlayer()) {
             // The problem 
             Item item = event.getPlayer().getBag().getSelected();
             if (!(item instanceof MeleeWeapon)) {
@@ -81,7 +80,7 @@ public class Archer extends NPC {
                 Game.get().agentMove(cell, this, attack);
             }
             if (tick % 5 == 0) {
-                Game.get().shootItem(cell, this, arrow, fire);
+                Game.get().shoot(cell, this, arrow, fire);
             }
         }
     }

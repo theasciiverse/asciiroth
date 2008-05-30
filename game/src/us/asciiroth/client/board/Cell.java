@@ -19,6 +19,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+import us.asciiroth.client.Registry;
+import us.asciiroth.client.agents.AgentProxy;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Direction;
@@ -176,12 +178,31 @@ public class Cell {
         return bag;
     }
     /**
-     * 
      * @return  the agent currently occupying this square, or null if empty
      */
     public Agent getAgent() {
         return board.agents.get(this);
     }
+    
+    /**
+     * Does this cell contain the player? This method is more effective than testing 
+     * the agent using the <code>instanceof</code> operator because it accounts for 
+     * the fact that the player may be wrapped by an <code>AgentProxy</code>. It is 
+     * analogous to getApparentTerrain() in this regard.
+     * 
+     * @return  true if the agent is the player or a proxy that proxies the player
+     */
+    public boolean containsPlayer() {
+        Agent a = board.agents.get(this);
+        if (a instanceof Player) {
+            return true;
+        }
+        if (a instanceof AgentProxy) {
+            return (((AgentProxy)a).getAgent() instanceof Player);
+        }
+        return false;
+    }
+    
     /**
      * Set the agent occupying this square. To clear the cell of an agent, use
      * <code>removeAgent</code>. An existing agent on this square will be removed, 
@@ -241,6 +262,7 @@ public class Cell {
             if (agent instanceof Animated) {
                 board.moveAnimated(x, y, agent, next.getX(), next.getY());
             }
+            // TODO: If any AgentProxy ever moves, this won't be sufficient
             if (agent instanceof Player) {
                 board.playerX = next.getX();
                 board.playerY = next.getY();
@@ -322,6 +344,10 @@ public class Cell {
         return  terrain.getSymbol();
     }
     
+    public void setTerrain(Terrain newTerrain) {
+        setTerrain(newTerrain, false);
+    }
+    
     /**
      * Set the terrain for this cell. If the new terrain is not a proxy, and 
      * the existing terrain is a proxy, then the final terrain will be a proxy 
@@ -332,10 +358,13 @@ public class Cell {
      * one proxy with another proxy can be considered an error.
      * 
      * @param newTerrain
+     * @param forceProxyReplace force any proxy in this cell to be replaced 
+     *          (so far only the editor needs to do this)
      */
-    public void setTerrain(Terrain newTerrain) {
-        if (terrain instanceof TerrainProxy && !(newTerrain instanceof TerrainProxy)) {
+    public void setTerrain(Terrain newTerrain, boolean forceProxyReplace) {
+        if (!forceProxyReplace && terrain instanceof TerrainProxy && !(newTerrain instanceof TerrainProxy)) {
             newTerrain = ((TerrainProxy)terrain).proxy(newTerrain);
+            newTerrain = Registry.get().cache(newTerrain);
         }
         
         // Remove terrain or the terrain it wraps, if either is animated.
@@ -377,7 +406,7 @@ public class Cell {
         if (!agent.canEnter(dir, agentLoc, this)) {
             return false;
         }
-        if (!(getAgent() == null || ((getAgent() instanceof Player) && targetPlayer))) {
+        if (!(getAgent() == null || (containsPlayer() && targetPlayer))) {
             return false;
         }
         if (!terrain.canEnter(agent, agentLoc, this, dir)) {

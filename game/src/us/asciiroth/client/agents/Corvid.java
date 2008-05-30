@@ -78,7 +78,7 @@ public class Corvid extends Flier implements Animated {
     
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        if (agent instanceof Player) {
+        if (agentLoc.containsPlayer()) {
             Player player = event.getPlayer();
             Item item = player.getBag().getSelected();
             if (item != PlayerBag.EMPTY_HANDED) {

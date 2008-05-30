@@ -75,9 +75,9 @@ public class Wizard extends TalkingNPC {
             }
             if (tick % 5 == 0) {
                 if (Random.nextInt(3) == 0) {
-                    Game.get().shootItem(cell, this, parabullet, fire);
+                    Game.get().shoot(cell, this, parabullet, fire);
                 } else {
-                    Game.get().shootItem(cell, this, fireball, fire);    
+                    Game.get().shoot(cell, this, fireball, fire);    
                 }
             }
         }

@@ -20,6 +20,7 @@ import java.util.Map;
 
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.items.Ammunition;
 import us.asciiroth.client.items.MirrorShield;
 import us.asciiroth.client.items.Parabullet;
 import us.asciiroth.client.items.Stoneray;
@@ -34,6 +35,7 @@ import us.asciiroth.client.util.Util;
  */
 public class Player implements Agent, Animated {
     public static final int MAX_HEALTH = 255;
+    public static final int THROW_DISTANCE = 10;
     
     private String name;
     private InputManager inputManager;
@@ -148,7 +150,8 @@ public class Player implements Agent, Animated {
     public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir) {
         Item selected = getBag().getSelected();
         if ((item instanceof Parabullet || item instanceof Stoneray) && selected instanceof MirrorShield) {
-            Game.get().shootItem(event, itemLoc, this, item, dir.getReverseDirection());
+            Ammunition ammo = (Ammunition)item;
+            Game.get().shoot(event, itemLoc, this, ammo, dir.getReverseDirection());
             // Cancel event after shooting or else shooting doesn't work because
             // of the cancelled event.
             event.cancel(); 

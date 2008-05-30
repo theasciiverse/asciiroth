@@ -33,6 +33,7 @@ public class Targeting {
     
     public Targeting() {
         range = 1;
+        distance = -1; // doesn't care
     }
     /** 
      * Does this targeting specification only includes moving toward the player?
@@ -40,7 +41,7 @@ public class Targeting {
      * @return  true if this targeting specification only includes directly 
      *          moving toward the player and no other targeting strategy
      */
-    public boolean targetsPlayerOnly() {
+    public boolean targetsPlayerDirectly() {
         return (attackPlayer && !trackPlayer);
     }
     /**
@@ -90,6 +91,10 @@ public class Targeting {
         this.distance = distance;
         return this;
     }
+    public Targeting moveRandomly() {
+        this.moveRandomly = true;
+        return this;
+    }
     boolean getFleePlayer() {
         return fleePlayer;
     }
@@ -102,17 +107,13 @@ public class Targeting {
     boolean getAvoidLOF() {
         return avoidLOF;
     }
-    public Targeting moveRandomly() {
-        this.moveRandomly = true;
-        return this;
-    }
     boolean getTrackPlayer() {
         return trackPlayer;
     }
     int getRange() {
         return range;
     }
-    public int getDistance() {
+    int getDistance() {
         return distance;
     }
 }

@@ -29,7 +29,6 @@ import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Game;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -79,7 +78,7 @@ public class Fire extends AbstractPiece implements Animated, Effect {
             if (cell.getTerrain() instanceof Frozen) {
                 Frozen frozen = (Frozen)cell.getTerrain();
                 if (frozen.getTerrain() instanceof WaterBase) {
-                    if (agent != null && !(agent instanceof Player)) {
+                    if (agent != null && !cell.containsPlayer()) {
                         cell.removeAgent(agent);
                     }
                     if (cell.getAgent() == null) {

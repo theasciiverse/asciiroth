@@ -84,7 +84,7 @@ public class Hooloovoo extends AbstractAgent implements Animated {
     public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir) {
         // Ammo bounces of a Hooloovoo and becomes dangerous to the player
         if (item instanceof Ammunition) {
-            Game.get().shootItem(event, itemLoc, this, item, dir.getReverseDirection());
+            Game.get().shoot(event, itemLoc, this, (Ammunition)item, dir.getReverseDirection());
             // Cancel event after shooting or else shooting doesn't work because
             // of the cancelled event.
             event.cancel(); 

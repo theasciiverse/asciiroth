@@ -72,7 +72,7 @@ public class Cephalid extends AbstractAgent implements Animated {
         } else if (tick % 7 == 0) {
             // Smart enough to stop shooting when player is holding mirror shield.
             if (!(ctx.getPlayer().getBag().getSelected() instanceof MirrorShield)) {
-                Game.get().shootItem(cell, this, stoneray, shootTargeting);    
+                Game.get().shoot(cell, this, stoneray, shootTargeting);    
             }
         }
     }

@@ -33,7 +33,7 @@ import com.google.gwt.user.client.Random;
  * A bullet that will paralyze an agent when hit, if the agent isn't resistant
  * to paralysis. 
  */
-public class Parabullet extends Ammunition {
+public class Parabullet extends AbstractItem implements Ammunition {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
         new Symbol("&#8901;", Color.DARKVIOLET),
@@ -45,10 +45,13 @@ public class Parabullet extends Ammunition {
     Parabullet() {
         super("Paralysis Bullet", SYMBOLS[0]);
     }
+    public int getFlightDistance() {
+        return 15;
+    }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
-        Player player = event.getPlayer();
-        if (agent == player) {
+        if (agentLoc.containsPlayer()) {
+            Player player = event.getPlayer();
             if (AgentUtils.testResistance(player, Flags.PARALYSIS_RESISTANT)) {
                 return;
             }

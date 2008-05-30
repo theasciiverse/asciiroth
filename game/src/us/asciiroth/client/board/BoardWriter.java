@@ -27,7 +27,6 @@ import us.asciiroth.client.Registry;
 import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Item;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.ui.Log;
 
@@ -97,7 +96,7 @@ public class BoardWriter extends WriterBase {
                     }
                 }
                 // Agent
-                if (cell.getAgent() != null && !(cell.getAgent() instanceof Player)) { 
+                if (cell.getAgent() != null && !cell.containsPlayer()) { 
                     JSONObject obj = new JSONObject();
                     obj.put(BoardReader.X_KEY, new JSONNumber(cell.getX()));
                     obj.put(BoardReader.Y_KEY, new JSONNumber(cell.getY()));

@@ -70,7 +70,7 @@ public class Thermadon extends AbstractAgent implements Agent, Animated {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 15 == 0) {
-            Game.get().shootItem(cell, this, bullet, shootTargeting);
+            Game.get().shoot(cell, this, bullet, shootTargeting);
         } else if (tick % 7 == 0) {
             Game.get().agentMove(cell, this, moveTargeting);
         }

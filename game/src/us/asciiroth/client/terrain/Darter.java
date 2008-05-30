@@ -84,7 +84,7 @@ public class Darter extends Impassable implements Animated, ColorListener {
         if (tick % 5 == 0 && state.isOn()) {
             Direction dir = (direction == null) ? 
                 TerrainUtils.getRandomDirection(Direction.getAdjacentDirections()) : direction;
-            Game.get().shootItem(Game.get().createEvent(), cell, null, this.dart, dir);
+            Game.get().shoot(Game.get().createEvent(), cell, null, dart, dir);
         }
     }
     /** Type serializer. */

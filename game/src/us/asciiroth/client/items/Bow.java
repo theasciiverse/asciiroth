@@ -34,8 +34,7 @@ public class Bow extends AbstractItem implements RangedWeapon {
         super("Bow", new Symbol("&#41;", Color.SADDLEBROWN));
         this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
     }
-    @Override
-    public Ammunition onFire() {
+    public Ammunition getAmmunition() {
         return arrow;
     }
     @Override

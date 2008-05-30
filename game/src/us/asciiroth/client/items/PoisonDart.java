@@ -32,17 +32,20 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * If this dart hits the player, the player is poisoned, and cannot heal
  * until the poisoning is removed. 
  */
-public class PoisonDart extends Ammunition {
+public class PoisonDart extends AbstractItem implements Ammunition {
 
     /** Constructor. */
     private PoisonDart() {
         super("Poison Dart", new Symbol("&#39;", Color.SADDLEBROWN));
     }
+    public int getFlightDistance() {
+        return 12;
+    }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.DART_DAMAGE);
-        Player player = event.getPlayer();
-        if (agent == player) {
+        if (agentLoc.containsPlayer()) {
+            Player player = event.getPlayer();
             if (!AgentUtils.testResistance(player, Flags.POISON_RESISTANT)) {
                 player.getFlags().add(Flags.POISONED, true);
             }

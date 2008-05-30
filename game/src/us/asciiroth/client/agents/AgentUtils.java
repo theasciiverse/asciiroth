@@ -30,9 +30,11 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.RangedWeapon;
 import us.asciiroth.client.items.fish.Fish;
+import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
 
@@ -65,7 +67,7 @@ public class AgentUtils {
     
     public static void turnToStone(Cell agentLoc, Agent agent, Color color) {
         if (!(agent instanceof Statue)) {
-            if (agent instanceof Player) {
+            if (agentLoc.containsPlayer()) {
                 Player player = (Player)agent;
                 if (testResistance(player, Flags.PARALYSIS_RESISTANT)) {
                     return;
@@ -74,9 +76,9 @@ public class AgentUtils {
             // Won't work, because it tries to serialize and the player cannot
             // be serialized. Actually, the cache method on Registry is starting
             // to look pretty useless.
+            // Statue s = Registry.get().cache(new Statue(agent, color));
             // TODO: In fact if the player is hit, it has to be game over....
             // try saving player after being turned to stone, it won't work.
-            // Statue s = Registry.get().cache(new Statue(agent, color));
             Statue s = new Statue(agent, color);
             agentLoc.setAgent(s);
         }
@@ -143,28 +145,32 @@ public class AgentUtils {
      * @param agentLoc
      * @param agent
      * @param targeting
-     * @return  best possible direction (can return null if piece won't select a random 
-     *          direction or is trapped)
+     * @return  best possible direction (can return null if no direction is appropriate
+     *          given the targeting strategy of the agent)
      */
     public static Direction findPathToTarget(final Cell agentLoc, final Agent agent, final Targeting targeting) {
         Direction dir = null;
         Cell targetCell = null;
-        if (targeting.targetsPlayerOnly()) {
-            dir = getDirectionToCellRangeLimited(agentLoc, agentLoc.getBoard().getCurrentCell(), targeting);
+        double actualDistance = 0;
+        
+        if (targeting.targetsPlayerDirectly()) {
+            // This is presumably faster, though I've never clocked it.
             targetCell = agentLoc.getBoard().getCurrentCell();
+            dir = getDirectionToCellRangeLimited(agentLoc, targetCell, targeting);
+            actualDistance = getDistance(agentLoc, targetCell);
         } else {
             visitor.init(targeting);
             agentLoc.getBoard().visitRange(agentLoc, targeting.getRange(), false, visitor);
             dir = getDirectionToCell(agentLoc, visitor.getTargetedCell());
             targetCell = visitor.getTargetedCell();
+            actualDistance = visitor.getTargetedCellDistance();
         }
         if (dir != null) {
             // Agent is either trying to flee target or is trying to stay at least a 
-            // certain number of cells away, so reverse direction from target. The
-            // exception built in here is that we ignore this if the distance between
-            // agent and target is 1... then it should give up and attack.
-            int tcd = visitor.getTargetedCellDistance();
-            if (targeting.getFleePlayer() || tcd <= targeting.getDistance()) {
+            // certain number of cells away, so reverse direction from target. Further, 
+            // in the "find player quick" case, tcd and distance are 0 and -1, respectively.
+            if (targeting.getFleePlayer() || actualDistance <= targeting.getDistance()) {
+                Log.get().debug("Reversing direction... TCD is " + actualDistance + ", distance is " + targeting.getDistance());
                 dir = dir.getReverseDirection();
             }
             // Now find a viable path to the target and return it
@@ -173,12 +179,13 @@ public class AgentUtils {
                 return dir;
             }
         }
-        // Cannot find a path toward (or away from) the target. Can we track?
-        // TODO: This really doesn't do anything useful, since it's overridden by the 
-        // presence of the player/target. But if the player runs to another part of the
-        // board out of range of the agent, this can cause the agent to pursue the player,
-        // once in awhile.
+        // Cannot find a path toward (or away from) the target. Can we track? This isn't all
+        // that useful, since if the target is in range, tracking is overridden whether the 
+        // target is actually accessible or not. But when out of range, an agent can "pick up
+        // the scent" and relocate to the right part of the board, so that's worth keeping.
         if (targeting.getTrackPlayer()) {
+            // Visitor should be safe to use here since it will have been reset above (tracking causes
+            // targetsPlayerDirectly to be false.
             dir = getDirectionToCell(agentLoc, visitor.getAdjacentVisitedCell());
             if (dir != null && isMoveViable(agentLoc, agent, targetCell, dir, targeting)) {
                 return dir;
@@ -258,11 +265,12 @@ public class AgentUtils {
         }
         // If avoiding LOF, and there's a target cell (Tumbleweed doesn't provide one), 
         // and the target cell's agent is the player...
-        if (targeting.getAvoidLOF() && targetCell != null && targetCell.getAgent() instanceof Player) {
+        if (targeting.getAvoidLOF() && targetCell != null && targetCell.containsPlayer()) {
             // If the player is wielding a ranged weapon, don't move into the line of fire.
             Player player = (Player)targetCell.getAgent();
             Item selected = player.getBag().getSelected();
-            if (selected instanceof RangedWeapon && isStraightPath(next, targetCell)) {
+            if ((selected instanceof RangedWeapon || selected instanceof Grenade) && 
+                 isStraightPath(next, targetCell)) {
                 return false;
             }
         }

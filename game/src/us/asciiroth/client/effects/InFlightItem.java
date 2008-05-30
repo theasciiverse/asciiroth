@@ -67,6 +67,9 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
     public Agent getOriginator() {
         return originator;
     }
+    public void setSquares(int squares) {
+        this.squares = squares;
+    }
     public boolean isTransient() {
         return (item instanceof Ammunition);
     }

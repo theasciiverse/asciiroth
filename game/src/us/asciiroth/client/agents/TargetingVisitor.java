@@ -17,7 +17,6 @@ package us.asciiroth.client.agents;
 
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
-import us.asciiroth.client.core.Player;
 
 /**
  * For more intensive searches for targets, this visitor identifies the
@@ -55,11 +54,13 @@ class TargetingVisitor implements CellVisitor {
             return;
         }
         // If the target is the player (either to attack or flee from), you've found it
-        if ((targeting.getFleePlayer() || targeting.getAttackPlayer()) && cell.getAgent() instanceof Player) {
+        if ((targeting.getFleePlayer() || targeting.getAttackPlayer()) && cell.containsPlayer()) {
             targeted = cell;
             distance = range;
-        } else if (targeting.getTrackPlayer() && range == 1) {
-            // This prevents an NPE
+        }
+        // You do have to check for zero, or this will always end up matching a cell (with visited 0)
+        else if (targeting.getTrackPlayer() && range == 1 && cell.getVisited() != 0) {
+            // First time around any positive visited number matches against null MRV cell
             if (mostRecentlyVisited == null || cell.getVisited() > mostRecentlyVisited.getVisited()) {
                 mostRecentlyVisited = cell;
                 distance = range;
