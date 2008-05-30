@@ -95,18 +95,14 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
             if (agent != null) {
                 Player player = e.getPlayer();
                 // This is done first so the agent can basically determine if this is a 
-                // hit or not (if it is, the event should be cancelled)
+                // hit or not (if it is, the event should be cancelled... although this)
+                // will not stop the item's event, it will stop the flier.
                 agent.onHitBy(e, next, item, direction);
-                if (!e.isCancelled()) {
-                    // Agent cannot hit self, and non-player agents cannot hit other non-players.
-                    if (originator != agent && (player == originator || player == agent)) {
-                        // The item then typically determines what it means to be hit
-                        item.onHit(e, next, agent);    
-                    }
+                // Agent cannot hit self, and non-player agents cannot hit other non-players.
+                if (originator != agent && (player == originator || player == agent)) {
+                    // The item then typically determines what it means to be hit
+                    item.onHit(e, next, agent);    
                 }
-                // No, agent must cancel event itself in the onHitBy method, this is not automatic.
-                // Ghosts might allow bullets to pass through, fences are short, etc.
-                // e.cancel();
             } else {
                 next.getTerrain().onFlyOver(e, next, this);
             }

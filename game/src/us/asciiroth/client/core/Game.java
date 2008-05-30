@@ -464,8 +464,6 @@ public class Game implements HasBoard {
         Agent nextAgent = next.getAgent();
         if (nextAgent != null) {
             if (next.containsPlayer()) { 
-            // can't do this, player might be paralyzed 
-            // if (nextAgent == player) {
                 agent.onHit(event, next, nextAgent, direction);    
             }
             nextAgent.onHitBy(event, agentLoc, agent, direction);

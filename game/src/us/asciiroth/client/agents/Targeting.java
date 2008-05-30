@@ -25,9 +25,9 @@ public class Targeting {
     
     private int range;
     private int distance;
+    private int avoidLOF;
     private boolean fleePlayer;
     private boolean attackPlayer;
-    private boolean avoidLOF;
     private boolean moveRandomly;
     private boolean trackPlayer;
     
@@ -69,11 +69,12 @@ public class Targeting {
      * agent. Generally agents that shoot things need to get directly in the 
      * LOF to hit the agent, at the cost of being easier to hit by the player, 
      * while agents that approach the player to do direct damage usually don't 
-     * want to walk into the LOF of the player. 
+     * want to walk into the LOF of the player.
+     * @param       percentage 
      * @return      Targeting
      */
-    public Targeting avoidLOF() {
-        this.avoidLOF = true;
+    public Targeting avoidLOF(int percentage) {
+        this.avoidLOF = percentage;
         return this;
     }
     /**
@@ -104,7 +105,7 @@ public class Targeting {
     boolean getMoveRandom() {
         return moveRandomly;
     }
-    boolean getAvoidLOF() {
+    int getAvoidLOF() {
         return avoidLOF;
     }
     boolean getTrackPlayer() {

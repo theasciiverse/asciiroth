@@ -37,7 +37,7 @@ import us.asciiroth.client.core.Symbol;
 public class Squeaky extends AbstractAgent implements Animated {
     
     private static final Targeting targeting = new Targeting()
-        .avoidLOF()
+        .avoidLOF(90)
         .attackPlayer(10)
         .moveRandomly()
         .trackPlayer();
@@ -49,11 +49,6 @@ public class Squeaky extends AbstractAgent implements Animated {
     public Squeaky(Color color) {
         super("Squeaky", color, CombatStats.SQUEAKY_CTBH, 
             new Symbol("&amp;", Color.WHITE).setOutside(Color.BLACK));
-    }
-    
-    @Override
-    public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        event.cancel();
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {

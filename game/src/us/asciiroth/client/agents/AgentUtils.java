@@ -34,7 +34,6 @@ import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.RangedWeapon;
 import us.asciiroth.client.items.fish.Fish;
-import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
 
@@ -170,7 +169,6 @@ public class AgentUtils {
             // certain number of cells away, so reverse direction from target. Further, 
             // in the "find player quick" case, tcd and distance are 0 and -1, respectively.
             if (targeting.getFleePlayer() || actualDistance <= targeting.getDistance()) {
-                Log.get().debug("Reversing direction... TCD is " + actualDistance + ", distance is " + targeting.getDistance());
                 dir = dir.getReverseDirection();
             }
             // Now find a viable path to the target and return it
@@ -265,7 +263,10 @@ public class AgentUtils {
         }
         // If avoiding LOF, and there's a target cell (Tumbleweed doesn't provide one), 
         // and the target cell's agent is the player...
-        if (targeting.getAvoidLOF() && targetCell != null && targetCell.containsPlayer()) {
+        if (targetCell != null && 
+            targetCell.containsPlayer() && 
+            Random.nextInt(100) < targeting.getAvoidLOF()) {
+            
             // If the player is wielding a ranged weapon, don't move into the line of fire.
             Player player = (Player)targetCell.getAgent();
             Item selected = player.getBag().getSelected();

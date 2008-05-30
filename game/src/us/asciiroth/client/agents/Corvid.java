@@ -51,10 +51,10 @@ public class Corvid extends Flier implements Animated {
     };
     
     private static final Targeting stealing = new Targeting()
-        .attackPlayer(12).moveRandomly().avoidLOF();
+        .attackPlayer(12).moveRandomly().avoidLOF(60);
     
     private static final Targeting running = new Targeting()
-        .fleePlayer(12).avoidLOF();
+        .fleePlayer(12).avoidLOF(60);
     
     private final Item item;
     
@@ -78,25 +78,23 @@ public class Corvid extends Flier implements Animated {
     
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        if (agentLoc.containsPlayer()) {
-            Player player = event.getPlayer();
-            Item item = player.getBag().getSelected();
-            if (item != PlayerBag.EMPTY_HANDED) {
-                if (AgentUtils.testResistance(player, Flags.THEFT_RESISTANT)) {
-                    return;
-                }
-                player.getBag().remove(item);
-                Events.get().fireModalMessage("The corvid snatches the "+item.getName()+" from your hands!");
-                
-                // TODO: As in killer been, this is about as odd as it gets; we should know 
-                // where this agent is!
-                Cell cell = agentLoc.getAdjacentCell(dir.getReverseDirection());
-                cell.removeAgent(this);
-                
-                cell.setAgent(Registry.get().cache(new Corvid(color, item)));
-            } else {
-                Game.get().damage(agentLoc, agent, CombatStats.CORVID_DAMAGE);
+        Player player = event.getPlayer();
+        Item item = player.getBag().getSelected();
+        if (item != PlayerBag.EMPTY_HANDED) {
+            if (AgentUtils.testResistance(player, Flags.THEFT_RESISTANT)) {
+                return;
             }
+            player.getBag().remove(item);
+            Events.get().fireModalMessage("The corvid snatches the "+item.getName()+" from your hands!");
+            
+            // TODO: As in killer been, this is about as odd as it gets; we should know 
+            // where this agent is!
+            Cell cell = agentLoc.getAdjacentCell(dir.getReverseDirection());
+            cell.removeAgent(this);
+            
+            cell.setAgent(Registry.get().cache(new Corvid(color, item)));
+        } else {
+            Game.get().damage(agentLoc, agent, CombatStats.CORVID_DAMAGE);
         }
     }
     @Override
