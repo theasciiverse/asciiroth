@@ -84,7 +84,7 @@ public class BoardEditor extends BoardView implements MouseCellListener {
                 Cell cell = board.getCellAt(x, y);
                 if (piece instanceof Terrain) {
                     if (cell.getTerrain() == piece) {
-                        cell.setTerrain(defaultTerrain);
+                        cell.setTerrain(defaultTerrain, true);
                     }
                 } else if (piece instanceof Item) {
                     cell.getBag().remove((Item)piece);
@@ -103,7 +103,7 @@ public class BoardEditor extends BoardView implements MouseCellListener {
             for (int x=0; x < Board.COLUMNS; ++x) {
                 Cell cell = board.getCellAt(x, y);
                 if (oldPiece instanceof Terrain && cell.getTerrain() == oldPiece) {
-                    cell.setTerrain((Terrain)newPiece);
+                    cell.setTerrain((Terrain)newPiece, true);
                 } else if (oldPiece instanceof Item && cell.getBag().contains((Item)oldPiece)) {
                     cell.getBag().remove((Item)oldPiece);
                     cell.getBag().add((Item)newPiece);
@@ -182,7 +182,7 @@ public class BoardEditor extends BoardView implements MouseCellListener {
                 Cell cell = board.getCellAt(i, j);
                 if (cell != null) {
                     if (terrain != cell.getTerrain()) {
-                        cell.setTerrain(terrain);
+                        cell.setTerrain(terrain, true);
                         Events.get().fireCellChanged(cell);
                     }
                 }

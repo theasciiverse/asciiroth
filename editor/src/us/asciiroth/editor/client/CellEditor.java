@@ -85,7 +85,7 @@ public class CellEditor extends CenteredPopupPanel {
             public void onClick(Widget sender) {
                 Editor.get().setDirty(true);
                 if (!(cell.getTerrain() instanceof Frozen)) {
-                    cell.setTerrain(new Frozen(cell.getTerrain()));
+                    cell.setTerrain(new Frozen(cell.getTerrain()), true);
                 }
                 that.hide();
             }
@@ -120,7 +120,7 @@ public class CellEditor extends CenteredPopupPanel {
             def.addClickListener(new ClickListener() {
                 public void onClick(Widget sender) {
                     Editor.get().setDirty(true);
-                    cell.setTerrain(Editor.get().getBoardEditor().getDefaultTerrain());
+                    cell.setTerrain(Editor.get().getBoardEditor().getDefaultTerrain(), true);
                     renderCell(cell);
                 }
             });
