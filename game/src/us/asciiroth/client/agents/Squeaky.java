@@ -40,7 +40,8 @@ public class Squeaky extends AbstractAgent implements Animated {
         .dodgeBullets(90)
         .attackPlayer(10)
         .moveRandomly()
-        .trackPlayer();
+        .trackPlayer()
+        .likesBones();
     
     /**
      * Constructor.

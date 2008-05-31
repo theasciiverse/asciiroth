@@ -30,6 +30,7 @@ import us.asciiroth.client.agents.Optilisk;
 import us.asciiroth.client.agents.Pillar;
 import us.asciiroth.client.agents.Squeaky;
 import us.asciiroth.client.agents.Statue;
+import us.asciiroth.client.agents.Tetrite;
 import us.asciiroth.client.agents.Thermadon;
 import us.asciiroth.client.agents.Triffid;
 import us.asciiroth.client.agents.Tumbleweed;
@@ -55,6 +56,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.items.Ammunition;
 import us.asciiroth.client.items.Arrow;
 import us.asciiroth.client.items.BlueRing;
+import us.asciiroth.client.items.Bone;
 import us.asciiroth.client.items.Bow;
 import us.asciiroth.client.items.Bullet;
 import us.asciiroth.client.items.Chalk;
@@ -65,6 +67,7 @@ import us.asciiroth.client.items.Fire;
 import us.asciiroth.client.items.Fireball;
 import us.asciiroth.client.items.FishingPole;
 import us.asciiroth.client.items.GlassEye;
+import us.asciiroth.client.items.GoldCoin;
 import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.Gun;
 import us.asciiroth.client.items.Healer;
@@ -342,15 +345,16 @@ public class Registry {
         /* --------------------------------------------------------------------- */
         add(Arrow.class, Arrow.SERIALIZER);
         add(BlueRing.class, BlueRing.SERIALIZER);
+        add(Bone.class, Bone.SERIALIZER);
         add(Bow.class, Bow.SERIALIZER);
         add(Bullet.class, Bullet.SERIALIZER);
         add(Chalk.class, Chalk.SERIALIZER);
         add(CopperPill.class, CopperPill.SERIALIZER);
         add(Crowbar.class, Crowbar.SERIALIZER);
         add(EuclideanShard.class, EuclideanShard.SERIALIZER);
-        add(Farthapod.class, Farthapod.SERIALIZER);
         add(Fireball.class, Fireball.SERIALIZER);
         add(FishingPole.class, FishingPole.SERIALIZER);
+        add(GoldCoin.class, GoldCoin.SERIALIZER);
         add(Grenade.class, Grenade.SERIALIZER);
         add(Gun.class, Gun.SERIALIZER);
         add(Healer.class, Healer.SERIALIZER);
@@ -452,6 +456,7 @@ public class Registry {
         add(Boulder.class, Boulder.SERIALIZER);
         add(Cephalid.class, Cephalid.SERIALIZER);
         add(Corvid.class, Corvid.SERIALIZER);
+        add(Farthapod.class, Farthapod.SERIALIZER);
         add(GreatOldOne.class, GreatOldOne.SERIALIZER);
         add(Hooloovoo.class, Hooloovoo.SERIALIZER);
         add(KillerBee.class, KillerBee.SERIALIZER);
@@ -461,6 +466,7 @@ public class Registry {
         add(Squeaky.class, Squeaky.SERIALIZER);
         add(Statue.class, Statue.SERIALIZER);
         add(Stump.class, Stump.SERIALIZER);
+        add(Tetrite.class, Tetrite.SERIALIZER);
         add(Thermadon.class, Thermadon.SERIALIZER);
         add(Triffid.class, Triffid.SERIALIZER);
         // NPCs

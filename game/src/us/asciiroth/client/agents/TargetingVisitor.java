@@ -15,8 +15,10 @@
  */
 package us.asciiroth.client.agents;
 
+import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
+import us.asciiroth.client.items.Bone;
 
 /**
  * For more intensive searches for targets, this visitor identifies the
@@ -32,6 +34,11 @@ class TargetingVisitor implements CellVisitor {
     private Cell mostRecentlyVisited;
     private int distance;
     private Targeting targeting;
+    private Bone bone;
+    
+    public TargetingVisitor() {
+        this.bone = (Bone)Registry.get().getPiece(Bone.class);
+    }
     
     void init(Targeting targeting) {
         this.targeted = null;
@@ -53,8 +60,13 @@ class TargetingVisitor implements CellVisitor {
         if (targeted != null) {
             return;
         }
+        // That empty check has a big impact on the performance of the visitor.
+        if (targeting.getLikesBones() && !cell.isBagEmpty() && cell.getBag().contains(this.bone)) {
+            targeted = cell;
+            distance = range;
+        }
         // If the target is the player (either to attack or flee from), you've found it
-        if ((targeting.getFleePlayer() || targeting.getAttackPlayer()) && cell.containsPlayer()) {
+        else if ((targeting.getFleePlayer() || targeting.getAttackPlayer()) && cell.containsPlayer()) {
             targeted = cell;
             distance = range;
         }

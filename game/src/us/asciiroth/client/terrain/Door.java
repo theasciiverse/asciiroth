@@ -65,10 +65,10 @@ public class Door extends AbstractTerrain implements ColorListener {
         return state;
     }
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return (state.isOn() && !direction.isDiagonal() && !direction.isVertical());
+        return (state.isOn() && !direction.isDiagonal());
     }
     public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        return (!direction.isDiagonal() && !direction.isVertical());
+        return (!direction.isDiagonal());
     }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {

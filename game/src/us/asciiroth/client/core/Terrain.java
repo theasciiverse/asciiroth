@@ -28,8 +28,8 @@ import us.asciiroth.client.effects.InFlightItem;
  */
 public interface Terrain extends Piece {
     /**
-     * Can the agent enter this terrain? Without regard to side effects, 
-     * this method should determine if the agent can actually move into 
+     * Can the (non-player) agent enter this terrain? Without regard to side 
+     * effects, this method should determine if the agent can actually move into 
      * the cell. Error on the side of caution and return false if the answer
      * is ambiguous. 
      * @param agent
@@ -42,8 +42,8 @@ public interface Terrain extends Piece {
      */
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction);
     /**
-     * Can the agent exit this terrain? Without regard to side effects, 
-     * this method should determine if the agent can actually move into 
+     * Can the (non-player) agent exit this terrain? Without regard to side 
+     * effects, this method should determine if the agent can actually move into 
      * the cell. Error on the side of caution and return false if the answer
      * is ambiguous. 
      * @param agent

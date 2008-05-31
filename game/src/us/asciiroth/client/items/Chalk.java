@@ -59,7 +59,7 @@ public class Chalk extends AbstractItem {
             return new Chalk();
         }
         public String getTag() {
-            return "Tools";
+            return "Mundane Items";
         }
     };
 }

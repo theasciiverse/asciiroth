@@ -30,6 +30,7 @@ public class Targeting {
     private boolean attackPlayer;
     private boolean moveRandomly;
     private boolean trackPlayer;
+    private boolean likesBones;
     
     public Targeting() {
         range = 1;
@@ -78,6 +79,15 @@ public class Targeting {
         return this;
     }
     /**
+     * This creature likes bones, and if it finds a bone, it will chase after the
+     * bone rather than go after the player.
+     * @return      Targeting
+     */
+    public Targeting likesBones() {
+        this.likesBones = true;
+        return this;
+    }
+    /**
      * Track the player. If the agent moves to within one square of a cell that
      * the player has visited during the current load of the board, and no 
      * better target presents itself, the agent will start following the player's
@@ -105,11 +115,14 @@ public class Targeting {
     boolean getMoveRandom() {
         return moveRandomly;
     }
-    int getDodgeBullets() {
-        return dodgeBullets;
-    }
     boolean getTrackPlayer() {
         return trackPlayer;
+    }
+    boolean getLikesBones() {
+        return likesBones;
+    }
+    int getDodgeBullets() {
+        return dodgeBullets;
     }
     int getRange() {
         return range;

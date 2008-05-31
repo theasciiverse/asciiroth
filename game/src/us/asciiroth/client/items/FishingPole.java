@@ -41,7 +41,7 @@ public class FishingPole extends AbstractItem {
             return new FishingPole();
         }
         public String getTag() {
-            return "Tools";
+            return "Mundane Items";
         }
     };
 }

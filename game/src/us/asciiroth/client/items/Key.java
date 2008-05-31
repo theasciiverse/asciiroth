@@ -52,7 +52,7 @@ public class Key extends AbstractItem {
             return "Key|{color}";
         }
         public String getTag() {
-            return "Puzzle Terrain";
+            return "Mundane Items";
         }
     };
 }

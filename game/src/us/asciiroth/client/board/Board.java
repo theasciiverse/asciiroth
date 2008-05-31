@@ -245,9 +245,10 @@ public class Board {
         if (includeCenter) {
             visitor.visit(center, 0);
         }
+        // Three for loops... slow.
         for (int dist = 1; dist < range; dist++) {
             for (int y = -dist; y <= dist; y++) {
-                if (y == -dist|| y == dist) {
+                if (y == -dist || y == dist) {
                     // At top and bottom, get every cell along x axis
                     for (int x = -dist; x <= dist; x++) {
                         cell = getCellAt(startX+x,startY+y);

@@ -29,14 +29,14 @@ public class Launch implements EntryPoint {
      * Load the application.
      */
 	public void onModuleLoad() {
-		GWT.setUncaughtExceptionHandler(Util.UNCAUGHT_EXCEPTION_HANDLER);
+		// GWT.setUncaughtExceptionHandler(Util.UNCAUGHT_EXCEPTION_HANDLER);
         
         Game game = Game.get(); 
         game.init();
         if (game.getProfile().getTestScenarioURL() != null) {
             game.testGame();
         } else {
-            game.mainMenu();    
+            game.mainMenu();
         }
         
 	}

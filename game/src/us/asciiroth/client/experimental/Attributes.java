@@ -26,18 +26,27 @@ package us.asciiroth.client.experimental;
  */
 public class Attributes {
     
-    public static final int AMMUNITION          = 1 << 0;
-    public static final int MELEE_WEAPON        = 1 << 1;
-    public static final int RANGED_WEAPON       = 1 << 2;
-    public static final int CONSUMABLE          = 1 << 3;
-    public static final int PLAYER              = 1 << 4;
-    public static final int PUSHABLE            = 1 << 5;
-    public static final int PARALYZED           = 1 << 6;
-    public static final int STONIFIED           = 1 << 7;
-    public static final int FLIER               = 1 << 8;
-    public static final int TERRESTRIAL         = 1 << 9;
-    public static final int AQUATIC             = 1 << 10;
-    public static final int LAVITIC             = 1 << 11;
+    public static final int AMMUNITION                      = 1 << 0;
+    public static final int MELEE_WEAPON                    = 1 << 1;
+    public static final int RANGED_WEAPON                   = 1 << 2;
+    
+    public static final int PLAYER                          = 1 << 4;
+    public static final int CONSUMABLE                      = 1 << 3;
+    public static final int PUSHABLE                        = 1 << 5;
+    
+    public static final int PARALYZED                       = 1 << 6;
+    public static final int STONIFIED                       = 1 << 7;
+    public static final int FLIER                           = 1 << 8;
+    
+    public static final int TERRESTRIAL                     = 1 << 9;
+    public static final int AQUATIC                         = 1 << 10;
+    public static final int LAVITIC                         = 1 << 11;
+    
+    public static final int DIAGONAL_MOVE_BLOCKER           = 1 << 12;
+    public static final int AGENT_BLOCKER                   = 1 << 13;
+    public static final int FLIER_BLOCKER                   = 1 << 14;
+    public static final int ITEM_HOLDER                     = 1 << 15;
+    public static final int CONSUMED_ON_DROP                = 1 << 16;
     
     private int atts;
     

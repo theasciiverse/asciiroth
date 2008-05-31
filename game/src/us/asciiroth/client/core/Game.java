@@ -438,7 +438,6 @@ public class Game implements HasBoard {
     public void agentMove(Cell agentLoc, Agent agent, Targeting targeting) {
         Direction direction = AgentUtils.findPathToTarget(agentLoc, agent, targeting);
         if (direction != null) {
-            
             Event event = createEvent();
             agentMove(event, agentLoc, agent, direction);
         }
@@ -473,7 +472,11 @@ public class Game implements HasBoard {
                 return;
             }
         }
+        // It has to be agentLoc.getAgent()... don't ask me why.
         agentLoc.moveAgentTo(next, agentLoc.getAgent());
+        if (!next.isBagEmpty()) {
+            next.onSteppedOn(event, next, agentLoc.getAgent());
+        }
     }
     /**
      * This fires a terrain enter event to generate any trigger or item 
@@ -537,6 +540,9 @@ public class Game implements HasBoard {
                 cell.getTerrain().onAdjacentTo(event, cell);
             }
         });
+        if (!target.isBagEmpty()) {
+            target.onSteppedOn(event, target, player);
+        }
         return direction;
     }
     /**

@@ -23,8 +23,10 @@ import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.AgentProxy;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
+import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
+import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.ModifiableSymbol;
 import us.asciiroth.client.core.Piece;
@@ -159,10 +161,6 @@ public class Cell {
      */
     public boolean isBagEmpty() {
         ItemBag bag = board.items.get(this);
-        // Not ideal but it cleans up empty bags; this is called when rendering exit cell
-        if (bag != null && bag.isEmpty()) {
-            board.items.remove(this);
-        }
         return (bag == null || bag.isEmpty());
     }
     /**
@@ -177,6 +175,14 @@ public class Cell {
         }
         return bag;
     }
+    
+    public void onSteppedOn(Event event, Cell agentLoc, Agent agent) {
+        ItemBag bag = getBag();
+        for (Bag<Item>.Entry<Item> entry : bag.asEntryList()) {
+            entry.getPiece().onSteppedOn(event, agentLoc, agent);
+        }
+    }
+    
     /**
      * @return  the agent currently occupying this square, or null if empty
      */
@@ -193,6 +199,8 @@ public class Cell {
      * @return  true if the agent is the player or a proxy that proxies the player
      */
     public boolean containsPlayer() {
+        return (this.x == board.playerX && this.y == board.playerY); 
+        /*
         Agent a = board.agents.get(this);
         if (a instanceof Player) {
             return true;
@@ -201,6 +209,7 @@ public class Cell {
             return (((AgentProxy)a).getAgent() instanceof Player);
         }
         return false;
+        */
     }
     
     /**

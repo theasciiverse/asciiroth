@@ -40,7 +40,7 @@ public class Fade implements Animated, Effect {
     
     /**
      * Constructor.
-     * @param event
+     * @param symbol
      * @param command
      */
     public Fade(Symbol symbol, Command command) {

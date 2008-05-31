@@ -37,8 +37,6 @@ import us.asciiroth.client.items.MeleeWeapon;
  * A large urn that can have an item inside it. It can be broken with any weapon
  * or it can be shot at with a ranged weapon of some kind.
  * 
- * TODO: A smash animation would be nice.
- * 
  */
 public class Urn extends AbstractTerrain {
 
@@ -100,7 +98,7 @@ public class Urn extends AbstractTerrain {
             return "Urn|{item}";
         }
         public String getTag() {
-            return "Puzzle Terrain";
+            return "Furniture";
         }
     };
 }

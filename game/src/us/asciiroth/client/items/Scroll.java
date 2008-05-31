@@ -61,7 +61,7 @@ public class Scroll extends AbstractItem {
             return "Scroll|{name}|{url}";
         }
         public String getTag() {
-            return "Tools";
+            return "Mundane Items";
         }
     };
 }

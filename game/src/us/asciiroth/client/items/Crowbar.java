@@ -46,7 +46,7 @@ public class Crowbar extends AbstractItem implements MeleeWeapon {
             return new Crowbar();
         }
         public String getTag() {
-            return "Tools";
+            return "Mundane Items";
         }
     };
 }

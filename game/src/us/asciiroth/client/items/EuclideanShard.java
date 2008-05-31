@@ -46,7 +46,7 @@ public class EuclideanShard extends AbstractItem {
             return "EuclideanShard|{color}";
         }
         public String getTag() {
-            return "Puzzle Terrain";
+            return "Mundane Items";
         }
     };
 }

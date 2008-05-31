@@ -10,6 +10,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
 
 /**
@@ -26,12 +27,19 @@ public class Gate extends FlatTerrain {
      */
     public Gate(State state) {
         super("Gate", state.isOff() ?
-            new Symbol("#", Color.WHITE).setOutside(Color.BLACK) : 
-            new Symbol("#", Color.NEARBLACK).setOutside(Color.BUILDING_WALL)
+            new Symbol("#", Color.WHITE).setOutside(Color.BLACK, Color.BUILDING_FLOOR) : 
+            new Symbol("#", Color.NEARBLACK).setOutside(Color.BUILDING_WALL, Color.BUILDING_FLOOR)
         );
         this.state = state;
     }
-    
+    @Override
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
+        return (!direction.isDiagonal());
+    }
+    @Override
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
+        return (!direction.isDiagonal());
+    }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         if (dir.isDiagonal()) {
@@ -55,6 +63,12 @@ public class Gate extends FlatTerrain {
         if (!event.isCancelled()) {
             Terrain t = TerrainUtils.getTerrainOtherState(this, state);
             from.setTerrain(t);
+        }
+    }
+    @Override
+    public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
+        if (flier.getDirection().isDiagonal()) {
+            event.cancel();
         }
     }
     /** Type serializer. */

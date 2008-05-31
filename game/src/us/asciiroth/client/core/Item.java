@@ -83,5 +83,13 @@ public interface Item extends Piece {
      */
     public void onDeselect(Event event, Cell cell);
     
+    /**
+     * Notification that an agent has entered the same square as this item.
+     * @param event
+     * @param agentLoc
+     * @param agent
+     */
+    public void onSteppedOn(Event event, Cell agentLoc, Agent agent);
+    
     // onPickup
 }
