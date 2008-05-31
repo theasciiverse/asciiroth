@@ -59,13 +59,6 @@ public class Darter extends Impassable implements Animated, ColorListener {
         this.state = state;
         this.dart = (PoisonDart)Registry.get().getPiece(PoisonDart.class);
     }
-    /** Constructor.
-     * @param color
-     * @param state
-     */
-    public Darter(Color color, State state) {
-        this(null, color, state);
-    }
     public void onColorEvent(Context ctx, Cell cell) {
         TerrainUtils.toggleCellState(cell, state);
     }
@@ -82,7 +75,7 @@ public class Darter extends Impassable implements Animated, ColorListener {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 5 == 0 && state.isOn()) {
-            Direction dir = (direction == null) ? 
+            Direction dir = (direction == Direction.NONE) ? 
                 TerrainUtils.getRandomDirection(Direction.getAdjacentDirections()) : direction;
             Game.get().shoot(Game.get().createEvent(), cell, null, dart, dir);
         }
@@ -90,20 +83,16 @@ public class Darter extends Impassable implements Animated, ColorListener {
     /** Type serializer. */
     public static final Serializer SERIALIZER = new Serializer <Darter>() {
         public Darter create(String[] args) {
-            return (args.length == 4) ?
-                new Darter(Direction.byName(args[1]), Color.byName(args[2]), State.byName(args[3])) :
-                new Darter(Color.byName(args[1]), State.byName(args[2]));
+            return new Darter(Direction.byName(args[1]), Color.byName(args[2]), State.byName(args[3]));
         }
         public String store(Darter s) {
-            return (s.direction == null) ?
-                Util.format("Darter|{0}|{1}", s.color.getName(), s.state.getName()) :
-                Util.format("Darter|{0}|{1}|{2}", s.direction.getName(), s.color.getName(), s.state.getName());
+            return Util.format("Darter|{0}|{1}|{2}", s.direction.getName(), s.color.getName(), s.state.getName());
         }
         public Darter example() {
-            return new Darter(Color.STEELBLUE, State.ON);
+            return new Darter(Direction.NONE, Color.STEELBLUE, State.ON);
         }
         public String template(String key) {
-            return "Darter|{direction?}|{color}|{state}";
+            return "Darter|{direction}|{color}|{state}";
         }
         public String getTag() {
             return "Puzzle Terrain";

@@ -34,7 +34,7 @@ public class ImpassableCliffs extends Impassable {
 
     /** Constructor. */
     private ImpassableCliffs() {
-        super("Impassable Cliffs", new Symbol("&#160;", null, Color.NONE));
+        super("Impassable Cliffs", new Symbol("&and;", Color.BLACK, Color.HIGH_ROCKS));
     }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {

@@ -28,7 +28,6 @@ import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Terrain;
-import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.core.client.GWT;
 import com.google.gwt.json.client.JSONArray;

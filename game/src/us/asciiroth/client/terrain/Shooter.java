@@ -59,13 +59,6 @@ public class Shooter extends Impassable implements Animated, ColorListener {
         this.state = state;
         this.bullet = (Bullet)Registry.get().getPiece(Bullet.class);
     }
-    /** Constructor.
-     * @param color
-     * @param state
-     */
-    public Shooter(Color color, State state) {
-        this(null, color, state);
-    }
     public void onColorEvent(Context ctx, Cell cell) {
         TerrainUtils.toggleCellState(cell, state);
     }
@@ -82,7 +75,7 @@ public class Shooter extends Impassable implements Animated, ColorListener {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 5 == 0 && state.isOn()) {
-            Direction dir = (direction == null) ? 
+            Direction dir = (direction == Direction.NONE) ? 
                 TerrainUtils.getRandomDirection(Direction.getAdjacentDirections()) : direction;
             Game.get().shoot(Game.get().createEvent(), cell, null, this.bullet, dir);
         }
@@ -90,24 +83,16 @@ public class Shooter extends Impassable implements Animated, ColorListener {
     /** Type serializer. */
     public static final Serializer SERIALIZER = new Serializer <Shooter>() {
         public Shooter create(String[] args) {
-            if (args.length == 4) {
-                return new Shooter(Direction.byName(args[1]), Color.byName(args[2]), State.byName(args[3]));
-            } else if (args.length == 3) {
-                return new Shooter(Color.byName(args[1]), State.byName(args[2]));
-            }
-            return null;
+            return new Shooter(Direction.byName(args[1]), Color.byName(args[2]), State.byName(args[3]));
         }
         public String store(Shooter s) {
-            if (s.direction == null) {
-                return Util.format("Shooter|{0}|{1}", s.color.getName(), s.state.getName());
-            }
             return Util.format("Shooter|{0}|{1}|{2}", s.direction.getName(), s.color.getName(), s.state.getName());
         }
         public Shooter example() {
-            return new Shooter(Color.STEELBLUE, State.ON);
+            return new Shooter(Direction.NONE, Color.STEELBLUE, State.ON);
         }
         public String template(String key) {
-            return "Shooter|{direction?}|{color}|{state}";
+            return "Shooter|{direction}|{color}|{state}";
         }
         public String getTag() {
             return "Puzzle Terrain";

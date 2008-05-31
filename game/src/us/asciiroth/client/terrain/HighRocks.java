@@ -31,7 +31,7 @@ public class HighRocks extends FlatTerrain {
 
     /** Constructor. */
     private HighRocks() {
-        super("High Rocks", new Symbol("&#160;", null, Color.HIGH_ROCKS));
+        super("High Rocks", new Symbol("^", Color.HIGH_ROCKS, Color.LOW_ROCKS));
     }
     /**
      * Although the player can pass over this terrain, he or she cannot
