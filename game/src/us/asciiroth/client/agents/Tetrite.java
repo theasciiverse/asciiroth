@@ -46,6 +46,7 @@ public class Tetrite extends AbstractAgent implements Animated {
     private static final Targeting targeting = new Targeting()
         .dodgeBullets(50)
         .attackPlayer(14)
+        .likesBones()
         .moveRandomly();
     
     private final int generation;

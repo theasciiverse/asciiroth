@@ -26,6 +26,7 @@ import us.asciiroth.client.agents.GreatOldOne;
 import us.asciiroth.client.agents.Hooloovoo;
 import us.asciiroth.client.agents.KillerBee;
 import us.asciiroth.client.agents.LavaWorm;
+import us.asciiroth.client.agents.LightningLizard;
 import us.asciiroth.client.agents.Optilisk;
 import us.asciiroth.client.agents.Pillar;
 import us.asciiroth.client.agents.Squeaky;
@@ -461,6 +462,7 @@ public class Registry {
         add(Hooloovoo.class, Hooloovoo.SERIALIZER);
         add(KillerBee.class, KillerBee.SERIALIZER);
         add(LavaWorm.class, LavaWorm.SERIALIZER);
+        add(LightningLizard.class, LightningLizard.SERIALIZER);
         add(Optilisk.class, Optilisk.SERIALIZER);
         add(Pillar.class, Pillar.SERIALIZER);
         add(Squeaky.class, Squeaky.SERIALIZER);

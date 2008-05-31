@@ -56,21 +56,24 @@ class TargetingVisitor implements CellVisitor {
         return this.mostRecentlyVisited;
     }
     public void visit(Cell cell, int range) {
-        // Player or some other target has been found.
+        // Target has been found, but we have no way to bail out of the visitor, 
+        // which isn't really desirable.
+        // TODO: Allow the visitors to return a value to bail out
         if (targeted != null) {
             return;
         }
-        // That empty check has a big impact on the performance of the visitor.
+        // That second empty check has a big impact on the performance of the visitor.
         if (targeting.getLikesBones() && !cell.isBagEmpty() && cell.getBag().contains(this.bone)) {
             targeted = cell;
             distance = range;
         }
-        // If the target is the player (either to attack or flee from), you've found it
+        // If the target is the player (either to attack or flee), you've found it
         else if ((targeting.getFleePlayer() || targeting.getAttackPlayer()) && cell.containsPlayer()) {
             targeted = cell;
             distance = range;
         }
-        // You do have to check for zero, or this will always end up matching a cell (with visited 0)
+        // You do have to check for zero, or this will always end up matching a cell (the first
+        // visited 0)
         else if (targeting.getTrackPlayer() && range == 1 && cell.getVisited() != 0) {
             // First time around any positive visited number matches against null MRV cell
             if (mostRecentlyVisited == null || cell.getVisited() > mostRecentlyVisited.getVisited()) {

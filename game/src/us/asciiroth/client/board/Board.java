@@ -17,7 +17,6 @@ package us.asciiroth.client.board;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -32,7 +31,6 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Terrain;
-import us.asciiroth.client.util.Matrix;
 
 /**
  * The main model object in the game, the board represents the 
@@ -53,9 +51,6 @@ public class Board {
     boolean outside;
     Cell[][] cells;
     List<AnimationProxy> animated;
-    Matrix<ItemBag> items;
-    Matrix<EffectBag> effects;
-    Matrix<Agent> agents;
     Map<String, String> adjacentBoards;
     int playerX;
     int playerY;
@@ -114,9 +109,9 @@ public class Board {
     public Board() {
         this.cells = new Cell[COLUMNS][ROWS];
         this.animated = new ArrayList<AnimationProxy>();
-        this.items = new Matrix<ItemBag>();
-        this.effects = new Matrix<EffectBag>();
-        this.agents = new Matrix<Agent>();
+        // this.items = new Matrix<ItemBag>();
+        // this.effects = new Matrix<EffectBag>();
+        // this.agents = new Matrix<Agent>();
         this.adjacentBoards = new HashMap<String, String>();
         this.startX = -1;
         this.startY = -1;
@@ -139,7 +134,7 @@ public class Board {
      * Get the list of pieces currently on the board that are animated.
      * @return  a list of <cdoe>AnimationProxy</code> elements, one for each animated piece on the board
      */
-    public List getAnimated() {
+    public List<AnimationProxy> getAnimated() {
         return animated;
     }
     /**
@@ -206,12 +201,17 @@ public class Board {
      * @return  true if there are any non transient effects currently in effect on the board.
      */
     public boolean hasNonTransientEffect() {
-        for (Iterator i = effects.values().iterator(); i.hasNext();) {
-            EffectBag bag = (EffectBag)i.next();
-            for (Bag<Effect>.Entry<Effect> entry : bag.asEntryList()) {
-                Effect effect = entry.getPiece();
-                if (!effect.isTransient()) {
-                    return true;
+        // Frack..
+        for (int y=0; y < Board.ROWS; ++y) {
+            for (int x=0; x < Board.COLUMNS; ++x) {
+                Cell cell = cells[x][y];
+                if (!cell.hasNoEffects()) {
+                    for (Bag<Effect>.Entry<Effect> entry : cell.getEffects().asEntryList()) {
+                        Effect effect = entry.getPiece();
+                        if (!effect.isTransient()) {
+                            return true;
+                        }
+                    }
                 }
             }
         }
@@ -362,14 +362,14 @@ public class Board {
                         cl.onColorEvent(ctx, cell);
                     }
                 }
-            }
-        }
-        for (Cell agentCell : agents.keys()) {
-            Agent agent = agents.get(agentCell);
-            if (agent instanceof ColorListener) {
-                if (agent.getColor() == color) {
-                    ColorListener cl = (ColorListener)agent;
-                    cl.onColorEvent(ctx, agentCell);
+                Agent agent = cell.getAgent();
+                if (agent != null && agent instanceof ColorListener) {
+                    if (agent instanceof ColorListener) {
+                        if (agent.getColor() == color) {
+                            ColorListener cl = (ColorListener)agent;
+                            cl.onColorEvent(ctx, cell);
+                        }
+                    }
                 }
             }
         }

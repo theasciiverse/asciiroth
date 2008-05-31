@@ -35,7 +35,9 @@ public class AnimationManager extends Timer implements GameListener {
     private long now;
     private long timePassed;
     private long lastTime;
-    private long period = 70;
+    // after speeding up the game, this turned out to be a little much
+    // private long period = 70;
+    private long period = 80;
     
     /** Constructor. */
     public AnimationManager() {
@@ -59,32 +61,20 @@ public class AnimationManager extends Timer implements GameListener {
     @Override
     public void run() {
         Event evt = Game.get().createEvent();
-        if (evt.getBoard() == null) {
-            return;
-        }
-        /* TODO: remove board reference
-        Board board = hasBoard.getBoard();
-        if (board == null) {
-            return;
-        }
-        */
-        // We're polling faster than the framerate and using real time 
-        // to measure fps. There's probably better ways, but I don't see
-        // how to reset a timer's interval after it has been started.
-        now = new Date().getTime();
-        timePassed = (now - lastTime);
-        if (timePassed < period) {
-            return;
-        }
-        lastTime = now;
-        List animated = evt.getBoard().getAnimated();
-        if (animated == null) {
-            return;
-        }
-        // Walk backwards, as animations can remove themselves from the board.
-        for (int i = (animated.size()-1); i >= 0; i--) {
-            AnimationProxy piece = (AnimationProxy)animated.get(i);
-            piece.tick(evt);
+        if (evt.getBoard() != null) {
+            // We're polling faster than the framerate and using real time 
+            // to measure fps. There's probably better ways, but I don't see
+            // how to reset a timer's interval after it has been started.
+            now = new Date().getTime();
+            timePassed = (now - lastTime);
+            if (timePassed >= period) {
+                lastTime = now;
+                List<AnimationProxy> animated = evt.getBoard().getAnimated();
+                // Walk backwards, as animations can remove themselves from the board.
+                for (int i = (animated.size()-1); i >= 0; i--) {
+                    animated.get(i).tick(evt);
+                }
+            }
         }
     }
 }

@@ -64,7 +64,6 @@ public class Squeaky extends AbstractAgent implements Animated {
             Game.get().agentMove(cell, this, targeting);
         }
     }
-    
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<Squeaky>() {
         public Squeaky create(String[] args) {

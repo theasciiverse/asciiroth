@@ -37,7 +37,7 @@ public class Bone extends AbstractItem {
      *
      */
     public Bone() {
-        super("Bone", new Symbol("I", Color.WHITE).setOutside(Color.BLACK));
+        super("Bone", new Symbol("&iota;", Color.WHITE).setOutside(Color.BLACK));
     }
     @Override
     public void onSteppedOn(Event event, Cell agentLoc, Agent agent) {

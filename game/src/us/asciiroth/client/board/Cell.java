@@ -20,7 +20,6 @@ import java.util.Date;
 import java.util.List;
 
 import us.asciiroth.client.Registry;
-import us.asciiroth.client.agents.AgentProxy;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Bag;
@@ -39,6 +38,12 @@ import us.asciiroth.client.event.Events;
 import com.google.gwt.user.client.Element;
 
 public class Cell {
+    
+    protected Agent agent;
+    
+    protected ItemBag bag;
+    
+    protected EffectBag effects;
     
     /**
      * The board.
@@ -138,7 +143,6 @@ public class Cell {
      * @return  true if there are effects in this cell, false otherwise
      */
     public boolean hasNoEffects() {
-        EffectBag effects = (EffectBag)board.effects.get(this);
         return (effects == null || effects.isEmpty());
     }
     /**
@@ -146,10 +150,8 @@ public class Cell {
      * @return  the effects currently occuping this cell.
      */
     public EffectBag getEffects() {
-        EffectBag effects = board.effects.get(this);
         if (effects == null) {
             effects = new EffectBag(this);
-            board.effects.add(this, effects);
         }
         return effects;
     }
@@ -160,7 +162,6 @@ public class Cell {
      * @return  true if there are no items in this cell, false otherwise
      */
     public boolean isBagEmpty() {
-        ItemBag bag = board.items.get(this);
         return (bag == null || bag.isEmpty());
     }
     /**
@@ -168,10 +169,8 @@ public class Cell {
      * @return  the items lying on the ground in this cell
      */
     public ItemBag getBag() {
-        ItemBag bag = board.items.get(this);
         if (bag == null) {
             bag = new ItemBag(this);
-            board.items.add(this, bag);
         }
         return bag;
     }
@@ -187,7 +186,7 @@ public class Cell {
      * @return  the agent currently occupying this square, or null if empty
      */
     public Agent getAgent() {
-        return board.agents.get(this);
+        return agent;
     }
     
     /**
@@ -226,9 +225,8 @@ public class Cell {
         if (agent == null) {
             throw new RuntimeException("Can't set agent to null; use removeAgent");
         }
-        Agent old = board.agents.get(this);
-        removeAgent(old);
-        board.agents.add(this, agent);
+        removeAgent(this.agent);
+        this.agent = agent;
         if (agent instanceof Animated) {
             board.addAnimated(x, y, (Animated)agent);
         }
@@ -252,7 +250,7 @@ public class Cell {
             if (agent instanceof Animated) {
                 board.removeAnimated(x, y, (Animated)agent);
             }
-            board.agents.remove(this);
+            this.agent = null;
             Events.get().fireCellChanged(this);
         }
     }
@@ -266,8 +264,8 @@ public class Cell {
      */
     public void moveAgentTo(Cell next, Agent agent) {
         if (agent != null) {
-            board.agents.remove(this);
-            board.agents.add(next, agent);
+            this.agent = null;
+            next.agent = agent;
             if (agent instanceof Animated) {
                 board.moveAnimated(x, y, agent, next.getX(), next.getY());
             }

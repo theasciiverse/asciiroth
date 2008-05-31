@@ -3,6 +3,8 @@ html, body { overflow: hidden; }
 body { background-color: black; color: white; }
 body, td { font: 9pt Trebuchet MS, sans-serif; }
 a { font: 9pt Trebuchet MS, sans-serif; color: steelblue; }
+/* Eliminates annoying focus border around the widget receiving key events. */
+:focus { -moz-outline-style: none; }
 small { color: steelblue; }
 
 #linkBar { text-align: center; margin-top: .5em; }

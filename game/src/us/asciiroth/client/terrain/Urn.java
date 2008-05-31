@@ -43,7 +43,7 @@ public class Urn extends AbstractTerrain {
     private final Item item;
     
     private Urn(Item item) {
-        super("Urn", new Symbol("u", Color.PEACHPUFF, Color.BLACK)
+        super("Urn", new Symbol("u", Color.DARKGOLDENROD, Color.BLACK)
             .setOutside(Color.DARKGOLDENROD, Color.BUILDING_FLOOR));
         this.item = item;
     }
