@@ -29,10 +29,9 @@ import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.effects.Smash;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.items.Ammunition;
+import us.asciiroth.client.items.Arrow;
+import us.asciiroth.client.items.Bullet;
 import us.asciiroth.client.items.MeleeWeapon;
-
-import com.google.gwt.user.client.Command;
 
 /**
  * A large urn that can have an item inside it. It can be broken with any weapon
@@ -62,6 +61,7 @@ public class Urn extends AbstractTerrain {
         if (agent == event.getPlayer()) {
             Item item = event.getPlayer().getBag().getSelected();
             if (item instanceof MeleeWeapon) {
+                Events.get().fireMessage(to, "You smash open the urn");
                 smashUrn(to);
             } else {
                 Events.get().fireMessage(to, "The urn is too large");
@@ -70,23 +70,17 @@ public class Urn extends AbstractTerrain {
     }
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
-        if (flier.getItem() instanceof Ammunition) {
+        if (flier.getItem() instanceof Bullet || flier.getItem() instanceof Arrow) {
             event.cancel();
             smashUrn(cell);
         }
     }
     private void smashUrn(final Cell to) {
-        final Smash smash = new Smash(symbol, new Command() {
-            public void execute() {
-                if (item == null) {
-                    Events.get().fireMessage(to, "There's nothing inside the urn");
-                } else {
-                    Events.get().fireMessage(to, "There's a "+item.getName()+" in the urn");
-                    to.getBag().add(item);
-                }
-                to.setTerrain((Terrain)Registry.get().getPiece(Floor.class));
-            }
-        });
+        if (this.item != null) {
+            to.getBag().add(this.item);    
+        }
+        to.setTerrain((Terrain)Registry.get().getPiece(Rubble.class));
+        final Smash smash = new Smash();
         to.getEffects().add(smash);
     }
     

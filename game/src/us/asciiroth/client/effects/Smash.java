@@ -23,8 +23,6 @@ import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
 
-import com.google.gwt.user.client.Command;
-
 /**
  * Something being smashed apart.
  *
@@ -32,25 +30,13 @@ import com.google.gwt.user.client.Command;
 public class Smash implements Animated, Effect {
 
     private static final Symbol[] SYMBOLS = {
-        new Symbol("&lowast;", Color.WHITE).setOutside(Color.BUILDING_WALL, Color.BUILDING_FLOOR),
-        new Symbol("%", Color.WHITE).setOutside(Color.BUILDING_WALL, Color.BUILDING_FLOOR),
-        new Symbol("&permil;", Color.WHITE).setOutside(Color.BUILDING_WALL, Color.BUILDING_FLOOR),
-        new Symbol("&there4;", Color.WHITE).setOutside(Color.BUILDING_WALL, Color.BUILDING_FLOOR),
-        new Symbol("", Color.LESSNEARBLACK).setOutside(Color.BUILDING_WALL, Color.BUILDING_FLOOR),
+        new Symbol("&lowast;", Color.WHITE).setOutside(Color.BUILDING_WALL),
+        new Symbol("%", Color.WHITE).setOutside(Color.BUILDING_WALL),
+        new Symbol("&permil;", Color.WHITE).setOutside(Color.BUILDING_WALL),
+        new Symbol("&there4;", Color.WHITE).setOutside(Color.BUILDING_WALL),
+        new Symbol("&there4;", Color.LESSNEARBLACK).setOutside(Color.BUILDING_WALL),
     };
     
-    private Command command;
-    private Symbol symbol;
-    
-    /**
-     * Constructor.
-     * @param symbol
-     * @param command
-     */
-    public Smash(Symbol symbol, Command command) {
-        this.symbol = symbol;
-        this.command = command;
-    }
     public boolean isTransient() {
         return true;
     }
@@ -59,7 +45,6 @@ public class Smash implements Animated, Effect {
             Events.get().fireRerender(cell, this, SYMBOLS[tick]);
         } else {
             cell.getEffects().remove(this);
-            command.execute();
         }
     }
     public String getName() {
@@ -69,6 +54,6 @@ public class Smash implements Animated, Effect {
         return Color.NONE;
     }
     public Symbol getSymbol() {
-        return symbol;
+        return SYMBOLS[0];
     }
 }

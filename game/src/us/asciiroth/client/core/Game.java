@@ -677,7 +677,7 @@ public class Game implements HasBoard {
                 }
             }
         };
-        timer.scheduleRepeating(1);
+        timer.scheduleRepeating(100);
     }
     private void moveOffBoard(Event event, final Direction direction) {
         Events.get().fireHideMessages();

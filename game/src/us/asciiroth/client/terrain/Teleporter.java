@@ -53,7 +53,7 @@ public class Teleporter extends LowImpassableTerrain implements Animated {
         // TODO: Duplicated in cave entrance...
         event.cancel();
         Player player = event.getPlayer();
-        if (to.containsPlayer()) {
+        if (from.containsPlayer()) {
             from.removeAgent(player);
             final Fade fade = new Fade(player.getSymbol(), new Command() {
                 public void execute() {

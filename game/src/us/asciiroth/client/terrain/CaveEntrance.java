@@ -52,8 +52,7 @@ public class CaveEntrance extends FlatTerrain {
     }
     @Override
     public void onEnter(final Event event, Agent agent, final Cell from, final Cell to, final Direction dir) {
-        super.onEnter(event, agent, from, to, dir);
-        if (event.getPlayer() == agent) {
+        if (from.containsPlayer()) {
             if (event.getBoard().isOutside()) {
                 Events.get().fireMessage(to, "Use the '>' key to enter the cave");    
             } else {

@@ -25,7 +25,7 @@ import us.asciiroth.client.core.Symbol;
 public class Farthapod extends AbstractAgent implements Animated {
 
     private static final Targeting targeting = new Targeting()
-        .avoidLOF(90) // maybe too tough...
+        .dodgeBullets(90) // maybe too tough...
         .attackPlayer(7)
         .moveRandomly()
         .trackPlayer();

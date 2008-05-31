@@ -99,7 +99,7 @@ public class EffectBag extends Bag<Effect> {
         Events.get().fireCellChanged(cell);
     }
     private void addEffect(Cell next, Effect effect) {
-        super.add(effect);
+        super.add(0, effect); // adding underneath *still* doesn't hide bullets under effects.
         Events.get().fireCellChanged(next);
     }
 }

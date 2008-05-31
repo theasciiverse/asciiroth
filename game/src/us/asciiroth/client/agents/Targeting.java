@@ -25,7 +25,7 @@ public class Targeting {
     
     private int range;
     private int distance;
-    private int avoidLOF;
+    private int dodgeBullets;
     private boolean fleePlayer;
     private boolean attackPlayer;
     private boolean moveRandomly;
@@ -73,8 +73,8 @@ public class Targeting {
      * @param       percentage 
      * @return      Targeting
      */
-    public Targeting avoidLOF(int percentage) {
-        this.avoidLOF = percentage;
+    public Targeting dodgeBullets(int percentage) {
+        this.dodgeBullets = percentage;
         return this;
     }
     /**
@@ -105,8 +105,8 @@ public class Targeting {
     boolean getMoveRandom() {
         return moveRandomly;
     }
-    int getAvoidLOF() {
-        return avoidLOF;
+    int getDodgeBullets() {
+        return dodgeBullets;
     }
     boolean getTrackPlayer() {
         return trackPlayer;

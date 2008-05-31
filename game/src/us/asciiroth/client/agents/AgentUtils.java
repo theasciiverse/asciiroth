@@ -265,7 +265,7 @@ public class AgentUtils {
         // and the target cell's agent is the player...
         if (targetCell != null && 
             targetCell.containsPlayer() && 
-            Random.nextInt(100) < targeting.getAvoidLOF()) {
+            Random.nextInt(100) < targeting.getDodgeBullets()) {
             
             // If the player is wielding a ranged weapon, don't move into the line of fire.
             Player player = (Player)targetCell.getAgent();

@@ -152,10 +152,10 @@ public class Player implements Agent, Animated {
         if ((item instanceof Parabullet || item instanceof Stoneray) && selected instanceof MirrorShield) {
             Ammunition ammo = (Ammunition)item;
             Game.get().shoot(event, itemLoc, this, ammo, dir.getReverseDirection());
-            // Cancel event after shooting or else shooting doesn't work because
-            // of the cancelled event.
-            event.cancel(); 
         }
+        // Cancel event after shooting or else shooting doesn't work because
+        // of the cancelled event.
+        event.cancel(); 
     }
     public void onDie(Event event, Cell agentLoc) {
         // TODO: game over should be called from here.

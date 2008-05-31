@@ -20,12 +20,10 @@ import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Effect;
-import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
 
 import com.google.gwt.user.client.Command;
-import com.google.gwt.user.client.Timer;
 
 /**
  * Character fading. I give up: the effect animations are stateful. You wouldn't believe

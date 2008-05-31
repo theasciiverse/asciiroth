@@ -36,7 +36,8 @@ em { font-style: normal; color: #FFF; font-weight: bold; text-decoration: underl
 h3 { border-bottom: 1px solid #333; }
 #status { background-color: lightyellow; border: 1px solid yellow; color: black; 
     padding: .5em 1em; margin-bottom: 1.5em; }</style>
-  <script type="text/javascript" src="jquery-1.2.3.min.js"></script>
+  <script type="text/javascript" src="jquery-1.2.3.min.js">
+  </script>
   <script type="text/javascript">
 $(document).ready(function() {
     var section = (document.location.hash) ? document.location.hash.substring(1) : "play";
@@ -82,7 +83,7 @@ right now. Check back later! </div>
 </div>
 </div>
 
-<p class="version">Latest released version: @app.version@ &#151; @app.date@.</p>
+<p class="version">Latest released version: @app.version@  @app.date@.</p>
 
 <div class="section" id="play">
 <img alt="[Screenshot]" src="screenshot.gif"
@@ -139,9 +140,9 @@ have some fun with it. </p>
   </tbody>
 </table>
 
-<p>The game works on Internet Explorer, but it runs very slowly. IE 8 will
-hopefully fix this by the time Asciiroth 1.0 is released. More ways to save
-your game are also coming. </p>
+<p>It does not look like this game will ever work in Internet Explorer. For
+some reason, that browser doesn't render math symbols correctly in any
+version. But if it ever does, I'll let you know. </p>
 </div>
 
 <div class="section" id="create">
