@@ -43,6 +43,7 @@ public class Thermadon extends AbstractAgent implements Agent, Animated {
         .dodgeBullets(90)
         .attackPlayer(14)
         .moveRandomly()
+        .likesBones()
         .trackPlayer();
     
     private final Fireball bullet;

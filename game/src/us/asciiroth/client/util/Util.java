@@ -55,6 +55,31 @@ public class Util {
     private static final String S9 = "'>";
     private static final String S10 = "</span>";
     
+    /**
+     * Given a color component (RGB, 0-255) goal and current value,
+     * return a color that moves toward the increment toward the goal.
+     * 
+     * @param goal
+     * @param current
+     * @param inc
+     * @return  a new value between the current and the goal
+     */
+    public static int adjustColor(int goal, int current, int inc) {
+        int value = current;
+        if (goal > current) {
+            value += inc;
+            if (value > goal) {
+                value = goal;
+            }
+        } else if (goal < current) {
+            value -= inc;
+            if (value < goal) {
+                value = goal;
+            }
+        }
+        return value;
+    }
+    
     public static boolean isNotBlank(String str) {
         return !Util.isBlank(str);
     }

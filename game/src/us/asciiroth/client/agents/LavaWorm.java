@@ -39,6 +39,7 @@ public class LavaWorm extends AbstractAgent implements Animated {
     private static final Targeting targeting = new Targeting()
         .attackPlayer(8)
         .moveRandomly()
+        .likesBones()
         .trackPlayer();
 
     /**
@@ -46,7 +47,7 @@ public class LavaWorm extends AbstractAgent implements Animated {
      * @param color     color of event fired when this agent dies
      */
     public LavaWorm(Color color) {
-        super("Lava Worm", color, CombatStats.LAVA_WORM_CTH, new Symbol("&pound;", Color.RED));
+        super("Lava Worm", color, CombatStats.LAVA_WORM_CTBH, new Symbol("&pound;", Color.RED));
     }
     @Override
     public boolean canEnter(Direction direction, Cell from, Cell to) {

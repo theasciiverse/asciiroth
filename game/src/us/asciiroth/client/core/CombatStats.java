@@ -32,14 +32,15 @@ package us.asciiroth.client.core;
 public class CombatStats {
     public static final int INDESTRUCTIBLE =        -500;
 
-    public static final int CEPHALID_CTH =          0;
-    public static final int CORVID_CTH =            30;
+    public static final int CEPHALID_CTBH =         0;
+    public static final int CORVID_CTBH =           30;
     public static final int FARTHAPOD_CTBH =        20;
-    public static final int HOOLOOVOO_CTH =         -10;
+    public static final int HOOLOOVOO_CTBH =        -10;
     public static final int KILLER_BEE_CTBH =       10;
-    public static final int LAVA_WORM_CTH =         30;
+    public static final int LAVA_WORM_CTBH =        30;
     public static final int LIGHTNING_LIZARD_CTBH = 30;
     public static final int OPTILISK_CTBH =         30;
+    public static final int SLEESTAK_CTBH =         20;
     public static final int SQUEAKY_CTBH =          20;
     public static final int TETRITE_CTBH =          30;
     public static final int THERMADON_CTBH =        30;
@@ -64,6 +65,7 @@ public class CombatStats {
     public static final int LAVA_WORM_DAMAGE =          20;
     public static final int LIGHTNING_LIZARD_DAMAGE =   2;
     public static final int OPTILISK_DAMAGE =           40;
+    public static final int SLEESTAK_DAMAGE =           30;
     public static final int SQUEAKY_DAMAGE =            30;
     public static final int TETRITE_DAMAGE =            10;
     public static final int THERMADON_DAMAGE =          20;
@@ -81,5 +83,4 @@ public class CombatStats {
     public static final int HOOLOOVOO_DAMAGE =      20;
     public static final int ROCK_DAMAGE =           5;
     public static final int SWORD_DAMAGE =          10;
-
 }

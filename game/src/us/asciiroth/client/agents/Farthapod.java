@@ -28,6 +28,7 @@ public class Farthapod extends AbstractAgent implements Animated {
         .dodgeBullets(90) // maybe too tough...
         .attackPlayer(7)
         .moveRandomly()
+        .likesBones()
         .trackPlayer();
 
     private Farthapod(Color color) {

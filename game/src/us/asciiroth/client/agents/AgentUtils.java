@@ -34,6 +34,7 @@ import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.RangedWeapon;
 import us.asciiroth.client.items.fish.Fish;
+import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
 
@@ -153,6 +154,7 @@ public class AgentUtils {
         double actualDistance = 0;
         
         if (targeting.targetsPlayerDirectly()) {
+            Log.get().debug("Using the fast algorythm");
             // This is presumably faster, though I've never clocked it.
             targetCell = agentLoc.getBoard().getCurrentCell();
             dir = getDirectionToCellRangeLimited(agentLoc, targetCell, targeting);
@@ -169,6 +171,7 @@ public class AgentUtils {
             // certain number of cells away, so reverse direction from target. Further, 
             // in the "find player quick" case, tcd and distance are 0 and -1, respectively.
             if (targeting.getFleePlayer() || actualDistance <= targeting.getDistance()) {
+                Log.get().debug("Yes, direction is getting reversed.");
                 dir = dir.getReverseDirection();
             }
             // Now find a viable path to the target and return it

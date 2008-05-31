@@ -39,7 +39,7 @@ import us.asciiroth.client.items.PoisonDart;
  * from being able to heal with Healers. So they're a drag.
  *
  */
-public class Triffid extends AbstractAgent implements Agent, Animated {
+public class Triffid extends AbstractAgent implements Animated {
     
     private static final Targeting dartTargeting = new Targeting()
         .attackPlayer(10);
@@ -54,11 +54,6 @@ public class Triffid extends AbstractAgent implements Agent, Animated {
         super("A Triffid", color, CombatStats.TRIFFID_CTBH, new Symbol("&#165;", Color.DARKGREEN));
         this.dart = (PoisonDart)Registry.get().getPiece(PoisonDart.class);
     }
-    
-    @Override
-    public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        event.cancel();
-    }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.TRIFFID_DAMAGE);
@@ -68,11 +63,10 @@ public class Triffid extends AbstractAgent implements Agent, Animated {
         event.getBoard().fireColorEvent(event, color);
     }
     public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick % 10 == 0) {
-            Game.get().shoot(cell, this, dart, dartTargeting);
-        }
         if (tick % 40 == 0) {
             Game.get().agentMove(cell, this, moveTargeting);
+        } else if (tick % 10 == 0) {
+            Game.get().shoot(cell, this, dart, dartTargeting);
         }
     }
     

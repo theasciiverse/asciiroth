@@ -22,6 +22,7 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Command;
 
@@ -60,32 +61,15 @@ public class Fade implements Animated, Effect {
             if (bgcolor == null) {
                 bgcolor = Color.BLACK;
             }
-            int blue = adjust(bgcolor.getBlue(), symbol.getColor(outside).getBlue(), 10);
-            int green = adjust(bgcolor.getGreen(), symbol.getColor(outside).getGreen(), 10);
-            int red = adjust(bgcolor.getRed(), symbol.getColor(outside).getRed(), 10);       
+            int blue = Util.adjustColor(bgcolor.getBlue(), symbol.getColor(outside).getBlue(), 10);
+            int green = Util.adjustColor(bgcolor.getGreen(), symbol.getColor(outside).getGreen(), 10);
+            int red = Util.adjustColor(bgcolor.getRed(), symbol.getColor(outside).getRed(), 10);       
             this.symbol = new Symbol(symbol.getEntity(), new Color(blue, green, red));
             Events.get().fireRerender(cell, this, symbol);
         } else {
             cell.getEffects().remove(this);
             command.execute();
-            /* Why?
-            Timer timer = new Timer() {
-                @Override
-                public void run() {
-                    command.execute();
-                }
-            };
-            timer.schedule(1);
-            */
         }
-    }
-    private int adjust(int goal, int current, int inc) {
-        if (goal > current) {
-            return current + inc;
-        } else if (goal < current) {
-            return current - inc;
-        }
-        return current;
     }
     public String getName() {
         return "Fade";

@@ -43,7 +43,7 @@ public class Targeting {
      *          moving toward the player and no other targeting strategy
      */
     public boolean targetsPlayerDirectly() {
-        return (attackPlayer && !trackPlayer);
+        return (attackPlayer && !likesBones && !trackPlayer);
     }
     /**
      * Run away from the player.

@@ -64,7 +64,7 @@ public class Corvid extends Flier implements Animated {
      * @param item
      */
     public Corvid(Color color, Item item) {
-        super("Corvid", color, CombatStats.CORVID_CTH, SYMBOLS[0]);
+        super("Corvid", color, CombatStats.CORVID_CTBH, SYMBOLS[0]);
         this.item = item;
     }
     

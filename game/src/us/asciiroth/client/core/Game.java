@@ -385,6 +385,15 @@ public class Game implements HasBoard {
         return dir;
     }
     
+    public void shoot(Cell agentLoc, Agent agent, Ammunition ammo, Targeting targeting) {
+        Direction dir = AgentUtils.getDirectionToCellRangeLimited(
+            agentLoc, board.getCurrentCell(), targeting);
+        if (dir != null) {
+            Event event = createEvent();
+            shoot(event, agentLoc, agent, ammo, dir);
+        }
+    }
+
     public void shoot(Event event, Cell agentLoc, Agent agent, Ammunition ammo, Direction dir) {
         InFlightItem flier = new InFlightItem((Item)ammo, dir, agent, ammo.getFlightDistance());
         agentLoc.getTerrain().onFlyOver(event, agentLoc, flier);
@@ -394,15 +403,6 @@ public class Game implements HasBoard {
         event.cancel();
     }
     
-    public void shoot(Cell agentLoc, Agent agent, Ammunition ammo, Targeting targeting) {
-        Direction found = AgentUtils.getDirectionToCellRangeLimited(
-            agentLoc, agentLoc.getBoard().getCurrentCell(), targeting);
-        if (found != null) {
-            Event event = createEvent();
-            shoot(event, agentLoc, agent, ammo, found);
-        }
-    }
-
     public void setToThrowItem() {
         Events.get().fireMessage(board.getCurrentCell(), "Throw in what direction?");
     }
