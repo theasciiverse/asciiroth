@@ -95,30 +95,20 @@ public class Game implements HasBoard {
     private PlayerWriter playerWriter;
     private Store store;
     
-    private static final Command SHOW_LAYOUT_AND_LAND = new Command() {
-        public void execute() {
-            Element layout = DOM.getElementById("layout");
-            DOM.setStyleAttribute(layout, "visibility", "visible");
-            Element loading = DOM.getElementById("loading");
-            DOM.setStyleAttribute(loading, "visibility", "hidden");
-            Game.get().land();
-        }
+    private Timer loadingTimer;
+
+    private static final Command LAND_PLAYER = new Command() {
+        public void execute() { Game.get().land(); }
     };
     
-    private static final Command LAND_ONLY = new Command() {
-        public void execute() {
-            Element loading = DOM.getElementById("loading");
-            DOM.setStyleAttribute(loading, "visibility", "hidden");
-            Game.get().land();
-        }
-    };
-    
-    private static final Command HIDE_LOAD_INDICATOR = new Command() {
-        public void execute() {
-            DOM.setStyleAttribute(DOM.getElementById("loading"), "visibility", "hidden");
-        }
+    private static final Command LAND_WITHOUT_EVENTS = new Command() {
+        public void execute() { Game.get().landWithoutEvents(); }
     };
 
+    private static final Command QUIT = new Command() {
+        public void execute() { Game.get().quitApplication(); }
+    };
+    
     /**
      * Because this is a singleton and functions a lot like a function library,
      * and the UI is fired directly from the model components, there's a lot
@@ -244,7 +234,7 @@ public class Game implements HasBoard {
         player.setStartXY(-1, -1);
         Events.get().firePlayerChanged(player);
         Events.get().fireInventoryChanged(player.getBag());
-        loadBoard(player, SHOW_LAYOUT_AND_LAND);
+        loadBoard(player, LAND_PLAYER);
     }
     public void newGame(String name, String scenarioUrl) {
         gameInProgress = true;
@@ -256,20 +246,23 @@ public class Game implements HasBoard {
         Events.get().firePlayerChanged(player);
         Events.get().fireInventoryChanged(player.getBag());
 
-        loadBoard(player, SHOW_LAYOUT_AND_LAND);
-    }
-    public void saveGame() {
-        saveGame(HIDE_LOAD_INDICATOR);
+        loadBoard(player, LAND_PLAYER);
     }
     
-    public void saveGame(final Command callback) {
-        if (callback == null) {
-            throw new RuntimeException("saveGame called with null callback");
+    public void saveGame() {
+        saveGame(LAND_WITHOUT_EVENTS);
+    }
+    
+    public void saveGameAndQuit() {
+        saveGame(QUIT);
+    }
+    
+    private void saveGame(final Command callback) {
+        if (loadingTimer != null) {
+            return;
         }
         DOM.setStyleAttribute(DOM.getElementById("loading"), "visibility", "visible");
-        
-        // See Board.hasNonAmmunitionFliers() for details.
-        Timer timer = new Timer() {
+        loadingTimer = new Timer() {
             @Override
             public void run() {
                 if (!board.hasNonTransientEffect()) {
@@ -280,16 +273,16 @@ public class Game implements HasBoard {
                     boards.put(player.getBoardID(), boardWriter.write(board, true));
                     boards.putAll(player.getUnsavedMaps());
                     
-                    // I don't believe that we need to use a callback to continue... although it
-                    // may be necessary.
                     Cell current = board.getCurrentCell();
                     String playerJSON = playerWriter.write(player, current.getX(), current.getY());
                     store.saveGame(player.getName(), playerJSON, boards, callback);
+
+                    // Should be safe, we've copied everything over.
                     player.getUnsavedMaps().clear();
                 }
             }
         };
-        timer.scheduleRepeating(100);
+        loadingTimer.scheduleRepeating(100);
     }
     public void loadGame(String name) {
         DOM.setStyleAttribute(DOM.getElementById("loading"), "visibility", "visible");
@@ -300,7 +293,7 @@ public class Game implements HasBoard {
                 
                 Events.get().firePlayerChanged(player);
                 Events.get().fireInventoryChanged(player.getBag());
-                loadBoard(player, SHOW_LAYOUT_AND_LAND);
+                loadBoard(player, LAND_PLAYER);
             }
         });
     }
@@ -479,12 +472,13 @@ public class Game implements HasBoard {
         }
     }
     /**
-     * This fires a terrain enter event to generate any trigger or item 
-     * messages for the square once a board is loaded and everything is 
-     * in place.  
+     * After a board is loaded, there's a bunch of work to show the 
+     * right UI components, and to fire the events for the cell the player
+     * has landed on.
      */
     public void land() {
-        Events.get().fireHideMessages();
+        landWithoutEvents();
+        
         Cell current = board.getCurrentCell();
         if (current != null) { // which is the case when using the map editor...
             Event event = Game.get().createEvent();
@@ -492,9 +486,21 @@ public class Game implements HasBoard {
                 adj.getTerrain().onAdjacentTo(event, current);    
             }
             current.getTerrain().onEnter(event, player, current, current, null);
+            // TODO: This is a hack, I believe, to force messages to display
             Events.get().fireDisplayMessages(null);
         }
     }
+    
+    /** 
+     * Land the player after a save, without firing events on the cell.
+     */
+    public void landWithoutEvents() {
+        Events.get().fireHideMessages();
+        DOM.setStyleAttribute(DOM.getElementById("layout"), "visibility", "visible");
+        DOM.setStyleAttribute(DOM.getElementById("loading"), "visibility", "hidden");
+        loadingTimer = null;
+    }
+    
     public Direction move(Direction direction) {
         final Event event = createEvent();
         Cell origin = board.getCurrentCell();
@@ -667,8 +673,11 @@ public class Game implements HasBoard {
     /* --------------------------------------------------------------------- */
     
     public void teleport(final String boardID, final int x, final int y) {
+        if (loadingTimer != null) {
+            return;
+        }
         Events.get().fireHideMessages();
-        Timer timer = new Timer() {
+        loadingTimer = new Timer() {
             @Override
             public void run() {
                 if (!board.hasNonTransientEffect()) {
@@ -679,13 +688,16 @@ public class Game implements HasBoard {
                     player.setBoardID(boardID);
                     player.setStartXY(x, y);
 
-                    loadBoard(player, LAND_ONLY);
+                    loadBoard(player, LAND_PLAYER);
                 }
             }
         };
-        timer.scheduleRepeating(100);
+        loadingTimer.scheduleRepeating(100);
     }
     private void moveOffBoard(Event event, final Direction direction) {
+        if (loadingTimer != null) {
+            return;
+        }
         Events.get().fireHideMessages();
         
         // Diagonals now allowed... there's no way you can tie two maps together
@@ -698,9 +710,7 @@ public class Game implements HasBoard {
             event.cancel("Currently this leads nowhere");
         } else {
             DOM.setStyleAttribute(DOM.getElementById("loading"), "visibility", "visible");
-            
-            // See Board.hasNonAmmunitionFliers() for details.
-            Timer timer = new Timer() {
+            loadingTimer = new Timer() {
                 @Override
                 public void run() {
                     if (!board.hasNonTransientEffect()) {
@@ -716,30 +726,24 @@ public class Game implements HasBoard {
                         
                         if (Direction.UP == direction || Direction.DOWN == direction) {
                             player.setStartXY(x, y);
-                            loadBoard(player, LAND_ONLY);
+                            loadBoard(player, LAND_PLAYER);
                         } else if (Direction.NORTH == direction) {
                             player.setStartXY(x, Board.ROWS-1);
-                            loadBoard(player, LAND_ONLY);
+                            loadBoard(player, LAND_PLAYER);
                         } else if (Direction.SOUTH == direction) {
                             player.setStartXY(x, 0);
-                            loadBoard(player, LAND_ONLY);
+                            loadBoard(player, LAND_PLAYER);
                         } else if (Direction.EAST == direction) {
                             player.setStartXY(0, y);
-                            loadBoard(player, LAND_ONLY);
+                            loadBoard(player, LAND_PLAYER);
                         } else if (Direction.WEST == direction) {
                             player.setStartXY(Board.COLUMNS-1, y);
-                            loadBoard(player, LAND_ONLY);
+                            loadBoard(player, LAND_PLAYER);
                         }
                     }
                 }
             };
-            timer.scheduleRepeating(100);
+            loadingTimer.scheduleRepeating(100);
         }
-    }
-
-    // TODO: REMOVE. This was only made accessible so boardWriter could try and deserialize
-    // the board it just created to detect an issue with saving.
-    public BoardView getBoardView() {
-        return boardView;
     }
 }

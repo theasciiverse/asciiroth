@@ -25,6 +25,8 @@ import us.asciiroth.client.core.PlayerBag;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
+import us.asciiroth.client.event.Events;
+import us.asciiroth.client.items.Rock;
 
 /**
  * When the player walks into an exchanger, the item the player is holding is 
@@ -47,7 +49,9 @@ public class Exchanger extends Impassable {
             Cell otherSide = to.getAdjacentCell(dir);
             Item otherItem = (Item)otherSide.getBag().last();
             Item selected = event.getPlayer().getBag().getSelected();
-            if (selected != PlayerBag.EMPTY_HANDED && otherItem != null) {
+            if (selected instanceof Rock) {
+                Events.get().fireMessage(to, "The exchanger does not accept rocks");
+            } else if (selected != PlayerBag.EMPTY_HANDED && otherItem != null) {
                 otherSide.getBag().remove(otherItem);
                 otherSide.getBag().add(selected);
                 event.getPlayer().getBag().exchange(otherItem);

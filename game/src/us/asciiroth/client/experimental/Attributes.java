@@ -26,44 +26,51 @@ package us.asciiroth.client.experimental;
  */
 public class Attributes {
     
-    public static final int AMMUNITION                      = 1 << 0;
-    public static final int MELEE_WEAPON                    = 1 << 1;
-    public static final int RANGED_WEAPON                   = 1 << 2;
+    public static final long AMMUNITION                      = 1 << 0;
+    public static final long MELEE_WEAPON                    = 1 << 1;
+    public static final long RANGED_WEAPON                   = 1 << 2;
     
-    public static final int PLAYER                          = 1 << 4;
-    public static final int CONSUMABLE                      = 1 << 3;
-    public static final int PUSHABLE                        = 1 << 5;
+    public static final long PLAYER                          = 1 << 4;
+    public static final long CONSUMABLE                      = 1 << 3;
+    public static final long PUSHABLE                        = 1 << 5;
     
-    public static final int PARALYZED                       = 1 << 6;
-    public static final int STONIFIED                       = 1 << 7;
-    public static final int FLIER                           = 1 << 8;
+    public static final long PARALYZED                       = 1 << 6;
+    public static final long STONIFIED                       = 1 << 7;
+    public static final long FLIER                           = 1 << 8;
     
-    public static final int TERRESTRIAL                     = 1 << 9;
-    public static final int AQUATIC                         = 1 << 10;
-    public static final int LAVITIC                         = 1 << 11;
+    public static final long TERRESTRIAL                     = 1 << 9;
+    public static final long AQUATIC                         = 1 << 10;
+    public static final long LAVITIC                         = 1 << 11;
     
-    public static final int DIAGONAL_MOVE_BLOCKER           = 1 << 12;
-    public static final int AGENT_BLOCKER                   = 1 << 13;
-    public static final int FLIER_BLOCKER                   = 1 << 14;
-    public static final int ITEM_HOLDER                     = 1 << 15;
-    public static final int CONSUMED_ON_DROP                = 1 << 16;
+    public static final long DOORLIKE                        = 1 << 12;
+    public static final long AGENT_BLOCKER                   = 1 << 13;
+    public static final long FLIER_BLOCKER                   = 1 << 14;
+    public static final long ITEM_HOLDER                     = 1 << 15;
+    public static final long CONSUMED_ON_DROP                = 1 << 16;
     
-    private int atts;
+    public static final long PLAYER_ATTACKER                 = 1 << 17;
+    public static final long PLAYER_TRACKER                  = 1 << 18;
+    public static final long BONE_TRACKER                    = 1 << 19;
     
-    public Attributes(int attributes) {
+    // ie. agent.is(RANDOM_MOVER)
+    public static final long RANDOM_MOVER                    = 1 << 20;
+    
+    private long atts;
+    
+    public Attributes(long attributes) {
         atts = attributes;
     }
     
-    public void add(int attribute) {
+    public void add(long attribute) {
         atts |= attribute;
     }
-    public void remove(int attribute) {
+    public void remove(long attribute) {
         atts &= ~attribute;
     }
-    public boolean is(int attribute) {
+    public boolean is(long attribute) {
         return (atts & attribute) == attribute;
     }
-    public void toggle(int attribute) {
+    public void toggle(long attribute) {
         atts ^= attribute;
     }
 }

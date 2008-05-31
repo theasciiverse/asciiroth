@@ -171,9 +171,14 @@ public class PlayerBag extends Bag<Item> {
     private void changeSelection(int newIndex) {
         Event event = Game.get().createEvent();
         Item old = selected.getPiece();
-        selected = entries.get(newIndex);
         old.onDeselect(event, event.getBoard().getCurrentCell());
-        selected.getPiece().onSelect(event, event.getBoard().getCurrentCell());
-        Events.get().fireInventoryChanged(this);
+        if (!event.isCancelled()) {
+            Entry<Item> newItem = entries.get(newIndex);
+            newItem.getPiece().onSelect(event, event.getBoard().getCurrentCell());
+            if (!event.isCancelled()) {
+                selected = newItem;
+                Events.get().fireInventoryChanged(this);
+            }
+        }
     }
 }

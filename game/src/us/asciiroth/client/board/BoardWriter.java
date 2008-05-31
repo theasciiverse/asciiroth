@@ -43,9 +43,9 @@ import com.google.gwt.json.client.JSONValue;
  */
 public class BoardWriter extends WriterBase {
     public String write(Board board, boolean preserveMetadata) {
-        Log.get().debug("1");
+        // Log.get().debug("1");
         JSONObject b = new JSONObject();
-        Log.get().debug("2");
+        // Log.get().debug("2");
         
         // Metadata
         int len = Direction.getMapDirections().size();
@@ -53,23 +53,23 @@ public class BoardWriter extends WriterBase {
             Direction dir = (Direction)Direction.getMapDirections().get(i);
             addString(b, dir.getName(), (preserveMetadata) ? board.getAdjacentBoard(dir) : "");
         }
-        Log.get().debug("3");
+        // Log.get().debug("3");
         addBoolean(b, BoardReader.OUTSIDE_MAP, board.outside);
-        Log.get().debug("4");
+        // Log.get().debug("4");
         addNumber(b, BoardReader.START_X_KEY, board.startX);
-        Log.get().debug("5");
+        // Log.get().debug("5");
         addNumber(b, BoardReader.START_Y_KEY, board.startY);
-        Log.get().debug("6");
+        // Log.get().debug("6");
         addString(b, BoardReader.START_INVENTORY, board.startInventory);
-        Log.get().debug("7");
+        // Log.get().debug("7");
         addString(b, BoardReader.MUSIC, board.music);
-        Log.get().debug("8");
+        // Log.get().debug("8");
         
         Set<JSONObject> pieceSet = new HashSet<JSONObject>();
         Map<Terrain, String> terrain = new HashMap<Terrain, String>();
         int asciiCode = 35; // skipping " character, which is an issue
         
-        Log.get().debug("9");
+        // Log.get().debug("9");
         // Map
         JSONArray array = new JSONArray();
         for (int mapY=0; mapY < Board.ROWS; mapY++) {
@@ -107,7 +107,7 @@ public class BoardWriter extends WriterBase {
             array.set(mapY, new JSONString(sb.toString()));
         }
         b.put(BoardReader.DIAGRAM_KEY, array);
-        Log.get().debug("10");
+        // Log.get().debug("10");
         
         // Terrain legend
         JSONObject legend = new JSONObject();
@@ -117,7 +117,7 @@ public class BoardWriter extends WriterBase {
             legend.put(sym, new JSONString(Registry.get().getKey(piece)));
         }
         b.put(BoardReader.TERRAIN_KEY, legend);
-        Log.get().debug("11");
+        // Log.get().debug("11");
         
         array = new JSONArray();
         List<JSONObject> pieceList = new ArrayList<JSONObject>(pieceSet);
@@ -125,7 +125,7 @@ public class BoardWriter extends WriterBase {
             array.set(i, (JSONValue)pieceList.get(i));
         }
         b.put(BoardReader.PIECES_KEY, array);
-        Log.get().debug("12");
+        // Log.get().debug("12");
         
         GWT.log(b.toString(), null);
         return b.toString();

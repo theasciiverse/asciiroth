@@ -33,11 +33,7 @@ public class ConfirmQuitDialog extends CenteredPopupPanel {
         MousyButton saveButton = new MousyButton("5em", "Save");
         saveButton.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
-                Game.get().saveGame(new Command() {
-                    public void execute() {
-                        Game.get().quitApplication();
-                    }
-                });
+                Game.get().saveGameAndQuit();
             }
         });
         addButton(saveButton);
