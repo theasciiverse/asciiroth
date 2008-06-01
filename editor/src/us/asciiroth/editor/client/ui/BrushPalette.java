@@ -69,7 +69,7 @@ public class BrushPalette extends AttributesPalette {
     }
     
     public int getBrushSize() {
-        Log.get().debug("Brush size: " + brushSize);
+
         return brushSize;
     }
 }
