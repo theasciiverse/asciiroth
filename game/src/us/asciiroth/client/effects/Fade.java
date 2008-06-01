@@ -25,6 +25,7 @@ import us.asciiroth.client.event.Events;
 import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Command;
+import com.google.gwt.user.client.Timer;
 
 /**
  * Character fading. I give up: the effect animations are stateful. You wouldn't believe

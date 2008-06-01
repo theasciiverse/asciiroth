@@ -31,8 +31,12 @@ import us.asciiroth.client.items.BlueRing;
 public class Ocean extends WaterBase {
     
     /** Constructor. */
-    private Ocean() {
+    protected Ocean() {
         super("Ocean", new Symbol("&#160;", null, Color.OCEAN));
+    }
+    
+    protected Ocean(Symbol symbol) {
+        super("Ocean", symbol);
     }
     
     @Override

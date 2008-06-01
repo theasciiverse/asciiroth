@@ -247,7 +247,7 @@ public class Color {
     // GREENS
     public static final Color BUSHES                = new Color("Bushes", "#4C9933");
     public static final Color FOREST                = new Color("Forest", "#33570F");
-    public static final Color GRASS                 = new Color("Grass", "#00E533");
+    public static final Color GRASS                 = new Color("Grass", "#1DC943"); // "#00E533"
     
     // GRAYS
     public static final Color CLIFFS                = new Color("Cliffs", "#534A37");
@@ -255,6 +255,7 @@ public class Color {
     public static final Color HIGH_ROCKS            = new Color("High Rocks", "#60594C");
     
     // OLD COLORS
+    public static final Color WAVES                 = new Color("Waves", "#455DDD");
     public static final Color OCEAN                 = new Color("Ocean", "#455D8B");
     // public static final Color NEARLY_OCEAN          = new Color("Nearly Ocean", "#455DFF");
     public static final Color SAND                  = new Color("Sand", "#FFE3BF");

@@ -29,8 +29,8 @@ import us.asciiroth.client.agents.LavaWorm;
 import us.asciiroth.client.agents.LightningLizard;
 import us.asciiroth.client.agents.Optilisk;
 import us.asciiroth.client.agents.Pillar;
-import us.asciiroth.client.agents.Sleestak;
 import us.asciiroth.client.agents.Rhindle;
+import us.asciiroth.client.agents.Sleestak;
 import us.asciiroth.client.agents.Statue;
 import us.asciiroth.client.agents.Tetrite;
 import us.asciiroth.client.agents.Thermadon;
@@ -96,6 +96,7 @@ import us.asciiroth.client.items.fish.Pike;
 import us.asciiroth.client.items.fish.Salmon;
 import us.asciiroth.client.items.fish.Sturgeon;
 import us.asciiroth.client.items.fish.Trout;
+import us.asciiroth.client.terrain.Altar;
 import us.asciiroth.client.terrain.BeeHive;
 import us.asciiroth.client.terrain.BubblingLava;
 import us.asciiroth.client.terrain.Bushes;
@@ -113,6 +114,7 @@ import us.asciiroth.client.terrain.EuclideanTransporter;
 import us.asciiroth.client.terrain.Exchanger;
 import us.asciiroth.client.terrain.FarthapodNest;
 import us.asciiroth.client.terrain.Fence;
+import us.asciiroth.client.terrain.Field;
 import us.asciiroth.client.terrain.FishPool;
 import us.asciiroth.client.terrain.Floor;
 import us.asciiroth.client.terrain.Flowers;
@@ -391,6 +393,7 @@ public class Registry {
         /* --------------------------------------------------------------------- */
         /* TERRAIN */
         /* --------------------------------------------------------------------- */
+        add(Altar.class, Altar.SERIALIZER);
         add(AgentGate.class, AgentGate.SERIALIZER);
         add(BeeHive.class, BeeHive.SERIALIZER);
         add(BubblingLava.class, BubblingLava.SERIALIZER);
@@ -414,6 +417,7 @@ public class Registry {
         add(Exchanger.class, Exchanger.SERIALIZER);
         add(FarthapodNest.class, FarthapodNest.SERIALIZER);
         add(Fence.class, Fence.SERIALIZER);
+        add(Field.class, Field.SERIALIZER);
         add(FishPool.class, FishPool.SERIALIZER);
         add(Flagger.class, Flagger.SERIALIZER);
         add(Floor.class, Floor.SERIALIZER);
@@ -528,6 +532,10 @@ public class Registry {
         add(SecretPassage.class, SecretPassage.SERIALIZER);
 
         add(Fire.class, Fire.SERIALIZER);
+        
+        // Backwards Compatibility
+        sers.put("Squeaky", Rhindle.SERIALIZER);
+        sers.put("IckyPotion", KelpSmoothie.SERIALIZER);
     }
     private void add(Class<?> c, Serializer<?> serializer) {
         sers.put(Util.getType(c), serializer);

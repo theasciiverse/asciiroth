@@ -54,7 +54,8 @@ public class EuclideanTransporter extends FlatTerrain implements Animated {
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         if (state.isOn()) {
-            if (to.containsPlayer()) {
+            event.cancel();
+            if (from.containsPlayer()) {
                 Player player = event.getPlayer();
                 from.removeAgent(player);
                 final Fade fade = new Fade(player.getSymbol(), new Command() {

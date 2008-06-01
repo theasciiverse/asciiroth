@@ -154,7 +154,6 @@ public class AgentUtils {
         double actualDistance = 0;
         
         if (targeting.targetsPlayerDirectly()) {
-            Log.get().debug("Using the fast algorythm");
             // This is presumably faster, though I've never clocked it.
             targetCell = agentLoc.getBoard().getCurrentCell();
             dir = getDirectionToCellRangeLimited(agentLoc, targetCell, targeting);
