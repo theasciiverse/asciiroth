@@ -90,7 +90,7 @@ public class KeySwitch extends Impassable {
             return "KeySwitch|{color}|{state}";
         }
         public String getTag() {
-            return "Puzzle Terrain";
+            return "Room Features";
         }
     };
 }

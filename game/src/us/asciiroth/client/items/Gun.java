@@ -47,7 +47,7 @@ public class Gun extends AbstractItem implements RangedWeapon {
             return new Gun();
         }
         public String getTag() {
-            return "Weapon";
+            return "Weapons";
         }
     };
 

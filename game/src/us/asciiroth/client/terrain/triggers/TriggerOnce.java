@@ -110,7 +110,7 @@ public class TriggerOnce extends Trigger {
             return "TriggerOnce|{terrain}|{color}|{message}";
         }
         public String getTag() {
-            return "Triggers";
+            return "Utility Terrain";
         }
     };
 }

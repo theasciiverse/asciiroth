@@ -91,7 +91,7 @@ public class Chest extends AbstractTerrain {
             return "Chest|{item?}|{color}";
         }
         public String getTag() {
-            return "Furniture";
+            return "Room Features";
         }
     };
 }

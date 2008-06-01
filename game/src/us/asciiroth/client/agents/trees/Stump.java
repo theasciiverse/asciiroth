@@ -37,7 +37,7 @@ public class Stump extends ImmobileAgent {
             return new Stump();
         }
         public String getTag() {
-            return "Tree";
+            return "Trees";
         }
     };
 }

@@ -128,7 +128,7 @@ public class ForceField extends FlatTerrain implements ColorListener, Animated {
             return "ForceField|{direction}|{color}|{state}";
         }
         public String getTag() {
-            return "Puzzle Terrain";
+            return "Room Features";
         }
     };
 }

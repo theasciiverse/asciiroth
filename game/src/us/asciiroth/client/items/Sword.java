@@ -31,7 +31,7 @@ public class Sword extends AbstractItem implements MeleeWeapon {
             return new Sword();
         }
         public String getTag() {
-            return "Weapon";
+            return "Weapons";
         }
     };
 }

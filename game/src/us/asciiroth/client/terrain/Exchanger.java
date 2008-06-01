@@ -64,7 +64,7 @@ public class Exchanger extends Impassable {
             return new Exchanger();
         }
         public String getTag() {
-            return "Puzzle Terrain";
+            return "Room Features";
         }
     };
 }

@@ -87,7 +87,7 @@ public class Crate extends AbstractTerrain {
             return "Crate|{item}";
         }
         public String getTag() {
-            return "Puzzle Terrain";
+            return "Room Features";
         }
     };
 }

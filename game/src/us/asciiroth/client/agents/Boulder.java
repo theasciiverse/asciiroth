@@ -57,7 +57,7 @@ public class Boulder extends AbstractAgent {
             return new Boulder();
         }
         public String getTag() {
-            return "Furniture";
+            return "Room Features";
         }
     };
 }

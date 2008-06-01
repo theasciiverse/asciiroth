@@ -21,7 +21,7 @@ public class Rubble extends FlatTerrain {
             return new Rubble();
         }
         public String getTag() {
-            return "Terrain";
+            return "Room Features";
         }        
     };
 }

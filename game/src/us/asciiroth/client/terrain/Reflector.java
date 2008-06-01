@@ -155,7 +155,7 @@ public class Reflector extends Impassable implements ColorListener {
             return "Reflector|{direction}|{color}";
         }
         public String getTag() {
-            return "Puzzle Terrain";
+            return "Room Features";
         }
     };
 }

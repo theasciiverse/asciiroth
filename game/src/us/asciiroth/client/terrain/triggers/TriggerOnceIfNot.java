@@ -99,7 +99,7 @@ public class TriggerOnceIfNot extends TriggerOnce {
             return "TriggerOnceIfNot|{terrain}|{testValue}|{color}|{message?}";
         }
         public String getTag() {
-            return "Triggers";
+            return "Utility Terrain";
         }
 };
 }

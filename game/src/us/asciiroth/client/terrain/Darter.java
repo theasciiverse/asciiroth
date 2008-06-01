@@ -95,7 +95,7 @@ public class Darter extends Impassable implements Animated, ColorListener {
             return "Darter|{direction}|{color}|{state}";
         }
         public String getTag() {
-            return "Puzzle Terrain";
+            return "Room Features";
         }
     };
 }

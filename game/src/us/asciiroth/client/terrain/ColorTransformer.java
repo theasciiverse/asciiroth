@@ -98,7 +98,7 @@ public class ColorTransformer extends FlatTerrain {
             return "ColorTransformer|{fromColor}|{toColor}";
         }
         public String getTag() {
-            return "Puzzle Terrain";
+            return "Room Features";
         }
     };
     

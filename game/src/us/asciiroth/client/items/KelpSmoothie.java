@@ -28,10 +28,10 @@ import us.asciiroth.client.event.Events;
  * resistance has a small chance of wearing off every time it is used.
  *
  */
-public class IckyPotion extends AbstractItem {
+public class KelpSmoothie extends AbstractItem {
 
-    public IckyPotion() {
-        super("Icky Potion", new Symbol("i", Color.CHARTREUSE));
+    public KelpSmoothie() {
+        super("Kelp Smoothie", new Symbol("i", Color.CHARTREUSE));
     }
     @Override
     public void onUse(Event event) {
@@ -41,9 +41,9 @@ public class IckyPotion extends AbstractItem {
         event.getPlayer().getBag().remove(this);
     }
 
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<IckyPotion>() {
-        public IckyPotion create(String[] args) {
-            return new IckyPotion();
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<KelpSmoothie>() {
+        public KelpSmoothie create(String[] args) {
+            return new KelpSmoothie();
         }
         public String getTag() {
             return "Power-Ups";

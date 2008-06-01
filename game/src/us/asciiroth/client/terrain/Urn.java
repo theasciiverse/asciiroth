@@ -98,7 +98,7 @@ public class Urn extends AbstractTerrain {
             return "Urn|{item}";
         }
         public String getTag() {
-            return "Furniture";
+            return "Room Features";
         }
     };
 }

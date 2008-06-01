@@ -95,7 +95,7 @@ public class BubblingLava extends LavaBase implements Animated {
             return new BubblingLava();
         }
         public String getTag() {
-            return "Miscellaneous";
+            return "Terrain";
         }
     };
 }

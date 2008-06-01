@@ -30,7 +30,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class GlassEye extends AbstractItem {
 
     private GlassEye() {
-        super("Glass Eye", new Symbol("&Theta;", Color.MEDIUMSPRINGGREEN));
+        super("The Glass Eye", new Symbol("&Theta;", Color.MEDIUMSPRINGGREEN));
     }
     @Override
     public void onSelect(Context context, Cell cell) {
@@ -60,7 +60,7 @@ public class GlassEye extends AbstractItem {
             return new GlassEye();
         }
         public String getTag() {
-            return "Power-Ups";
+            return "Artifacts";
         }
     };
 

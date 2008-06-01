@@ -34,7 +34,7 @@ public class Oak extends Tree {
             return new Oak();
         }
         public String getTag() {
-            return "Tree";
+            return "Trees";
         }
     };
     

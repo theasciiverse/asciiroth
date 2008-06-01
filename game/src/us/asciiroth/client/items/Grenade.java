@@ -55,7 +55,7 @@ public class Grenade extends AbstractItem {
             return new Grenade();
         }
         public String getTag() {
-            return "Weapon";
+            return "Weapons";
         }
     };
 }

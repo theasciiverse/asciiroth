@@ -99,7 +99,7 @@ public class Statue extends AgentProxy implements ColorListener {
             return "Statue|{agent}|{color}";
         }
         public String getTag() {
-            return "Furniture";
+            return "Room Features";
         }
     };
 }

@@ -34,7 +34,7 @@ public class Lava extends LavaBase {
             return new Lava();
         }
         public String getTag() {
-            return "Miscellaneous";
+            return "Terrain";
         }
     };
 }

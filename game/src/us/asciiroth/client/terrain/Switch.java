@@ -98,7 +98,7 @@ public class Switch extends Impassable {
             return "Switch|{color}|{state}";
         }
         public String getTag() {
-            return "Puzzle Terrain";
+            return "Room Features";
         }
         
     };

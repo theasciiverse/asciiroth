@@ -50,7 +50,7 @@ public class SecretPassage extends Mimic {
             return new SecretPassage();
         }
         public String getTag() {
-            return "Puzzle Terrain";
+            return "Terrain";
         }
     };
 }

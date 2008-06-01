@@ -48,7 +48,7 @@ public class Paralyzer extends AbstractItem implements RangedWeapon {
             return new Paralyzer();
         }
         public String getTag() {
-            return "Weapon";
+            return "Weapons";
         }
     };
 }

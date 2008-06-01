@@ -95,7 +95,7 @@ public class Shooter extends Impassable implements Animated, ColorListener {
             return "Shooter|{direction}|{color}|{state}";
         }
         public String getTag() {
-            return "Puzzle Terrain";
+            return "Room Features";
         }
     };
 }

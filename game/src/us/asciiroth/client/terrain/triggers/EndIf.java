@@ -87,7 +87,7 @@ public class EndIf extends Decorator {
             return "EndIf|{terrain}|{testValue}|{url}";
         }
         public String getTag() {
-            return "Triggers";
+            return "Utility Terrain";
         }
     };
 }

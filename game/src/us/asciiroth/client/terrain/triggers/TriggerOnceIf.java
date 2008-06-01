@@ -90,8 +90,7 @@ public class TriggerOnceIf extends TriggerOnce {
             return "TriggerOnceIf|{terrain}|{testValue}|{color}|{message?}";
         }
         public String getTag() {
-            return "Triggers";
+            return "Utility Terrain";
         }
     };
-
 }

@@ -34,7 +34,7 @@ public class Hemlock extends Tree {
             return new Hemlock();
         }
         public String getTag() {
-            return "Tree";
+            return "Trees";
         }
     };
     

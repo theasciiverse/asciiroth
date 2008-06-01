@@ -31,7 +31,7 @@ public class VineWall extends Impassable {
             return new VineWall();
         }
         public String getTag() {
-            return "Walls";
+            return "Terrain";
         }
     };
 }

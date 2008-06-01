@@ -39,7 +39,7 @@ public class Wall extends Impassable {
             return new Wall();
         }
         public String getTag() {
-            return "Walls";
+            return "Terrain";
         }
     };
 }

@@ -47,7 +47,7 @@ public class Bow extends AbstractItem implements RangedWeapon {
             return new Bow();
         }
         public String getTag() {
-            return "Weapon";
+            return "Weapons";
         }
     };
 }

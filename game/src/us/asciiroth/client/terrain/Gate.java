@@ -80,7 +80,7 @@ public class Gate extends FlatTerrain {
             return new Gate(State.ON);
         }
         public String getTag() {
-            return "Puzzle Terrain";
+            return "Room Features";
         }
         public String store(Gate g) {
             return "Gate|"+g.state.getName();

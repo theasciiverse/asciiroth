@@ -34,7 +34,7 @@ public class Fir extends Tree {
             return new Fir();
         }
         public String getTag() {
-            return "Tree";
+            return "Trees";
         }
     };
     

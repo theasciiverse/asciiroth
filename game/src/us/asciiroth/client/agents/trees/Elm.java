@@ -34,7 +34,7 @@ public class Elm extends Tree {
             return new Elm();
         }
         public String getTag() {
-            return "Tree";
+            return "Trees";
         }        
     };
     

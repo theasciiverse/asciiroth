@@ -34,7 +34,7 @@ public class Cypress extends Tree {
             return new Cypress();
         }
         public String getTag() {
-            return "Tree";
+            return "Trees";
         }
     };
     

@@ -34,7 +34,7 @@ public class Willow extends Tree {
             return new Willow();
         }
         public String getTag() {
-            return "Tree";
+            return "Trees";
         }
     };
     

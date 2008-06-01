@@ -44,7 +44,7 @@ public class StairsUp extends FlatTerrain {
             return new StairsUp();
         }
         public String getTag() {
-            return "Miscellaneous";
+            return "Room Features";
         }
     };
 }

@@ -28,7 +28,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class MirrorShield extends AbstractItem {
 
     public MirrorShield() {
-        super("Mirror Shield", new Symbol("&oslash;", Color.WHITE).setOutside(Color.BLACK));
+        super("The Mirror Shield", new Symbol("&oslash;", Color.WHITE).setOutside(Color.BLACK));
     }
 
     public static final Serializer SERIALIZER = new TypeOnlySerializer<MirrorShield>() {
@@ -36,7 +36,7 @@ public class MirrorShield extends AbstractItem {
             return new MirrorShield();
         }
         public String getTag() {
-            return "Power-Ups";
+            return "Artifacts";
         }
     };
 }

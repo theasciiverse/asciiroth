@@ -100,7 +100,7 @@ public class Trigger extends Decorator {
             return "Trigger|{terrain}|{color}|{message?}";
         }
         public String getTag() {
-            return "Triggers";
+            return "Utility Terrain";
         }
     };
 }

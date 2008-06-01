@@ -42,7 +42,7 @@ public class Pillar extends ImmobileAgent {
             return new Pillar();
         }
         public String getTag() {
-            return "Miscellaneous";
+            return "Room Features";
         }
     };
 }

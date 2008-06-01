@@ -45,7 +45,7 @@ public class Rock extends AbstractItem {
             return new Rock();
         }
         public String getTag() {
-            return "Weapon";
+            return "Mundane Items";
         }
     };
 }

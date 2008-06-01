@@ -90,7 +90,7 @@ public class TriggerIf extends Trigger {
             return "TriggerIf|{terrain}|{testValue}|{color}|{message?}";
         }
         public String getTag() {
-            return "Triggers";
+            return "Utility Terrain";
         }
     };
 }

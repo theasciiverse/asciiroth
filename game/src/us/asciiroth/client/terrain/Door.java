@@ -132,7 +132,7 @@ public class Door extends AbstractTerrain implements ColorListener {
             return "Door|{color}|{state}";
         }
         public String getTag() {
-            return "Puzzle Terrain";
+            return "Room Features";
         }
     };    
 }

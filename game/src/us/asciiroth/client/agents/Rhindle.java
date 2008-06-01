@@ -34,7 +34,7 @@ import us.asciiroth.client.core.Symbol;
  * killed.
  *
  */
-public class Squeaky extends AbstractAgent implements Animated {
+public class Rhindle extends AbstractAgent implements Animated {
     
     private static final Targeting targeting = new Targeting()
         .dodgeBullets(90)
@@ -47,8 +47,8 @@ public class Squeaky extends AbstractAgent implements Animated {
      * Constructor.
      * @param color
      */
-    public Squeaky(Color color) {
-        super("Squeaky", color, CombatStats.SQUEAKY_CTBH, 
+    public Rhindle(Color color) {
+        super("Rhindle", color, CombatStats.SQUEAKY_CTBH, 
             new Symbol("&amp;", Color.WHITE).setOutside(Color.BLACK));
     }
     @Override
@@ -65,18 +65,18 @@ public class Squeaky extends AbstractAgent implements Animated {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Squeaky>() {
-        public Squeaky create(String[] args) {
-            return new Squeaky(Color.byName(args[1]));
+    public static final Serializer SERIALIZER = new BaseSerializer<Rhindle>() {
+        public Rhindle create(String[] args) {
+            return new Rhindle(Color.byName(args[1]));
         }
-        public Squeaky example() {
-            return new Squeaky(Color.NONE);
+        public Rhindle example() {
+            return new Rhindle(Color.NONE);
         }
-        public String store(Squeaky s) {
-            return "Squeaky|"+s.color.getName();
+        public String store(Rhindle s) {
+            return "Rhindle|"+s.color.getName();
         }
         public String template(String type) {
-            return "Squeaky|{color}";
+            return "Rhindle|{color}";
         }
         public String getTag() {
             return "Agents";

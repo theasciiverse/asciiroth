@@ -121,7 +121,7 @@ public class EuclideanEngine extends Impassable implements Animated {
             return "EuclideanEngine|{color}|{state}";
         }
         public String getTag() {
-            return "Puzzle Terrain";
+            return "Room Features";
         }
     };
 }

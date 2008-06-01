@@ -91,7 +91,7 @@ public class EuclideanTransporter extends FlatTerrain implements Animated {
             return "EuclideanTransporter|{boardID}|{x}|{y}|{state}";
         }
         public String getTag() {
-            return "Puzzle Terrain";
+            return "Room Features";
         }
 };
 }

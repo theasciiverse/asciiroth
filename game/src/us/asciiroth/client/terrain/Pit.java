@@ -62,7 +62,7 @@ public class Pit extends LowImpassableTerrain {
             return new Pit();
         }
         public String getTag() {
-            return "Puzzle Terrain";
+            return "Room Features";
         }
     };
 }

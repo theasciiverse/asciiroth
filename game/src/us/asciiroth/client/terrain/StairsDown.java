@@ -43,7 +43,7 @@ public class StairsDown extends FlatTerrain {
             return new StairsDown();
         }
         public String getTag() {
-            return "Miscellaneous";
+            return "Room Features";
         }
     };
 }

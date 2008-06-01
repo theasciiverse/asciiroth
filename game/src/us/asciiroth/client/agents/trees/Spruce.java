@@ -35,7 +35,7 @@ public class Spruce extends Tree {
             return new Spruce();
         }
         public String getTag() {
-            return "Tree";
+            return "Trees";
         }
     };
 }
