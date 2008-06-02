@@ -16,8 +16,6 @@
 package us.asciiroth.client.items;
 
 import us.asciiroth.client.Registry;
-import us.asciiroth.client.agents.Thermadon;
-import us.asciiroth.client.agents.npc.NPC;
 import us.asciiroth.client.agents.trees.Stump;
 import us.asciiroth.client.agents.trees.Tree;
 import us.asciiroth.client.board.Cell;

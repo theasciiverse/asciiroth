@@ -27,6 +27,7 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.event.Events;
 
 /**
  * Our first movin', fightin' agent. Does not have a ranged weapon or a 
@@ -57,6 +58,7 @@ public class Rhindle extends AbstractAgent implements Animated {
     }
     @Override
     public void onDie(Event event, Cell agentLoc) {
+        Events.get().fireMessage(agentLoc, "I'm dead...");
         event.getBoard().fireColorEvent(event, color);
     }
     public void onTick(Context ctx, Cell cell, int tick) {

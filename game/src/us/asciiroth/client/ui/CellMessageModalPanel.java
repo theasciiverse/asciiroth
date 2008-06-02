@@ -18,7 +18,9 @@ package us.asciiroth.client.ui;
 import us.asciiroth.client.core.Game;
 
 import com.google.gwt.user.client.DOM;
+import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.Event;
+import com.google.gwt.user.client.Window;
 
 /**
  * This is a slightly more aggressive form of message panel that
@@ -60,5 +62,28 @@ public class CellMessageModalPanel extends CellPanel {
     }
     private String toMarkup(String message) {
         return message + "<br/><small>ESC/ENTER to continue&#8230;</small>";
+    }
+    public void display(final Element td) {
+        setPopupPositionAndShow(new PositionCallback() {
+            public void setPosition(int offsetWidth, int offsetHeight) {
+                int offset = (isLeft) ? 
+                    offsetWidth : 
+                    -(Integer.parseInt(DOM.getElementProperty(td, "offsetWidth"))+6);
+                int left = (DOM.getAbsoluteLeft(td) - offset); 
+                int top = DOM.getAbsoluteTop(td);
+                
+                if (left < 5) { // It gets moved back, right on top of player.
+                    left = 5;
+                    top -= offsetHeight;
+                }
+                if (left+offsetWidth > Window.getClientWidth()) {
+                    left -= ((left+offsetWidth)-Window.getClientWidth()+5);
+                }
+                if (top+offsetHeight > Window.getClientHeight()) {
+                    top -= ((top+offsetHeight)-Window.getClientHeight()+5);
+                }
+                setPopupPosition(left, top);
+            }
+        });
     }
 }

@@ -264,7 +264,7 @@ public class Events {
     }
     public void fireDisplayMessages(Direction direction) {
         if (messageListeners != null) {
-            messageListeners.displayMessages(direction);
+            messageListeners.displayMessages();
         }
     }
     public void fireHideMessages() {

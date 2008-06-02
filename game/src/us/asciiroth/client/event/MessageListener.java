@@ -16,11 +16,10 @@
 package us.asciiroth.client.event;
 
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Direction;
 
 public interface MessageListener {
     public void message(Cell cell, String message);
     public void modalMessage(String message);
-    public void displayMessages(Direction direction);
+    public void displayMessages();
     public void hideMessages();
 }

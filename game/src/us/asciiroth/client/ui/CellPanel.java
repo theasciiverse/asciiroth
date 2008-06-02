@@ -15,9 +15,6 @@
  */
 package us.asciiroth.client.ui;
 
-import com.google.gwt.user.client.DOM;
-import com.google.gwt.user.client.Element;
-import com.google.gwt.user.client.Window;
 import com.google.gwt.user.client.ui.HTML;
 import com.google.gwt.user.client.ui.PopupPanel;
 
@@ -33,29 +30,4 @@ public class CellPanel extends PopupPanel {
         label.setStyleName(className);
         add(label);
     }
-    
-    public void display(final Element td) {
-        setPopupPositionAndShow(new PositionCallback() {
-            public void setPosition(int offsetWidth, int offsetHeight) {
-                int offset = (isLeft) ? 
-                    offsetWidth : 
-                    -(Integer.parseInt(DOM.getElementProperty(td, "offsetWidth"))+6);
-                int left = (DOM.getAbsoluteLeft(td) - offset); 
-                int top = DOM.getAbsoluteTop(td);
-                
-                if (left < 5) { // It gets moved back, right on top of player.
-                    left = 5;
-                    top -= offsetHeight;
-                }
-                if (left+offsetWidth > Window.getClientWidth()) {
-                    left -= ((left+offsetWidth)-Window.getClientWidth()+5);
-                }
-                if (top+offsetHeight > Window.getClientHeight()) {
-                    top -= ((top+offsetHeight)-Window.getClientHeight()+5);
-                }
-                setPopupPosition(left, top);
-            }
-        });
-    }
-    
 }
