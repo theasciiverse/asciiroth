@@ -22,6 +22,8 @@ public interface MessageListener {
     public void modalMessage(String message);
     public void clearCurrentCell();
     public void clearCell(Cell cell);
+    public void clearAllCells();
     public void endMessageHandling();
-    public void hideAllMessages();
+    
+    public void handleModalMessage();
 }

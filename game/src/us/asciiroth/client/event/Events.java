@@ -278,7 +278,12 @@ public class Events {
     }
     public void fireHideAllMessages() {
         if (messageListeners != null) {
-            messageListeners.hideAllMessages();
+            messageListeners.clearAllCells();
+        }
+    }
+    public void fireHandleModalMessage() {
+        if (messageListeners != null) {
+            messageListeners.handleModalMessage();
         }
     }
 }

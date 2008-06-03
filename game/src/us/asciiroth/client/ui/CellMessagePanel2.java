@@ -17,49 +17,45 @@ package us.asciiroth.client.ui;
 
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.Iterator;
 import java.util.List;
 
 import com.google.gwt.user.client.Element;
 
 public class CellMessagePanel2 extends CellPanel {
     
-    private long lastVisited;
+    private long messageLastAdded;
     private Element td;
-    private List<String> messages;
+    private MessageList messages;
     
     public CellMessagePanel2() {
         super("n-message", false, false);
-        this.messages = new ArrayList<String>();
+        this.messages = new MessageList();
     }
     public Element getTd() {
         return td;
     }
-    public void reset(Element element) {
+    public void setTd(Element element) {
         this.td = element;
-        label.setHTML("");
     }
     public boolean isInUse() {
         return (td != null);
-    }
-    public long getLastVisited() {
-        return lastVisited;
     }
     public void clearMessages() {
         messages.clear();
     }
     public void addMessage(String message) {
-        lastVisited = new Date().getTime();
+        messageLastAdded = new Date().getTime();
         messages.add(message);
-        
-        StringBuilder sb = new StringBuilder();
-        for (Iterator<String> i = messages.iterator(); i.hasNext();) {
-            sb.append(i.next());
-            if (i.hasNext()) {
-                sb.append("<br/>");
-            }
-        }
-        label.setHTML(sb.toString());
+        label.setHTML(messages.toBreakList());
+    }
+    public long getMessageLastAdded() {
+        return messageLastAdded;
+    }
+    @Override
+    public void hide() {
+        this.td = null;
+        label.setHTML("");
+        super.hide();
     }
     public void display(final int left, final int top) {
         setPopupPositionAndShow(new PositionCallback() {

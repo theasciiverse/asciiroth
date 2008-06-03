@@ -32,23 +32,27 @@ import com.google.gwt.user.client.Timer;
 import com.google.gwt.user.client.Window;
 
 /**
- * This could be cleverer. I'm so very tired right now.
+ * The <code>MessageListener</code> implementation in the game. It manages a cache of 
+ * <code>CellMessagePanel2</code> instances, positions them so they don't overlap, 
+ * and manages their state. 
  *
  */
 public class MessageManager extends Timer implements GameListener, MessageListener {
 
     private HasBoard hasBoard;
     private CellMessageModalPanel modalPanel;
-    
+    private MessageList modalMessages;
     private List<CellMessagePanel2> panels;
     
     public MessageManager(HasBoard hasBoard) {
         this.hasBoard = hasBoard;
+        this.modalPanel = new CellMessageModalPanel();
         this.panels = new ArrayList<CellMessagePanel2>();
-        scheduleRepeating(1000);
+        this.modalMessages = new MessageList();
+        scheduleRepeating(500);
     }
     public void onGamePaused() {
-        hideAllMessages();
+        // clearAllCells();
     }
     public void onGameResumed() {
     }
@@ -56,23 +60,29 @@ public class MessageManager extends Timer implements GameListener, MessageListen
     public void run() {
         long now = new Date().getTime();
         for (CellMessagePanel2 panel : panels) {
-            if (panel.isInUse() && ((panel.getLastVisited()+2500) < now)) {
-                panel.reset(null);
+            if (panel.isInUse() && ((panel.getMessageLastAdded()+2500) < now)) {
                 panel.hide();
             }
         }
     }
-    public void hideAllMessages() {
+    public void clearAllCells() {
         for (CellMessagePanel2 panel : panels) {
-            panel.reset(null);
             panel.hide();
         }
     }
+    
     public void modalMessage(String message) {
-        Cell current = hasBoard.getBoard().getCurrentCell();
-        modalPanel.setMessage(message);
-        modalPanel.display( current.getTd() );
+        modalMessages.add(message);
     }
+    public void handleModalMessage() {
+        if (!modalMessages.isEmpty()) {
+            Cell current = hasBoard.getBoard().getCurrentCell();
+            modalPanel.setMessage(modalMessages.toBreakListWithEnterPrompt());
+            modalPanel.display( current.getTd() );
+            modalMessages.clear();
+        }
+    }
+    
     public void message(Cell cell, String message) {
         CellMessagePanel2 panel = getMessagePanel(cell.getTd());
         panel.addMessage(message);
@@ -80,7 +90,7 @@ public class MessageManager extends Timer implements GameListener, MessageListen
     }
     
     public void endMessageHandling() {
-        displayMessages();
+        displayItemsAtCurrentCell();
         clearCell( hasBoard.getBoard().getCurrentCell() );
         // Any new messages need to replace existing ones.
         for (CellMessagePanel2 panel : panels) {
@@ -91,7 +101,6 @@ public class MessageManager extends Timer implements GameListener, MessageListen
         Cell current = hasBoard.getBoard().getCurrentCell();
         for (CellMessagePanel2 panel : panels) {
             if (panel.getTd() == current.getTd()) {
-                panel.reset(null);
                 panel.hide();
             }
         }
@@ -103,12 +112,11 @@ public class MessageManager extends Timer implements GameListener, MessageListen
     public void clearCell(Cell cell) {
         for (CellMessagePanel2 panel : panels) {
             if (panel.overlaps(cell.getTd())) {
-                panel.reset(null);
                 panel.hide();
             }
         }
     }
-    private void displayMessages() {
+    private void displayItemsAtCurrentCell() {
         Cell current = hasBoard.getBoard().getCurrentCell();
         if (!current.isBagEmpty()) {
             StringBuilder sb = new StringBuilder();
@@ -143,7 +151,7 @@ public class MessageManager extends Timer implements GameListener, MessageListen
             for (CellMessagePanel2 panel : panels) {
                 if (!panel.isInUse()) {
                     found = panel;
-                    found.reset(el);
+                    found.setTd(el);
                     break;
                 }
             }
@@ -152,7 +160,7 @@ public class MessageManager extends Timer implements GameListener, MessageListen
         if (found == null) {
             found = new CellMessagePanel2();
             panels.add(found);
-            found.reset(el);
+            found.setTd(el);
         }
         Log.get().debug("Panel cache: " + panels.size());
         return found;
@@ -239,6 +247,7 @@ public class MessageManager extends Timer implements GameListener, MessageListen
             panel.display(left, top);
         }
     };
+    // Can add more of these if necessary.
     private static final Positioner[] POSITIONS = {
         RightDownPositioner, RightUpPositioner, LeftDownPositioner, 
         LeftUpPositioner, BelowPositioner, AbovePositioner

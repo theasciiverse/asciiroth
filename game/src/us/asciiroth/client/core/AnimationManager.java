@@ -18,6 +18,7 @@ package us.asciiroth.client.core;
 import java.util.Date;
 import java.util.List;
 
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.event.GameListener;
 
 import com.google.gwt.user.client.Timer;
@@ -74,6 +75,7 @@ public class AnimationManager extends Timer implements GameListener {
                 for (int i = (animated.size()-1); i >= 0; i--) {
                     animated.get(i).tick(evt);
                 }
+                Events.get().fireHandleModalMessage();
             }
         }
     }

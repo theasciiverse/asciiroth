@@ -36,7 +36,7 @@ public class CellMessageModalPanel extends CellPanel {
         setAnimationEnabled(true);
     }
     public void setMessage(String message) {
-        label.setHTML(toMarkup(message));
+        label.setHTML(message);
     }
     @Override
     public void show() {
@@ -59,9 +59,6 @@ public class CellMessageModalPanel extends CellPanel {
             }
         }
         return false;
-    }
-    private String toMarkup(String message) {
-        return message + "<br/><small>ESC/ENTER to continue&#8230;</small>";
     }
     public void display(final Element td) {
         setPopupPositionAndShow(new PositionCallback() {
