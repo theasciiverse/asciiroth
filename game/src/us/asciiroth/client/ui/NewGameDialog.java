@@ -32,13 +32,11 @@ public class NewGameDialog extends CenteredPopupPanel {
     private final TextBox name;
     private final Label noNameError;
     private final Label nameTakenError;
+    private final ListBox list; 
     
     public NewGameDialog() {
         super();
-        
         Dictionary dict = Dictionary.getDictionary("scenarios");
-
-        final NewGameDialog that = this;
         
         addComponent(new Label("Your name, adventurer?"));
         name = new TextBox();
@@ -63,7 +61,7 @@ public class NewGameDialog extends CenteredPopupPanel {
         addComponent(nameTakenError);
         
         addComponent(new Label("Select a scenario"));
-        final ListBox list = new ListBox(false);
+        list = new ListBox(false);
         list.setVisibleItemCount(5);
         list.setWidth("200px");
         for (Iterator i = dict.keySet().iterator(); i.hasNext();) {
@@ -77,24 +75,29 @@ public class NewGameDialog extends CenteredPopupPanel {
         
         addButton(new MousyButton("5em", "Play", new ClickListener() {
             public void onClick(Widget sender) {
-                if (name.getText() == null || name.getText().length() == 0) {
-                    noNameError.setVisible(true);
-                    return;
-                }
-                if (Game.get().getSavedGames().contains(name.getText())) {
-                    nameTakenError.setVisible(true);
-                    return;
-                }
-                that.hide();
-                Game.get().newGame(
-                    name.getText(), list.getValue(list.getSelectedIndex()));
+                doDefault();
             }
         }));
         addButton(new MousyButton("5em", "Cancel", new ClickListener() {
             public void onClick(Widget sender) {
-                that.cancel();
+                cancel();
             }
         }));
+    }
+    
+    @Override
+    protected void doDefault() {
+        if (name.getText() == null || name.getText().length() == 0) {
+            noNameError.setVisible(true);
+            return;
+        }
+        if (Game.get().getSavedGames().contains(name.getText())) {
+            nameTakenError.setVisible(true);
+            return;
+        }
+        hide();
+        Game.get().newGame(
+            name.getText(), list.getValue(list.getSelectedIndex()));
     }
     
     @Override

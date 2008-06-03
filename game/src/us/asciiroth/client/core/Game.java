@@ -224,7 +224,7 @@ public class Game implements HasBoard {
         mainMenu.display();
     }
     public void testGame() {
-        // Becaus the game has not yet been paused, continueGame() will not fire this
+        // Because the game has not yet been paused, continueGame() will not fire this
         // event. We need to fire it directly.
         Events.get().fireGameResumed();
         gameInProgress = true;

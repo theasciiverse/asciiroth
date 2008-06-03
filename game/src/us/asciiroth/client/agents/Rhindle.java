@@ -27,7 +27,6 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.event.Events;
 
 /**
  * Our first movin', fightin' agent. Does not have a ranged weapon or a 

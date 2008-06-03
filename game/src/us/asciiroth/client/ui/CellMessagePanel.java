@@ -15,19 +15,17 @@
  */
 package us.asciiroth.client.ui;
 
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.List;
 
 import com.google.gwt.user.client.Element;
 
-public class CellMessagePanel2 extends CellPanel {
+public class CellMessagePanel extends CellPanel {
     
     private long messageLastAdded;
     private Element td;
     private MessageList messages;
     
-    public CellMessagePanel2() {
+    public CellMessagePanel() {
         super("n-message", false, false);
         this.messages = new MessageList();
     }
@@ -64,7 +62,7 @@ public class CellMessagePanel2 extends CellPanel {
             }
         });
     }
-    public boolean overlaps(CellMessagePanel2 peer) {
+    public boolean overlaps(CellMessagePanel peer) {
         int peerX = peer.getAbsoluteLeft();
         int peerY = peer.getAbsoluteTop();
         int peerWidth = peer.getOffsetWidth()+peerX;

@@ -33,7 +33,7 @@ import com.google.gwt.user.client.ui.Widget;
  * just going to leave it alone for the moment.
  *
  */
-public class CenteredPopupPanel extends PopupPanel {
+public abstract class CenteredPopupPanel extends PopupPanel {
 
     private HorizontalPanel hpanel;
     private VerticalPanel panel;
@@ -76,13 +76,18 @@ public class CenteredPopupPanel extends PopupPanel {
     public boolean onEventPreview(Event event) {
         if (Event.ONKEYDOWN == DOM.eventGetType(event)) {
             int charCode = DOM.eventGetKeyCode(event);
-            if (charCode == InputManager.KEY_ESC || charCode == InputManager.KEY_RETURN) {
+            if (charCode == InputManager.KEY_ESC) {
                 cancel();
+                return false;
+            } else if (charCode == InputManager.KEY_RETURN) {
+                doDefault();
                 return false;
             }
         }
         return true;
     }
+    
+    protected abstract void doDefault();
     
     protected void cancel() {
         hide();

@@ -26,16 +26,18 @@ public class ErrorDialog extends CenteredPopupPanel {
         
         addComponent(new HTML(message));
         
-        final ErrorDialog that = this;
         MousyButton okButton = new MousyButton("5em", "Close");
         okButton.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
-                that.cancel();  
+                cancel();  
               }
         });
         addButton(okButton);
     }
-    
+    @Override
+    protected void doDefault() {
+        cancel();
+    }
     @Override
     protected void cancel() {
         hide();  

@@ -144,13 +144,13 @@ button {
     -webkit-border-radius: 4px;
     opacity: 1.0;
 }
-
+/*
 *::-moz-selection { background-color: inherit; color: inherit; }
 *::selection { background-color: inherit; color: inherit; }
 * { MozUserSelect: none; }
 * { -moz-user-select: none; }
 * { user-select: none; }
-
+*/
 /* Used to mark (or not) the terrain as rendered on the grid. */
 .s { font: 11pt/10.5pt "Liberation Mono", "Courier New", "Courier", monospace; }
 /* The color white is immediately overridden by the explicit color. */

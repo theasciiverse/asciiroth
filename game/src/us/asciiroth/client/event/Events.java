@@ -261,9 +261,9 @@ public class Events {
             messageListeners.modalMessage(message);
         }
     }
-    public void fireEndMessageHandling() {
+    public void fireHandleInventoryMessaging() {
         if (messageListeners != null) {
-            messageListeners.endMessageHandling();
+            messageListeners.handleInventoryMessaging();
         }
     }
     public void fireClearCurrentCell() {

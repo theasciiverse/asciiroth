@@ -33,7 +33,7 @@ import com.google.gwt.user.client.Window;
 
 /**
  * The <code>MessageListener</code> implementation in the game. It manages a cache of 
- * <code>CellMessagePanel2</code> instances, positions them so they don't overlap, 
+ * <code>CellMessagePanel</code> instances, positions them so they don't overlap, 
  * and manages their state. 
  *
  */
@@ -42,12 +42,12 @@ public class MessageManager extends Timer implements GameListener, MessageListen
     private HasBoard hasBoard;
     private CellMessageModalPanel modalPanel;
     private MessageList modalMessages;
-    private List<CellMessagePanel2> panels;
+    private List<CellMessagePanel> panels;
     
     public MessageManager(HasBoard hasBoard) {
         this.hasBoard = hasBoard;
         this.modalPanel = new CellMessageModalPanel();
-        this.panels = new ArrayList<CellMessagePanel2>();
+        this.panels = new ArrayList<CellMessagePanel>();
         this.modalMessages = new MessageList();
         scheduleRepeating(500);
     }
@@ -59,14 +59,14 @@ public class MessageManager extends Timer implements GameListener, MessageListen
     @Override
     public void run() {
         long now = new Date().getTime();
-        for (CellMessagePanel2 panel : panels) {
+        for (CellMessagePanel panel : panels) {
             if (panel.isInUse() && ((panel.getMessageLastAdded()+2500) < now)) {
                 panel.hide();
             }
         }
     }
     public void clearAllCells() {
-        for (CellMessagePanel2 panel : panels) {
+        for (CellMessagePanel panel : panels) {
             panel.hide();
         }
     }
@@ -84,22 +84,22 @@ public class MessageManager extends Timer implements GameListener, MessageListen
     }
     
     public void message(Cell cell, String message) {
-        CellMessagePanel2 panel = getMessagePanel(cell.getTd());
+        CellMessagePanel panel = getMessagePanel(cell.getTd());
         panel.addMessage(message);
         displayPanel(panel);
     }
     
-    public void endMessageHandling() {
+    public void handleInventoryMessaging() {
         displayItemsAtCurrentCell();
         clearCell( hasBoard.getBoard().getCurrentCell() );
         // Any new messages need to replace existing ones.
-        for (CellMessagePanel2 panel : panels) {
+        for (CellMessagePanel panel : panels) {
             panel.clearMessages();
         }
     }
     public void clearCurrentCell() {
         Cell current = hasBoard.getBoard().getCurrentCell();
-        for (CellMessagePanel2 panel : panels) {
+        for (CellMessagePanel panel : panels) {
             if (panel.getTd() == current.getTd()) {
                 panel.hide();
             }
@@ -110,7 +110,7 @@ public class MessageManager extends Timer implements GameListener, MessageListen
      * @param cell
      */
     public void clearCell(Cell cell) {
-        for (CellMessagePanel2 panel : panels) {
+        for (CellMessagePanel panel : panels) {
             if (panel.overlaps(cell.getTd())) {
                 panel.hide();
             }
@@ -137,10 +137,10 @@ public class MessageManager extends Timer implements GameListener, MessageListen
             message(current, sb.toString());
         }
     }
-    private CellMessagePanel2 getMessagePanel(Element el) {
-        CellMessagePanel2 found = null;
+    private CellMessagePanel getMessagePanel(Element el) {
+        CellMessagePanel found = null;
         // Already a panel for this cell?
-        for (CellMessagePanel2 panel : panels) {
+        for (CellMessagePanel panel : panels) {
             if (panel.getTd() == el) {
                 found = panel;
                 break;
@@ -148,7 +148,7 @@ public class MessageManager extends Timer implements GameListener, MessageListen
         }
         // No, so find a panel that's not in use
         if (found == null) {
-            for (CellMessagePanel2 panel : panels) {
+            for (CellMessagePanel panel : panels) {
                 if (!panel.isInUse()) {
                     found = panel;
                     found.setTd(el);
@@ -158,7 +158,7 @@ public class MessageManager extends Timer implements GameListener, MessageListen
         }
         // Not event that... have to add to cache
         if (found == null) {
-            found = new CellMessagePanel2();
+            found = new CellMessagePanel();
             panels.add(found);
             found.setTd(el);
         }
@@ -172,8 +172,8 @@ public class MessageManager extends Timer implements GameListener, MessageListen
      * @param panel
      * @return  true if the position is good as is.
      */
-    private boolean positionDoesNotOverlap(CellMessagePanel2 panel) {
-        for (CellMessagePanel2 peer : panels) {
+    private boolean positionDoesNotOverlap(CellMessagePanel panel) {
+        for (CellMessagePanel peer : panels) {
             if (peer != panel && panel.overlaps(peer)) {
                 return false;
             }
@@ -188,7 +188,7 @@ public class MessageManager extends Timer implements GameListener, MessageListen
         return (panel.getAbsoluteLeft() > 5) && (bottom < Window.getClientHeight());
     }
     
-    private void displayPanel(CellMessagePanel2 panel) {
+    private void displayPanel(CellMessagePanel panel) {
         for (int i=0; i < POSITIONS.length; i++) {
             POSITIONS[i].position(panel);
             if (positionDoesNotOverlap(panel)) {
@@ -198,25 +198,25 @@ public class MessageManager extends Timer implements GameListener, MessageListen
     }
     
     private interface Positioner {
-        public void position(final CellMessagePanel2 panel);
+        public void position(final CellMessagePanel panel);
     }
     
     private static final Positioner RightDownPositioner = new Positioner() {
-        public void position(final CellMessagePanel2 panel) {
+        public void position(final CellMessagePanel panel) {
             final int left = panel.getTd().getAbsoluteLeft() + panel.getTd().getOffsetWidth() + 6;
             final int top = panel.getTd().getAbsoluteTop();
             panel.display(left, top);
         }
     };
     private static final Positioner RightUpPositioner = new Positioner() {
-        public void position(final CellMessagePanel2 panel) {
+        public void position(final CellMessagePanel panel) {
             final int left = panel.getTd().getAbsoluteLeft() + panel.getTd().getOffsetWidth() + 6;
             final int top = panel.getTd().getAbsoluteTop() - panel.getOffsetHeight() + panel.getTd().getOffsetHeight() + 3;
             panel.display(left, top);
         }
     };
     private static final Positioner LeftDownPositioner = new Positioner() {
-        public void position(final CellMessagePanel2 panel) {
+        public void position(final CellMessagePanel panel) {
             // The constant offset is necessary or the panel thinks it overlaps with the td itself.
             // I'd actually like the panel to be a little closer to the td.
             final int left = panel.getTd().getAbsoluteLeft() - panel.getOffsetWidth() - 1;
@@ -225,7 +225,7 @@ public class MessageManager extends Timer implements GameListener, MessageListen
         }
     };
     private static final Positioner LeftUpPositioner = new Positioner() {
-        public void position(final CellMessagePanel2 panel) {
+        public void position(final CellMessagePanel panel) {
             // The constant offset is necessary or the panel thinks it overlaps with the td itself.
             // I'd actually like the panel to be a little closer to the td.
             final int left = panel.getTd().getAbsoluteLeft() - panel.getOffsetWidth() - 1;
@@ -234,14 +234,14 @@ public class MessageManager extends Timer implements GameListener, MessageListen
         }
     };
     private static final Positioner BelowPositioner = new Positioner() {
-        public void position(final CellMessagePanel2 panel) {
+        public void position(final CellMessagePanel panel) {
             final int left = panel.getTd().getAbsoluteLeft() + 3;
             final int top = panel.getTd().getAbsoluteTop() + panel.getTd().getOffsetHeight() + 7;
             panel.display(left, top);
         }
     };
     private static final Positioner AbovePositioner = new Positioner() {
-        public void position(final CellMessagePanel2 panel) {
+        public void position(final CellMessagePanel panel) {
             final int left = panel.getTd().getAbsoluteLeft();
             final int top = panel.getTd().getAbsoluteTop() - panel.getOffsetHeight();
             panel.display(left, top);

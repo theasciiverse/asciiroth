@@ -32,11 +32,10 @@ public class MainMenu extends CenteredPopupPanel {
     public MainMenu() {
         super();
         setAnimationEnabled(false);
-        final MainMenu that = this;
 
         playGame = new MousyButton("10em", "Play", new ClickListener() {
             public void onClick(Widget sender) {
-                that.hide();
+                hide();
             }
         });
         addComponent(playGame);
@@ -44,7 +43,7 @@ public class MainMenu extends CenteredPopupPanel {
         if (Game.get().getProfile().isPersistenceProvided() && !Game.get().isTestGame()) {
             saveGame = new MousyButton("10em", "Save Game", new ClickListener() {
                 public void onClick(Widget sender) {
-                    that.hide();
+                    hide();
                     Game.get().saveGame();
                 }
             });
@@ -53,7 +52,7 @@ public class MainMenu extends CenteredPopupPanel {
         if (!Game.get().isTestGame()) {
             addComponent(new MousyButton("10em", "New Game", new ClickListener() {
                 public void onClick(Widget sender) {
-                    that.hide();
+                    hide();
                     if (newGameDialog == null) {
                         newGameDialog = new NewGameDialog();
                     }
@@ -64,11 +63,7 @@ public class MainMenu extends CenteredPopupPanel {
         if (Game.get().getProfile().isPersistenceProvided() && !Game.get().isTestGame()) {
             addComponent(new MousyButton("10em", "Load Game", new ClickListener() {
                 public void onClick(Widget sender) {
-                    that.hide();
-                    if (loadGameDialog == null) {
-                        loadGameDialog = new LoadGameDialog();
-                    }
-                    loadGameDialog.display();
+                    doDefault();
                 }
             }));
         }
@@ -86,9 +81,28 @@ public class MainMenu extends CenteredPopupPanel {
         }
     }
     @Override
+    protected void doDefault() {
+        if (Game.get().getProfile().isPersistenceProvided() && !Game.get().isTestGame()) {
+            hide();
+            if (loadGameDialog == null) {
+                loadGameDialog = new LoadGameDialog();
+            }
+            loadGameDialog.display();
+        } else {
+            Game.get().confirmQuit();
+        }
+    }
+    @Override
     public boolean onEventPreview(Event event) {
-        boolean inProgress = Game.get().isGameInProgress();
+        // Maintain the default action...
+        /*
+        int charCode = DOM.eventGetKeyCode(event);
+        if (charCode == InputManager.KEY_RETURN) {
+            doDefault();
+        }
+        */
         // The game dialog does not dismiss if there's no game in progress.
+        boolean inProgress = Game.get().isGameInProgress();
         return (inProgress) ? super.onEventPreview(event) : true;
     }
     @Override

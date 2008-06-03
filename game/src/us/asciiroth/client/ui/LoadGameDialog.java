@@ -34,7 +34,7 @@ public class LoadGameDialog extends CenteredPopupPanel {
         super();
         final LoadGameDialog that = this;
         
-        addComponent(new Label("Select a game"));
+        addComponent(new Label("Select a game to load"));
         
         list = new ListBox(false);
         list.setVisibleItemCount(5);
@@ -43,11 +43,7 @@ public class LoadGameDialog extends CenteredPopupPanel {
         
         addButton(new MousyButton("5em", "Play", new ClickListener() {
             public void onClick(Widget sender) {
-                int index = list.getSelectedIndex();
-                if (index != -1) {
-                    that.hide();
-                    Game.get().loadGame(list.getItemText(index));
-                }
+                doDefault();
             }
         }));
         addButton(new MousyButton("5em", "Delete", new ClickListener() {
@@ -66,7 +62,14 @@ public class LoadGameDialog extends CenteredPopupPanel {
             }
         }));
     }
-    
+    @Override
+    protected void doDefault() {
+        int index = list.getSelectedIndex();
+        if (index != -1) {
+            hide();
+            Game.get().loadGame(list.getItemText(index));
+        }
+    }
     @Override
     protected void cancel() {
         hide();

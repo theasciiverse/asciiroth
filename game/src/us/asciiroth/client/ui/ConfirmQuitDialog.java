@@ -53,4 +53,8 @@ public class ConfirmQuitDialog extends CenteredPopupPanel {
         });
         addButton(cancelButton);
     }
+    @Override
+    protected void doDefault() {
+        Game.get().saveGameAndQuit();
+    }
 }

@@ -29,6 +29,7 @@ import com.google.gwt.user.client.ui.RootPanel;
  * The key manager is a widget that listens to keyboard events at the document
  * level for the entire application. The goal is to make the application 
  * "modeless".
+ *
  */
 public class InputManager extends FocusPanel implements GameListener {
 
@@ -41,9 +42,7 @@ public class InputManager extends FocusPanel implements GameListener {
 	public static final int KEY_RETURN = 	    13;
 	public static final int KEY_ESC = 		    27;
 	public static final int KEY_COMMA = 	    188;
-    public static final int KEY_COMMA_OPERA =   44;
 	public static final int KEY_PERIOD = 	    190;
-    public static final int KEY_PERIOD_OPERA =  46;
 
     public static final int KEY_A =            65;
     public static final int KEY_B =            66;
@@ -93,16 +92,10 @@ public class InputManager extends FocusPanel implements GameListener {
     public static final int KEY_NUM_7 =         103;
     public static final int KEY_NUM_8 =         104;
     public static final int KEY_NUM_9 =         105;
-    
-    //public static final int KEY_NUM_SLASH =     111;
-    //public static final int KEY_NUM_ASTERIX =   106;
-    //public static final int KEY_NUM_MINUS =     109;
-    //public static final int KEY_NUM_PLUS =      107;
-    //public static final int KEY_NUM_ENTER =     13;
-    //public static final int KEY_NUM_PERIOD =    110;
-    
-    //public static final int KEY_PAGEUP =        33;
-    // public static final int KEY_PAGEDOWN =      34;
+
+    // And then there's Opera. Not sure what's going on here.
+    public static final int KEY_COMMA_OPERA =   44;
+    public static final int KEY_PERIOD_OPERA =  46;
     
 	public InputManager() {
         super();
@@ -114,7 +107,7 @@ public class InputManager extends FocusPanel implements GameListener {
             }
         };
         sinkEvents( com.google.gwt.user.client.Event.ONBLUR & 
-                    com.google.gwt.user.client.Event.ONKEYDOWN); 
+                    com.google.gwt.user.client.Event.ONKEYDOWN ); 
         RootPanel.get().add(this);
 	}
 	
@@ -134,12 +127,13 @@ public class InputManager extends FocusPanel implements GameListener {
         DOM.eventPreventDefault(event);
         if (com.google.gwt.user.client.Event.ONKEYDOWN == DOM.eventGetType(event)) {
             this.charCode = DOM.eventGetKeyCode(event);
-            // On the normal keyboard, shift works better because control with AIR/Safair
-            // leads to odd side effects that preventing the default doesn't prevent. However
-            // when you use the number pad, the numbers change when you press shift, you 
-            // don't get the same charCode with the shift key, so there you have two sets of
-            // numbers. Alt also works, testing that now for cross-browser compat.
-            this.isSpecialCommand = DOM.eventGetShiftKey(event);
+            // On the normal keyboard, shift seemed to work better because control with AIR/Safari
+            // led to odd side effects. However when you use the number pad, the numbers change 
+            // when you press shift, you don't get the same charCode. So there, the control key is
+            // necessary. Opera doesn't recognize the keys on the keypad as being 
+            // any different at all, so numpad support for Opera (but that's just one of a number
+            // of issues on Opera... it just likes to be different).
+            this.isSpecialCommand = DOM.eventGetShiftKey(event) || DOM.eventGetCtrlKey(event);
         }
 	}
     
@@ -149,8 +143,7 @@ public class InputManager extends FocusPanel implements GameListener {
         if (charCode == -1) {
             return;
         }
-        
-        int tempCharCode = this.charCode;
+        int tempCharCode = charCode;
         charCode = -1;
         
         Events.get().fireClearCurrentCell();
@@ -164,51 +157,43 @@ public class InputManager extends FocusPanel implements GameListener {
         if (tempCharCode != KEY_T) {
             isThrowCommand = false;
         }
-        Events.get().fireEndMessageHandling();
+        Events.get().fireHandleInventoryMessaging();
     }
     
     private void handleThrow(int charCode) {
         switch(charCode) {
         case KEY_K:
-        // case KEY_I:
         case KEY_UP:
         case KEY_NUM_8:
             Game.get().throwItem(Direction.NORTH);
             break;
-        // case KEY_K:
         case KEY_J:
         case KEY_DOWN:
         case KEY_NUM_2:
             Game.get().throwItem(Direction.SOUTH);
             break;
-        // case KEY_L:
         case KEY_L:
         case KEY_RIGHT:
         case KEY_NUM_6:
             Game.get().throwItem(Direction.EAST);
             break;
-        // case KEY_J:
         case KEY_H:
         case KEY_LEFT:
         case KEY_NUM_4:
             Game.get().throwItem(Direction.WEST);
             break;
-        // case KEY_O:
         case KEY_U:
         case KEY_NUM_9:
             Game.get().throwItem(Direction.NORTHEAST);
             break;
-        // case KEY_N:
         case KEY_B:
         case KEY_NUM_1:
             Game.get().throwItem(Direction.SOUTHWEST);
             break;
-        // case KEY_U:
         case KEY_Y:
         case KEY_NUM_7:
             Game.get().throwItem(Direction.NORTHWEST);
             break;
-        // case KEY_M:
         case KEY_N:
         case KEY_NUM_3:
             Game.get().throwItem(Direction.SOUTHEAST);
@@ -227,45 +212,37 @@ public class InputManager extends FocusPanel implements GameListener {
             Game.get().move(Direction.DOWN);
             break;
         case KEY_K:
-        // case KEY_I:
         case KEY_UP:
         case KEY_NUM_8:
             Game.get().fireItem(Direction.NORTH);
             break;
         case KEY_J:
-        // case KEY_K:
         case KEY_DOWN:
         case KEY_NUM_2:
             Game.get().fireItem(Direction.SOUTH);
             break;
         case KEY_L:
-        // case KEY_L:
         case KEY_RIGHT:
         case KEY_NUM_6:
             Game.get().fireItem(Direction.EAST);
             break;
         case KEY_H:
-        // case KEY_J:
         case KEY_LEFT:
         case KEY_NUM_4:
             Game.get().fireItem(Direction.WEST);
             break;
-        // case KEY_O:
         case KEY_U:
         case KEY_NUM_9:
             Game.get().fireItem(Direction.NORTHEAST);
             break;
-        // case KEY_N:
         case KEY_B:
         case KEY_NUM_1:
             Game.get().fireItem(Direction.SOUTHWEST);
             break;
-        // case KEY_U:
         case KEY_Y:
         case KEY_NUM_7:
             Game.get().fireItem(Direction.NORTHWEST);
             break;
-        // case KEY_M:
         case KEY_N:
         case KEY_NUM_3:
             Game.get().fireItem(Direction.SOUTHEAST);
@@ -278,11 +255,9 @@ public class InputManager extends FocusPanel implements GameListener {
             Game.get().mainMenu();
             break;
         case KEY_A:
-        // case KEY_PAGEUP:
             Game.get().selectUp();
             break;
         case KEY_S:
-        // case KEY_PAGEDOWN:
             Game.get().selectDown();
             break;
         case KEY_D:
@@ -330,13 +305,11 @@ public class InputManager extends FocusPanel implements GameListener {
         case KEY_0:
             Game.get().pickupItem(9);
             break;
-		// case KEY_I:
         case KEY_K:
 		case KEY_UP:
         case KEY_NUM_8:
             Game.get().move(Direction.NORTH);
             break;
-		// case KEY_K:
         case KEY_J:
 		case KEY_DOWN:
         case KEY_NUM_2:
@@ -347,28 +320,23 @@ public class InputManager extends FocusPanel implements GameListener {
 		case KEY_NUM_6:
             Game.get().move(Direction.EAST);
             break;
-		// case KEY_J:
         case KEY_H:
 		case KEY_LEFT:
         case KEY_NUM_4:
             Game.get().move(Direction.WEST);
             break;
-		// case KEY_O:
         case KEY_U:
         case KEY_NUM_9:
             Game.get().move(Direction.NORTHEAST);
             break;
-		// case KEY_N:
         case KEY_B:
         case KEY_NUM_1:
             Game.get().move(Direction.SOUTHWEST);
             break;
-		// case KEY_U:
         case KEY_Y:
         case KEY_NUM_7:
             Game.get().move(Direction.NORTHWEST);
             break;
-		// case KEY_M:
         case KEY_N:
         case KEY_NUM_3:
             Game.get().move(Direction.SOUTHEAST);

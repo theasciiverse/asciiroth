@@ -45,14 +45,16 @@ public class HTMLDialog extends CenteredPopupPanel {
         spanel.setHeight("19em");
         addComponent(spanel);
         
-        final HTMLDialog that = this;
         addButton(new MousyButton("5em", "Close", new ClickListener() {
             public void onClick(Widget sender) {
-                that.cancel();
+                cancel();
             }
         }));
     }
-    
+    @Override
+    protected void doDefault() {
+        cancel();
+    }
     public void displayHTML(String url) {
         Game.get().pauseGame();
         try {
