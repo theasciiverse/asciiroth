@@ -58,7 +58,6 @@ public class Rhindle extends AbstractAgent implements Animated {
     }
     @Override
     public void onDie(Event event, Cell agentLoc) {
-        Events.get().fireMessage(agentLoc, "I'm dead...");
         event.getBoard().fireColorEvent(event, color);
     }
     public void onTick(Context ctx, Cell cell, int tick) {

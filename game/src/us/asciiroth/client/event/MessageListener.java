@@ -20,6 +20,8 @@ import us.asciiroth.client.board.Cell;
 public interface MessageListener {
     public void message(Cell cell, String message);
     public void modalMessage(String message);
-    public void displayMessages();
-    public void hideMessages();
+    public void clearCurrentCell();
+    public void clearCell(Cell cell);
+    public void endMessageHandling();
+    public void hideAllMessages();
 }

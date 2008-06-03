@@ -15,16 +15,22 @@
  */
 package us.asciiroth.client.ui;
 
-import us.asciiroth.client.util.Util;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.Iterator;
+import java.util.List;
 
 import com.google.gwt.user.client.Element;
 
 public class CellMessagePanel2 extends CellPanel {
     
+    private long lastVisited;
     private Element td;
+    private List<String> messages;
     
     public CellMessagePanel2() {
         super("n-message", false, false);
+        this.messages = new ArrayList<String>();
     }
     public Element getTd() {
         return td;
@@ -36,20 +42,32 @@ public class CellMessagePanel2 extends CellPanel {
     public boolean isInUse() {
         return (td != null);
     }
-    public void addMessage(String message) {
-        label.setHTML(label.getHTML()+message+"<br/><br/><br/><br/><br/><br/><br/>");
+    public long getLastVisited() {
+        return lastVisited;
     }
-    /*
-    public void setMessages(List messages) {
-        StringBuffer sb = new StringBuffer();
-        for (int i=0, len = messages.size(); i < len; i++) {
-            sb.append(messages.get(i));
-            sb.append("<br/>");
+    public void clearMessages() {
+        messages.clear();
+    }
+    public void addMessage(String message) {
+        lastVisited = new Date().getTime();
+        messages.add(message);
+        
+        StringBuilder sb = new StringBuilder();
+        for (Iterator<String> i = messages.iterator(); i.hasNext();) {
+            sb.append(i.next());
+            if (i.hasNext()) {
+                sb.append("<br/>");
+            }
         }
-        Log.get().debug(sb.toString());
         label.setHTML(sb.toString());
     }
-    */
+    public void display(final int left, final int top) {
+        setPopupPositionAndShow(new PositionCallback() {
+            public void setPosition(int offsetWidth, int offsetHeight) {
+                setPopupPosition(left, top);
+            }
+        });
+    }
     public boolean overlaps(CellMessagePanel2 peer) {
         int peerX = peer.getAbsoluteLeft();
         int peerY = peer.getAbsoluteTop();
@@ -57,7 +75,6 @@ public class CellMessagePanel2 extends CellPanel {
         int peerHeight = peer.getOffsetHeight()+peerY;
         return overlaps(peerX, peerY, peerWidth, peerHeight);
     }
-    
     public boolean overlaps(Element td) {
         int peerX = td.getAbsoluteLeft();
         int peerY = td.getAbsoluteTop();
@@ -65,7 +82,6 @@ public class CellMessagePanel2 extends CellPanel {
         int peerHeight = td.getOffsetHeight()+peerY;
         return overlaps(peerX, peerY, peerWidth, peerHeight);
     }
-    
     private boolean overlaps(int peerLeft, int peerTop, int peerRight, int peerBottom) {
         int left = getAbsoluteLeft();
         int top = getAbsoluteTop();

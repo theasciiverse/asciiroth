@@ -261,14 +261,24 @@ public class Events {
             messageListeners.modalMessage(message);
         }
     }
-    public void fireDisplayMessages() {
+    public void fireEndMessageHandling() {
         if (messageListeners != null) {
-            messageListeners.displayMessages();
+            messageListeners.endMessageHandling();
         }
     }
-    public void fireHideMessages() {
+    public void fireClearCurrentCell() {
         if (messageListeners != null) {
-            messageListeners.hideMessages();
+            messageListeners.clearCurrentCell();
+        }
+    }
+    public void fireClearCell(Cell cell) {
+        if (messageListeners != null) {
+            messageListeners.clearCell(cell);
+        }
+    }
+    public void fireHideAllMessages() {
+        if (messageListeners != null) {
+            messageListeners.hideAllMessages();
         }
     }
 }

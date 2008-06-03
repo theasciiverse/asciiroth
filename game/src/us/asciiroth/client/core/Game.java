@@ -485,8 +485,6 @@ public class Game implements HasBoard {
                 adj.getTerrain().onAdjacentTo(event, current);    
             }
             current.getTerrain().onEnter(event, player, current, current, null);
-            // TODO: This is a hack, I believe, to force messages to display
-            Events.get().fireDisplayMessages();
         }
     }
     
@@ -494,7 +492,7 @@ public class Game implements HasBoard {
      * Land the player after a save, without firing events on the cell.
      */
     public void landWithoutEvents() {
-        Events.get().fireHideMessages();
+        Events.get().fireHideAllMessages();
         DOM.setStyleAttribute(DOM.getElementById("layout"), "visibility", "visible");
         DOM.setStyleAttribute(DOM.getElementById("loading"), "visibility", "hidden");
         loadingTimer = null;
@@ -674,7 +672,7 @@ public class Game implements HasBoard {
         if (loadingTimer != null) {
             return;
         }
-        Events.get().fireHideMessages();
+        Events.get().fireHideAllMessages();
         loadingTimer = new Timer() {
             @Override
             public void run() {
@@ -696,7 +694,7 @@ public class Game implements HasBoard {
         if (loadingTimer != null) {
             return;
         }
-        Events.get().fireHideMessages();
+        Events.get().fireHideAllMessages();
         
         // Diagonals now allowed... there's no way you can tie two maps together
         // where a diagonal move won't lead you into rock, unless we preload the 

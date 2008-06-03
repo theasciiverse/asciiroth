@@ -22,11 +22,13 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.items.Grenade;
 
 /**
  * Impassable but items can be thrown across it. If an item lands such that 
@@ -55,6 +57,14 @@ public class Pit extends LowImpassableTerrain {
     // onDrop() in Impassable cancels the drop, causing things that fly over a pit
     // and then get forced to land there to disappear. That's what we want though
     // we'd like to add a message.
+    
+    @Override
+    public void onDrop(Event event, Cell cell, Item item) {
+        // Grenades just blow up.
+        if (!(item instanceof Grenade)) {
+            event.cancel(cell, "The " + item.getName().toLowerCase() + " falls into the pit");    
+        }
+    }
     
     /** Type serializer. */
     public static final Serializer SERIALIZER = new TypeOnlySerializer<Pit>() {

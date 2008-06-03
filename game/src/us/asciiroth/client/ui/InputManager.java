@@ -153,7 +153,7 @@ public class InputManager extends FocusPanel implements GameListener {
         int tempCharCode = this.charCode;
         charCode = -1;
         
-        Events.get().fireHideMessages();
+        Events.get().fireClearCurrentCell();
         if (isThrowCommand) {
             handleThrow(tempCharCode);
         } else if (isSpecialCommand) {
@@ -164,11 +164,14 @@ public class InputManager extends FocusPanel implements GameListener {
         if (tempCharCode != KEY_T) {
             isThrowCommand = false;
         }
+        Events.get().fireEndMessageHandling();
+        /*
         if (tempCharCode != KEY_ESC) {
             // Sigh... all this work and it turns out that where you display messages
             // depends on knowledge of the direction of an event...
             Events.get().fireDisplayMessages();
         }
+        */
     }
     
     private void handleThrow(int charCode) {

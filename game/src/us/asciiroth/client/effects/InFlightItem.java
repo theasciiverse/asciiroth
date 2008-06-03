@@ -27,6 +27,7 @@ import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Ammunition;
 
 /**
@@ -113,6 +114,9 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
             endFlight(e, cell);
         } else {
             cell.getEffects().moveEffectTo(next, this);
+            if (originator == e.getPlayer()) {
+                Events.get().fireClearCell(next);
+            }
         }
     }
     

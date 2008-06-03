@@ -16,6 +16,7 @@
 package us.asciiroth.client.ui;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import us.asciiroth.client.board.Cell;
@@ -27,56 +28,87 @@ import us.asciiroth.client.event.MessageListener;
 import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Element;
+import com.google.gwt.user.client.Timer;
 import com.google.gwt.user.client.Window;
-import com.google.gwt.user.client.ui.PopupPanel.PositionCallback;
 
 /**
  * This could be cleverer. I'm so very tired right now.
  *
  */
-public class MessageManager implements GameListener, MessageListener {
+public class MessageManager extends Timer implements GameListener, MessageListener {
 
     private HasBoard hasBoard;
-    // private String modalMessage;
-    // private Map<Cell, List<String>> messages;
     private CellMessageModalPanel modalPanel;
     
     private List<CellMessagePanel2> panels;
     
     public MessageManager(HasBoard hasBoard) {
         this.hasBoard = hasBoard;
-        // this.messages = new HashMap<Cell, List<String>>();
-        // this.modalPanel = new CellMessageModalPanel();
         this.panels = new ArrayList<CellMessagePanel2>();
+        scheduleRepeating(1000);
     }
     public void onGamePaused() {
-        hideMessages();
+        hideAllMessages();
     }
     public void onGameResumed() {
+    }
+    @Override
+    public void run() {
+        long now = new Date().getTime();
+        for (CellMessagePanel2 panel : panels) {
+            if (panel.isInUse() && ((panel.getLastVisited()+2500) < now)) {
+                panel.reset(null);
+                panel.hide();
+            }
+        }
+    }
+    public void hideAllMessages() {
+        for (CellMessagePanel2 panel : panels) {
+            panel.reset(null);
+            panel.hide();
+        }
     }
     public void modalMessage(String message) {
         Cell current = hasBoard.getBoard().getCurrentCell();
         modalPanel.setMessage(message);
         modalPanel.display( current.getTd() );
     }
-    
     public void message(Cell cell, String message) {
         CellMessagePanel2 panel = getMessagePanel(cell.getTd());
         panel.addMessage(message);
         displayPanel(panel);
     }
     
-    public void hideMessages() {
-        // modalMessage = null;
-        // messages.clear();
+    public void endMessageHandling() {
+        displayMessages();
+        clearCell( hasBoard.getBoard().getCurrentCell() );
+        // Any new messages need to replace existing ones.
         for (CellMessagePanel2 panel : panels) {
-            panel.reset(null);
-            panel.hide();
+            panel.clearMessages();
         }
     }
-    
-    // TODO Rename to displayInventory(), and target when this is called?
-    public void displayMessages() {
+    public void clearCurrentCell() {
+        Cell current = hasBoard.getBoard().getCurrentCell();
+        for (CellMessagePanel2 panel : panels) {
+            if (panel.getTd() == current.getTd()) {
+                panel.reset(null);
+                panel.hide();
+            }
+        }
+    }
+    /**
+     * Hide any messages that would obscure this cell.
+     * @param cell
+     */
+    public void clearCell(Cell cell) {
+        for (CellMessagePanel2 panel : panels) {
+            if (panel.overlaps(cell.getTd())) {
+                panel.reset(null);
+                panel.hide();
+            }
+        }
+    }
+    private void displayMessages() {
         Cell current = hasBoard.getBoard().getCurrentCell();
         if (!current.isBagEmpty()) {
             StringBuilder sb = new StringBuilder();
@@ -90,12 +122,13 @@ public class MessageManager implements GameListener, MessageListener {
                 sb.append(j + ". ");
                 sb.append(Util.renderSymbolAndLabel(
                     hasBoard.getBoard().isOutside(), (Item)entry.getPiece(), entry.getCount()));
-                sb.append("<br/>");
+                if (i < (len-1)) {
+                    sb.append("<br/>");    
+                }
             }
             message(current, sb.toString());
         }
     }
-    
     private CellMessagePanel2 getMessagePanel(Element el) {
         CellMessagePanel2 found = null;
         // Already a panel for this cell?
@@ -131,7 +164,7 @@ public class MessageManager implements GameListener, MessageListener {
      * @param panel
      * @return  true if the position is good as is.
      */
-    private boolean cleanPosition(CellMessagePanel2 panel) {
+    private boolean positionDoesNotOverlap(CellMessagePanel2 panel) {
         for (CellMessagePanel2 peer : panels) {
             if (peer != panel && panel.overlaps(peer)) {
                 return false;
@@ -144,23 +177,16 @@ public class MessageManager implements GameListener, MessageListener {
         // Does it extend off the page? The panel's left is not less than 5 and 
         // it's top plus its height (and padding) are not greater than the window's height
         int bottom = (panel.getAbsoluteTop() + panel.getOffsetHeight() + 5);
-        Log.get().debug("Bottom is at: " + bottom + " and clientHeight is: " + Window.getClientHeight());
-        if ((panel.getAbsoluteLeft() > 5) && (bottom < Window.getClientHeight())) {
-            Log.get().debug("clean");
-        } else {
-            Log.get().debug("Not clean");
-        }
         return (panel.getAbsoluteLeft() > 5) && (bottom < Window.getClientHeight());
     }
     
     private void displayPanel(CellMessagePanel2 panel) {
         for (int i=0; i < POSITIONS.length; i++) {
             POSITIONS[i].position(panel);
-            if (cleanPosition(panel)) {
+            if (positionDoesNotOverlap(panel)) {
                 return;
             }
         }
-        Log.get().debug("panel ran out of positions: " + panel.label.getHTML());
     }
     
     private interface Positioner {
@@ -169,70 +195,52 @@ public class MessageManager implements GameListener, MessageListener {
     
     private static final Positioner RightDownPositioner = new Positioner() {
         public void position(final CellMessagePanel2 panel) {
-            Log.get().debug("-- RightDownPositioner");
-            final int top = panel.getTd().getAbsoluteTop();
             final int left = panel.getTd().getAbsoluteLeft() + panel.getTd().getOffsetWidth() + 6;
-            panel.setPopupPositionAndShow(new PositionCallback() {
-                public void setPosition(int offsetWidth, int offsetHeight) {
-                    panel.setPopupPosition(left, top);
-                }
-            });
+            final int top = panel.getTd().getAbsoluteTop();
+            panel.display(left, top);
         }
     };
-    // TODO: RightUpPositioner
+    private static final Positioner RightUpPositioner = new Positioner() {
+        public void position(final CellMessagePanel2 panel) {
+            final int left = panel.getTd().getAbsoluteLeft() + panel.getTd().getOffsetWidth() + 6;
+            final int top = panel.getTd().getAbsoluteTop() - panel.getOffsetHeight() + panel.getTd().getOffsetHeight() + 3;
+            panel.display(left, top);
+        }
+    };
     private static final Positioner LeftDownPositioner = new Positioner() {
         public void position(final CellMessagePanel2 panel) {
-            Log.get().debug("-- LeftDownPositioner");
-            final int top = panel.getTd().getAbsoluteTop();
             // The constant offset is necessary or the panel thinks it overlaps with the td itself.
             // I'd actually like the panel to be a little closer to the td.
             final int left = panel.getTd().getAbsoluteLeft() - panel.getOffsetWidth() - 1;
-            panel.setPopupPositionAndShow(new PositionCallback() {
-                public void setPosition(int offsetWidth, int offsetHeight) {
-                    panel.setPopupPosition(left, top);
-                }
-            });
+            final int top = panel.getTd().getAbsoluteTop();
+            panel.display(left, top);
         }
     };
     private static final Positioner LeftUpPositioner = new Positioner() {
         public void position(final CellMessagePanel2 panel) {
-            Log.get().debug("-- LeftUpPositioner");
-            final int top = panel.getTd().getAbsoluteTop() + panel.getTd().getOffsetHeight() - panel.getOffsetHeight() + 3;
             // The constant offset is necessary or the panel thinks it overlaps with the td itself.
             // I'd actually like the panel to be a little closer to the td.
             final int left = panel.getTd().getAbsoluteLeft() - panel.getOffsetWidth() - 1;
-            panel.setPopupPositionAndShow(new PositionCallback() {
-                public void setPosition(int offsetWidth, int offsetHeight) {
-                    panel.setPopupPosition(left, top);
-                }
-            });
+            final int top = panel.getTd().getAbsoluteTop() + panel.getTd().getOffsetHeight() - panel.getOffsetHeight() + 3;
+            panel.display(left, top);
         }
     };
     private static final Positioner BelowPositioner = new Positioner() {
         public void position(final CellMessagePanel2 panel) {
-            Log.get().debug("-- BelowPositioner");
-            final int top = panel.getTd().getAbsoluteTop() + panel.getTd().getOffsetHeight() + 7;
             final int left = panel.getTd().getAbsoluteLeft() + 3;
-            panel.setPopupPositionAndShow(new PositionCallback() {
-                public void setPosition(int offsetWidth, int offsetHeight) {
-                    panel.setPopupPosition(left, top);
-                }
-            });
+            final int top = panel.getTd().getAbsoluteTop() + panel.getTd().getOffsetHeight() + 7;
+            panel.display(left, top);
         }
     };
     private static final Positioner AbovePositioner = new Positioner() {
         public void position(final CellMessagePanel2 panel) {
-            Log.get().debug("-- AbovePositioner");
-            final int top = panel.getTd().getAbsoluteTop() - panel.getOffsetHeight();
             final int left = panel.getTd().getAbsoluteLeft();
-            panel.setPopupPositionAndShow(new PositionCallback() {
-                public void setPosition(int offsetWidth, int offsetHeight) {
-                    panel.setPopupPosition(left, top);
-                }
-            });
+            final int top = panel.getTd().getAbsoluteTop() - panel.getOffsetHeight();
+            panel.display(left, top);
         }
     };
     private static final Positioner[] POSITIONS = {
-        RightDownPositioner, /* RightUpPositioner, */ LeftDownPositioner, LeftUpPositioner, BelowPositioner, AbovePositioner
+        RightDownPositioner, RightUpPositioner, LeftDownPositioner, 
+        LeftUpPositioner, BelowPositioner, AbovePositioner
     };
 }
