@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.ui;
 
-import java.util.List;
+import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Element;
 
@@ -29,12 +29,17 @@ public class CellMessagePanel2 extends CellPanel {
     public Element getTd() {
         return td;
     }
-    public void setTd(Element element) {
+    public void reset(Element element) {
         this.td = element;
+        label.setHTML("");
     }
     public boolean isInUse() {
         return (td != null);
     }
+    public void addMessage(String message) {
+        label.setHTML(label.getHTML()+message+"<br/><br/><br/><br/><br/><br/><br/>");
+    }
+    /*
     public void setMessages(List messages) {
         StringBuffer sb = new StringBuffer();
         for (int i=0, len = messages.size(); i < len; i++) {
@@ -44,6 +49,7 @@ public class CellMessagePanel2 extends CellPanel {
         Log.get().debug(sb.toString());
         label.setHTML(sb.toString());
     }
+    */
     public boolean overlaps(CellMessagePanel2 peer) {
         int peerX = peer.getAbsoluteLeft();
         int peerY = peer.getAbsoluteTop();
@@ -60,23 +66,13 @@ public class CellMessagePanel2 extends CellPanel {
         return overlaps(peerX, peerY, peerWidth, peerHeight);
     }
     
-    private boolean overlaps(int peerX, int peerY, int peerWidth, int peerHeight) {
-        int x = getAbsoluteLeft();
-        int y = getAbsoluteTop();
-        int width = getOffsetWidth()+x;
-        int height = getOffsetHeight()+y;
-        /*
-        StringBuffer sb = new StringBuffer("this ");
-        sb.append(Util.format("x: {0}, y: {1}, w: {2}, h: {3}", x, y, width, height));
-        sb.append(Util.format(" / that x: {0}, y: {1}, w: {2}, h: {3}", peerX, peerY, peerWidth, peerHeight));
-        Log.get().debug(sb.toString());
-        */
+    private boolean overlaps(int peerLeft, int peerTop, int peerRight, int peerBottom) {
+        int left = getAbsoluteLeft();
+        int top = getAbsoluteTop();
+        int right = left+getOffsetWidth();
+        int bottom = top+getOffsetHeight();
         
-        // They overlap if either's upper-left hand corner is inside
-        // the other one. Are there better ways?
-        boolean a = (peerX >= x && peerX <= width) && (peerY >= y && peerY <= height);
-        boolean b = (x >= peerX && x <= peerWidth) && (y >= peerY && y <= peerHeight);
-        return (a | b);
+        // The reverse of tests that verify the rectangles do NOT overlap
+        return !(bottom < peerTop || top > peerBottom || right < peerLeft || left > peerRight);
     }
-    
 }

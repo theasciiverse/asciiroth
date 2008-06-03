@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Player;
@@ -262,7 +261,7 @@ public class Events {
             messageListeners.modalMessage(message);
         }
     }
-    public void fireDisplayMessages(Direction direction) {
+    public void fireDisplayMessages() {
         if (messageListeners != null) {
             messageListeners.displayMessages();
         }

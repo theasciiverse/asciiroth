@@ -154,13 +154,12 @@ public class InputManager extends FocusPanel implements GameListener {
         charCode = -1;
         
         Events.get().fireHideMessages();
-        Direction d = null;
         if (isThrowCommand) {
-            d = handleThrow(tempCharCode);
+            handleThrow(tempCharCode);
         } else if (isSpecialCommand) {
-            d = handleSpecialCommand(tempCharCode);
+            handleSpecialCommand(tempCharCode);
         } else {
-            d = handleCommand(tempCharCode);
+            handleCommand(tempCharCode);
         }
         if (tempCharCode != KEY_T) {
             isThrowCommand = false;
@@ -168,100 +167,116 @@ public class InputManager extends FocusPanel implements GameListener {
         if (tempCharCode != KEY_ESC) {
             // Sigh... all this work and it turns out that where you display messages
             // depends on knowledge of the direction of an event...
-            Events.get().fireDisplayMessages(d);
+            Events.get().fireDisplayMessages();
         }
     }
     
-    private Direction handleThrow(int charCode) {
+    private void handleThrow(int charCode) {
         switch(charCode) {
         case KEY_K:
         // case KEY_I:
         case KEY_UP:
         case KEY_NUM_8:
-            return Game.get().throwItem(Direction.NORTH);
+            Game.get().throwItem(Direction.NORTH);
+            break;
         // case KEY_K:
         case KEY_J:
         case KEY_DOWN:
         case KEY_NUM_2:
-            return Game.get().throwItem(Direction.SOUTH);
+            Game.get().throwItem(Direction.SOUTH);
+            break;
         // case KEY_L:
         case KEY_L:
         case KEY_RIGHT:
         case KEY_NUM_6:
-            return Game.get().throwItem(Direction.EAST);
+            Game.get().throwItem(Direction.EAST);
+            break;
         // case KEY_J:
         case KEY_H:
         case KEY_LEFT:
         case KEY_NUM_4:
-            return Game.get().throwItem(Direction.WEST);
+            Game.get().throwItem(Direction.WEST);
+            break;
         // case KEY_O:
         case KEY_U:
         case KEY_NUM_9:
-            return Game.get().throwItem(Direction.NORTHEAST);
+            Game.get().throwItem(Direction.NORTHEAST);
+            break;
         // case KEY_N:
         case KEY_B:
         case KEY_NUM_1:
-            return Game.get().throwItem(Direction.SOUTHWEST);
+            Game.get().throwItem(Direction.SOUTHWEST);
+            break;
         // case KEY_U:
         case KEY_Y:
         case KEY_NUM_7:
-            return Game.get().throwItem(Direction.NORTHWEST);
+            Game.get().throwItem(Direction.NORTHWEST);
+            break;
         // case KEY_M:
         case KEY_N:
         case KEY_NUM_3:
-            return Game.get().throwItem(Direction.SOUTHEAST);
+            Game.get().throwItem(Direction.SOUTHEAST);
+            break;
         }
-        return null;
     }
     
-    private Direction handleSpecialCommand(int charCode) {
+    private void handleSpecialCommand(int charCode) {
         switch(charCode) {
         case KEY_COMMA: // less than
         case KEY_COMMA_OPERA:
-            return Game.get().move(Direction.UP);
+            Game.get().move(Direction.UP);
+            break;
         case KEY_PERIOD: // greater than
         case KEY_PERIOD_OPERA: // greater than
-            return Game.get().move(Direction.DOWN);
+            Game.get().move(Direction.DOWN);
+            break;
         case KEY_K:
         // case KEY_I:
         case KEY_UP:
         case KEY_NUM_8:
-            return Game.get().fireItem(Direction.NORTH);
+            Game.get().fireItem(Direction.NORTH);
+            break;
         case KEY_J:
         // case KEY_K:
         case KEY_DOWN:
         case KEY_NUM_2:
-            return Game.get().fireItem(Direction.SOUTH);
+            Game.get().fireItem(Direction.SOUTH);
+            break;
         case KEY_L:
         // case KEY_L:
         case KEY_RIGHT:
         case KEY_NUM_6:
-            return Game.get().fireItem(Direction.EAST);
+            Game.get().fireItem(Direction.EAST);
+            break;
         case KEY_H:
         // case KEY_J:
         case KEY_LEFT:
         case KEY_NUM_4:
-            return Game.get().fireItem(Direction.WEST);
+            Game.get().fireItem(Direction.WEST);
+            break;
         // case KEY_O:
         case KEY_U:
         case KEY_NUM_9:
-            return Game.get().fireItem(Direction.NORTHEAST);
+            Game.get().fireItem(Direction.NORTHEAST);
+            break;
         // case KEY_N:
         case KEY_B:
         case KEY_NUM_1:
-            return Game.get().fireItem(Direction.SOUTHWEST);
+            Game.get().fireItem(Direction.SOUTHWEST);
+            break;
         // case KEY_U:
         case KEY_Y:
         case KEY_NUM_7:
-            return Game.get().fireItem(Direction.NORTHWEST);
+            Game.get().fireItem(Direction.NORTHWEST);
+            break;
         // case KEY_M:
         case KEY_N:
         case KEY_NUM_3:
-            return Game.get().fireItem(Direction.SOUTHEAST);
+            Game.get().fireItem(Direction.SOUTHEAST);
+            break;
         }
-        return null;
     }
-	private Direction handleCommand(int charCode) {
+	private void handleCommand(int charCode) {
         switch(charCode) {
         case KEY_ESC:
             Game.get().mainMenu();
@@ -323,38 +338,45 @@ public class InputManager extends FocusPanel implements GameListener {
         case KEY_K:
 		case KEY_UP:
         case KEY_NUM_8:
-            return Game.get().move(Direction.NORTH);
+            Game.get().move(Direction.NORTH);
+            break;
 		// case KEY_K:
         case KEY_J:
 		case KEY_DOWN:
         case KEY_NUM_2:
-            return Game.get().move(Direction.SOUTH);
+            Game.get().move(Direction.SOUTH);
+            break;
 		case KEY_L:
 		case KEY_RIGHT:
 		case KEY_NUM_6:
-            return Game.get().move(Direction.EAST);
+            Game.get().move(Direction.EAST);
+            break;
 		// case KEY_J:
         case KEY_H:
 		case KEY_LEFT:
         case KEY_NUM_4:
-            return Game.get().move(Direction.WEST);
+            Game.get().move(Direction.WEST);
+            break;
 		// case KEY_O:
         case KEY_U:
         case KEY_NUM_9:
-            return Game.get().move(Direction.NORTHEAST);
+            Game.get().move(Direction.NORTHEAST);
+            break;
 		// case KEY_N:
         case KEY_B:
         case KEY_NUM_1:
-            return Game.get().move(Direction.SOUTHWEST);
+            Game.get().move(Direction.SOUTHWEST);
+            break;
 		// case KEY_U:
         case KEY_Y:
         case KEY_NUM_7:
-            return Game.get().move(Direction.NORTHWEST);
+            Game.get().move(Direction.NORTHWEST);
+            break;
 		// case KEY_M:
         case KEY_N:
         case KEY_NUM_3:
-            return Game.get().move(Direction.SOUTHEAST);
+            Game.get().move(Direction.SOUTHEAST);
+            break;
 		}
-        return null;
 	}
 }

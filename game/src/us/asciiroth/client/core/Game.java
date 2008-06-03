@@ -374,7 +374,7 @@ public class Game implements HasBoard {
     /* In-game actions
     /* --------------------------------------------------------------------- */
     
-    public Direction fireItem(Direction dir) {
+    public void fireItem(Direction dir) {
         Item item = player.getBag().getSelected();
         if (item instanceof RangedWeapon) {
             RangedWeapon weapon = (RangedWeapon)item;
@@ -383,7 +383,6 @@ public class Game implements HasBoard {
             Ammunition ammo = weapon.getAmmunition();
             shoot(event, current, player, ammo, dir);
         }
-        return dir;
     }
     
     public void shoot(Cell agentLoc, Agent agent, Ammunition ammo, Targeting targeting) {
@@ -408,25 +407,24 @@ public class Game implements HasBoard {
         Events.get().fireMessage(board.getCurrentCell(), "Throw in what direction?");
     }
     
-    public Direction throwItem(Direction direction) {
+    public void throwItem(Direction direction) {
         Event event = createEvent();
         Item item = player.getBag().getSelected();
         if (item == PlayerBag.EMPTY_HANDED) {
-            return direction;
+            return;
         }
         Cell current = board.getCurrentCell();
         InFlightItem flier = new InFlightItem(item, direction, player, Player.THROW_DISTANCE);
         current.getTerrain().onFlyOver(event, current, flier);
         if (event.isCancelled()) {
-            return direction;
+            return;
         }
         item.onThrow(event, current);
         if (event.isCancelled()) {
-            return direction;
+            return;
         }
         player.getBag().remove(item);
         current.getEffects().addInFlightItem(flier);
-        return direction;
     }
     
     public void agentMove(Cell agentLoc, Agent agent, Targeting targeting) {
@@ -488,7 +486,7 @@ public class Game implements HasBoard {
             }
             current.getTerrain().onEnter(event, player, current, current, null);
             // TODO: This is a hack, I believe, to force messages to display
-            Events.get().fireDisplayMessages(null);
+            Events.get().fireDisplayMessages();
         }
     }
     
@@ -502,14 +500,14 @@ public class Game implements HasBoard {
         loadingTimer = null;
     }
     
-    public Direction move(Direction direction) {
+    public void move(Direction direction) {
         final Event event = createEvent();
         Cell origin = board.getCurrentCell();
         Cell target = origin.getAdjacentCell(direction);
         
         origin.getTerrain().onExit(event, player, origin, target, direction);
         if (event.isCancelled()) {
-            return direction;
+            return;
         }
         // if they're equal, player is going up or down. onEnter, et al,
         // these are irrelevant for up/down, but the game must ensure 
@@ -517,18 +515,18 @@ public class Game implements HasBoard {
         // if (target == null || target.equals(origin)) {
         if (target == null) {
             moveOffBoard(event, direction);
-            return direction;
+            return;
         }
         target.getTerrain().onEnter(event, player, origin, target, direction);
         if (event.isCancelled()) {
-            return direction;
+            return;
         }
         if (target.getAgent() != null) {
             Agent agent = target.getAgent();
             player.onHit(event, target, agent, direction);
             agent.onHitBy(event, target, player, direction);
             if (event.isCancelled()) {
-                return direction;
+                return;
             }
         }
         origin.getTerrain().onNotAdjacentTo(event, origin);
@@ -550,7 +548,6 @@ public class Game implements HasBoard {
         if (!target.isBagEmpty()) {
             target.onSteppedOn(event, target, player);
         }
-        return direction;
     }
     /**
      * Do not allow an agent to move due to animation, when we're in the middle
