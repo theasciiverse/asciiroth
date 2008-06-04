@@ -31,7 +31,6 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Terrain;
-import us.asciiroth.client.ui.Log;
 
 /**
  * The main model object in the game, the board represents the 

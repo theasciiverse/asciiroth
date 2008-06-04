@@ -51,6 +51,11 @@ public class MainMenu extends CenteredPopupPanel {
         isTestGame = Game.get().isTestGame();
         isDesktopApp = Game.get().getProfile().isAirProvided();
         hasPersistence = Game.get().getProfile().isPersistenceProvided();
+        if (!hasPersistence) {
+            Log.get().debug("No persistence");
+        } else {
+            Log.get().debug("Persistence");
+        }
         
         playGame = new MousyButton("10em", "Play", new ClickListener() {
             public void onClick(Widget sender) {
@@ -67,8 +72,6 @@ public class MainMenu extends CenteredPopupPanel {
                 }
             });
             addComponent(saveGame);
-        }
-        if (hasPersistence && !isTestGame) {
             loadGame = new MousyButton("10em", "Load Game", new ClickListener() {
                 public void onClick(Widget sender) {
                     hide();
@@ -123,10 +126,19 @@ public class MainMenu extends CenteredPopupPanel {
         }
         super.display();
         if (hasPersistence && !isTestGame) {
+            if (loadGame == null) {
+                throw new RuntimeException("loadGame is null");
+            }
             loadGame.setFocus(true);
         } else if (inProgress || isTestGame) {
+            if (playGame == null) {
+                throw new RuntimeException("loadGame is null");
+            }
             playGame.setFocus(true);
         } else {
+            if (newGame == null) {
+                throw new RuntimeException("loadGame is null");
+            }
             newGame.setFocus(true);
         }
     }

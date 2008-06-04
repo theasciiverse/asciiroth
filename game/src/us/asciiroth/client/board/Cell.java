@@ -429,13 +429,6 @@ public class Cell {
         
         Effect effect = (!hasNoEffects()) ? getEffects().last() : null;
         
-        
-        // TODO:  If you do effects last, then fire looks good (appears on top of trees);
-        // but bullets fly over and obscure agents, which is odd, and death effects
-        // sometimes don't happen. If you do agent last, then the bullet/death stuff
-        // is fixed, but you don't see fire on top of trees. You can't win.
-        
-        
         // If the piece is an under effect or the top effect is an under effect...
         if (piece instanceof Effect && !((Effect)piece).isAboveAgent()) {
             sym.addSymbol(symbol, outside);

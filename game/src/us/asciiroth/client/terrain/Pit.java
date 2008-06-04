@@ -62,6 +62,7 @@ public class Pit extends LowImpassableTerrain {
     public void onDrop(Event event, Cell cell, Item item) {
         // Grenades just blow up.
         if (!(item instanceof Grenade)) {
+            // TODO: Language won't support all item names
             event.cancel(cell, "The " + item.getName().toLowerCase() + " falls into the pit");    
         }
     }

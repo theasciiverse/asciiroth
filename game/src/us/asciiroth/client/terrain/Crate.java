@@ -26,8 +26,11 @@ import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.effects.Open;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Crowbar;
+
+import com.google.gwt.user.client.Command;
 
 /**
  * A large box that can be broken open with a large hammer, to reveal an item. 
@@ -59,18 +62,31 @@ public class Crate extends AbstractTerrain {
             Item item = event.getPlayer().getBag().getSelected();
             if (item instanceof Crowbar) {
                 if (this.item == null) {
-                    Events.get().fireMessage(to, "You pry open the crate, but nothing is inside it");                    
-                    to.setTerrain((Terrain)Registry.get().getPiece(Floor.class));
+                    openCrate(to);
+                    Events.get().fireMessage(to, "You pry open the crate, but nothing is inside it");
+                    
                 } else {
+                    // TODO: Language won't support all item names
+                    openCrate(to);
                     Events.get().fireMessage(to, "You pry open the crate and find a "+this.item.getName()+" inside");
-                    to.getBag().add(this.item);
-                    to.setTerrain((Terrain)Registry.get().getPiece(Floor.class));
+                    
                 }
             } else {
                 Events.get().fireMessage(to, "A large crate. It cannot be moved but it could be pried open");
             }
         }
     }
+    private void openCrate(final Cell to) {
+        to.getEffects().add(new Open(new Command() {
+            public void execute() {
+                if (item != null) {
+                    to.getBag().add(item);    
+                }
+                to.setTerrain((Terrain)Registry.get().getPiece(Boards.class));
+            }
+        }));
+    }
+    
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<Crate>() {
         public Crate create(String[] args) {

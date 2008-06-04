@@ -98,6 +98,7 @@ import us.asciiroth.client.items.fish.Sturgeon;
 import us.asciiroth.client.items.fish.Trout;
 import us.asciiroth.client.terrain.Altar;
 import us.asciiroth.client.terrain.BeeHive;
+import us.asciiroth.client.terrain.Boards;
 import us.asciiroth.client.terrain.BubblingLava;
 import us.asciiroth.client.terrain.Bushes;
 import us.asciiroth.client.terrain.CaveEntrance;
@@ -395,6 +396,7 @@ public class Registry {
         /* --------------------------------------------------------------------- */
         add(Altar.class, Altar.SERIALIZER);
         add(AgentGate.class, AgentGate.SERIALIZER);
+        add(Boards.class, Boards.SERIALIZER);
         add(BeeHive.class, BeeHive.SERIALIZER);
         add(BubblingLava.class, BubblingLava.SERIALIZER);
         add(Bushes.class, Bushes.SERIALIZER);
