@@ -96,7 +96,6 @@ public class MetadataDialog extends CenteredPopupPanel {
         down = new TextBox();
         addRow("Down map", down);
         
-        final MetadataDialog that = this;
         addButton(new MousyButton("5em", "OK", new ClickListener() {
             public void onClick(Widget sender) {
                 Editor.get().setDirty(true);
@@ -111,12 +110,12 @@ public class MetadataDialog extends CenteredPopupPanel {
                 board.setAdjacentBoard(Direction.DOWN.getName(), down.getText());
                 board.setStartInventory(startInventory.getText());
                 board.setMusic(music.getText());
-                that.hide();
+                hide();
             }
         }));
         addButton(new MousyButton("5em", "Cancel", new ClickListener() {
             public void onClick(Widget sender) {
-                that.hide();
+                hide();
             }
         }));
     }

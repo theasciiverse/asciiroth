@@ -60,10 +60,9 @@ public class CellEditor extends CenteredPopupPanel {
         addCellCommands(panel, cell);
         grid.setWidget(0, 3, panel);
         
-        final CellEditor that = this;
         addButton(new MousyButton("5em", "Close", new ClickListener() {
             public void onClick(Widget sender) {
-                that.hide();  
+                hide();  
               }
         }));
     }

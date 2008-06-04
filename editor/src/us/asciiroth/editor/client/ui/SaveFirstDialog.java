@@ -26,18 +26,17 @@ import com.google.gwt.user.client.ui.Widget;
 
 public class SaveFirstDialog extends CenteredPopupPanel {
 
+    private final MousyButton saveButton;
+    
     public SaveFirstDialog(final String prompt, final Command command) {
         super();
-        
-        final SaveFirstDialog that = this;
-        
         addComponent(new Label(prompt));
         
-        MousyButton saveButton = new MousyButton("6em", "Save");
+        saveButton = new MousyButton("6em", "Save");
         saveButton.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
                 Editor.get().saveBoard(command);
-                that.hide();
+                hide();
             }
         });
         addButton(saveButton);
@@ -46,9 +45,15 @@ public class SaveFirstDialog extends CenteredPopupPanel {
         cancelButton.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
                 command.execute();
-                that.hide();
+                hide();
             }
         });
         addButton(cancelButton);
+    }
+    
+    @Override
+    public void display() {
+        super.display();
+        saveButton.setFocus(true);
     }
 }
