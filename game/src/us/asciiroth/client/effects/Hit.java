@@ -40,14 +40,17 @@ public class Hit extends AbstractPiece implements Animated, Effect {
     public Hit(Agent agent) {
         super("Hit", new Symbol(agent.getSymbol().getEntity(), Color.BLACK, Color.RED));
     }
+    public boolean isTransient() {
+        return true;
+    }
+    public boolean isAboveAgent() {
+        return true;
+    }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick == 0) {
             Events.get().fireRerender(cell, agent, getSymbol());
         } else {
             cell.getEffects().remove(this);
         }
-    }
-    public boolean isTransient() {
-        return true;
     }
 }

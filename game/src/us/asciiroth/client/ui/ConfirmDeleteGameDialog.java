@@ -24,20 +24,21 @@ import com.google.gwt.user.client.ui.Widget;
 
 public class ConfirmDeleteGameDialog extends CenteredPopupPanel {
     
-    private final String gameName;
-    private final LoadGameDialog dialog;
+    private final MousyButton deleteButton;
     
     public ConfirmDeleteGameDialog(final LoadGameDialog dialog, final String gameName) {
         super();
-        this.gameName = gameName;
-        this.dialog = dialog;
-        
         addComponent(new Label("Really delete this game?"));
         
-        MousyButton deleteButton = new MousyButton("5em", "Delete");
+        deleteButton = new MousyButton("5em", "Delete");
         deleteButton.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
-                doDefault();
+                Game.get().deleteGame(gameName, new Command() {
+                    public void execute() {
+                        dialog.updateSavedGamesList();
+                        hide();
+                    }
+                });
             }
         });
         addButton(deleteButton);
@@ -52,13 +53,8 @@ public class ConfirmDeleteGameDialog extends CenteredPopupPanel {
     }
     
     @Override
-    protected void doDefault() {
-        Game.get().deleteGame(gameName, new Command() {
-            public void execute() {
-                dialog.updateSavedGamesList();
-                hide();
-            }
-        });
+    public void display() {
+        super.display();
+        deleteButton.setFocus(true);
     }
-
 }

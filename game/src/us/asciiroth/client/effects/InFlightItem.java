@@ -74,6 +74,9 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
     public boolean isTransient() {
         return (item instanceof Ammunition);
     }
+    public boolean isAboveAgent() {
+        return false;
+    }
     @Override
     public Symbol getSymbol() {
         return item.getSymbol();

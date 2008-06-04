@@ -477,7 +477,6 @@ public class Game implements HasBoard {
      */
     public void land() {
         landWithoutEvents();
-        
         Cell current = board.getCurrentCell();
         if (current != null) { // which is the case when using the map editor...
             Event event = Game.get().createEvent();

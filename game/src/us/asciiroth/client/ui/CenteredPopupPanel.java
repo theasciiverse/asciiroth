@@ -79,20 +79,13 @@ public abstract class CenteredPopupPanel extends PopupPanel {
             if (charCode == InputManager.KEY_ESC) {
                 cancel();
                 return false;
-            } else if (charCode == InputManager.KEY_RETURN) {
-                doDefault();
-                return false;
             }
         }
         return true;
     }
-    
-    protected abstract void doDefault();
-    
     protected void cancel() {
         hide();
     }
-    
     protected void displayInternal() {
         setPopupPositionAndShow(new PopupPanel.PositionCallback() {
             public void setPosition(int offsetWidth, int offsetHeight) {

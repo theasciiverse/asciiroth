@@ -40,4 +40,6 @@ public interface Effect extends Piece {
      *          false if the serialization must wait until this effect is over
      */
     public boolean isTransient();
+    
+    public boolean isAboveAgent();
 }

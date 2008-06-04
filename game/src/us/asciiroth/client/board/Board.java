@@ -206,18 +206,9 @@ public class Board {
         for (int y=0; y < Board.ROWS; ++y) {
             for (int x=0; x < Board.COLUMNS; ++x) {
                 Cell cell = cells[x][y];
-                if (cell == null) {
-                    Log.get().debug("Cell is null!");
-                }
                 if (!cell.hasNoEffects()) {
                     for (Bag<Effect>.Entry<Effect> entry : cell.getEffects().asEntryList()) {
-                        if (entry == null) {
-                            Log.get().debug("Entry is null!");    
-                        }
                         Effect effect = entry.getPiece();
-                        if (effect == null) {
-                            Log.get().debug("Effect is null!");    
-                        }
                         if (!effect.isTransient()) {
                             return true;
                         }

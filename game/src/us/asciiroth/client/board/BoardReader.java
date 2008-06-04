@@ -23,6 +23,7 @@ import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.ui.BoardView;
+import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.json.client.JSONArray;
 import com.google.gwt.json.client.JSONBoolean;

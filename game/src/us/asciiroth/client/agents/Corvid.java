@@ -120,13 +120,11 @@ public class Corvid extends Flier implements Animated {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         Events.get().fireRerender(cell, this, SYMBOLS[tick%2]);
-        if (item == null) {
-            if (tick%3 == 0) {
+        if (tick%3 == 0) {
+            if (item == null) {
                 Game.get().agentMove(cell, this, stealing);
-            }
-        } else {
-            if (tick%2 == 0) { // going to be too fast...
-                Game.get().agentMove(cell, this, running);    
+            } else {
+                Game.get().agentMove(cell, this, running);
             }
         }
     }

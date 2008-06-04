@@ -40,6 +40,9 @@ public class Smash implements Animated, Effect {
     public boolean isTransient() {
         return true;
     }
+    public boolean isAboveAgent() {
+        return false;
+    }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick < 5) {
             Events.get().fireRerender(cell, this, SYMBOLS[tick]);

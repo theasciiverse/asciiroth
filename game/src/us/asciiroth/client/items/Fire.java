@@ -56,14 +56,14 @@ public class Fire extends AbstractPiece implements Animated, Effect {
     public boolean isTransient() {
         return true;
     }
+    public boolean isAboveAgent() {
+        return true;
+    }
     public void onTick(Context ctx, Cell cell, int tick) {
         Agent agent = cell.getAgent();
         if (tick < 5) {
-            if (!cell.containsPlayer()) {
-            /*
-            if (agent != null && 
-                !(agent instanceof Thermadon) && 
-                !(agent instanceof NPC)) {*/
+            // This is that wacky way of saying... it's the player
+            if (cell.containsPlayer()) {
                 Game.get().damage(cell, agent, CombatStats.FIRE_DAMAGE);
             }
             Events.get().fireRerender(cell, this, SYMBOLS[tick%4]);

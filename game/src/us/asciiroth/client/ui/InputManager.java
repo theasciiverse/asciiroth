@@ -60,7 +60,7 @@ public class InputManager extends FocusPanel implements GameListener {
     public static final int KEY_N =            78;
     public static final int KEY_O =            79;
     // private static final int KEY_P =            80;
-    // private static final int KEY_Q =            81;
+    private static final int KEY_Q =            81;
     public static final int KEY_R =            82;
     public static final int KEY_S =            83;
     public static final int KEY_T =            84;
@@ -251,6 +251,9 @@ public class InputManager extends FocusPanel implements GameListener {
     }
 	private void handleCommand(int charCode) {
         switch(charCode) {
+        case KEY_Q:
+            Game.get().saveGame();
+            break;
         case KEY_ESC:
             Game.get().mainMenu();
             break;

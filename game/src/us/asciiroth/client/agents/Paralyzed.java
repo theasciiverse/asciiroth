@@ -11,6 +11,9 @@ import us.asciiroth.client.core.Symbol;
  * A StandIn decorator that renders the decorated agent paralyzed. 
  * <p>
  * TODO: Test that this can be saved and restored properly.
+ * TODO: Why is this Effect and not Animated? Simply because we need
+ * the timeline to start at zero. Revise Animated so this no longer
+ * has to be the case.
  */
 public class Paralyzed extends AgentProxy implements Effect {
 
@@ -31,6 +34,9 @@ public class Paralyzed extends AgentProxy implements Effect {
         return symbol;
     }
     public boolean isTransient() {
+        return false;
+    }
+    public boolean isAboveAgent() {
         return false;
     }
     @Override

@@ -55,4 +55,7 @@ public class Die extends AbstractPiece implements Animated, Effect {
     public boolean isTransient() {
         return true;
     }
+    public boolean isAboveAgent() {
+        return true;
+    }
 }

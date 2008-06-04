@@ -21,12 +21,14 @@ import com.google.gwt.user.client.ui.Widget;
 
 public class ErrorDialog extends CenteredPopupPanel {
 
+    private final MousyButton okButton;
+    
     public ErrorDialog(String message) {
         super();
         
         addComponent(new HTML(message));
         
-        MousyButton okButton = new MousyButton("5em", "Close");
+        okButton = new MousyButton("5em", "Close");
         okButton.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
                 cancel();  
@@ -35,11 +37,12 @@ public class ErrorDialog extends CenteredPopupPanel {
         addButton(okButton);
     }
     @Override
-    protected void doDefault() {
-        cancel();
-    }
-    @Override
     protected void cancel() {
         hide();  
+    }
+    @Override
+    public void display() {
+        super.display();
+        okButton.setFocus(true);
     }
 }

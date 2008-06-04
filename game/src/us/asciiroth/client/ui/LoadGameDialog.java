@@ -43,7 +43,7 @@ public class LoadGameDialog extends CenteredPopupPanel {
         
         addButton(new MousyButton("5em", "Play", new ClickListener() {
             public void onClick(Widget sender) {
-                doDefault();
+                play();
             }
         }));
         addButton(new MousyButton("5em", "Delete", new ClickListener() {
@@ -58,12 +58,11 @@ public class LoadGameDialog extends CenteredPopupPanel {
         }));
         addButton(new MousyButton("5em", "Cancel", new ClickListener() {
             public void onClick(Widget sender) {
-                that.cancel();
+                cancel();
             }
         }));
     }
-    @Override
-    protected void doDefault() {
+    protected void play() {
         int index = list.getSelectedIndex();
         if (index != -1) {
             hide();
@@ -79,6 +78,7 @@ public class LoadGameDialog extends CenteredPopupPanel {
     public void display() {
         updateSavedGamesList();
         super.display();
+        list.setFocus(true);
     }
     
     public void updateSavedGamesList() {

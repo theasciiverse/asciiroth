@@ -23,13 +23,15 @@ import com.google.gwt.user.client.ui.Widget;
 
 public class ConfirmQuitDialog extends CenteredPopupPanel {
 
+    private final MousyButton saveButton;
+    
     public ConfirmQuitDialog() {
         super();
         final ConfirmQuitDialog that = this;
         
         addComponent(new Label("Save before quitting?"));
         
-        MousyButton saveButton = new MousyButton("5em", "Save");
+        saveButton = new MousyButton("5em", "Save");
         saveButton.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
                 Game.get().saveGameAndQuit();
@@ -54,7 +56,8 @@ public class ConfirmQuitDialog extends CenteredPopupPanel {
         addButton(cancelButton);
     }
     @Override
-    protected void doDefault() {
-        Game.get().saveGameAndQuit();
+    public void display() {
+        super.display();
+        saveButton.setFocus(true);
     }
 }

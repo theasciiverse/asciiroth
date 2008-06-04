@@ -32,6 +32,8 @@ import com.google.gwt.user.client.ui.Widget;
  * A reusable dialog that loads an HTML URL into a scroll panel. Used at 
  * least for help and about dialogs, and might be used elsewhere in the
  * game as well.
+ * <p>
+ * TODO: There's no focused button here, doesn't matter a lot.
  */
 public class HTMLDialog extends CenteredPopupPanel {
     
@@ -50,10 +52,6 @@ public class HTMLDialog extends CenteredPopupPanel {
                 cancel();
             }
         }));
-    }
-    @Override
-    protected void doDefault() {
-        cancel();
     }
     public void displayHTML(String url) {
         Game.get().pauseGame();

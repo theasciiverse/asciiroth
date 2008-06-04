@@ -47,6 +47,7 @@ button {
 }
 .n-hover { border: 1px solid black; background: #666 url("gradient.png") bottom repeat-x;
     cursor: url("cursor.png"), auto; }
+.n-button-selected { font-weight: bold; }
 
 #title { font: 13pt Georgia, serif; padding-top: 10px; }
 #boardPanel { border-space: collapse; border: 3px double #333333; }

@@ -22,8 +22,8 @@ import com.google.gwt.user.client.ui.ClickListener;
 
 public class MousyButton extends Button {
 
-    public MousyButton(String width) {
-        super();
+    public MousyButton(String width, String html) {
+        super(html.replaceAll(" ", "&#160;"));
         setStyleName("n-button");
         setWidth(width);
         sinkEvents(Event.ONMOUSEOVER | Event.ONMOUSEOUT);
@@ -34,16 +34,10 @@ public class MousyButton extends Button {
         setWidth(width);
         sinkEvents(Event.ONMOUSEOVER | Event.ONMOUSEOUT);
     }
-    public MousyButton(String width, String html) {
-        super(html.replaceAll(" ", "&#160;"));
-        setStyleName("n-button");
-        setWidth(width);
-        sinkEvents(Event.ONMOUSEOVER | Event.ONMOUSEOUT);
-    }
     @Override
     public void onBrowserEvent(Event event) {
         if (DOM.eventGetType(event) == Event.ONMOUSEOVER) {
-            setStyleName("n-hover");
+            addStyleName("n-hover");
         } else if (DOM.eventGetType(event) == Event.ONMOUSEOUT) {
             removeStyleName("n-hover");
         } else if (DOM.eventGetType(event) == Event.ONCLICK) {

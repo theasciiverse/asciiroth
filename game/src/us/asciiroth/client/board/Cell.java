@@ -34,6 +34,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Element;
 
@@ -199,16 +200,6 @@ public class Cell {
      */
     public boolean containsPlayer() {
         return (this.x == board.playerX && this.y == board.playerY); 
-        /*
-        Agent a = board.agents.get(this);
-        if (a instanceof Player) {
-            return true;
-        }
-        if (a instanceof AgentProxy) {
-            return (((AgentProxy)a).getAgent() instanceof Player);
-        }
-        return false;
-        */
     }
     
     /**
@@ -328,15 +319,6 @@ public class Cell {
         }
         return terrain;
     }
-    /* Frack.
-    public void setApparentTerrain(Terrain terrain) {
-        if (terrain instanceof TerrainProxy) {
-            setTerrain(proxied);
-        } else {
-            setTerrain(terrain);
-        }
-    }
-    */
     
     /**
      * Get the symbol for this terrain, accounting for terrain proxying 
@@ -445,10 +427,21 @@ public class Cell {
             sym.addPiece(item, outside);
         }
         
+        Effect effect = (!hasNoEffects()) ? getEffects().last() : null;
+        
+        
         // TODO:  If you do effects last, then fire looks good (appears on top of trees);
         // but bullets fly over and obscure agents, which is odd, and death effects
         // sometimes don't happen. If you do agent last, then the bullet/death stuff
         // is fixed, but you don't see fire on top of trees. You can't win.
+        
+        
+        // If the piece is an under effect or the top effect is an under effect...
+        if (piece instanceof Effect && !((Effect)piece).isAboveAgent()) {
+            sym.addSymbol(symbol, outside);
+        } else if (effect != null && !effect.isAboveAgent()){
+            sym.addPiece(effect, outside);
+        }
         
         if (piece instanceof Agent) {
             sym.addSymbol(symbol, outside);
@@ -456,10 +449,10 @@ public class Cell {
             Agent agent = getAgent();
             sym.addPiece(agent, outside);
         }
-        if (piece instanceof Effect) {
+
+        if (piece instanceof Effect && ((Effect)piece).isAboveAgent()) {
             sym.addSymbol(symbol, outside);
-        } else {
-            Effect effect = (!hasNoEffects()) ? getEffects().last() : null;
+        } else if (effect != null && effect.isAboveAgent()){
             sym.addPiece(effect, outside);
         }
         return sym;

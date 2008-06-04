@@ -75,7 +75,7 @@ public class NewGameDialog extends CenteredPopupPanel {
         
         addButton(new MousyButton("5em", "Play", new ClickListener() {
             public void onClick(Widget sender) {
-                doDefault();
+                play();
             }
         }));
         addButton(new MousyButton("5em", "Cancel", new ClickListener() {
@@ -84,9 +84,7 @@ public class NewGameDialog extends CenteredPopupPanel {
             }
         }));
     }
-    
-    @Override
-    protected void doDefault() {
+    protected void play() {
         if (name.getText() == null || name.getText().length() == 0) {
             noNameError.setVisible(true);
             return;
@@ -99,7 +97,6 @@ public class NewGameDialog extends CenteredPopupPanel {
         Game.get().newGame(
             name.getText(), list.getValue(list.getSelectedIndex()));
     }
-    
     @Override
     protected void cancel() {
         hide();
