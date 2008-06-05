@@ -146,6 +146,7 @@ import us.asciiroth.client.terrain.Switch;
 import us.asciiroth.client.terrain.Teleporter;
 import us.asciiroth.client.terrain.Turnstile;
 import us.asciiroth.client.terrain.Urn;
+import us.asciiroth.client.terrain.VendingMachine;
 import us.asciiroth.client.terrain.VineWall;
 import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.terrain.Water;
@@ -457,6 +458,7 @@ public class Registry {
         add(Unequipper.class, Unequipper.SERIALIZER);
         add(Unflagger.class, Unflagger.SERIALIZER);
         add(Urn.class, Urn.SERIALIZER);
+        add(VendingMachine.class, VendingMachine.SERIALIZER);
         add(VineWall.class, VineWall.SERIALIZER);
         add(Wall.class, Wall.SERIALIZER);
         add(Water.class, Water.SERIALIZER);
