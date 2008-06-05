@@ -80,7 +80,7 @@ public class Util {
      * @param c1
      * @param c2
      * @param tick
-     * @return
+     * @return  new color
      */
     public static Color oscillate(Color c1, Color c2, int rate, int tick) {
         if (c1 == null) {
@@ -96,18 +96,28 @@ public class Util {
     }
     
     private static int oscillateComponent(int c1, int c2, int rate, int tick) {
+        // TODO: This is just really so ugly. But I'm not touching it, because
+        // it's midnight, and it works, quite well.
         int diff = Math.abs(c1-c2);
         int lower = (c1 < c2) ? c1 : c2;
+        int higher = (c1 < c2) ? c2 : c1;
+        boolean headingUp = (c1<c2);
+        
         if (diff == 0) {
             return lower;
         }
-        int steps = (diff/rate);
-        int finalC = lower + (Math.abs((tick%(rate*2)) - rate) * steps);
+        // ceil ensures that it will go past the ends. actually the boundary
+        // adjust below probably does it.
+        int steps = (int)Math.ceil(diff/rate);
+        
+        int inc = (Math.abs((tick%(rate*2)) - rate) * steps);
+        
+        int finalC = (headingUp) ? lower + inc : higher - inc;
         
         if (finalC < lower) {
             finalC = lower;
-        } else if (finalC > (lower+diff)) {
-            finalC = (lower+diff);
+        } else if (tick%(rate*2) == (rate*2)-1) {
+            finalC = higher;
         }
         return finalC;
     }

@@ -18,7 +18,7 @@ public class Boards extends FlatTerrain {
 
     /** Constructor. */
     public Boards() {
-        super("Board-Strewn Floor", new Symbol("&ne;", Color.LESSNEARBLACK)
+        super("Board-Strewn Floor", new Symbol("&ne;", Color.NEARBLACK)
             .setOutside(Color.BUILDING_WALL, Color.BUILDING_FLOOR));
     }
     @Override

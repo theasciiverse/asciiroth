@@ -12,7 +12,7 @@ public class Rubble extends FlatTerrain {
 
     /** Constructor. */
     public Rubble() {
-        super("Rubble-Strewn Floor", new Symbol("&there4;", Color.LESSNEARBLACK)
+        super("Rubble-Strewn Floor", new Symbol("&there4;", Color.NEARBLACK)
             .setOutside(Color.BUILDING_WALL, Color.BUILDING_FLOOR));
     }
     /** Type serializer. */

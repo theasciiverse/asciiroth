@@ -34,7 +34,6 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Element;
 
@@ -320,19 +319,6 @@ public class Cell {
         return terrain;
     }
     
-    /**
-     * Get the symbol for this terrain, accounting for terrain proxying 
-     * and the ability to show a different symbol when outside. 
-     * @return  the symbol for the cell's terrain
-     */
-    public Symbol getApparentTerrainSymbol() {
-        Terrain terrain = getApparentTerrain();
-        if (terrain == null) {
-            throw new RuntimeException("Terrain is not set at: " + x + ", " + y);
-        }
-        return  terrain.getSymbol();
-    }
-    
     public void setTerrain(Terrain newTerrain) {
         setTerrain(newTerrain, false);
     }
@@ -418,7 +404,7 @@ public class Cell {
         if (piece instanceof Terrain) {
             sym.addSymbol(symbol, outside);
         } else {
-            sym.addSymbol(getApparentTerrainSymbol(), outside);    
+            sym.addSymbol(getApparentTerrain().getSymbol(), outside);    
         }
         if (piece instanceof Item) {
             sym.addSymbol(symbol, outside);
