@@ -83,6 +83,13 @@ public class Color {
         return new Color(avg, avg, avg);
     }
     @Override
+    public boolean equals(Object obj) {
+        if (obj == this) return true;
+        if (!(obj instanceof Color)) return false;
+        Color that = (Color)obj;
+        return (that.red == red && that.green == green && that.blue == blue);
+    }
+    @Override
     public String toString() {
         return color;
     }

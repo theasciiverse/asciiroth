@@ -29,6 +29,7 @@ import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Grenade;
+import us.asciiroth.client.util.Util;
 
 /**
  * Impassable but items can be thrown across it. If an item lands such that 
@@ -62,8 +63,7 @@ public class Pit extends LowImpassableTerrain {
     public void onDrop(Event event, Cell cell, Item item) {
         // Grenades just blow up.
         if (!(item instanceof Grenade)) {
-            // TODO: Language won't support all item names
-            event.cancel(cell, "The " + item.getName().toLowerCase() + " falls into the pit");    
+            event.cancel(cell, Util.def("{0} falls into the pit", item));    
         }
     }
     

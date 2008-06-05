@@ -108,7 +108,6 @@ public class Corvid extends Flier implements Animated {
     @Override
     public void onDie(Event event, Cell agentLoc) {
         if (item != null) {
-            // TODO: I'm thinking about going to return boolean
             boolean cancelled = event.isCancelled();
             Game.get().drop(event, agentLoc, item);
             event.suppressCancel();

@@ -77,8 +77,8 @@ public class Urn extends AbstractTerrain {
         if (this.item != null) {
             to.getBag().add(this.item);    
         }
-        to.setTerrain((Terrain)Registry.get().getPiece(Rubble.class));
         to.getEffects().add(new Smash());
+        to.setTerrain((Terrain)Registry.get().getPiece(Rubble.class));
     }
     
     /** Type serializer. */

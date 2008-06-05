@@ -22,6 +22,7 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Command;
@@ -58,17 +59,34 @@ public class Fade implements Animated, Effect {
         return true;
     }
     public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick < 20) {
-            boolean outside = ctx.getBoard().isOutside();
-            Color bgcolor = cell.getTerrain().getSymbol().getBackground(outside);
-            if (bgcolor == null) {
-                bgcolor = Color.BLACK;
-            }
-            int blue = Util.adjustColor(bgcolor.getBlue(), symbol.getColor(outside).getBlue(), 10);
-            int green = Util.adjustColor(bgcolor.getGreen(), symbol.getColor(outside).getGreen(), 10);
-            int red = Util.adjustColor(bgcolor.getRed(), symbol.getColor(outside).getRed(), 10);       
-            this.symbol = new Symbol(symbol.getEntity(), new Color(blue, green, red));
-            Events.get().fireRerender(cell, this, symbol);
+        /*
+        boolean outside = ctx.getBoard().isOutside();
+        Color bgcolor = cell.getTerrain().getSymbol().getBackground(outside);
+        if (bgcolor == null) {
+            bgcolor = Color.BLACK;
+        }
+        int blue = Util.adjustColor(bgcolor.getBlue(), symbol.getColor(outside).getBlue(), 10);
+        int green = Util.adjustColor(bgcolor.getGreen(), symbol.getColor(outside).getGreen(), 10);
+        int red = Util.adjustColor(bgcolor.getRed(), symbol.getColor(outside).getRed(), 10);       
+        this.symbol = new Symbol(symbol.getEntity(), new Color(blue, green, red));
+        Events.get().fireRerender(cell, this, symbol);
+        */
+        // TODO: Doesn't do anything. Wierd.
+        boolean outside = ctx.getBoard().isOutside();
+        Color bg = cell.getTerrain().getSymbol().getBackground(outside);
+        if (bg == null) {
+            bg = Color.BLACK; // sheesh.
+        }
+        Color fg = Util.oscillate(bg, symbol.getColor(outside), 10, tick);
+        Log.get().debug(Util.format("R{0} G{1} B{2}", fg.getRed(), fg.getGreen(), fg.getBlue()));
+        
+        if (!bg.equals(fg)) {
+            Log.get().debug("Ding...");
+            // NOTE: This doesn't work, and I know why, we're not assigning back to symbol, which 
+            // is then being referenced somewhere else somehow. This fireRerender ought to do the
+            // trick, but doesn't.
+            Symbol s = new Symbol(symbol.getEntity(), fg);
+            Events.get().fireRerender(cell, this, s);
         } else {
             cell.getEffects().remove(this);
             command.execute();

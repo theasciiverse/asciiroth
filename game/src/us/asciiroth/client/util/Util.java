@@ -55,9 +55,68 @@ public class Util {
     private static final String S9 = "'>";
     private static final String S10 = "</span>";
     
+    
+    public static String indef(String phrase, Item item) {
+        if (item.getName().startsWith("The ")) {
+            return format(phrase, item.getName());
+        }
+        String article = (item.getName().substring(0,1).matches("[aeiou]")) ? "an" : "a";
+        String s = format(phrase, article + " " + item.getName());
+        return s.substring(0,1).toUpperCase() + s.substring(1).toLowerCase();
+        // return format(phrase, article + " " + item.getName().toLowerCase());
+    }
+    
+    public static String def(String phrase, Item item) {
+        if (item.getName().startsWith("The ")) {
+            return format(phrase, item.getName());
+        }
+        String s = format(phrase, "the " + item.getName());
+        return s.substring(0,1).toUpperCase() + s.substring(1).toLowerCase();
+    }
+
+    /**
+     * Given a base color and an alternate, oscillate between them. I'm sure there's
+     * better ways to do this, but this works (== looks cool).
+     * @param c1
+     * @param c2
+     * @param tick
+     * @return
+     */
+    public static Color oscillate(Color c1, Color c2, int rate, int tick) {
+        if (c1 == null) {
+            c1 = Color.BLACK;
+        }
+        if (c2 == null) {
+            c1 = Color.BLACK;
+        }
+        int red = oscillateComponent(c1.getRed(), c2.getRed(), rate, tick);
+        int green = oscillateComponent(c1.getGreen(), c2.getGreen(), rate, tick);
+        int blue = oscillateComponent(c1.getBlue(), c2.getBlue(), rate, tick);
+        return new Color(red, green, blue);
+    }
+    
+    private static int oscillateComponent(int c1, int c2, int rate, int tick) {
+        int diff = Math.abs(c1-c2);
+        int lower = (c1 < c2) ? c1 : c2;
+        if (diff == 0) {
+            return lower;
+        }
+        int steps = (diff/rate);
+        int finalC = lower + (Math.abs((tick%(rate*2)) - rate) * steps);
+        
+        if (finalC < lower) {
+            finalC = lower;
+        } else if (finalC > (lower+diff)) {
+            finalC = (lower+diff);
+        }
+        return finalC;
+    }
+    
     /**
      * Given a color component (RGB, 0-255) goal and current value,
      * return a color that moves toward the increment toward the goal.
+     * 
+     * TODO: This needs some help. The functions above will/should replace this.
      * 
      * @param goal
      * @param current

@@ -27,6 +27,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.util.Util;
 
 /**
  * An artifact (to me, this means there should only ever be one of these in 
@@ -54,13 +55,10 @@ public class HelmOfTheAsciiroth extends AbstractItem implements Animated {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         boolean outside = ctx.getBoard().isOutside();
-        int inc = Math.abs((tick%50) - 25) * 10;
+        Color bg = cell.getTerrain().getSymbol().getBackground(outside);
+        Color nbg = Util.oscillate(bg, Color.GREEN, 10, tick);
         
-        // This is OK, but not what I intended. I wanted it to go from the 
-        // background color to the color Green.
-        Color nbg = new Color(255-inc, inc, 255-inc);
-        Symbol s = new Symbol(symbol.getEntity(), symbol.getColor(outside), nbg)
-            .setOutside(symbol.getColor(outside), nbg);
+        Symbol s = new Symbol(symbol.getEntity(), symbol.getColor(false), nbg).setOutside(symbol.getColor(true), nbg);
         Events.get().fireRerender(cell, this, s);
     }
     /** Type serializer. */

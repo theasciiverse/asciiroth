@@ -22,6 +22,7 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Command;
 
@@ -33,17 +34,16 @@ public class Open implements Animated, Effect {
 
     private static final Symbol[] SYMBOLS = {
         new Symbol("_", Color.WHITE).setOutside(Color.BUILDING_WALL),
-        new Symbol("&#8737;", Color.WHITE).setOutside(Color.BUILDING_WALL),
+        /* new Symbol("&#8737;", Color.WHITE).setOutside(Color.BUILDING_WALL), */
         new Symbol("&ang;", Color.WHITE).setOutside(Color.BUILDING_WALL),
         new Symbol("&#8735;", Color.WHITE).setOutside(Color.BUILDING_WALL),
     };
-    
+
     private final Command command;
     
     public Open(Command command) {
         this.command = command;
     }
-    
     public boolean isTransient() {
         return true;
     }
@@ -51,13 +51,12 @@ public class Open implements Animated, Effect {
         return false;
     }
     public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick%4==0) { // 4, 8, 12, 16, 18
-            if (tick < 18) {
-                Events.get().fireRerender(cell, this, SYMBOLS[(tick/4)-1]);    
-            } else {
-                cell.getEffects().remove(this);
-                command.execute();
-            }
+        if (tick < 15) {
+            int i = (int)(tick/5);
+            Events.get().fireRerender(cell, this, SYMBOLS[i]);
+        } else {
+            command.execute();
+            cell.getEffects().remove(this);
         }
     }
     public String getName() {

@@ -70,13 +70,8 @@ public abstract class Impassable extends AbstractTerrain {
     public void onDrop(Event event, Cell cell, Item item) {
         // These do explode as normal, they don't just fall into the water
         // or lava or whatever.
-        if (item instanceof Grenade) {
-            return;
+        if (!(item instanceof Grenade)) {
+            event.cancel();
         }
-        // This actually happens when you throw something into a pit, 
-        // and it's forced to land there, it just disappears. 
-        // TODO: If messages are ever completely revised, Pit should
-        // really tell the user "Your whatever just fell into the pit..."
-        event.cancel();
     }
 }
