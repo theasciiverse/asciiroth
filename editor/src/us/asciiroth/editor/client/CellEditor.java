@@ -39,12 +39,14 @@ public class CellEditor extends CenteredPopupPanel {
     private FlexTable grid;
     private int currentRow;
     
+    // Util.renderCellInfo(cell)
+    
     public CellEditor(Cell cell) {
         super();
         grid = new FlexTable();
         grid.setStyleName("n-cellEditor");
         grid.setCellSpacing(0);
-        grid.setCellPadding(0);
+        grid.setCellPadding(2);
         grid.setWidth("100%");
         grid.getColumnFormatter().setStyleName(0, "n-ceSymbol");
         grid.getColumnFormatter().setStyleName(0, "n-ceKey");
@@ -58,7 +60,7 @@ public class CellEditor extends CenteredPopupPanel {
         FlowPanel panel = new FlowPanel();
         panel.setStyleName("n-ceRightPanel");
         addCellCommands(panel, cell);
-        grid.setWidget(0, 3, panel);
+        addComponent(panel);
         
         addButton(new MousyButton("5em", "Close", new ClickListener() {
             public void onClick(Widget sender) {
@@ -96,18 +98,18 @@ public class CellEditor extends CenteredPopupPanel {
         while(grid.getRowCount() > 0) {
             grid.removeRow(grid.getRowCount()-1);    
         }
-        addRow(cell, cell.getTerrain());
+        addRow(cell, cell.getTerrain(), 1);
         for (Bag<Item>.Entry<Item> entry : cell.getBag().asEntryList()) {
-            addRow(cell, entry.getPiece());
+            addRow(cell, entry.getPiece(), entry.getCount());
         }
         if (cell.getAgent() != null) {
-            addRow(cell, cell.getAgent());
+            addRow(cell, cell.getAgent(), 1);
         }
     }
     
-    private void addRow(final Cell cell, final Piece piece) {
+    private void addRow(final Cell cell, final Piece piece, int count) {
         // Symbol
-        grid.setHTML(currentRow, 0, Util.renderSymbolForInstancePalette(piece));
+        grid.setHTML(currentRow, 0, Util.renderSymbolAndLabel(false, piece, count));
         // Key, which tells us a lot about this item that otherwise we can't see
         String key = Registry.get().getKey(piece);
         grid.setText(currentRow, 1, key);
