@@ -24,25 +24,25 @@ import com.google.gwt.user.client.Element;
 public class MouseCellListenerCollection extends ArrayList<MouseCellListener> {
     private static final long serialVersionUID = 1L;
     
-    public void fireMouseDown(Element td, Cell cell, boolean shifted) {
+    public void fireMouseDown(Element td, Cell cell, boolean shifted, boolean ctrl) {
         MouseCellListener listener;
         for (int i=0, len = size(); i < len; i++) {
             listener = (MouseCellListener)get(i);
-            listener.onMouseDown(td, cell, shifted);
+            listener.onMouseDown(td, cell, shifted, ctrl);
         }
     }
-    public void fireMouseOver(Element td, Cell cell, boolean shifted) {
+    public void fireMouseOver(Element td, Cell cell, boolean shifted, boolean ctrl) {
         MouseCellListener listener;
         for (int i=0, len = size(); i < len; i++) {
             listener = (MouseCellListener)get(i);
-            listener.onMouseOver(td, cell, shifted);
+            listener.onMouseOver(td, cell, shifted, ctrl);
         }
     }
-    public void fireMouseUp(Element td, Cell cell, boolean shifted) {
+    public void fireMouseUp(Element td, Cell cell, boolean shifted, boolean ctrl) {
         MouseCellListener listener;
         for (int i=0, len = size(); i < len; i++) {
             listener = (MouseCellListener)get(i);
-            listener.onMouseUp(td, cell, shifted);
+            listener.onMouseUp(td, cell, shifted, ctrl);
         }
     }
 }

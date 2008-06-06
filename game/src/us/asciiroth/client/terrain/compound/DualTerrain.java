@@ -163,8 +163,12 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
         }
     }
     public void switchTerrains(Cell cell) {
-        Terrain flippedDualTerrain = TerrainUtils.getTerrainOtherState(this, state);
-        cell.setTerrain(flippedDualTerrain);
+        // The complexities of swapping a terrain out from under an agent
+        // are substantial, so avoid it.
+        if (cell.getAgent() == null) {
+            Terrain flippedDualTerrain = TerrainUtils.getTerrainOtherState(this, state);
+            cell.setTerrain(flippedDualTerrain);
+        }
     }
     public String getName() {
         if (state.isOn()) {

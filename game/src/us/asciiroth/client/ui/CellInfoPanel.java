@@ -59,22 +59,7 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
         }
     }
     public void display(final Element td, final Cell cell) {
-        StringBuffer sb = new StringBuffer();
-        // sb.append(Util.renderSymbolAndLabel(cell.getBoard().isOutside(), cell.getTerrain(), 1));
-        sb.append(Util.renderSymbolAndLabel(false, cell.getTerrain(), 1));
-        if (cell.getAgent() != null) {
-            sb.append("<br/>");
-            // sb.append(Util.renderSymbolAndLabel(cell.getBoard().isOutside(), cell.getAgent(), 1));
-            sb.append(Util.renderSymbolAndLabel(false, cell.getAgent(), 1));
-        }
-        if (!cell.getBag().isEmpty()) {
-            Item item = cell.getBag().last();
-            int count = cell.getBag().getCount(item); 
-            sb.append("<br/>");
-            // sb.append(Util.renderSymbolAndLabel(cell.getBoard().isOutside(), item, count));
-            sb.append(Util.renderSymbolAndLabel(false, item, count));
-        }
-        content.setHTML(sb.toString());
+        content.setHTML( Util.renderCellInfo(cell) );
         setPopupPositionAndShow(new PopupPanel.PositionCallback() {
             public void setPosition(int offsetWidth, int offsetHeight) {
                 // TODO: We'd like to get the width of the TD
@@ -87,9 +72,9 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
         });
     }
     
-    public void onMouseDown(Element td, Cell cell, boolean shifted) {
+    public void onMouseDown(Element td, Cell cell, boolean shifted, boolean ctrl) {
     }
-    public void onMouseOver(Element td, Cell cell, boolean shifted) {
+    public void onMouseOver(Element td, Cell cell, boolean shifted, boolean ctrl) {
         if (!Game.get().isGamePaused() && td != lastTd) {
             // This lastTd thing prevents the panel from flickering in 
             // Firefox 2 when you hover over cell with animation.
@@ -97,6 +82,6 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
             display(td, cell);    
         }
     }
-    public void onMouseUp(Element td, Cell cell, boolean shifted) {
+    public void onMouseUp(Element td, Cell cell, boolean shifted, boolean ctrl) {
     }
 }

@@ -45,7 +45,7 @@ public class Exchanger extends Impassable {
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         event.cancel();
-        if (event.getPlayer() == agent) {
+        if (!dir.isDiagonal() && event.getPlayer() == agent) {
             Cell otherSide = to.getAdjacentCell(dir);
             Item otherItem = (Item)otherSide.getBag().last();
             Item selected = event.getPlayer().getBag().getSelected();

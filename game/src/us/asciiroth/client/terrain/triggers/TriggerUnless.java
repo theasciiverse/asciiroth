@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain.triggers;
 
+import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -64,7 +65,7 @@ public class TriggerUnless extends Trigger {
     @Override
     public void onEnterInternal(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         Player player = event.getPlayer();
-        if (player.getFlags().not(test) && player.getBag().getByName(test) == null) {
+        if (!AgentUtils.matchesPlayer(player, test)) {
             event.getBoard().fireColorEvent(event, color);
         } else {
             String message = getMessage();

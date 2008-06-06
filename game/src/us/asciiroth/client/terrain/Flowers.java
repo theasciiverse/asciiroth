@@ -32,6 +32,9 @@ public class Flowers extends FlatTerrain {
 
     private Flowers(Color color) {
         super("Flowers", color, new Symbol("&#969;", color, Color.GRASS));
+        // It's really nice, but doesn't work on Linux. Disabled until the 
+        // possibility of fallback fonts or something exists for this.
+        // super("Flowers", color, new Symbol("&#10048;", color, Color.GRASS));
     }
     @Override
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {

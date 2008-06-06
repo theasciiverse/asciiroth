@@ -16,6 +16,7 @@
 package us.asciiroth.client.util;
 
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Piece;
@@ -28,6 +29,7 @@ import com.google.gwt.core.client.JavaScriptObject;
 import com.google.gwt.core.client.GWT.UncaughtExceptionHandler;
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;
+import com.google.gwt.user.client.ui.Hyperlink;
 
 /**
  * Static utility methods for the game.
@@ -122,33 +124,6 @@ public class Util {
         return finalC;
     }
     
-    /**
-     * Given a color component (RGB, 0-255) goal and current value,
-     * return a color that moves toward the increment toward the goal.
-     * 
-     * TODO: This needs some help. The functions above will/should replace this.
-     * 
-     * @param goal
-     * @param current
-     * @param inc
-     * @return  a new value between the current and the goal
-     */
-    public static int adjustColor(int goal, int current, int inc) {
-        int value = current;
-        if (goal > current) {
-            value += inc;
-            if (value > goal) {
-                value = goal;
-            }
-        } else if (goal < current) {
-            value -= inc;
-            if (value < goal) {
-                value = goal;
-            }
-        }
-        return value;
-    }
-    
     public static boolean isNotBlank(String str) {
         return !Util.isBlank(str);
     }
@@ -163,6 +138,23 @@ public class Util {
             }
         }
         return true;
+    }
+    
+    // TODO Actually only used one place, the CellInfoPanel
+    public static String renderCellInfo(Cell cell) {
+        StringBuffer sb = new StringBuffer();
+        sb.append(Util.renderSymbolAndLabel(false, cell.getTerrain(), 1));
+        if (cell.getAgent() != null) {
+            sb.append("<br/>");
+            sb.append(Util.renderSymbolAndLabel(false, cell.getAgent(), 1));
+        }
+        if (!cell.getBag().isEmpty()) {
+            Item item = cell.getBag().last();
+            int count = cell.getBag().getCount(item); 
+            sb.append("<br/>");
+            sb.append(Util.renderSymbolAndLabel(false, item, count));
+        }
+        return sb.toString();
     }
     
     public static String renderSymbolForTypePalette(Piece piece) {

@@ -28,6 +28,7 @@ public class Field extends FlatTerrain {
 
     /** Constructor. */
     public Field() {
+        //  8760, 10622
         super("Field", new Symbol("&#8222;", Color.FORESTGREEN, Color.BURLYWOOD));
     }
     public static final Serializer SERIALIZER = new TypeOnlySerializer<Field>() {

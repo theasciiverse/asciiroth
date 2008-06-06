@@ -66,6 +66,7 @@ public class MousyGrid extends Grid implements SourcesMouseCellEvents {
               return;
             }
             boolean shifted = DOM.eventGetShiftKey(event);
+            boolean ctrl = DOM.eventGetCtrlKey(event);
             Cell cell = null;
             switch(DOM.eventGetType(event)) {
             // TODO: You can drag off the grid, and then dragging doesn't disable. 
@@ -74,19 +75,19 @@ public class MousyGrid extends Grid implements SourcesMouseCellEvents {
             case Event.ONMOUSEDOWN:
                 cell = findCell(event);
                 if (cell != null) {
-                    listeners.fireMouseDown(td, cell, shifted);
+                    listeners.fireMouseDown(td, cell, shifted, ctrl);
                 }
                 break;
             case Event.ONMOUSEUP:
                 cell = findCell(event);
                 if (cell != null) {
-                    listeners.fireMouseUp(td, cell, shifted);
+                    listeners.fireMouseUp(td, cell, shifted, ctrl);
                 }
                 break;
             case Event.ONMOUSEOVER:
                 cell = findCell(event);
                 if (cell != null) {
-                    listeners.fireMouseOver(td, cell, shifted);
+                    listeners.fireMouseOver(td, cell, shifted, ctrl);
                 }
                 break;
             }

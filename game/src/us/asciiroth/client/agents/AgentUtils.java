@@ -51,6 +51,19 @@ public class AgentUtils {
     private static int[] RIGHT_FIRST = new int[] {1, -1, 2, -2, 3, -3};
 
     /**
+     * Does the indicated token represent a flag on the player, or the name
+     * of an item in the player's possession? These are the criteria that 
+     * can cause a trigger or similar kind of piece to fire in the game. 
+     * 
+     * @param player    the player
+     * @param token     a flag or the name of an item
+     * @return          true if the player has the flag or item
+     */
+    public static boolean matchesPlayer(Player player, String token) {
+        return (player.getFlags().is(token) || player.getBag().getByName(token) != null);
+    }
+    
+    /**
      * The player has done something that will change perception of the
      * adjacent cells. This is essentially like "moving in place".
      * 

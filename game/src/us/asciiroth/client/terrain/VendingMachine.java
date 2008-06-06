@@ -24,17 +24,18 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
-import us.asciiroth.client.core.PlayerBag;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.GoldCoin;
-import us.asciiroth.client.items.Rock;
+import us.asciiroth.client.util.Util;
 
 /**
  * Asciiroth's means of supporting shops. This piece works like an Exchanger, 
  * but it only excepts gold coins in variable amounts (and it doesn't put the
  * gold on the other side... the gold is just gone).
+ * <p>
+ * TODO: You can't add more than one item to a square in the map editor!!!
  *
  */
 public class VendingMachine extends AbstractTerrain {
@@ -43,7 +44,7 @@ public class VendingMachine extends AbstractTerrain {
     private final GoldCoin gold;
     
     public VendingMachine(int cost) {
-        super("Exchanger", new Symbol("&#247;", Color.GOLD, Color.NEARBLACK)
+        super("Vending Machine ("+cost+"<span style='color: gold'>&bull;</span> apiece)", new Symbol("&#247;", Color.GOLD, Color.NEARBLACK)
             .setOutside(Color.GOLDENROD, Color.BUILDING_WALL));
         this.cost = cost;
         this.gold = (GoldCoin)Registry.get().getPiece(GoldCoin.class);
@@ -57,14 +58,16 @@ public class VendingMachine extends AbstractTerrain {
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         event.cancel();
-        if (from.containsPlayer()) {
+        if (!dir.isDiagonal() && from.containsPlayer()) {
         // if (event.getPlayer() == agent) {
             Player player = event.getPlayer();
             Cell otherSide = to.getAdjacentCell(dir);
             Item otherItem = (Item)otherSide.getBag().last();
-            
             int purse = player.getBag().getCount(gold);
-            if (purse < cost) {
+            
+            if (otherItem == null) {
+                Events.get().fireMessage(to, "The vending machine is empty");
+            } else if (purse < cost) {
                 Events.get().fireMessage(to, "You need "+cost+" gold coins");
             } else {
                 for (int i=0; i < cost; i++) {
@@ -72,6 +75,7 @@ public class VendingMachine extends AbstractTerrain {
                 }
                 otherSide.getBag().remove(otherItem);
                 player.getBag().add(otherItem);
+                Events.get().fireMessage(to, Util.def("You purchase {0}", otherItem));
             }
         }
     }
