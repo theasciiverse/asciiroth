@@ -83,4 +83,5 @@ public class CombatStats {
     public static final int HOOLOOVOO_DAMAGE =      20;
     public static final int ROCK_DAMAGE =           5;
     public static final int SWORD_DAMAGE =          10;
+    public static final int TERMINUS_EST_DAMAGE =   50;
 }

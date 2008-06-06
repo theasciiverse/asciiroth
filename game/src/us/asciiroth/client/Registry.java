@@ -87,6 +87,7 @@ import us.asciiroth.client.items.Rock;
 import us.asciiroth.client.items.Scroll;
 import us.asciiroth.client.items.Stoneray;
 import us.asciiroth.client.items.Sword;
+import us.asciiroth.client.items.TerminusEst;
 import us.asciiroth.client.items.fish.Bass;
 import us.asciiroth.client.items.fish.Carp;
 import us.asciiroth.client.items.fish.Fish;
@@ -381,6 +382,7 @@ public class Registry {
         add(Scroll.class, Scroll.SERIALIZER);
         add(Stoneray.class, Stoneray.SERIALIZER);
         add(Sword.class, Sword.SERIALIZER);
+        add(TerminusEst.class, TerminusEst.SERIALIZER);
         
         // Fish
         add(Bass.class, Bass.SERIALIZER);

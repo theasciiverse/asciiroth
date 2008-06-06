@@ -1,0 +1,62 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.items;
+
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Animated;
+import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.CombatStats;
+import us.asciiroth.client.core.Context;
+import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Game;
+import us.asciiroth.client.core.Serializer;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.core.TypeOnlySerializer;
+import us.asciiroth.client.event.Events;
+import us.asciiroth.client.util.Util;
+
+/**  
+ * An artifact and a very capable sword. Taken from Gene Wolfe's 
+ * <cite>The Book of the New Sun</cite>. Well worth your time to read.
+ */
+public class TerminusEst extends AbstractItem implements MeleeWeapon, Animated {
+
+    /** Constructor. */
+    public TerminusEst() {
+        super("Terminus Est", new Symbol("&dagger;", Color.RED).setOutside(Color.DARKRED));
+    }
+    @Override
+    public void onHit(Event event, Cell cell, Agent agent) {
+        Game.get().damage(cell, agent, CombatStats.TERMINUS_EST_DAMAGE);
+    }
+    public void onTick(Context ctx, Cell cell, int tick) {
+        Color color = (!cell.getBoard().isOutside()) ?
+            Util.oscillate(Color.RED, Color.ORANGE, 10, tick) :
+            Util.oscillate(Color.DARKRED, Color.DARKORANGE, 10, tick);
+        Symbol s = new Symbol(symbol.getEntity(), color);
+        Events.get().fireRerender(cell, this, s);
+    }
+    /** Type serializer. */
+    public static final Serializer SERIALIZER = new TypeOnlySerializer<TerminusEst>() {
+        public TerminusEst create(String[] args) {
+            return new TerminusEst();
+        }
+        public String getTag() {
+            return "Artifacts";
+        }
+    };
+}

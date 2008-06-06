@@ -14,7 +14,6 @@
  * limitations under the License.    
  */
 package us.asciiroth.client.items;
-
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
@@ -27,6 +26,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
 /**
@@ -60,6 +60,7 @@ public class HelmOfTheAsciiroth extends AbstractItem implements Animated {
         
         Symbol s = new Symbol(symbol.getEntity(), symbol.getColor(false), nbg)
             .setOutside(symbol.getColor(true), nbg);
+        Log.get().debug("fireRerender");
         Events.get().fireRerender(cell, this, s);
     }
     /** Type serializer. */

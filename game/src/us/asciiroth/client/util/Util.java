@@ -29,7 +29,6 @@ import com.google.gwt.core.client.JavaScriptObject;
 import com.google.gwt.core.client.GWT.UncaughtExceptionHandler;
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;
-import com.google.gwt.user.client.ui.Hyperlink;
 
 /**
  * Static utility methods for the game.
@@ -65,7 +64,6 @@ public class Util {
         String article = (item.getName().substring(0,1).matches("[aeiou]")) ? "an" : "a";
         String s = format(phrase, article + " " + item.getName());
         return s.substring(0,1).toUpperCase() + s.substring(1).toLowerCase();
-        // return format(phrase, article + " " + item.getName().toLowerCase());
     }
     
     public static String def(String phrase, Item item) {
@@ -97,31 +95,19 @@ public class Util {
         return new Color(red, green, blue);
     }
     
-    private static int oscillateComponent(int c1, int c2, int rate, int tick) {
-        // TODO: This is just really so ugly. But I'm not touching it, because
-        // it's midnight, and it works, quite well.
-        int diff = Math.abs(c1-c2);
-        int lower = (c1 < c2) ? c1 : c2;
-        int higher = (c1 < c2) ? c2 : c1;
-        boolean headingUp = (c1<c2);
-        
-        if (diff == 0) {
+    private static int oscillateComponent(int lower, int higher, int rate, int tick) {
+        if (lower == higher) {
             return lower;
         }
-        // ceil ensures that it will go past the ends. actually the boundary
-        // adjust below probably does it.
+        int diff = Math.abs(lower-higher);
+        // Divide difference by number of steps we wish to walk
         int steps = (int)Math.ceil(diff/rate);
-        
+        // convert tick into a walk up and down the steps: abs(-n...0...n) 
         int inc = (Math.abs((tick%(rate*2)) - rate) * steps);
-        
-        int finalC = (headingUp) ? lower + inc : higher - inc;
-        
-        if (finalC < lower) {
-            finalC = lower;
-        } else if (tick%(rate*2) == (rate*2)-1) {
-            finalC = higher;
-        }
-        return finalC;
+        // depending on whether "higher" is really higher, add or subtract from boundary value
+        int finalC = (lower<higher) ? lower + inc : higher - inc;
+        // return the value, checking that it is within range
+        return (finalC < lower) ? lower : (finalC > higher) ? higher : finalC;
     }
     
     public static boolean isNotBlank(String str) {
