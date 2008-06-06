@@ -16,6 +16,7 @@
 package us.asciiroth.client;
 
 import us.asciiroth.client.core.Game;
+import us.asciiroth.client.ui.SoundManager;
 
 import com.google.gwt.core.client.EntryPoint;
 
@@ -37,5 +38,6 @@ public class Launch implements EntryPoint {
             game.mainMenu();
         }
         
+        // SoundManager.get().fadeIn("music/walking_in_desert.mp3");
 	}
 }

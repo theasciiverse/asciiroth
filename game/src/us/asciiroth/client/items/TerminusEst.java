@@ -45,8 +45,8 @@ public class TerminusEst extends AbstractItem implements MeleeWeapon, Animated {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         Color color = (!cell.getBoard().isOutside()) ?
-            Util.oscillate(Color.RED, Color.ORANGE, 10, tick) :
-            Util.oscillate(Color.DARKRED, Color.DARKORANGE, 10, tick);
+            Util.oscillate(Color.RED, Color.ORANGE, 8, tick) :
+            Util.oscillate(Color.DARKRED, Color.DARKORANGE, 8, tick);
         Symbol s = new Symbol(symbol.getEntity(), color);
         Events.get().fireRerender(cell, this, s);
     }

@@ -60,7 +60,6 @@ public class HelmOfTheAsciiroth extends AbstractItem implements Animated {
         
         Symbol s = new Symbol(symbol.getEntity(), symbol.getColor(false), nbg)
             .setOutside(symbol.getColor(true), nbg);
-        Log.get().debug("fireRerender");
         Events.get().fireRerender(cell, this, s);
     }
     /** Type serializer. */

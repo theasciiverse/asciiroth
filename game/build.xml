@@ -9,6 +9,7 @@
         <pathelement location="./${bin.dir}" />
         <pathelement location="${GWT_HOME}/gwt-user.jar" />
         <pathelement location="${GWT_HOME}/gwt-dev-windows.jar" />
+		<pathelement location="./lib/gwt-voices-1.5.1.jar" />
     </path>
     
     <target name="clean">
@@ -32,7 +33,7 @@
 	    <jvmarg value="-Xmx512m"/>
             <classpath refid="classpath"/>
             <arg value="-style"/>
-            <arg value="PRETTY"/>
+            <arg value="OBF"/>
             <arg value="-out"/>
             <arg value="${app.dir}"/>
             <arg value="${app.entry.class}"/>
