@@ -104,14 +104,16 @@ public class Door extends AbstractTerrain implements ColorListener {
     private void enterOpenDoor(Event event, Cell to, PlayerBag bag, Item item) {
         if (item instanceof Key && item.getColor() == color && to.getAgent() == null) {
             onColorEvent(event, to);
-            bag.selectEmptyHanded();
+            bag.remove(item);
+            // bag.selectEmptyHanded();
             event.cancel(to, "You lock the door.");
         }
     }
     private void enterClosedDoor(Event event, Cell to, PlayerBag bag, Item item) {
         if (item instanceof Key && item.getColor() == color && to.getAgent() == null) {
             onColorEvent(event, to);
-            bag.selectEmptyHanded();
+            bag.remove(item);
+            // bag.selectEmptyHanded();
             event.cancel(to, "Door unlocks.");
         } else {
             event.cancel(to, "The door is locked.");

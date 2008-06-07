@@ -58,10 +58,12 @@ public interface Terrain extends Piece {
     
     /**
      * Agent attempting to leave the <code>from</code> cell, heading 
-     * toward the <code>to</code> cell. If the event is cancelled at 
-     * this point, the agent will not be able enter this cell. The 
-     * move will be cancelled. This event is fired for the player as
-     * well as all other agents.
+     * toward the <code>to</code> cell. The terrain being used is the 
+     * terrain of the <code>to</code> cell. The agent is still in the 
+     * <code>from</cell cell. If the event is cancelled at this point, 
+     * the agent will not be able enter this cell. The move will be 
+     * cancelled. This event is fired for the player as well as all 
+     * other agents.
      * @param event
      * @param agent
      * @param from
@@ -71,10 +73,11 @@ public interface Terrain extends Piece {
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir);
     /**
      * Agent attempting to exit the <code>from</code> cell, heading 
-     * toward the <code>to</code> cell. If the event is cancelled at 
-     * this point, the agent will not be able leave this cell. The 
-     * move will be cancelled. This event is fired for the playere as
-     * well as all other agents
+     * toward the <code>to</code> cell. The terrain being used is the 
+     * <code>from</code> cell terrain, and the agent is still in the <code>from</code> 
+     * cell. If the event is cancelled at this point, the agent will not be able 
+     * leave this cell. The move will be cancelled. This event is fired for the 
+     * player as well as all other agents
      * @param event
      * @param agent
      * @param from

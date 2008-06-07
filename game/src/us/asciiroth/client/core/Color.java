@@ -15,10 +15,13 @@
  */
 package us.asciiroth.client.core;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
 import us.asciiroth.client.util.Util;
+
+import com.google.gwt.user.client.Random;
 
 /**
  * There's some interesting color transformation support we 
@@ -31,7 +34,13 @@ public class Color {
     public static Color byName(String name) {
         return byName.get(name);
     }
-    
+    public static Color random() {
+        // Pretty expensive... only used for the win game animation.
+        Collection values = byName.values();
+        return (Color)values.toArray()[Random.nextInt(values.size())];
+        // return Collections.asList(byName.values());
+        // return byName.values();
+    }
     private String name;
     private String color;
     private int red;

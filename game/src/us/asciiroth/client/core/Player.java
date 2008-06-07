@@ -118,7 +118,7 @@ public class Player implements Agent, Animated {
         Events.get().fireCellChanged(Game.get().getBoard().getCurrentCell());
         Events.get().firePlayerChanged(this);
         if (health <= 0) {
-            Game.get().gameOver(null);
+            Game.get().gameOver("dead.html", false);
         }
         return health;
     }

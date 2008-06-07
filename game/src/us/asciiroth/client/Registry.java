@@ -161,6 +161,7 @@ import us.asciiroth.client.terrain.compound.Flagger;
 import us.asciiroth.client.terrain.compound.ItemCreator;
 import us.asciiroth.client.terrain.compound.Messenger;
 import us.asciiroth.client.terrain.compound.Mimic;
+import us.asciiroth.client.terrain.compound.PlayerGate;
 import us.asciiroth.client.terrain.compound.SecretPassage;
 import us.asciiroth.client.terrain.compound.Unequipper;
 import us.asciiroth.client.terrain.compound.Unflagger;
@@ -170,8 +171,6 @@ import us.asciiroth.client.terrain.grasses.Grass;
 import us.asciiroth.client.terrain.grasses.Scrub;
 import us.asciiroth.client.terrain.grasses.SwampGrass;
 import us.asciiroth.client.terrain.grasses.TallGrass;
-import us.asciiroth.client.terrain.triggers.EndIf;
-import us.asciiroth.client.terrain.triggers.EndUnless;
 import us.asciiroth.client.terrain.triggers.Trigger;
 import us.asciiroth.client.terrain.triggers.TriggerIf;
 import us.asciiroth.client.terrain.triggers.TriggerIfNot;
@@ -180,6 +179,7 @@ import us.asciiroth.client.terrain.triggers.TriggerOnceIf;
 import us.asciiroth.client.terrain.triggers.TriggerOnceIfNot;
 import us.asciiroth.client.terrain.triggers.TriggerOnceUnless;
 import us.asciiroth.client.terrain.triggers.TriggerUnless;
+import us.asciiroth.client.terrain.triggers.WinGame;
 import us.asciiroth.client.util.Util;
 
 /**
@@ -414,8 +414,6 @@ public class Registry {
         add(Darter.class, Darter.SERIALIZER);
         add(Door.class, Door.SERIALIZER);
         add(DualTerrain.class, DualTerrain.SERIALIZER);
-        add(EndIf.class, EndIf.SERIALIZER);
-        add(EndUnless.class, EndUnless.SERIALIZER);
         add(Equipper.class, Equipper.SERIALIZER);
         add(EuclideanEngine.class, EuclideanEngine.SERIALIZER);
         add(EuclideanTransporter.class, EuclideanTransporter.SERIALIZER);
@@ -530,6 +528,8 @@ public class Registry {
         
         add(AgentCreator.class, AgentCreator.SERIALIZER);
         add(ItemCreator.class, ItemCreator.SERIALIZER);
+        add(WinGame.class, WinGame.SERIALIZER);
+        add(PlayerGate.class, PlayerGate.SERIALIZER);
         
         /* --------------------------------------------------------------------- */
         /* COMPOUND TERRAIN */
@@ -540,8 +540,8 @@ public class Registry {
         add(Fire.class, Fire.SERIALIZER);
         
         // Backwards Compatibility
-        sers.put("Squeaky", Rhindle.SERIALIZER);
-        sers.put("IckyPotion", KelpSmoothie.SERIALIZER);
+        // sers.put("Squeaky", Rhindle.SERIALIZER);
+        // sers.put("IckyPotion", KelpSmoothie.SERIALIZER);
     }
     private void add(Class<?> c, Serializer<?> serializer) {
         sers.put(Util.getType(c), serializer);

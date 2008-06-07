@@ -56,7 +56,6 @@ public class Reflector extends Impassable implements ColorListener {
     
     public Reflector(Direction direction, Color color) {
         super("Reflector", color, 
-            // this sucks...
             (direction == Direction.NORTH) ? new Symbol("|", color, Color.SILVER) :
             (direction == Direction.NORTHEAST) ? new Symbol("/", color, Color.SILVER) :
             (direction == Direction.EAST) ? new Symbol("&#151;", color, Color.SILVER) :

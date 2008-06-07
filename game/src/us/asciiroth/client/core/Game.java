@@ -56,6 +56,7 @@ import com.google.gwt.user.client.Command;
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.Timer;
+import com.google.gwt.user.client.ui.RootPanel;
 
 /**
  * Central controller for the game. 
@@ -204,6 +205,9 @@ public class Game implements HasBoard {
     
     public void continueGame() {
         pauseCalls--;
+        if (pauseCalls < 0) {
+            pauseCalls = 0;
+        }
         if (pauseCalls == 0) {
             Util.setOpacity(layout, 1.0);
             Events.get().fireGameResumed();
@@ -226,7 +230,8 @@ public class Game implements HasBoard {
     public void testGame() {
         // Because the game has not yet been paused, continueGame() will not fire this
         // event. We need to fire it directly.
-        Events.get().fireGameResumed();
+        // Events.get().fireGameResumed();
+        continueGame();
         gameInProgress = true;
         player = new Player(inputManager);
         player.setName("Test Player");
@@ -238,6 +243,7 @@ public class Game implements HasBoard {
         loadBoard(player, LAND_PLAYER);
     }
     public void newGame(String name, String scenarioUrl) {
+        continueGame();
         gameInProgress = true;
         player = new Player(inputManager);
         player.setName(name);
@@ -325,17 +331,37 @@ public class Game implements HasBoard {
     public List<String> getSavedGames() {
         return store.getSavedGames();
     }
-    public void gameOver(String url) {
+    
+    public void gameOver(final String url, boolean hasWon) {
+        pauseGame();
         gameInProgress = false;
-        if (url == null) {
-            url = "dead.html";
+        if (hasWon) {
+            Timer timer = new Timer() {
+                private int i=0;
+                @Override
+                public void run() {
+                    DOM.setStyleAttribute(RootPanel.getBodyElement(), "background-color", Color.random().toString());
+                    if (i++ >= 20) {
+                        cancel();
+                        DOM.setStyleAttribute(RootPanel.getBodyElement(), "background-color", Color.BLACK.toString());
+                        if (gameOverDialog == null) {
+                            gameOverDialog = new GameOverDialog();
+                            gameOverDialog.setWidth("19em");
+                        }
+                        gameOverDialog.displayHTML(url);        
+                    }
+                }
+            };
+            timer.scheduleRepeating(100);
+        } else {
+            if (gameOverDialog == null) {
+                gameOverDialog = new GameOverDialog();
+                gameOverDialog.setWidth("19em");
+            }
+            gameOverDialog.displayHTML(url);        
         }
-        if (gameOverDialog == null) {
-            gameOverDialog = new GameOverDialog();
-            gameOverDialog.setWidth("19em");
-        }
-        gameOverDialog.displayHTML(url);        
     }
+    
     public void confirmQuit() {
         if (gameInProgress && !isTestGame()) {
             if (confirmQuitDialog == null) {

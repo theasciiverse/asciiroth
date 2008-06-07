@@ -16,7 +16,6 @@
 package us.asciiroth.client;
 
 import us.asciiroth.client.core.Game;
-import us.asciiroth.client.ui.SoundManager;
 
 import com.google.gwt.core.client.EntryPoint;
 

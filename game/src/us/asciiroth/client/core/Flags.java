@@ -36,9 +36,9 @@ public class Flags {
     public static final String POISON_RESISTANT     = "Poison Resistant";
     public static final String PARALYSIS_RESISTANT  = "Paralysis Resistant";
     public static final String POISONED             = "Poisoned";
-    public static final String EUCLIDEAN_ONE        = "EuclideanOne";
-    public static final String EUCLIDEAN_TWO        = "EuclideanTwo";
-    public static final String EUCLIDEAN_THREE      = "EuclideanThree";
+    public static final String EUCLIDEAN_ONE        = "E1";
+    public static final String EUCLIDEAN_TWO        = "E2";
+    public static final String EUCLIDEAN_THREE      = "E3";
     
     private Map<String, Boolean> flags;
     
