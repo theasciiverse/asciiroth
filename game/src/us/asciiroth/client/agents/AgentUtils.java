@@ -34,6 +34,7 @@ import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.RangedWeapon;
 import us.asciiroth.client.items.fish.Fish;
+import us.asciiroth.client.terrain.Fence;
 import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
@@ -79,17 +80,19 @@ public class AgentUtils {
     }
     
     public static void turnToStone(Cell agentLoc, Agent agent, Color color) {
-        if (!(agent instanceof Statue)) {
+        // TODO: This is so error prone. What should I do? Introduce attributes?
+        // Add another marker interface, like Organic?
+        if (!(agent instanceof AgentProxy) && 
+            !(agent instanceof Boulder) && 
+            !(agent instanceof Fence) && 
+            !(agent instanceof Pillar)) {
+            
             if (agentLoc.containsPlayer()) {
                 Player player = (Player)agent;
                 if (testResistance(player, Flags.PARALYSIS_RESISTANT)) {
                     return;
                 }
             }
-            // Won't work, because it tries to serialize and the player cannot
-            // be serialized. Actually, the cache method on Registry is starting
-            // to look pretty useless.
-            // Statue s = Registry.get().cache(new Statue(agent, color));
             // TODO: In fact if the player is hit, it has to be game over....
             // try saving player after being turned to stone, it won't work.
             Statue s = new Statue(agent, color);

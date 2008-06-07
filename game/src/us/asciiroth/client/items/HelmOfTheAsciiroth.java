@@ -26,6 +26,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
 /**
@@ -56,6 +57,9 @@ public class HelmOfTheAsciiroth extends AbstractItem implements Animated {
         boolean outside = ctx.getBoard().isOutside();
         Color bg = cell.getTerrain().getSymbol().getBackground(outside);
         Color nbg = Util.oscillate(bg, Color.GREEN, 10, tick);
+        
+        Log.get().debug("bg:  " + bg.toString());
+        Log.get().debug("nbg: " + bg.toString());
         
         Symbol s = new Symbol(symbol.getEntity(), symbol.getColor(false), nbg)
             .setOutside(symbol.getColor(true), nbg);

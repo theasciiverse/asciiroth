@@ -55,6 +55,9 @@ public class Attributes {
     // ie. agent.is(RANDOM_MOVER)
     public static final long RANDOM_MOVER                    = 1 << 20;
     
+    /** This piece is capable of being stonified, set on fire, etc. */
+    public static final long ORGANIC                         = 1 << 21;
+    
     private long atts;
     
     public Attributes(long attributes) {

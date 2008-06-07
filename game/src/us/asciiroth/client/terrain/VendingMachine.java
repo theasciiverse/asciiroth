@@ -34,11 +34,8 @@ import us.asciiroth.client.util.Util;
  * Asciiroth's means of supporting shops. This piece works like an Exchanger, 
  * but it only excepts gold coins in variable amounts (and it doesn't put the
  * gold on the other side... the gold is just gone).
- * <p>
- * TODO: You can't add more than one item to a square in the map editor!!!
- *
  */
-public class VendingMachine extends AbstractTerrain {
+public class VendingMachine extends Impassable {
 
     private final int cost;
     private final GoldCoin gold;
@@ -48,12 +45,6 @@ public class VendingMachine extends AbstractTerrain {
             .setOutside(Color.GOLDENROD, Color.BUILDING_WALL));
         this.cost = cost;
         this.gold = (GoldCoin)Registry.get().getPiece(GoldCoin.class);
-    }
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return false;
-    }
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        return false;
     }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {

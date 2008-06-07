@@ -110,6 +110,7 @@ import us.asciiroth.client.terrain.Cloud;
 import us.asciiroth.client.terrain.ColorTransformer;
 import us.asciiroth.client.terrain.Crate;
 import us.asciiroth.client.terrain.Darter;
+import us.asciiroth.client.terrain.Dirt;
 import us.asciiroth.client.terrain.Door;
 import us.asciiroth.client.terrain.EuclideanEngine;
 import us.asciiroth.client.terrain.EuclideanTransporter;
@@ -151,6 +152,7 @@ import us.asciiroth.client.terrain.VendingMachine;
 import us.asciiroth.client.terrain.VineWall;
 import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.terrain.Water;
+import us.asciiroth.client.terrain.Weeds;
 import us.asciiroth.client.terrain.WoodPiling;
 import us.asciiroth.client.terrain.compound.AgentCreator;
 import us.asciiroth.client.terrain.compound.AgentGate;
@@ -412,6 +414,7 @@ public class Registry {
         add(ColorTransformer.class, ColorTransformer.SERIALIZER);
         add(Crate.class, Crate.SERIALIZER);
         add(Darter.class, Darter.SERIALIZER);
+        add(Dirt.class, Dirt.SERIALIZER);
         add(Door.class, Door.SERIALIZER);
         add(DualTerrain.class, DualTerrain.SERIALIZER);
         add(Equipper.class, Equipper.SERIALIZER);
@@ -462,6 +465,7 @@ public class Registry {
         add(VineWall.class, VineWall.SERIALIZER);
         add(Wall.class, Wall.SERIALIZER);
         add(Water.class, Water.SERIALIZER);
+        add(Weeds.class, Weeds.SERIALIZER);
         add(WoodPiling.class, WoodPiling.SERIALIZER);
         
         /* --------------------------------------------------------------------- */

@@ -97,6 +97,7 @@ public class Util {
     
     private static int oscillateComponent(int lower, int higher, int rate, int tick) {
         if (lower == higher) {
+            Log.get().debug("considered equal");
             return lower;
         }
         int diff = Math.abs(lower-higher);

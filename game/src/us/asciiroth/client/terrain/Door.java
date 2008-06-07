@@ -48,10 +48,11 @@ public class Door extends AbstractTerrain implements ColorListener {
      */
     private Door(Color color, State state) {
         super(color.getName() + " Door", color, 
-            (state == State.ON) ?
-            new Symbol("&middot;", color).setOutside(color, Color.BUILDING_FLOOR) :
-            new Symbol("&middot;", Color.WHITE, color).setOutside(Color.BUILDING_FLOOR, color)
+            (state == State.ON) ? new Symbol("&middot;", color).setOutside(color, Color.BUILDING_FLOOR) :
+            (state == State.OFF) ? new Symbol("&middot;", Color.WHITE, color).setOutside(Color.BUILDING_FLOOR, color) : 
+            null
         );
+        // new Symbol("&middot;", Color.WHITE, color, Color.BUILDING_FLOOR, color)
         this.state = state;
     }
     public void onColorEvent(Context ctx, Cell cell) {
