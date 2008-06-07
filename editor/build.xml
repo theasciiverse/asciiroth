@@ -15,6 +15,7 @@
         <pathelement location="${asciiroth.dir}/${src.dir}" />
         <pathelement location="${GWT_HOME}/gwt-user.jar" />
         <pathelement location="${GWT_HOME}/gwt-dev-windows.jar" />
+		<pathelement location="./lib/gwt-voices-1.5.1.jar" />
     </path>
 
     <target name="pre-dist">

@@ -26,7 +26,9 @@ import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.FocusListener;
 import com.google.gwt.user.client.ui.FocusPanel;
+import com.google.gwt.user.client.ui.Grid;
 import com.google.gwt.user.client.ui.HTML;
+import com.google.gwt.user.client.ui.HasHorizontalAlignment;
 import com.google.gwt.user.client.ui.HorizontalPanel;
 import com.google.gwt.user.client.ui.Hyperlink;
 import com.google.gwt.user.client.ui.Image;
@@ -40,6 +42,8 @@ import com.google.gwt.user.client.ui.Widget;
  */
 public class InstanceEditor extends Composite implements ClickListener, FocusListener, KeyboardListener {
 
+    private static final String EMPTY = "<div style='font-family: monospace'>&#160;</div>";
+    
     private String template;
     private Piece piece;
     // This is the piece as it was last used on the board; when the editor is updated,
@@ -69,21 +73,39 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
         initWidget(panel);
     }
     
-    private HorizontalPanel createPanelContents(String template) {
+    private void createPanelContents(String template) {
+        Grid grid = new Grid(1, 5);
+        grid.setWidth("100%");
+        grid.setCellPadding(0);
+        grid.setCellSpacing(0);
+        grid.getCellFormatter().setWidth(0, 0, "25px");
+        grid.getCellFormatter().setHorizontalAlignment(0, 0, HasHorizontalAlignment.ALIGN_CENTER);
+        grid.getCellFormatter().setWidth(0, 1, "25px");
+        grid.getCellFormatter().setHorizontalAlignment(0, 1, HasHorizontalAlignment.ALIGN_CENTER);
+        grid.getCellFormatter().setWidth(0, 2, "25px");
+        grid.getCellFormatter().setHorizontalAlignment(0, 2, HasHorizontalAlignment.ALIGN_CENTER);
+        grid.getCellFormatter().setWidth(0, 4, "120px");
+        grid.getCellFormatter().setHorizontalAlignment(0, 4, HasHorizontalAlignment.ALIGN_RIGHT);
         HorizontalPanel hpanel = new HorizontalPanel();
         hpanel.setWidth("100%");
-        panel.add(hpanel);
+        hpanel.setHorizontalAlignment(HorizontalPanel.ALIGN_CENTER);
+        hpanel.setVerticalAlignment(HorizontalPanel.ALIGN_MIDDLE);
+        // panel.add(hpanel);
+        panel.add(grid);
 
         // The symbol itself
-        symbol = new HTML("<span style='font-family: monospace'>&#160;</span>");
-        hpanel.add(symbol);
+        symbol = new HTML(EMPTY);
+        // hpanel.add(symbol);
+        grid.setWidget(0, 0, symbol);
         
-        color = new HTML("<span style='font-family: monospace'>&#160;</span>");
-        hpanel.add(color);
+        color = new HTML(EMPTY);
+        // hpanel.add(color);
+        grid.setWidget(0, 1, color);
         
         // status
         status = new Image("icons/bullet_delete.png");
-        hpanel.add(status);
+        // hpanel.add(status);
+        grid.setWidget(0, 2, status);
         
         field = new TextArea();
         field.setWidth("400px");
@@ -91,7 +113,8 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
         field.setText(template);
         field.addFocusListener(this);
         field.addKeyboardListener(this);
-        hpanel.add(field);
+        // hpanel.add(field);
+        grid.setWidget(0, 3, field);
         
         final InstanceEditor that = this;
         Hyperlink hyperlink = new Hyperlink("Remove", "remove");
@@ -102,8 +125,8 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
                 Editor.get().getInstancePalette().remove(that);
             }
         });
-        hpanel.add(hyperlink);
-        return hpanel;
+        // hpanel.add(hyperlink);
+        grid.setWidget(0, 4, hyperlink);
     }
     
     private boolean adjusted;
@@ -131,7 +154,7 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
             status.setUrl("icons/bullet_green.png");
             symbol.setHTML(Util.renderSymbolForInstancePalette(piece));
             if (piece.getColor() != Color.NONE) {
-                color.setHTML("<span style='font-family: monospace; background-color: "+(piece.getColor().toString())+"'>&#160;</span>");    
+                color.setHTML("<div style='font-family: monospace; width:1em; background-color: "+(piece.getColor().toString())+"'>&#160;</div>");    
             }
             
             // One serious issue here is if the piece changes type completely... that's
@@ -143,8 +166,8 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
             }
             lastPainted = piece;
         } catch(Exception e) {
-            symbol.setHTML("<span style='font-family: monospace'>&#160;</span>");
-            color.setHTML("<span style='font-family: monospace'>&#160;</span>");
+            symbol.setHTML(EMPTY);
+            color.setHTML(EMPTY);
             status.setUrl("icons/bullet_delete.png");
         }
     }
