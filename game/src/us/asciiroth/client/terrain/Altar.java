@@ -44,7 +44,8 @@ public class Altar extends FlatTerrain {
         super("Altar", Color.NONE, 
             (direction == Direction.WEST) ? new Symbol("[", Color.DARKGRAY, Color.DARKSLATEGRAY) :
             (direction == Direction.EAST) ? new Symbol("]", Color.DARKGRAY, Color.DARKSLATEGRAY) :
-            new Symbol("&pi;", Color.LIGHTSLATEGRAY, Color.DARKSLATEGRAY));
+            (direction == Direction.NONE) ? new Symbol("&pi;", Color.LIGHTSLATEGRAY, Color.DARKSLATEGRAY) :
+            null);
         this.direction = direction;
     }
     /** Typer serializer. */

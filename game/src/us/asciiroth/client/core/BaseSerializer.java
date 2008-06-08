@@ -59,6 +59,17 @@ public abstract class BaseSerializer<T extends Piece> implements Serializer<T> {
         return (Item)Registry.get().getPiece(key);
     }
     
+    protected boolean isTrue(String str) {
+        if (str != null) {
+            if ("true".equals(str.toLowerCase())) {
+                return true;
+            } else if ("false".equals(str.toLowerCase())) {
+                return false;
+            }
+        }
+        throw new RuntimeException("Boolean not true/false");
+    }
+    
     /**
      * unescape an agent. 
      * @param key

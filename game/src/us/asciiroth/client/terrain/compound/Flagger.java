@@ -57,7 +57,7 @@ public class Flagger extends Decorator {
     /** Type serializer. */
     public static final Serializer SERIALIZER = new BaseSerializer<Flagger>() {
         public Flagger create(String[] args) {
-            return new Flagger(unescTerrain(args[1]), Color.byName(args[2]), args[3], "true".equals(args[4]));
+            return new Flagger(unescTerrain(args[1]), Color.byName(args[2]), args[3], isTrue(args[4]));
         }
         public Flagger example() {
             return new Flagger(new Wall(), Color.STEELBLUE, "test", true);

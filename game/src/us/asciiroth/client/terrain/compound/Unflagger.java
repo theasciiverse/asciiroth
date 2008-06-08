@@ -42,6 +42,9 @@ public class Unflagger extends Decorator {
      */
     public Unflagger(Terrain terrain, Color color, String flag) {
         super(terrain, color);
+        if (flag == null) {
+            throw new RuntimeException("Flag cannot be null");
+        }
         this.flag = flag;
     }
     public Terrain proxy(Terrain terrain) {

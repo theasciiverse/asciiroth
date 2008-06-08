@@ -42,6 +42,9 @@ public class Messenger extends Decorator {
      */
     public Messenger(Terrain terrain, Color color, String message) {
         super(terrain, color);
+        if (message == null) {
+            throw new RuntimeException("Message should not be null");
+        }
         this.message = message;
     }
     public Terrain proxy(Terrain terrain) {

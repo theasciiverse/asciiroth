@@ -107,7 +107,7 @@ public class TriggerOnce extends Trigger {
                 esc(t.terrain), t.color.getName());
         }
         public String template(String type) {
-            return "TriggerOnce|{terrain}|{color}|{message}";
+            return "TriggerOnce|{terrain}|{color}|{message?}";
         }
         public String getTag() {
             return "Utility Terrain";
