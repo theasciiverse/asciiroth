@@ -76,7 +76,7 @@ public class TriggerOnceIfNot extends TriggerOnce {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<TriggerOnceIfNot>() {
+    public static final Serializer<TriggerOnceIfNot> SERIALIZER = new BaseSerializer<TriggerOnceIfNot>() {
         public TriggerOnceIfNot create(String[] args) {
             if (args.length == 5) {
                 return new TriggerOnceIfNot(unescTerrain(args[1]), args[2], Color.byName(args[3]), args[4]);    

@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.SILVER;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -56,10 +58,10 @@ public class Reflector extends Impassable implements ColorListener {
     
     public Reflector(Direction direction, Color color) {
         super("Reflector", color, 
-            (direction == Direction.NORTH) ? new Symbol("|", color, Color.SILVER) :
-            (direction == Direction.NORTHEAST) ? new Symbol("/", color, Color.SILVER) :
-            (direction == Direction.EAST) ? new Symbol("&#151;", color, Color.SILVER) :
-            new Symbol("\\", color, Color.SILVER)
+            (direction == Direction.NORTH) ? new Symbol("|", color, SILVER) :
+            (direction == Direction.NORTHEAST) ? new Symbol("/", color, SILVER) :
+            (direction == Direction.EAST) ? new Symbol("&#151;", color, SILVER) :
+            new Symbol("\\", color, SILVER)
         );
         if (!directions.contains(direction)) {
             throw new RuntimeException("Reflector takes N/NE/E/SE directions only");
@@ -140,7 +142,7 @@ public class Reflector extends Impassable implements ColorListener {
         cell.setTerrain(reflector);
     }
     
-    public static final Serializer SERIALIZER = new BaseSerializer<Reflector>() {
+    public static final Serializer<Reflector> SERIALIZER = new BaseSerializer<Reflector>() {
         public Reflector create(String[] args) {
             return new Reflector(Direction.byName(args[1]), Color.byName(args[2]));
         }

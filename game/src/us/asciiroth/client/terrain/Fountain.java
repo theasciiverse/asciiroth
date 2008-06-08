@@ -15,9 +15,10 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.OCEAN;
+import static us.asciiroth.client.core.Color.SURF;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -32,11 +33,11 @@ import us.asciiroth.client.event.Events;
 public class Fountain extends Impassable implements Animated {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
-        new Symbol("&#183;", Color.SURF, Color.OCEAN),
-        new Symbol("&#8226;", Color.SURF, Color.OCEAN),
-        new Symbol("&#111;", Color.SURF, Color.OCEAN),
-        new Symbol("&#79;", Color.SURF, Color.OCEAN),
-        new Symbol("&#169;", Color.SURF, Color.OCEAN)
+        new Symbol("&#183;", SURF, OCEAN),
+        new Symbol("&#8226;", SURF, OCEAN),
+        new Symbol("&#111;", SURF, OCEAN),
+        new Symbol("&#79;", SURF, OCEAN),
+        new Symbol("&#169;", SURF, OCEAN)
     };
     
     private Fountain() {
@@ -49,7 +50,7 @@ public class Fountain extends Impassable implements Animated {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Fountain>() {
+    public static final Serializer<Fountain> SERIALIZER = new TypeOnlySerializer<Fountain>() {
         public Fountain create(String[] args) {
             return new Fountain();
         }

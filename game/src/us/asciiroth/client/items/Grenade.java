@@ -1,9 +1,9 @@
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.OLIVE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
@@ -27,7 +27,7 @@ public class Grenade extends AbstractItem {
     }
     /** Constructor. */
     public Grenade() {
-        super("Grenade", new Symbol("&sigma", Color.OLIVE));
+        super("Grenade", new Symbol("&sigma", OLIVE));
         this.fire = (Fire)Registry.get().getPiece(Fire.class);
     }
     @Override
@@ -50,7 +50,7 @@ public class Grenade extends AbstractItem {
         cell.getEffects().add(this.fire);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Grenade>() {
+    public static final Serializer<Grenade> SERIALIZER = new TypeOnlySerializer<Grenade>() {
         public Grenade create(String[] args) {
             return new Grenade();
         }

@@ -41,7 +41,7 @@ public class Grass extends FlatTerrain {
         super("Grass", new Symbol("&#160", null, Color.GRASS));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Grass>() {
+    public static final Serializer<Grass> SERIALIZER = new TypeOnlySerializer<Grass>() {
         public Grass create(String[] args) {
             return new Grass();
         }

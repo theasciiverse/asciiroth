@@ -15,11 +15,13 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
+import static us.asciiroth.client.core.Color.NEARBLACK;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.Boulder;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
@@ -40,8 +42,8 @@ public class Pit extends LowImpassableTerrain {
 
     /** Constructor. */
     private Pit() {
-        super("Pit", new Symbol("&cup;", Color.NEARBLACK, Color.BLACK)
-            .setOutside(Color.BLACK, Color.BUILDING_FLOOR));
+        super("Pit", 
+            new Symbol("&cup;", NEARBLACK, BLACK, BLACK, BUILDING_FLOOR));
     }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
@@ -68,7 +70,7 @@ public class Pit extends LowImpassableTerrain {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Pit>() {
+    public static final Serializer<Pit> SERIALIZER = new TypeOnlySerializer<Pit>() {
         public Pit create(String[] args) {
             return new Pit();
         }

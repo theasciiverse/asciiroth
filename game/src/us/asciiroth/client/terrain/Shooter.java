@@ -15,6 +15,10 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BUILDING_WALL;
+import static us.asciiroth.client.core.Color.NEARBLACK;
+import static us.asciiroth.client.core.Color.SALMON;
+import static us.asciiroth.client.core.Color.STEELBLUE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
@@ -50,8 +54,8 @@ public class Shooter extends Impassable implements Animated, ColorListener {
      * @param state
      */
     private Shooter(Direction direction, Color color, State state) {
-        super("Shooter", color, new Symbol("&alefsym;", Color.SALMON, Color.NEARBLACK)
-            .setOutside(Color.SALMON, Color.BUILDING_WALL));
+        super("Shooter", color, 
+            new Symbol("&alefsym;", SALMON, NEARBLACK, SALMON, BUILDING_WALL));
         if (state == null) {
             throw new RuntimeException("Shooter created without a state");
         }
@@ -81,7 +85,7 @@ public class Shooter extends Impassable implements Animated, ColorListener {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer <Shooter>() {
+    public static final Serializer<Shooter> SERIALIZER = new Serializer <Shooter>() {
         public Shooter create(String[] args) {
             return new Shooter(Direction.byName(args[1]), Color.byName(args[2]), State.byName(args[3]));
         }
@@ -89,7 +93,7 @@ public class Shooter extends Impassable implements Animated, ColorListener {
             return Util.format("Shooter|{0}|{1}|{2}", s.direction.getName(), s.color.getName(), s.state.getName());
         }
         public Shooter example() {
-            return new Shooter(Direction.NONE, Color.STEELBLUE, State.ON);
+            return new Shooter(Direction.NONE, STEELBLUE, State.ON);
         }
         public String template(String key) {
             return "Shooter|{direction}|{color}|{state}";

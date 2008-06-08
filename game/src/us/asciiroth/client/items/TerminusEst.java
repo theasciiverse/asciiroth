@@ -15,6 +15,10 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.DARKORANGE;
+import static us.asciiroth.client.core.Color.DARKRED;
+import static us.asciiroth.client.core.Color.ORANGE;
+import static us.asciiroth.client.core.Color.RED;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -37,7 +41,7 @@ public class TerminusEst extends AbstractItem implements MeleeWeapon, Animated {
 
     /** Constructor. */
     public TerminusEst() {
-        super("Terminus Est", new Symbol("&dagger;", Color.RED).setOutside(Color.DARKRED));
+        super("Terminus Est", new Symbol("&dagger;", RED, null, DARKRED, null));
     }
     @Override
     public void onHit(Event event, Cell cell, Agent agent) {
@@ -45,13 +49,13 @@ public class TerminusEst extends AbstractItem implements MeleeWeapon, Animated {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         Color color = (!cell.getBoard().isOutside()) ?
-            Util.oscillate(Color.RED, Color.ORANGE, 8, tick) :
-            Util.oscillate(Color.DARKRED, Color.DARKORANGE, 8, tick);
+            Util.oscillate(RED, ORANGE, 8, tick) :
+            Util.oscillate(DARKRED, DARKORANGE, 8, tick);
         Symbol s = new Symbol(symbol.getEntity(), color);
         Events.get().fireRerender(cell, this, s);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<TerminusEst>() {
+    public static final Serializer<TerminusEst> SERIALIZER = new TypeOnlySerializer<TerminusEst>() {
         public TerminusEst create(String[] args) {
             return new TerminusEst();
         }

@@ -15,9 +15,9 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
@@ -36,7 +36,7 @@ public abstract class ImmobileAgent extends AbstractAgent {
      * @param symbol
      */
     public ImmobileAgent(String name, Symbol symbol) {
-        super(name, Color.NONE, CombatStats.INDESTRUCTIBLE, symbol);
+        super(name, NONE, CombatStats.INDESTRUCTIBLE, symbol);
     }
     /**
      * Cannot be destroyed by default.

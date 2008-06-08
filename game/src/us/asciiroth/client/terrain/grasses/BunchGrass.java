@@ -30,7 +30,7 @@ public class BunchGrass extends Grass {
         super("Bunch Grass", new Symbol("&#8230;", Color.FOREST, Color.GRASS));
     }
     /** Type serializer. */
-    public final static Serializer SERIALIZER = new TypeOnlySerializer<BunchGrass>() {
+    public final static Serializer<BunchGrass> SERIALIZER = new TypeOnlySerializer<BunchGrass>() {
         public BunchGrass create(String[] args) {
             return new BunchGrass();
         }

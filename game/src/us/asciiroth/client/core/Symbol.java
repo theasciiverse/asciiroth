@@ -37,15 +37,15 @@ public class Symbol {
     /** The glyph (usually an HTML entity) for this symbol. Use the non-breaking
      * space "&#160;" or "&nbsp;" for pieces that have no visible glyph.
      */
-    protected String entity;
+    final private String entity;
     /** The underground color of the glyph. */
-    protected Color color;
+    final private Color color;
     /** The outside color of the glyph. */
-    protected Color outsideColor;
+    final private Color outsideColor;
     /** The underground background color of the cell. */
-    protected Color background;
+    final private Color background;
     /** The outside background color of the cell. */
-    protected Color outsideBackground;
+    final private Color outsideBackground;
     
     /**
      * Constructor
@@ -62,31 +62,25 @@ public class Symbol {
      * @param background
      */
     public Symbol(String entity, Color color, Color background) {
+        this(entity, color, background, color, background);
+    }
+    
+    /**
+     * Constructor.
+     * @param entity
+     * @param fg
+     * @param bg
+     * @param ofg
+     * @param obg
+     */
+    public Symbol(String entity, Color fg, Color bg, Color ofg, Color obg) {
         this.entity = entity;
-        this.color = color;
-        this.background = background;
-        setOutside(color, background);
+        this.color = fg;
+        this.background = bg;
+        this.outsideColor = ofg;
+        this.outsideBackground = obg;
     }
-    /**
-     * Set the outside color, foreground only.
-     * @param outsideColor
-     * @return      this symbol
-     */
-    public Symbol setOutside(Color outsideColor) {
-        this.outsideColor = outsideColor;
-        return this;
-    }
-    /**
-     * Set the outside color, foreground and background.
-     * @param outsideColor
-     * @param outsideBackground
-     * @return      this symbol
-     */
-    public Symbol setOutside(Color outsideColor, Color outsideBackground) {
-        this.outsideColor = outsideColor;
-        this.outsideBackground = outsideBackground;
-        return this;
-    }
+    
     public String getEntity() {
         return entity;
     }

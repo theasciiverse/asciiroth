@@ -1,8 +1,10 @@
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
+import static us.asciiroth.client.core.Color.BUILDING_WALL;
+import static us.asciiroth.client.core.Color.NEARBLACK;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
@@ -18,8 +20,8 @@ public class Boards extends FlatTerrain {
 
     /** Constructor. */
     public Boards() {
-        super("Board-Strewn Floor", new Symbol("&ne;", Color.NEARBLACK)
-            .setOutside(Color.BUILDING_WALL, Color.BUILDING_FLOOR));
+        super("Board-Strewn Floor", 
+            new Symbol("&ne;", NEARBLACK, null, BUILDING_WALL, BUILDING_FLOOR));
     }
     @Override
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
@@ -42,7 +44,7 @@ public class Boards extends FlatTerrain {
         return false;
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Boards>() {
+    public static final Serializer<Boards> SERIALIZER = new TypeOnlySerializer<Boards>() {
         public Boards create(String[] args) {
             return new Boards();
         }

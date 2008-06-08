@@ -15,9 +15,10 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
@@ -32,7 +33,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Crowbar extends AbstractItem implements MeleeWeapon {
 
     private Crowbar() {
-        super("Crowbar", new Symbol("&int;", Color.WHITE).setOutside(Color.BLACK));
+        super("Crowbar", new Symbol("&int;", WHITE, null, BLACK, null));
     }
 
     @Override
@@ -41,7 +42,7 @@ public class Crowbar extends AbstractItem implements MeleeWeapon {
     }
 
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Crowbar>() {
+    public static final Serializer<Crowbar> SERIALIZER = new TypeOnlySerializer<Crowbar>() {
         public Crowbar create(String[] args) {
             return new Crowbar();
         }

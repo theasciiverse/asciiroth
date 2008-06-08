@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.agents.trees;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.BUSHES;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -26,10 +26,10 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Elm extends Tree {
     /** Constructor. */
     private Elm() {
-        super("Elm Tree", new Symbol("&#9827;", Color.BUSHES));
+        super("Elm Tree", new Symbol("&#9827;", BUSHES));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Elm>() {
+    public static final Serializer<Elm> SERIALIZER = new TypeOnlySerializer<Elm>() {
         public Elm create(String[] args) {
             return new Elm();
         }

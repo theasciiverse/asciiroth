@@ -15,9 +15,10 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.HIGH_ROCKS;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
@@ -34,14 +35,14 @@ public class ImpassableCliffs extends Impassable {
 
     /** Constructor. */
     private ImpassableCliffs() {
-        super("Impassable Cliffs", new Symbol("&and;", Color.BLACK, Color.HIGH_ROCKS));
+        super("Impassable Cliffs", new Symbol("&and;", BLACK, HIGH_ROCKS));
     }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         event.cancel(to, "The rocks are just too steep to climb here.");
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<ImpassableCliffs>() {
+    public static final Serializer<ImpassableCliffs> SERIALIZER = new TypeOnlySerializer<ImpassableCliffs>() {
         public ImpassableCliffs create(String[] args) {
             return new ImpassableCliffs();
         }

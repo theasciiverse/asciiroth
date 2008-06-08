@@ -78,7 +78,7 @@ public class Trigger extends Decorator {
     
     // ICK...
     
-    public static final Serializer SERIALIZER = new BaseSerializer<Trigger>() {
+    public static final Serializer<Trigger> SERIALIZER = new BaseSerializer<Trigger>() {
         public Trigger create(String[] args) {
             if (args.length == 4) {
                 return new Trigger(unescTerrain(args[1]), Color.byName(args[2]), args[3]);    

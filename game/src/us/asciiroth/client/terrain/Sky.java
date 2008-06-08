@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.SKYBLUE;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -27,10 +27,10 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Sky extends LowImpassableTerrain {
 
     private Sky() {
-        super("Sky", new Symbol("&#160", null,  Color.SKYBLUE));
+        super("Sky", new Symbol("&#160", null, SKYBLUE));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Sky>() {
+    public static final Serializer<Sky> SERIALIZER = new TypeOnlySerializer<Sky>() {
         public Sky create(String[] args) {
             return new Sky();
         }

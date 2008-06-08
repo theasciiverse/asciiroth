@@ -85,7 +85,7 @@ public class Archer extends NPC {
         }
     }
     
-    public static final Serializer SERIALIZER = new BaseSerializer<Archer>() {
+    public static final Serializer<Archer> SERIALIZER = new BaseSerializer<Archer>() {
         public Archer create(String[] args) {
             return new Archer(State.byName(args[1]), Color.byName(args[2]));
         }

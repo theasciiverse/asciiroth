@@ -36,7 +36,7 @@ public class Color {
     }
     public static Color random() {
         // Pretty expensive... only used for the win game animation.
-        Collection values = byName.values();
+        Collection<Color> values = byName.values();
         return (Color)values.toArray()[Random.nextInt(values.size())];
         // return Collections.asList(byName.values());
         // return byName.values();
@@ -91,6 +91,10 @@ public class Color {
         int avg = (int)((red+green+blue)/3)+150;
         return new Color(avg, avg, avg);
     }
+    public Color getBurntColor() {
+        // .42 .21 .06
+        return new Color((int)(red*.42), (int)(green*.21), (int)(blue*.06));
+    }
     @Override
     public boolean equals(Object obj) {
         if (obj == this) return true;
@@ -100,6 +104,9 @@ public class Color {
     }
     @Override
     public String toString() {
+        // Need to do this so we get consistent output when debugging, otherwise
+        // color String can be different.
+        // return Util.format("rgb({0},{1},{2})", this.red, this.green, this.blue);
         return color;
     }
     

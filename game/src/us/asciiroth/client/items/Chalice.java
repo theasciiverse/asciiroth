@@ -15,9 +15,14 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.GOLD;
+import static us.asciiroth.client.core.Color.GREEN;
+import static us.asciiroth.client.core.Color.RED;
+import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.core.Color.YELLOW;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -32,11 +37,11 @@ import us.asciiroth.client.event.Events;
 public class Chalice extends AbstractItem implements Animated {
 
     private static final Symbol[] SYMBOLS = {
-        new Symbol("Y", Color.GOLD),
-        new Symbol("Y", Color.RED),
-        new Symbol("Y", Color.YELLOW).setOutside(Color.BLACK),
-        new Symbol("Y", Color.GREEN),
-        new Symbol("Y", Color.WHITE)
+        new Symbol("Y", GOLD),
+        new Symbol("Y", RED),
+        new Symbol("Y", YELLOW, null, BLACK, null),
+        new Symbol("Y", GREEN),
+        new Symbol("Y", WHITE)
     };
     /** Constructor. */
     public Chalice() {
@@ -47,7 +52,7 @@ public class Chalice extends AbstractItem implements Animated {
         Events.get().fireRerender(cell, this, SYMBOLS[tick%5]);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Chalice>() {
+    public static final Serializer<Chalice> SERIALIZER = new TypeOnlySerializer<Chalice>() {
         public Chalice create(String[] args) {
             return new Chalice();
         }

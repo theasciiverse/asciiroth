@@ -15,7 +15,8 @@
  */
 package us.asciiroth.client.items;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.GOLD;
+import static us.asciiroth.client.core.Color.GOLDENROD;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -29,9 +30,9 @@ public class GoldCoin extends AbstractItem {
      * Constructor.
      */
     public GoldCoin() {
-        super("Gold Coin", new Symbol("&bull;", Color.GOLD).setOutside(Color.GOLDENROD));
+        super("Gold Coin", new Symbol("&bull;", GOLD, null, GOLDENROD, null));
     }
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<GoldCoin>() {
+    public static final Serializer<GoldCoin> SERIALIZER = new TypeOnlySerializer<GoldCoin>() {
         public GoldCoin create(String[] args) {
             return new GoldCoin();
         }

@@ -1,8 +1,9 @@
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
@@ -18,7 +19,7 @@ public class Sword extends AbstractItem implements MeleeWeapon {
 
     /** Constructor. */
     private Sword() {
-        super("Sword", new Symbol("&dagger;", Color.WHITE).setOutside(Color.BLACK));
+        super("Sword", new Symbol("&dagger;", WHITE, null, BLACK, null));
     }
 
     @Override
@@ -26,7 +27,7 @@ public class Sword extends AbstractItem implements MeleeWeapon {
         Game.get().damage(cell, agent, CombatStats.SWORD_DAMAGE);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Sword>() {
+    public static final Serializer<Sword> SERIALIZER = new TypeOnlySerializer<Sword>() {
         public Sword create(String[] args) {
             return new Sword();
         }

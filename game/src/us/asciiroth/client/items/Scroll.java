@@ -15,8 +15,9 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.core.BaseSerializer;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
@@ -35,7 +36,7 @@ public class Scroll extends AbstractItem {
     private final String url;
     
     public Scroll(String name, String url) {
-        super(name, new Symbol("&sect;", Color.WHITE).setOutside(Color.BLACK));
+        super(name, new Symbol("&sect;", WHITE, null, BLACK, null));
         this.url = url;
         if (name == null || url == null || !url.endsWith(".html")) {
             throw new RuntimeException("Scroll name or url is null");
@@ -50,7 +51,7 @@ public class Scroll extends AbstractItem {
         Game.get().displayDialog(url);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Scroll>() {
+    public static final Serializer<Scroll> SERIALIZER = new BaseSerializer<Scroll>() {
         public Scroll create(String[] args) {
             return new Scroll(args[1], args[2]);
         }

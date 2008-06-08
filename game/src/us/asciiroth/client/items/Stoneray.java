@@ -15,10 +15,12 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.BLUE;
+import static us.asciiroth.client.core.Color.LIGHTBLUE;
+import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -34,8 +36,8 @@ import com.google.gwt.user.client.Random;
 public class Stoneray extends AbstractItem implements Ammunition {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
-        new Symbol("&times;", Color.LIGHTBLUE).setOutside(Color.BLUE),
-        new Symbol("+", Color.LIGHTBLUE).setOutside(Color.BLUE)
+        new Symbol("&times;", LIGHTBLUE, null, BLUE, null),
+        new Symbol("+", LIGHTBLUE, null, BLUE, null)
     };
     
     /** Constructor. */
@@ -47,7 +49,7 @@ public class Stoneray extends AbstractItem implements Ammunition {
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
-        AgentUtils.turnToStone(agentLoc, agent, Color.NONE);
+        AgentUtils.turnToStone(agentLoc, agent, NONE);
     }
     @Override
     public Symbol getSymbol() {
@@ -55,7 +57,7 @@ public class Stoneray extends AbstractItem implements Ammunition {
     }
 
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Stoneray>() {
+    public static final Serializer<Stoneray> SERIALIZER = new TypeOnlySerializer<Stoneray>() {
         public Stoneray create(String[] args) {
             return new Stoneray();
         }

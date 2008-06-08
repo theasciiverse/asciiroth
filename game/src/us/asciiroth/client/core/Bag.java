@@ -41,7 +41,7 @@ public class Bag<T extends Piece> {
      * @param piece
      */
     public void add(T piece) {
-        Entry entry = findEntry(piece);
+        Entry<T> entry = findEntry(piece);
         if (entry != null) {
             entry.add();    
         } else {
@@ -55,7 +55,7 @@ public class Bag<T extends Piece> {
      * @param piece
      */
     public void add(int index, T piece) {
-        Entry entry = findEntry(piece);
+        Entry<T> entry = findEntry(piece);
         if (entry != null) {
             entry.add();    
         } else {
@@ -67,7 +67,7 @@ public class Bag<T extends Piece> {
      * @param piece
      */
     public void remove(T piece) {
-        Entry entry = findEntry(piece);
+        Entry<T> entry = findEntry(piece);
         if (entry != null) {
             entry.remove();
             if (entry.getCount() <= 0) {
@@ -81,7 +81,7 @@ public class Bag<T extends Piece> {
      * @return  the number in the bag, or 0 if none
      */
     public int getCount(T piece) {
-        Entry entry = findEntry(piece);
+        Entry<T> entry = findEntry(piece);
         return (entry != null) ? entry.getCount() : 0;
     }
     /**
@@ -136,9 +136,9 @@ public class Bag<T extends Piece> {
     public int size() {
         return entries.size();
     }
-    private Entry findEntry(T piece) {
+    private Entry<T> findEntry(T piece) {
         for (int i=0, len = entries.size(); i < len; ++i) {
-            Entry entry = (Entry)entries.get(i);
+            Entry<T> entry = (Entry<T>)entries.get(i);
             if (entry.getPiece() == piece) {
                 return entry;
             }

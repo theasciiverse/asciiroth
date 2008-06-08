@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.DARKGREEN;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -51,7 +52,7 @@ public class Triffid extends AbstractAgent implements Animated {
     private final PoisonDart dart;
     
     public Triffid(Color color) {
-        super("A Triffid", color, CombatStats.TRIFFID_CTBH, new Symbol("&#165;", Color.DARKGREEN));
+        super("A Triffid", color, CombatStats.TRIFFID_CTBH, new Symbol("&#165;", DARKGREEN));
         this.dart = (PoisonDart)Registry.get().getPiece(PoisonDart.class);
     }
     @Override
@@ -71,7 +72,7 @@ public class Triffid extends AbstractAgent implements Animated {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Triffid>() {
+    public static final Serializer<Triffid> SERIALIZER = new BaseSerializer<Triffid>() {
         public Triffid create(String[] args) {
             return new Triffid(Color.byName(args[1]));
         }

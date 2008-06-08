@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.PURPLE;
 import us.asciiroth.client.agents.AgentUtils;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -30,14 +30,14 @@ public class PurpleMushroom extends AbstractItem {
 
     /** Constructor. */
     private PurpleMushroom() {
-        super("Purple Mushroom", new Symbol("&#9824;", Color.PURPLE));
+        super("Purple Mushroom", new Symbol("&#9824;", PURPLE));
     }
     @Override
     public void onUse(Event event) {
         AgentUtils.curePoison(event, this);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<PurpleMushroom>() {
+    public static final Serializer<PurpleMushroom> SERIALIZER = new TypeOnlySerializer<PurpleMushroom>() {
         public PurpleMushroom create(String[] args) {
             return new PurpleMushroom();
         }

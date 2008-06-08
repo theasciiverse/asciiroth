@@ -15,9 +15,11 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
@@ -29,8 +31,7 @@ public class StairsUp extends FlatTerrain {
     
     /** Constructor. */
     private StairsUp() {
-        super("Stairs Up", new Symbol("&lt;", Color.WHITE)
-            .setOutside(Color.BLACK, Color.BUILDING_FLOOR));
+        super("Stairs Up", new Symbol("&lt;", WHITE, null, BLACK, BUILDING_FLOOR));
     }
     @Override
     public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
@@ -39,7 +40,7 @@ public class StairsUp extends FlatTerrain {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<StairsUp>() {
+    public static final Serializer<StairsUp> SERIALIZER = new TypeOnlySerializer<StairsUp>() {
         public StairsUp create(String[] args) {
             return new StairsUp();
         }

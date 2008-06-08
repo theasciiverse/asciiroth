@@ -31,7 +31,7 @@ public class BeachGrass extends Grass {
         super("Beach Grass", new Symbol("&#8230;", Color.DARKKHAKI, Color.SAND));
     }
     /** Type serializer. */
-    public final static Serializer SERIALIZER = new TypeOnlySerializer<BeachGrass>() {
+    public final static Serializer<BeachGrass> SERIALIZER = new TypeOnlySerializer<BeachGrass>() {
         public BeachGrass create(String[] args) {
             return new BeachGrass();
         }

@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.TAN;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -28,10 +28,10 @@ public class Dirt extends FlatTerrain {
 
     /** Constructor. */
     public Dirt() {
-        super("Dirt", new Symbol("&#160;", null, Color.TAN));
+        super("Dirt", new Symbol("&#160;", null, TAN));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Dirt>() {
+    public static final Serializer<Dirt> SERIALIZER = new TypeOnlySerializer<Dirt>() {
         public Dirt create(String[] args) {
             return new Dirt();
         }

@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.items;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.PERU;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Serializer;
@@ -31,7 +31,7 @@ import us.asciiroth.client.event.Events;
 public class CopperPill extends AbstractItem {
 
     public CopperPill() {
-        super("Copper Pill", new Symbol("&theta", Color.PERU));
+        super("Copper Pill", new Symbol("&theta", PERU));
     }
     
     @Override
@@ -42,7 +42,7 @@ public class CopperPill extends AbstractItem {
         event.getPlayer().getBag().remove(this);
     }
 
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<CopperPill>() {
+    public static final Serializer<CopperPill> SERIALIZER = new TypeOnlySerializer<CopperPill>() {
         public CopperPill create(String[] args) {
             return new CopperPill();
         }

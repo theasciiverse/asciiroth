@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.LIMEGREEN;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -45,7 +46,7 @@ public class Sleestak extends AbstractAgent implements Animated {
     private final Arrow arrow;
 
     public Sleestak(Color color) {
-        super("Sleestak", color, CombatStats.SLEESTAK_CTBH, new Symbol("S", Color.LIMEGREEN));
+        super("Sleestak", color, CombatStats.SLEESTAK_CTBH, new Symbol("S", LIMEGREEN));
         this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
     }
     @Override
@@ -65,7 +66,7 @@ public class Sleestak extends AbstractAgent implements Animated {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Sleestak>() {
+    public static final Serializer<Sleestak> SERIALIZER = new BaseSerializer<Sleestak>() {
         public Sleestak create(String[] args) {
             return new Sleestak(Color.byName(args[1]));
         }

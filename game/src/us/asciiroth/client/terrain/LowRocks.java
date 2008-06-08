@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.LOW_ROCKS;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -28,10 +28,10 @@ public class LowRocks extends FlatTerrain {
 
     /** Constructor. */
     private LowRocks() {
-        super("Low Rocks", new Symbol("&#160;", null, Color.LOW_ROCKS));
+        super("Low Rocks", new Symbol("&#160;", null, LOW_ROCKS));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<LowRocks>() {
+    public static final Serializer<LowRocks> SERIALIZER = new TypeOnlySerializer<LowRocks>() {
         public LowRocks create(String[] args) {
             return new LowRocks();
         }

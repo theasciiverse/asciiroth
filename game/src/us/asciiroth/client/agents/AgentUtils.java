@@ -40,7 +40,7 @@ import us.asciiroth.client.ui.Log;
 import com.google.gwt.user.client.Random;
 
 /**
- * Function library for various movement and related algorythms.
+ * Function library for various movement and related algorithms.
  *
  */
 public class AgentUtils {

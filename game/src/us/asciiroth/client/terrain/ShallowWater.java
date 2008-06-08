@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.SURF;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -28,7 +28,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class ShallowWater extends FlatTerrain {
     
     ShallowWater(String name) {
-        super(name, new Symbol("&#160;", null, Color.SURF));
+        super(name, new Symbol("&#160;", null, SURF));
     }
     /** Constructor. */
     public ShallowWater() {
@@ -36,7 +36,7 @@ public class ShallowWater extends FlatTerrain {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<ShallowWater>() {
+    public static final Serializer<ShallowWater> SERIALIZER = new TypeOnlySerializer<ShallowWater>() {
         public ShallowWater create(String[] args) {
             return new ShallowWater();
         }

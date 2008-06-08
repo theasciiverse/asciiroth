@@ -1,5 +1,6 @@
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.GOLD;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -28,7 +29,7 @@ public class KillerBee extends Flier implements Animated {
         .moveRandomly();
     
     private KillerBee(Color color) {
-        super("Killer Bee", color, CombatStats.KILLER_BEE_CTBH, new Symbol("a", Color.GOLD));
+        super("Killer Bee", color, CombatStats.KILLER_BEE_CTBH, new Symbol("a", GOLD));
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 3 == 0) {
@@ -53,7 +54,7 @@ public class KillerBee extends Flier implements Animated {
         event.getBoard().fireColorEvent(event, color);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<KillerBee>() {
+    public static final Serializer<KillerBee> SERIALIZER = new BaseSerializer<KillerBee>() {
         public KillerBee create(String[] args) {
             return new KillerBee(Color.byName(args[1]));
         }

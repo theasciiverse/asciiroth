@@ -208,7 +208,8 @@ public class Registry {
     public static final String FIELD_DELIMITER = "\\|"; // regexp (S)plitter
     
     private final Map<String, Piece> cache = new HashMap<String, Piece>();
-    private final Map<String, Serializer> sers = new HashMap<String, Serializer>();
+    private final Map<String, Serializer<? extends Piece>> sers = 
+        new HashMap<String, Serializer<? extends Piece>>();
     
     private static Registry instance = new Registry();
     /**
@@ -267,14 +268,15 @@ public class Registry {
      * @param piece     the piece to create a key for     
      * @return          a String representation of the piece and its state
      */
-    @SuppressWarnings("unchecked")
-    public <T extends Piece> String getKey(T piece) {
+    @SuppressWarnings("unchecked") // TODO
+    public String getKey(Piece piece) {
         String type = Util.getType(piece);
-        Serializer<T> ser = sers.get(type);
+        Serializer ser = sers.get(type);
         if (ser == null) {
-            // One common occurrence of this exception is when a subclass has not implemented getTypeName(), 
-            // you get a more abstract type that's never expected to be on the board like Decorator, that 
-            // has no serializer registered.
+            // One common occurrence of this exception is when a subclass has not 
+            // implemented getTypeName(), you get a more abstract type that's 
+            // never expected to be on the board like Decorator, that has no 
+            // serializer registered.
             throw new RuntimeException("Could not find serializer for: " + type);
         }
         return ser.store(piece);
@@ -304,7 +306,7 @@ public class Registry {
     public Map<String, Map<String, String>> getSerializersByTags() {
         Map<String, Map<String, String>> map = new HashMap<String, Map<String, String>>();
         
-        for (Map.Entry<String, Serializer> entry : sers.entrySet()) {
+        for (Map.Entry<String, Serializer<?>> entry : sers.entrySet()) {
             String key = entry.getKey();
             Serializer<?> s = entry.getValue();
             if ((s.example() instanceof Ammunition) || 

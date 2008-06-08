@@ -54,7 +54,7 @@ public class ColorRelay extends Decorator {
         cell.getBoard().fireColorEvent(ctx, relayTo);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<ColorRelay>() {
+    public static final Serializer<ColorRelay> SERIALIZER = new BaseSerializer<ColorRelay>() {
         public ColorRelay create(String[] args) {
             Terrain terrain = unescTerrain(args[1]);
             return new ColorRelay(terrain, Color.byName(args[2]), Color.byName(args[3]));

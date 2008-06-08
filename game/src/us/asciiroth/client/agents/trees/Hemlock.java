@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.agents.trees;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.BUSHES;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -26,10 +26,10 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Hemlock extends Tree {
     /** Constructor. */
     private Hemlock() {
-        super("Hemlock Tree", new Symbol("&#9824;", Color.BUSHES));
+        super("Hemlock Tree", new Symbol("&#9824;", BUSHES));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Hemlock>() {
+    public static final Serializer<Hemlock> SERIALIZER = new TypeOnlySerializer<Hemlock>() {
         public Hemlock create(String[] args) {
             return new Hemlock();
         }

@@ -15,6 +15,10 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.DARKSEAGREEN;
+import static us.asciiroth.client.core.Color.MEDIUMSEAGREEN;
+import static us.asciiroth.client.core.Color.SEAGREEN;
+
 import java.util.List;
 
 import us.asciiroth.client.Registry;
@@ -56,9 +60,9 @@ public class Tetrite extends AbstractAgent implements Animated {
      */
     public Tetrite(int generation) {
         super("Tetrite", Color.NONE, CombatStats.TETRITE_CTBH,
-            (generation == 0) ? new Symbol("&part;", Color.SEAGREEN) :
-            (generation == 1) ? new Symbol("&part;", Color.MEDIUMSEAGREEN) :
-            new Symbol("&part;", Color.DARKSEAGREEN));
+            (generation == 0) ? new Symbol("&part;", SEAGREEN) :
+            (generation == 1) ? new Symbol("&part;", MEDIUMSEAGREEN) :
+            new Symbol("&part;", DARKSEAGREEN));
         this.generation = generation;
     }
     @Override
@@ -95,7 +99,7 @@ public class Tetrite extends AbstractAgent implements Animated {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Tetrite>() {
+    public static final Serializer<Tetrite> SERIALIZER = new BaseSerializer<Tetrite>() {
         public Tetrite create(String[] args) {
             return (args.length == 1) ?
                 new Tetrite(0) : new Tetrite(Integer.parseInt(args[1]));

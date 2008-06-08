@@ -85,7 +85,7 @@ public class Rifleman extends NPC {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Rifleman>() {
+    public static final Serializer<Rifleman> SERIALIZER = new BaseSerializer<Rifleman>() {
         public Rifleman create(String[] args) {
             return new Rifleman(State.byName(args[1]), Color.byName(args[2]));
         }

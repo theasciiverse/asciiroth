@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.agents.trees;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.GRASS;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -26,10 +26,10 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Cypress extends Tree {
     /** Constructor. */
     private Cypress() {
-        super("Cypress Tree", new Symbol("&#978;", Color.GRASS));
+        super("Cypress Tree", new Symbol("&#978;", GRASS));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Cypress>() {
+    public static final Serializer<Cypress> SERIALIZER = new TypeOnlySerializer<Cypress>() {
         public Cypress create(String[] args) {
             return new Cypress();
         }

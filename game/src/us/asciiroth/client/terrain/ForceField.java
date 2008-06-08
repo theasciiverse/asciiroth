@@ -15,6 +15,11 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.ORANGE;
+import static us.asciiroth.client.core.Color.RED;
+import static us.asciiroth.client.core.Color.STEELBLUE;
+import static us.asciiroth.client.core.Color.VIOLET;
+import static us.asciiroth.client.core.Color.YELLOW;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -47,16 +52,16 @@ import us.asciiroth.client.util.Util;
 public class ForceField extends FlatTerrain implements ColorListener, Animated {
 
     private static final Symbol[] NORTH_SYMBOLS = new Symbol[] {
-        new Symbol("|", Color.RED),
-        new Symbol("|", Color.YELLOW),
-        new Symbol("|", Color.ORANGE),
-        new Symbol("|", Color.VIOLET)
+        new Symbol("|", RED),
+        new Symbol("|", YELLOW),
+        new Symbol("|", ORANGE),
+        new Symbol("|", VIOLET)
     };
     private static final Symbol[] EAST_SYMBOLS = new Symbol[] {
-        new Symbol("&mdash;", Color.RED),
-        new Symbol("&mdash;", Color.YELLOW),
-        new Symbol("&mdash;", Color.ORANGE),
-        new Symbol("&mdash;", Color.VIOLET)
+        new Symbol("&mdash;", RED),
+        new Symbol("&mdash;", YELLOW),
+        new Symbol("&mdash;", ORANGE),
+        new Symbol("&mdash;", VIOLET)
     };
     
     private final Direction direction;
@@ -112,13 +117,13 @@ public class ForceField extends FlatTerrain implements ColorListener, Animated {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<ForceField>() {
+    public static final Serializer<ForceField> SERIALIZER = new BaseSerializer<ForceField>() {
         public ForceField create(String[] args) {
             return new ForceField(Direction.byName(args[1]), Color.byName(args[2]), 
                 State.byName(args[3]));
         }
         public ForceField example() {
-            return new ForceField(Direction.NORTH, Color.STEELBLUE, State.ON);
+            return new ForceField(Direction.NORTH, STEELBLUE, State.ON);
         }
         public String store(ForceField ff) {
             return Util.format("ForceField|{0}|{1}|{2}", ff.direction.getName(), 

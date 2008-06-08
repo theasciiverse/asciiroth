@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.RED;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -31,7 +31,7 @@ import us.asciiroth.client.terrain.LavaBase;
 public class RedRing extends AbstractItem {
 
     private RedRing() {
-        super("Red Ring", new Symbol("o", Color.RED));
+        super("Red Ring", new Symbol("o", RED));
     }
     
     @Override
@@ -59,7 +59,7 @@ public class RedRing extends AbstractItem {
     }
 
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<RedRing>() {
+    public static final Serializer<RedRing> SERIALIZER = new TypeOnlySerializer<RedRing>() {
         public RedRing create(String[] args) {
             return new RedRing();
         }

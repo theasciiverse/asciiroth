@@ -15,11 +15,12 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.LAVA;
+import static us.asciiroth.client.core.Color.LIGHTPINK;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;
 import us.asciiroth.client.core.Animated;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Serializer;
@@ -43,14 +44,14 @@ public class BubblingLava extends LavaBase implements Animated {
     };
     
     private static final Symbol[] SYMBOLS = new Symbol[] {
-        new Symbol(".", Color.LIGHTPINK, Color.LAVA),
-        new Symbol(":", Color.LIGHTPINK, Color.LAVA),
-        new Symbol("&#39;", Color.LIGHTPINK, Color.LAVA),
-        new Symbol("&#957;", Color.LIGHTPINK, Color.LAVA),
-        new Symbol("&#8756;", Color.LIGHTPINK, Color.LAVA),
-        new Symbol("&#8901;", Color.LIGHTPINK, Color.LAVA),
-        new Symbol(".", Color.LIGHTPINK, Color.LAVA),
-        new Symbol("&#160;", null, Color.LAVA)
+        new Symbol(".", LIGHTPINK, LAVA),
+        new Symbol(":", LIGHTPINK, LAVA),
+        new Symbol("&#39;", LIGHTPINK, LAVA),
+        new Symbol("&#957;", LIGHTPINK, LAVA),
+        new Symbol("&#8756;", LIGHTPINK, LAVA),
+        new Symbol("&#8901;", LIGHTPINK, LAVA),
+        new Symbol(".", LIGHTPINK, LAVA),
+        new Symbol("&#160;", null, LAVA)
     };
     
     /** Constructor. */
@@ -90,7 +91,7 @@ public class BubblingLava extends LavaBase implements Animated {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<BubblingLava>() {
+    public static final Serializer<BubblingLava> SERIALIZER = new TypeOnlySerializer<BubblingLava>() {
         public BubblingLava create(String[] args) {
             return new BubblingLava();
         }

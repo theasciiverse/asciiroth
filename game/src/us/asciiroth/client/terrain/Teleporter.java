@@ -1,9 +1,13 @@
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
+import static us.asciiroth.client.core.Color.ORANGE;
+import static us.asciiroth.client.core.Color.RED;
+import static us.asciiroth.client.core.Color.SALMON;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
@@ -30,10 +34,10 @@ public class Teleporter extends LowImpassableTerrain implements Animated {
     private final int y;
     
     private static Symbol[] SYMBOLS = new Symbol[] {
-        new Symbol("&#8734;", Color.RED).setOutside(Color.RED, Color.BUILDING_FLOOR),
-        new Symbol("&#8734;", Color.SALMON).setOutside(Color.SALMON, Color.BUILDING_FLOOR),
-        new Symbol("&#8734;", Color.ORANGE).setOutside(Color.ORANGE, Color.BUILDING_FLOOR),
-        new Symbol("&#8734;", Color.WHITE).setOutside(Color.WHITE, Color.BUILDING_FLOOR)
+        new Symbol("&#8734;", RED, null, RED, BUILDING_FLOOR),
+        new Symbol("&#8734;", SALMON, null, SALMON, BUILDING_FLOOR),
+        new Symbol("&#8734;", ORANGE, null, ORANGE, BUILDING_FLOOR),
+        new Symbol("&#8734;", WHITE, null, WHITE, BUILDING_FLOOR)
     };
     
     /**
@@ -68,7 +72,7 @@ public class Teleporter extends LowImpassableTerrain implements Animated {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer<Teleporter>() {
+    public static final Serializer<Teleporter> SERIALIZER = new Serializer<Teleporter>() {
         public Teleporter create(String[] args) {
             return new Teleporter(args[1], Integer.parseInt(args[2]), Integer.parseInt(args[3]));
         }

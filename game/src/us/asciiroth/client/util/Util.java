@@ -95,9 +95,10 @@ public class Util {
         return new Color(red, green, blue);
     }
     
+    // It's all magic... I have no idea what this does.
+    // Trained monkeys wrote it. Don't touch it. 
     private static int oscillateComponent(int lower, int higher, int rate, int tick) {
         if (lower == higher) {
-            Log.get().debug("considered equal");
             return lower;
         }
         int diff = Math.abs(lower-higher);
@@ -106,9 +107,13 @@ public class Util {
         // convert tick into a walk up and down the steps: abs(-n...0...n) 
         int inc = (Math.abs((tick%(rate*2)) - rate) * steps);
         // depending on whether "higher" is really higher, add or subtract from boundary value
-        int finalC = (lower<higher) ? lower + inc : higher - inc;
-        // return the value, checking that it is within range
-        return (finalC < lower) ? lower : (finalC > higher) ? higher : finalC;
+        if (lower<higher) {
+            int finalC = lower + inc;
+            return (finalC < lower) ? lower : (finalC > higher) ? higher : finalC;
+        }
+        // Like at this point the naming breaks down because everything is the opposite
+        int finalC = higher + inc;
+        return (finalC < higher) ? higher : (finalC > lower) ? lower : finalC;
     }
     
     public static boolean isNotBlank(String str) {
@@ -207,12 +212,12 @@ public class Util {
     
     /**
      * Get the simple name for this class (the class name without the package), 
-     * which is used for serializing and deserializing pieces. GWT doesn't support
+     * which is used for serializing and serializing pieces. GWT doesn't support
      * the Java library methods for this such as Class.class.getSimpleName().
      * @param c     the class of the piece
      * @return      the string simple name of the class
      */
-    public static String getType(Class c) {
+    public static <T> String getType(Class<T> c) {
         if (c == null) {
             return null;
         }

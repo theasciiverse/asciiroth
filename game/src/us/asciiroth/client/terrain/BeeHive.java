@@ -15,6 +15,10 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.DARKGOLDENROD;
+import static us.asciiroth.client.core.Color.GOLD;
+import static us.asciiroth.client.core.Color.STEELBLUE;
+
 import java.util.List;
 
 import us.asciiroth.client.Registry;
@@ -50,7 +54,7 @@ public class BeeHive extends Impassable implements ColorListener {
      * @param color
      */
     public BeeHive(Color color, State state) {
-        super("Bee Hive", color, new Symbol("&cong;", Color.DARKGOLDENROD, Color.GOLD));
+        super("Bee Hive", color, new Symbol("&cong;", DARKGOLDENROD, GOLD));
         this.state = state;
         this.bee = (KillerBee)Registry.get().getPiece("KillerBee|"+color.getName());
     }
@@ -108,14 +112,14 @@ public class BeeHive extends Impassable implements ColorListener {
     public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         
     }
-    public static final Serializer SERIALIZER = new BaseSerializer<BeeHive>() {
+    public static final Serializer<BeeHive> SERIALIZER = new BaseSerializer<BeeHive>() {
         public BeeHive create(String[] args) {
             return (args.length == 3) ?
                 new BeeHive(Color.byName(args[1]), State.byName(args[2])) :
                 new BeeHive(Color.byName(args[1]));
         }
         public BeeHive example() {
-            return new BeeHive(Color.STEELBLUE, State.OFF);
+            return new BeeHive(STEELBLUE, State.OFF);
         }
         public String store(BeeHive bh) {
             return Util.format("BeeHive|{0}|{1}", bh.color.getName(), bh.state.getName());

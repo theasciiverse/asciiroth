@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.DARKORANGE;
+import static us.asciiroth.client.core.Color.ORANGE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -38,7 +40,7 @@ public class LightningLizard extends AbstractAgent implements Animated {
     
     public LightningLizard(Color color) {
         super("Lightning Lizard", color, CombatStats.LIGHTNING_LIZARD_CTBH, 
-            new Symbol("&weierp;", Color.ORANGE).setOutside(Color.DARKORANGE));
+            new Symbol("&weierp;", ORANGE, null, DARKORANGE, null));
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
@@ -48,7 +50,7 @@ public class LightningLizard extends AbstractAgent implements Animated {
         Game.get().agentMove(cell, this, moving);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<LightningLizard>() {
+    public static final Serializer<LightningLizard> SERIALIZER = new BaseSerializer<LightningLizard>() {
         public LightningLizard create(String[] args) {
             return new LightningLizard(Color.byName(args[1]));
         }

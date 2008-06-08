@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.BLUE;
+import static us.asciiroth.client.core.Color.DARKBLUE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -54,7 +56,7 @@ public class Optilisk extends AbstractAgent implements Animated {
      */
     public Optilisk(Color color) {
         super("Optilisk", color, CombatStats.OPTILISK_CTBH, 
-            new Symbol("e", Color.BLUE).setOutside(Color.DARKBLUE));
+            new Symbol("e", BLUE, null, DARKBLUE, null));
         this.bullet = (Parabullet)Registry.get().getPiece(Parabullet.class);
     }
     
@@ -83,7 +85,7 @@ public class Optilisk extends AbstractAgent implements Animated {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Optilisk>() {
+    public static final Serializer<Optilisk> SERIALIZER = new BaseSerializer<Optilisk>() {
         public Optilisk create(String[] args) {
             return new Optilisk(Color.byName(args[1]));
         }

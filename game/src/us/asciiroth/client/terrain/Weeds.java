@@ -15,7 +15,8 @@
  */
 package us.asciiroth.client.terrain;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.GRASS;
+import static us.asciiroth.client.core.Color.TAN;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -28,10 +29,10 @@ public class Weeds extends FlatTerrain {
 
     /** Constructor. */
     public Weeds() {
-        super("Weeds", new Symbol("&#8230;", Color.GRASS, Color.TAN));
+        super("Weeds", new Symbol("&#8230;", GRASS, TAN));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Weeds>() {
+    public static final Serializer<Weeds> SERIALIZER = new TypeOnlySerializer<Weeds>() {
         public Weeds create(String[] args) {
             return new Weeds();
         }

@@ -15,7 +15,9 @@
  */
 package us.asciiroth.client.agents;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
+import static us.asciiroth.client.core.Color.BUILDING_WALL;
+import static us.asciiroth.client.core.Color.LESSNEARBLACK;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -28,8 +30,7 @@ public class Pillar extends ImmobileAgent {
     
     /** Constructor. */
     private Pillar() {
-        super("Pillar", new Symbol("&#182;", Color.LESSNEARBLACK)
-            .setOutside(Color.BUILDING_WALL, Color.BUILDING_FLOOR));
+        super("Pillar", new Symbol("&#182;", LESSNEARBLACK, null, BUILDING_WALL, BUILDING_FLOOR));
     }
     @Override
     public Symbol getSymbol() {
@@ -37,7 +38,7 @@ public class Pillar extends ImmobileAgent {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Pillar>() {
+    public static final Serializer<Pillar> SERIALIZER = new TypeOnlySerializer<Pillar>() {
         public Pillar create(String[] args) {
             return new Pillar();
         }

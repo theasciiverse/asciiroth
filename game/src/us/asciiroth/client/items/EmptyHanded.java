@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.items;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.core.Symbol;
 
 /**
@@ -25,6 +25,6 @@ import us.asciiroth.client.core.Symbol;
 public class EmptyHanded extends AbstractItem {
     /** Constructor. */
     public EmptyHanded() {
-        super("<i>Empty-Handed</i>", new Symbol("&#160;", Color.WHITE));
+        super("<i>Empty-Handed</i>", new Symbol("&#160;", WHITE));
     }
 }

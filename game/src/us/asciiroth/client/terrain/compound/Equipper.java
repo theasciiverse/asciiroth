@@ -57,7 +57,7 @@ public class Equipper extends Decorator {
         ctx.getPlayer().getBag().add(item);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Equipper>() {
+    public static final Serializer<Equipper> SERIALIZER = new BaseSerializer<Equipper>() {
         public Equipper create(String[] args) {
             return new Equipper(unescTerrain(args[1]), Color.byName(args[2]), unescItem(args[3]));
         }

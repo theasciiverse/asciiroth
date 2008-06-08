@@ -15,6 +15,9 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.BUILDING_WALL;
+import static us.asciiroth.client.core.Color.LESSNEARBLACK;
+import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -48,7 +51,7 @@ public class Statue extends AgentProxy implements ColorListener {
         super(agent);
         this.color = color;
         this.name = agent.getName() + " Statue";
-        this.symbol = new Symbol(agent.getSymbol().getEntity(), Color.LESSNEARBLACK).setOutside(Color.BUILDING_WALL);
+        this.symbol = new Symbol(agent.getSymbol().getEntity(), LESSNEARBLACK, null, BUILDING_WALL, null);
     }
     public boolean isTransient() {
         return false;
@@ -85,12 +88,12 @@ public class Statue extends AgentProxy implements ColorListener {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Statue>() {
+    public static final Serializer<Statue> SERIALIZER = new BaseSerializer<Statue>() {
         public Statue create(String[] args) {
             return new Statue(unescAgent(args[1]), Color.byName(args[2]));
         }
         public Statue example() {
-            return new Statue(new Triffid(Color.NONE), Color.NONE);
+            return new Statue(new Triffid(NONE), NONE);
         }
         public String store(Statue s) {
             return Util.format("Statue|{0}|{1}", esc(s.agent), s.color.getName());

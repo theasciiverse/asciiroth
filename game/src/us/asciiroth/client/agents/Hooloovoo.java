@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.DARKSLATEBLUE;
+import static us.asciiroth.client.core.Color.SLATEBLUE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -54,12 +56,12 @@ public class Hooloovoo extends AbstractAgent implements Animated {
      */
     public Hooloovoo(Color color) {
         super("Hooloovoo", color, CombatStats.HOOLOOVOO_CTBH, 
-            new Symbol("H", Color.SLATEBLUE, Color.DARKSLATEBLUE));
+            new Symbol("H", SLATEBLUE, DARKSLATEBLUE));
     }
     
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        // Currently this is the only optino
+        // Currently this is the only option
         Player player = event.getPlayer();
         if (player.getBag().size() > 1) {
             if (AgentUtils.testResistance(player, Flags.THEFT_RESISTANT)) {
@@ -86,7 +88,7 @@ public class Hooloovoo extends AbstractAgent implements Animated {
         if (item instanceof Ammunition) {
             Game.get().shoot(event, itemLoc, this, (Ammunition)item, dir.getReverseDirection());
             // Cancel event after shooting or else shooting doesn't work because
-            // of the cancelled event.
+            // of the canceled event.
             event.cancel(); 
         }
     }
@@ -100,7 +102,7 @@ public class Hooloovoo extends AbstractAgent implements Animated {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Hooloovoo>() {
+    public static final Serializer<Hooloovoo> SERIALIZER = new BaseSerializer<Hooloovoo>() {
         public Hooloovoo create(String[] args) {
             return new Hooloovoo(Color.byName(args[1]));
         }

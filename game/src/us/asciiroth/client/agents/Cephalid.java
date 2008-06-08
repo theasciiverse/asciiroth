@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.DARKORCHID;
+import static us.asciiroth.client.core.Color.ORCHID;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -50,7 +52,7 @@ public class Cephalid extends AbstractAgent implements Animated {
     
     public Cephalid(Color color) {
         super("Cephalid", color, CombatStats.CEPHALID_CTBH, 
-            new Symbol("&euro", Color.ORCHID).setOutside(Color.DARKORCHID));
+            new Symbol("&euro", ORCHID, null, DARKORCHID, null));
         this.stoneray = (Stoneray)Registry.get().getPiece(Stoneray.class);
     }
 
@@ -77,7 +79,7 @@ public class Cephalid extends AbstractAgent implements Animated {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Cephalid>() {
+    public static final Serializer<Cephalid> SERIALIZER = new BaseSerializer<Cephalid>() {
         public Cephalid create(String[] args) {
             return new Cephalid(Color.byName(args[1]));
         }

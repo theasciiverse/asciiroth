@@ -15,7 +15,8 @@
  */
 package us.asciiroth.client.items;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -28,10 +29,10 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class MirrorShield extends AbstractItem {
 
     public MirrorShield() {
-        super("The Mirror Shield", new Symbol("&oslash;", Color.WHITE).setOutside(Color.BLACK));
+        super("The Mirror Shield", new Symbol("&oslash;", WHITE, null, BLACK, null));
     }
 
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<MirrorShield>() {
+    public static final Serializer<MirrorShield> SERIALIZER = new TypeOnlySerializer<MirrorShield>() {
         public MirrorShield create(String[] args) {
             return new MirrorShield();
         }

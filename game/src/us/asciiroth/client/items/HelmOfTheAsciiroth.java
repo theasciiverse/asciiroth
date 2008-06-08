@@ -14,6 +14,8 @@
  * limitations under the License.    
  */
 package us.asciiroth.client.items;
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
@@ -26,7 +28,6 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
 /**
@@ -42,7 +43,7 @@ public class HelmOfTheAsciiroth extends AbstractItem implements Animated {
     
     /** Constructor. */
     public HelmOfTheAsciiroth() {
-        super("The Helm of the Asciiroth", new Symbol("&Omega;", Color.WHITE).setOutside(Color.BLACK));
+        super("The Helm of the Asciiroth", new Symbol("&Omega;", WHITE, null, BLACK, null));
         this.stoneray = (Stoneray)Registry.get().getPiece(Stoneray.class);
     }
     @Override
@@ -57,16 +58,11 @@ public class HelmOfTheAsciiroth extends AbstractItem implements Animated {
         boolean outside = ctx.getBoard().isOutside();
         Color bg = cell.getTerrain().getSymbol().getBackground(outside);
         Color nbg = Util.oscillate(bg, Color.GREEN, 10, tick);
-        
-        Log.get().debug("bg:  " + bg.toString());
-        Log.get().debug("nbg: " + bg.toString());
-        
-        Symbol s = new Symbol(symbol.getEntity(), symbol.getColor(false), nbg)
-            .setOutside(symbol.getColor(true), nbg);
+        Symbol s = new Symbol(symbol.getEntity(), symbol.getColor(false), nbg, symbol.getColor(true), nbg);
         Events.get().fireRerender(cell, this, s);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<HelmOfTheAsciiroth>() {
+    public static final Serializer<HelmOfTheAsciiroth> SERIALIZER = new TypeOnlySerializer<HelmOfTheAsciiroth>() {
         public HelmOfTheAsciiroth create(String[] args) {
             return new HelmOfTheAsciiroth();
         }

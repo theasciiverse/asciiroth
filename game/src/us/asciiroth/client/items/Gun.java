@@ -15,8 +15,9 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.Registry;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -31,7 +32,7 @@ public class Gun extends AbstractItem implements RangedWeapon {
     
     /** Constructor. */
     private Gun() {
-        super("Gun", new Symbol("&not;", Color.WHITE).setOutside(Color.BLACK));
+        super("Gun", new Symbol("&not;", WHITE, null, BLACK, null));
         this.bullet = (Bullet)Registry.get().getPiece(Bullet.class);
     }
     public Ammunition getAmmunition() {
@@ -42,7 +43,7 @@ public class Gun extends AbstractItem implements RangedWeapon {
         event.cancel("Use shift-direction to fire at something");
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Gun>() {
+    public static final Serializer<Gun> SERIALIZER = new TypeOnlySerializer<Gun>() {
         public Gun create(String[] args) {
             return new Gun();
         }

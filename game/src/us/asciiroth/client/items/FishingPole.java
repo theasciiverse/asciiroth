@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.items;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.SADDLEBROWN;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -32,11 +32,11 @@ public class FishingPole extends AbstractItem {
 
     /** Constructor. */
     private FishingPole() {
-        super("Fishing Pole", new Symbol("&rceil;", Color.SADDLEBROWN));
+        super("Fishing Pole", new Symbol("&rceil;", SADDLEBROWN));
     }
 
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<FishingPole>() {
+    public static final Serializer<FishingPole> SERIALIZER = new TypeOnlySerializer<FishingPole>() {
         public FishingPole create(String[] args) {
             return new FishingPole();
         }

@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.GRASS;
+import static us.asciiroth.client.core.Color.PINK;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
@@ -31,7 +33,7 @@ import us.asciiroth.client.core.Symbol;
 public class Flowers extends FlatTerrain {
 
     private Flowers(Color color) {
-        super("Flowers", color, new Symbol("&#969;", color, Color.GRASS));
+        super("Flowers", color, new Symbol("&#969;", color, GRASS));
         // It's really nice, but doesn't work on Linux. Disabled until the 
         // possibility of fallback fonts or something exists for this.
         // super("Flowers", color, new Symbol("&#10048;", color, Color.GRASS));
@@ -45,12 +47,12 @@ public class Flowers extends FlatTerrain {
         return true;
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer<Flowers>() {
+    public static final Serializer<Flowers> SERIALIZER = new Serializer<Flowers>() {
         public Flowers create(String[] args) {
             return new Flowers(Color.byName(args[1]));
         }
         public Flowers example() {
-            return new Flowers(Color.PINK);
+            return new Flowers(PINK);
         }
         public String store(Flowers f) {
             return "Flowers|" + f.color.getName();

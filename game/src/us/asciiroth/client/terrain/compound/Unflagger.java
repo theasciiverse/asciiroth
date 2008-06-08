@@ -55,7 +55,7 @@ public class Unflagger extends Decorator {
         ctx.getPlayer().getFlags().remove(flag);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Unflagger>() {
+    public static final Serializer<Unflagger> SERIALIZER = new BaseSerializer<Unflagger>() {
         public Unflagger create(String[] args) {
             return new Unflagger(unescTerrain(args[1]), Color.byName(args[2]), args[3]);
         }

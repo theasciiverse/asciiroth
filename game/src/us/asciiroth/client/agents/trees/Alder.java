@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.agents.trees;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.FOREST;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -26,10 +26,10 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Alder extends Tree {
     /** Constructor. */
     private Alder() {
-        super("Alder Tree", new Symbol("&upsih;", Color.FOREST));
+        super("Alder Tree", new Symbol("&upsih;", FOREST));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Alder>() {
+    public static final Serializer<Alder> SERIALIZER = new TypeOnlySerializer<Alder>() {
         public Alder create(String[] args) {
             return new Alder();
         }

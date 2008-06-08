@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.SURF;
+
 import java.util.List;
 
 import us.asciiroth.client.Registry;
@@ -23,7 +25,6 @@ import us.asciiroth.client.board.CellFilter;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
@@ -74,8 +75,8 @@ public class FishPool extends WaterBase implements Animated {
                 terrain.getName()+" with Fish" : 
                 terrain.getName(),
             state.isOn() ? 
-                new Symbol("&prop;", Color.SURF, terrain.getSymbol().getBackground(false)) :
-                new Symbol("&#160;", Color.SURF, terrain.getSymbol().getBackground(false))
+                new Symbol("&prop;", SURF, terrain.getSymbol().getBackground(false)) :
+                new Symbol("&#160;", SURF, terrain.getSymbol().getBackground(false))
         );
         this.terrain = terrain;
         this.state = state;
@@ -180,7 +181,7 @@ public class FishPool extends WaterBase implements Animated {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<FishPool>() {
+    public static final Serializer<FishPool> SERIALIZER = new BaseSerializer<FishPool>() {
         public FishPool create(String[] args) {
             return new FishPool(unescTerrain(args[1]), State.byName(args[2]));
         }

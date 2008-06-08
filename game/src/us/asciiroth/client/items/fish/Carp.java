@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.items.fish;
 
+import static us.asciiroth.client.core.Color.LIGHTCYAN;
 import us.asciiroth.client.agents.AgentUtils;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -30,7 +30,7 @@ public class Carp extends Fish {
 
     /** Constructor. */
     private Carp() {
-        super("Carp", new Symbol("&prop;", Color.LIGHTCYAN));
+        super("Carp", new Symbol("&prop;", LIGHTCYAN));
     }
 
     @Override
@@ -38,7 +38,7 @@ public class Carp extends Fish {
         AgentUtils.heal(event, this, 15);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Carp>() {
+    public static final Serializer<Carp> SERIALIZER = new TypeOnlySerializer<Carp>() {
         public Carp create(String[] args) {
             return new Carp();
         }

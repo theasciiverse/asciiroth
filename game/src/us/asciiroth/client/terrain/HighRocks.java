@@ -15,8 +15,9 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.HIGH_ROCKS;
+import static us.asciiroth.client.core.Color.LOW_ROCKS;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -31,7 +32,7 @@ public class HighRocks extends FlatTerrain {
 
     /** Constructor. */
     private HighRocks() {
-        super("High Rocks", new Symbol("^", Color.HIGH_ROCKS, Color.LOW_ROCKS));
+        super("High Rocks", new Symbol("^", HIGH_ROCKS, LOW_ROCKS));
     }
     /**
      * Although the player can pass over this terrain, he or she cannot
@@ -42,7 +43,7 @@ public class HighRocks extends FlatTerrain {
         event.cancel();
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<HighRocks>() {
+    public static final Serializer<HighRocks> SERIALIZER = new TypeOnlySerializer<HighRocks>() {
         public HighRocks create(String[] args) {
             return new HighRocks();
         }

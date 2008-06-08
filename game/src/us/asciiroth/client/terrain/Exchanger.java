@@ -15,9 +15,12 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BUILDING_WALL;
+import static us.asciiroth.client.core.Color.DARKSLATEGRAY;
+import static us.asciiroth.client.core.Color.LIGHTSLATEGRAY;
+import static us.asciiroth.client.core.Color.NEARBLACK;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
@@ -39,8 +42,8 @@ public class Exchanger extends Impassable {
 
     /** Constructor. */
     private Exchanger() {
-        super("Exchanger", new Symbol("&#247;", Color.LIGHTSLATEGRAY, Color.NEARBLACK)
-            .setOutside(Color.DARKSLATEGRAY, Color.BUILDING_WALL));
+        super("Exchanger", 
+            new Symbol("&#247;", LIGHTSLATEGRAY, NEARBLACK, DARKSLATEGRAY, BUILDING_WALL));
     }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
@@ -59,7 +62,7 @@ public class Exchanger extends Impassable {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Exchanger>() {
+    public static final Serializer<Exchanger> SERIALIZER = new TypeOnlySerializer<Exchanger>() {
         public Exchanger create(String[] args) {
             return new Exchanger();
         }

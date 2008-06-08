@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.items.fish;
 
+import static us.asciiroth.client.core.Color.WHEAT;
 import us.asciiroth.client.agents.AgentUtils;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -30,7 +30,7 @@ public class Perch extends Fish {
 
     /** Constructor. */
     private Perch() {
-        super("Perch", new Symbol("&prop;", Color.WHEAT));
+        super("Perch", new Symbol("&prop;", WHEAT));
     }
 
     @Override
@@ -39,7 +39,7 @@ public class Perch extends Fish {
         AgentUtils.heal(event, this, 30);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Perch>() {
+    public static final Serializer<Perch> SERIALIZER = new TypeOnlySerializer<Perch>() {
         public Perch create(String[] args) {
             return new Perch();
         }

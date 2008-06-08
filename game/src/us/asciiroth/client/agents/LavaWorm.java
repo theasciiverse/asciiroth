@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.RED;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -47,12 +48,11 @@ public class LavaWorm extends AbstractAgent implements Animated {
      * @param color     color of event fired when this agent dies
      */
     public LavaWorm(Color color) {
-        super("Lava Worm", color, CombatStats.LAVA_WORM_CTBH, new Symbol("&pound;", Color.RED));
+        super("Lava Worm", color, CombatStats.LAVA_WORM_CTBH, new Symbol("&pound;", RED));
     }
     @Override
     public boolean canEnter(Direction direction, Cell from, Cell to) {
         return (to.getApparentTerrain() instanceof LavaBase);
-        // return (terrain instanceof LavaBase); // only moves in Lava.
     }
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
@@ -72,7 +72,7 @@ public class LavaWorm extends AbstractAgent implements Animated {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<LavaWorm>() {
+    public static final Serializer<LavaWorm> SERIALIZER = new BaseSerializer<LavaWorm>() {
         public LavaWorm create(String[] args) {
             return new LavaWorm(Color.byName(args[1]));
         }

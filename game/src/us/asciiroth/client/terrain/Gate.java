@@ -1,9 +1,13 @@
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
+import static us.asciiroth.client.core.Color.BUILDING_WALL;
+import static us.asciiroth.client.core.Color.NEARBLACK;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
@@ -27,8 +31,8 @@ public class Gate extends FlatTerrain {
      */
     public Gate(State state) {
         super("Gate", state.isOff() ?
-            new Symbol("#", Color.WHITE).setOutside(Color.BLACK, Color.BUILDING_FLOOR) : 
-            new Symbol("#", Color.NEARBLACK).setOutside(Color.BUILDING_WALL, Color.BUILDING_FLOOR)
+            new Symbol("#", WHITE, null, BLACK, BUILDING_FLOOR) : 
+            new Symbol("#", NEARBLACK, null, BUILDING_WALL, BUILDING_FLOOR)
         );
         this.state = state;
     }
@@ -72,7 +76,7 @@ public class Gate extends FlatTerrain {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Gate>() {
+    public static final Serializer<Gate> SERIALIZER = new BaseSerializer<Gate>() {
         public Gate create(String[] args) {
             return new Gate(State.byName(args[1]));
         }

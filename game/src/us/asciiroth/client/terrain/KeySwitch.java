@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.STEELBLUE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
@@ -43,8 +45,8 @@ public class KeySwitch extends Impassable {
      */
     private KeySwitch(Color color, State state) {
         super("Switch", color, (state.isOn()) ?
-            new Symbol("?", Color.BLACK, color) :
-            new Symbol("&#191;", Color.BLACK, color)    
+            new Symbol("?", BLACK, color) :
+            new Symbol("&#191;", BLACK, color)    
         );
         this.state = state;
     }
@@ -76,7 +78,7 @@ public class KeySwitch extends Impassable {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer<KeySwitch>() {
+    public static final Serializer<KeySwitch> SERIALIZER = new Serializer<KeySwitch>() {
         public KeySwitch create(String[] args) {
             return new KeySwitch(Color.byName(args[1]), State.byName(args[2]));
         }
@@ -84,7 +86,7 @@ public class KeySwitch extends Impassable {
             return Util.format("KeySwitch|{0}|{1}", s.color.getName(), s.state.getName());
         }
         public KeySwitch example() {
-            return new KeySwitch(Color.STEELBLUE, State.ON);
+            return new KeySwitch(STEELBLUE, State.ON);
         }
         public String template(String key) {
             return "KeySwitch|{color}|{state}";

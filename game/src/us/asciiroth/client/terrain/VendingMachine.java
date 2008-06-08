@@ -15,11 +15,14 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BUILDING_WALL;
+import static us.asciiroth.client.core.Color.GOLD;
+import static us.asciiroth.client.core.Color.GOLDENROD;
+import static us.asciiroth.client.core.Color.NEARBLACK;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
@@ -41,8 +44,8 @@ public class VendingMachine extends Impassable {
     private final GoldCoin gold;
     
     public VendingMachine(int cost) {
-        super("Vending Machine ("+cost+"<span style='color: gold'>&bull;</span> apiece)", new Symbol("&#247;", Color.GOLD, Color.NEARBLACK)
-            .setOutside(Color.GOLDENROD, Color.BUILDING_WALL));
+        super("Vending Machine ("+cost+"<span style='color: gold'>&bull;</span> apiece)", 
+            new Symbol("&#247;", GOLD, NEARBLACK, GOLDENROD, BUILDING_WALL));
         this.cost = cost;
         this.gold = (GoldCoin)Registry.get().getPiece(GoldCoin.class);
     }
@@ -71,7 +74,7 @@ public class VendingMachine extends Impassable {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<VendingMachine>() {
+    public static final Serializer<VendingMachine> SERIALIZER = new BaseSerializer<VendingMachine>() {
         public VendingMachine create(String[] args) {
             return new VendingMachine(Integer.parseInt(args[1]));
         }

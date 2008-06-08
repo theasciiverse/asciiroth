@@ -15,9 +15,10 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.DARKGOLDENROD;
+import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
@@ -35,7 +36,7 @@ public class Boulder extends AbstractAgent {
 
     /** Constructor. */
     private Boulder() {
-        super("Boulder", Color.NONE, CombatStats.INDESTRUCTIBLE, new Symbol("O", Color.DARKGOLDENROD));
+        super("Boulder", NONE, CombatStats.INDESTRUCTIBLE, new Symbol("O", DARKGOLDENROD));
     }
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
@@ -52,7 +53,7 @@ public class Boulder extends AbstractAgent {
         event.cancel();
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Boulder>() {
+    public static final Serializer<Boulder> SERIALIZER = new TypeOnlySerializer<Boulder>() {
         public Boulder create(String[] args) {
             return new Boulder();
         }

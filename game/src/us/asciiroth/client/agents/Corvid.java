@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.MIDNIGHTBLUE;
+import static us.asciiroth.client.core.Color.POWDERBLUE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -46,8 +48,8 @@ import us.asciiroth.client.util.Util;
 public class Corvid extends Flier implements Animated {
     
     private static final Symbol[] SYMBOLS = new Symbol[] {
-        new Symbol("&and;", Color.POWDERBLUE).setOutside(Color.MIDNIGHTBLUE),
-        new Symbol("&or;", Color.POWDERBLUE).setOutside(Color.MIDNIGHTBLUE)
+        new Symbol("&and;", POWDERBLUE, null, MIDNIGHTBLUE, null),
+        new Symbol("&or;", POWDERBLUE, null, MIDNIGHTBLUE, null)
     };
     
     private static final Targeting stealing = new Targeting()
@@ -127,7 +129,8 @@ public class Corvid extends Flier implements Animated {
             }
         }
     }
-    public static final Serializer SERIALIZER = new BaseSerializer<Corvid>() {
+    /** Type serializer. */
+    public static final Serializer<Corvid> SERIALIZER = new BaseSerializer<Corvid>() {
         public Corvid create(String[] args) {
             return new Corvid(Color.byName(args[1]), (args.length == 3) ? unescItem(args[2]) : null);
         }

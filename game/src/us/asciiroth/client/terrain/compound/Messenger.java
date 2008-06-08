@@ -55,7 +55,7 @@ public class Messenger extends Decorator {
         Events.get().fireModalMessage(message);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Messenger>() {
+    public static final Serializer<Messenger> SERIALIZER = new BaseSerializer<Messenger>() {
         public Messenger create(String[] args) {
             return new Messenger(unescTerrain(args[1]), Color.byName(args[2]), args[3]);
         }

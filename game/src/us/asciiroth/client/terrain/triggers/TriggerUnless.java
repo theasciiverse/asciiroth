@@ -75,7 +75,7 @@ public class TriggerUnless extends Trigger {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<TriggerUnless>() {
+    public static final Serializer<TriggerUnless> SERIALIZER = new BaseSerializer<TriggerUnless>() {
         public TriggerUnless create(String[] args) {
             if (args.length == 5) {
                 return new TriggerUnless(unescTerrain(args[1]), args[2], Color.byName(args[3]), args[4]);    

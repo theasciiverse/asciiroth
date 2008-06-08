@@ -57,8 +57,8 @@ public class PlayerReader {
     }
     private void addFlags(Player player, JSONObject object) {
         JSONObject flags = object.get(FLAGS_KEY).isObject();
-        for (Iterator i = flags.keySet().iterator(); i.hasNext();) {
-            String flag = (String)i.next();
+        for (Iterator<String> i = flags.keySet().iterator(); i.hasNext();) {
+            String flag = i.next();
             boolean visible = flags.get(flag).isBoolean().booleanValue();
             
             player.getFlags().add(flag, visible);
@@ -66,8 +66,8 @@ public class PlayerReader {
     }
     private void addBagItems(Player player, JSONObject object) {
         JSONObject bag = object.get(BAG_KEY).isObject();
-        for (Iterator i = bag.keySet().iterator(); i.hasNext();) {
-            String key = (String)i.next();
+        for (Iterator<String> i = bag.keySet().iterator(); i.hasNext();) {
+            String key = i.next();
             int count = (int)bag.get(key).isNumber().doubleValue();
             Item item = (Item)Registry.get().getPiece(key);
             for (int j=0; j < count; j++) {

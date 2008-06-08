@@ -15,9 +15,10 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -37,7 +38,7 @@ public class Bone extends AbstractItem {
      *
      */
     public Bone() {
-        super("Bone", new Symbol("&iota;", Color.WHITE).setOutside(Color.BLACK));
+        super("Bone", new Symbol("&iota;", WHITE, null, BLACK, null));
     }
     @Override
     public void onSteppedOn(Event event, Cell agentLoc, Agent agent) {
@@ -51,7 +52,7 @@ public class Bone extends AbstractItem {
             }
         }
     }
-    public static Serializer SERIALIZER = new TypeOnlySerializer<Bone>() {
+    public static Serializer<Bone> SERIALIZER = new TypeOnlySerializer<Bone>() {
         public Bone create(String[] args) {
             return new Bone();
         }

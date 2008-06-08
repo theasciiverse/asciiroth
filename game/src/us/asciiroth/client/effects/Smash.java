@@ -15,6 +15,9 @@
  */
 package us.asciiroth.client.effects;
 
+import static us.asciiroth.client.core.Color.BUILDING_WALL;
+import static us.asciiroth.client.core.Color.LESSNEARBLACK;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
@@ -30,11 +33,11 @@ import us.asciiroth.client.event.Events;
 public class Smash implements Animated, Effect {
 
     private static final Symbol[] SYMBOLS = {
-        new Symbol("&lowast;", Color.WHITE).setOutside(Color.BUILDING_WALL),
-        new Symbol("%", Color.WHITE).setOutside(Color.BUILDING_WALL),
-        new Symbol("&permil;", Color.WHITE).setOutside(Color.BUILDING_WALL),
-        new Symbol("&there4;", Color.WHITE).setOutside(Color.BUILDING_WALL),
-        new Symbol("&there4;", Color.LESSNEARBLACK).setOutside(Color.BUILDING_WALL),
+        new Symbol("&lowast;", WHITE, null, BUILDING_WALL, null),
+        new Symbol("%", WHITE, null, BUILDING_WALL, null),
+        new Symbol("&permil;", WHITE, null, BUILDING_WALL, null),
+        new Symbol("&there4;", WHITE, null, BUILDING_WALL, null),
+        new Symbol("&there4;", LESSNEARBLACK, null, BUILDING_WALL, null),
     };
     
     public boolean isTransient() {

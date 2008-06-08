@@ -72,7 +72,7 @@ public class TriggerIfNot extends Trigger {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<TriggerIfNot>() {
+    public static final Serializer<TriggerIfNot> SERIALIZER = new BaseSerializer<TriggerIfNot>() {
         public TriggerIfNot create(String[] args) {
             if (args.length == 5) {
                 return new TriggerIfNot(unescTerrain(args[1]), args[2], Color.byName(args[3]), args[4]);    

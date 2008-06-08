@@ -15,8 +15,9 @@
  */
 package us.asciiroth.client.agents.trees;
 
+import static us.asciiroth.client.core.Color.BURNTWOOD;
+import static us.asciiroth.client.core.Color.SADDLEBROWN;
 import us.asciiroth.client.agents.ImmobileAgent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -28,11 +29,11 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Stump extends ImmobileAgent {
 
     public Stump() {
-        super("Stump", new Symbol("&perp;", Color.SADDLEBROWN).setOutside(Color.BURNTWOOD));
+        super("Stump", new Symbol("&perp;", SADDLEBROWN, null, BURNTWOOD, null));
     }
 
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Stump>() {
+    public static final Serializer<Stump> SERIALIZER = new TypeOnlySerializer<Stump>() {
         public Stump create(String[] args) {
             return new Stump();
         }

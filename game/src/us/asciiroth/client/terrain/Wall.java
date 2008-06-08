@@ -15,7 +15,9 @@
  */
 package us.asciiroth.client.terrain;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.BUILDING_WALL;
+import static us.asciiroth.client.core.Color.NEARBLACK;
+import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -30,11 +32,10 @@ public class Wall extends Impassable {
      * used to assembly decorator examples for the map editor.
      */
     public Wall() {
-        super("Wall", new Symbol("&#160;", Color.NONE, Color.NEARBLACK)
-            .setOutside(Color.NONE, Color.BUILDING_WALL));
+        super("Wall", new Symbol("&#160;", NONE, NEARBLACK, NONE, BUILDING_WALL));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Wall>() {
+    public static final Serializer<Wall> SERIALIZER = new TypeOnlySerializer<Wall>() {
         public Wall create(String[] args) {
             return new Wall();
         }

@@ -87,7 +87,7 @@ public class Flags {
      * An iterator of all the flags, whether visible to the player or not.
      * @return  iterator of all the String flags
      */
-    public Iterator iterator() {
+    public Iterator<String> iterator() {
         return flags.keySet().iterator();
     }
     /**
@@ -117,8 +117,8 @@ public class Flags {
             sb.append("<em>None</em>");
         } else {
             Collections.sort(visibles);
-            for (Iterator i = visibles.iterator(); i.hasNext();) {
-                sb.append((String)i.next());
+            for (Iterator<String> i = visibles.iterator(); i.hasNext();) {
+                sb.append(i.next());
                 if (i.hasNext()) {
                     sb.append(", ");
                 }

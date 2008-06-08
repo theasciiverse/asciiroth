@@ -54,7 +54,7 @@ public class Unequipper extends Decorator {
         ctx.getPlayer().getBag().remove(item);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Unequipper>() {
+    public static final Serializer<Unequipper> SERIALIZER = new BaseSerializer<Unequipper>() {
         public Unequipper create(String[] args) {
             return new Unequipper(unescTerrain(args[1]), Color.byName(args[2]), unescItem(args[3]));
         }

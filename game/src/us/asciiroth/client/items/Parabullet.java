@@ -15,11 +15,11 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.DARKVIOLET;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.agents.Paralyzed;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Player;
@@ -36,9 +36,9 @@ import com.google.gwt.user.client.Random;
 public class Parabullet extends AbstractItem implements Ammunition {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
-        new Symbol("&#8901;", Color.DARKVIOLET),
-        new Symbol("&#183;", Color.DARKVIOLET),
-        new Symbol("&#8226;", Color.DARKVIOLET)
+        new Symbol("&#8901;", DARKVIOLET),
+        new Symbol("&#183;", DARKVIOLET),
+        new Symbol("&#8226;", DARKVIOLET)
     };
     
     /** Constructor. */
@@ -66,7 +66,7 @@ public class Parabullet extends AbstractItem implements Ammunition {
     }
 
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Parabullet>() {
+    public static final Serializer<Parabullet> SERIALIZER = new TypeOnlySerializer<Parabullet>() {
         public Parabullet create(String[] args) {
             return new Parabullet();
         }

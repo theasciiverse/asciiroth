@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;
 import us.asciiroth.client.core.Agent;
@@ -50,14 +52,14 @@ public class EuclideanEngine extends Impassable implements Animated {
      */
     private EuclideanEngine(Color color, State state) {
         // It's really annoying you have to create and toss a symbol here
-        super(color.getName() + " Euclidean Engine", color, new Symbol("&loz;", color)
-            .setOutside(color, Color.BUILDING_FLOOR));
+        super(color.getName() + " Euclidean Engine", color, 
+            new Symbol("&loz;", color, null, color, BUILDING_FLOOR));
         this.state = state;
         if (state.isOn()) {
             SYMBOLS = new Symbol[] {
-                new Symbol("&loz;", color).setOutside(color, Color.BUILDING_FLOOR),
-                new Symbol("&loz;", Color.BLACK, color).setOutside(Color.BUILDING_FLOOR, color),
-                new Symbol("&diams;", color).setOutside(color, Color.BUILDING_FLOOR)
+                new Symbol("&loz;", color, null, color, BUILDING_FLOOR),
+                new Symbol("&loz;", BLACK, color, BUILDING_FLOOR, color),
+                new Symbol("&diams;", color, null, color, BUILDING_FLOOR)
             };
         }
     }
@@ -107,7 +109,7 @@ public class EuclideanEngine extends Impassable implements Animated {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer<EuclideanEngine>() {
+    public static final Serializer<EuclideanEngine> SERIALIZER = new Serializer<EuclideanEngine>() {
         public EuclideanEngine create(String[] args) {
             return new EuclideanEngine(Color.byName(args[1]), State.byName(args[2]));
         }

@@ -49,7 +49,7 @@ public class PlayerGate extends Decorator {
         return new PlayerGate(terrain, this.flag, this.message);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<PlayerGate>() {
+    public static final Serializer<PlayerGate> SERIALIZER = new BaseSerializer<PlayerGate>() {
         public PlayerGate create(String[] args) {
             return (args.length == 4) ?
                 new PlayerGate(unescTerrain(args[1]), args[2], args[3]) :

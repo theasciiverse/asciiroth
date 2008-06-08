@@ -15,18 +15,20 @@
  */
 package us.asciiroth.client.terrain;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.BUILDING_WALL;
+import static us.asciiroth.client.core.Color.DARKOLIVEGREEN;
+import static us.asciiroth.client.core.Color.NEARBLACK;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 public class VineWall extends Impassable {
     public VineWall() {
-        super("Vine-Covered Wall", new Symbol("&lambda;", Color.DARKOLIVEGREEN, Color.NEARBLACK)
-            .setOutside(Color.DARKOLIVEGREEN, Color.BUILDING_WALL));
+        super("Vine-Covered Wall", 
+            new Symbol("&lambda;", DARKOLIVEGREEN, NEARBLACK, DARKOLIVEGREEN, BUILDING_WALL));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<VineWall>() {
+    public static final Serializer<VineWall> SERIALIZER = new TypeOnlySerializer<VineWall>() {
         public VineWall create(String[] args) {
             return new VineWall();
         }

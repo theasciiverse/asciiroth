@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.effects;
 
+import static us.asciiroth.client.core.Color.BUILDING_WALL;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
@@ -32,10 +34,9 @@ import com.google.gwt.user.client.Command;
 public class Open implements Animated, Effect {
 
     private static final Symbol[] SYMBOLS = {
-        new Symbol("_", Color.WHITE).setOutside(Color.BUILDING_WALL),
-        /* new Symbol("&#8737;", Color.WHITE).setOutside(Color.BUILDING_WALL), */
-        new Symbol("&ang;", Color.WHITE).setOutside(Color.BUILDING_WALL),
-        new Symbol("&#8735;", Color.WHITE).setOutside(Color.BUILDING_WALL),
+        new Symbol("_", WHITE, null, BUILDING_WALL, null),
+        new Symbol("&ang;", WHITE, null, BUILDING_WALL, null),
+        new Symbol("&#8735;", WHITE, null, BUILDING_WALL, null),
     };
 
     private final Command command;

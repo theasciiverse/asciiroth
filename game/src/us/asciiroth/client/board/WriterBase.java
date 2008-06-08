@@ -65,7 +65,7 @@ public class WriterBase {
      * @param name      
      * @param values    
      */
-    protected void addArray(JSONObject b, String name, List values) {
+    protected void addArray(JSONObject b, String name, List<String> values) {
         JSONArray array = new JSONArray();
         for (int i=0, len = values.size(); i < len; i++) {
             array.set(i, new JSONString((String)values.get(i)));    

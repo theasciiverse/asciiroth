@@ -15,6 +15,10 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
+import static us.asciiroth.client.core.Color.STEELBLUE;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -51,15 +55,15 @@ public class Turnstile extends AbstractTerrain implements Animated, ColorListene
     private Turnstile(Direction direction, Color color) {
         super("Turnstile", color, 
             (direction == Direction.WEST) ? 
-                new Symbol("&#171;", Color.WHITE, Color.BLACK).setOutside(Color.BLACK, Color.BUILDING_FLOOR) :
-                new Symbol("&#187;", Color.WHITE, Color.BLACK).setOutside(Color.BLACK, Color.BUILDING_FLOOR)
+                new Symbol("&#171;", WHITE, BLACK, BLACK, BUILDING_FLOOR) :
+                new Symbol("&#187;", WHITE, BLACK, BLACK, BUILDING_FLOOR)
         );
         if (direction != Direction.WEST && direction != Direction.EAST) {
             throw new RuntimeException("Turnstiles must specify west/east travel");
         }
         this.coloredSymbol = (direction == Direction.WEST) ?
-            new Symbol("&#171;", color).setOutside(color, Color.BUILDING_FLOOR) :
-            new Symbol("&#187;", color).setOutside(color, Color.BUILDING_FLOOR);
+            new Symbol("&#171;", color, null, color, BUILDING_FLOOR) :
+            new Symbol("&#187;", color, null, color, BUILDING_FLOOR);
         this.direction = direction;
     }
     public void onColorEvent(Context ctx, Cell cell) {
@@ -111,7 +115,7 @@ public class Turnstile extends AbstractTerrain implements Animated, ColorListene
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer<Turnstile>() {
+    public static final Serializer<Turnstile> SERIALIZER = new Serializer<Turnstile>() {
         public Turnstile create(String[] args) {
             return new Turnstile(Direction.byName(args[1]), Color.byName(args[2]));
         }
@@ -119,7 +123,7 @@ public class Turnstile extends AbstractTerrain implements Animated, ColorListene
             return Util.format("Turnstile|{0}|{1}", t.direction.getName(), t.color.getName());
         }
         public Turnstile example() {
-            return new Turnstile(Direction.WEST, Color.STEELBLUE);
+            return new Turnstile(Direction.WEST, STEELBLUE);
         }
         public String template(String key) {
             return "Turnstile|{direction}|{color}";

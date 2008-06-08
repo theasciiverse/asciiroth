@@ -59,7 +59,7 @@ public class PlayerBag extends Bag<Item> {
      * @param entry
      * @return          true if this entry is selected, false otherwise
      */ 
-    public boolean isSelected(Entry entry) {
+    public boolean isSelected(Entry<Item> entry) {
         if (entry == null || selected == null) {
             return false;
         }

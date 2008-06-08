@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.agents.trees;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.BUSHES;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -26,10 +26,10 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Willow extends Tree {
     /** Constructor. */
     private Willow() {
-        super("Willow Tree", new Symbol("&#978;", Color.BUSHES));
+        super("Willow Tree", new Symbol("&#978;", BUSHES));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Willow>() {
+    public static final Serializer<Willow> SERIALIZER = new TypeOnlySerializer<Willow>() {
         public Willow create(String[] args) {
             return new Willow();
         }

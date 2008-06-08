@@ -15,9 +15,10 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.NEARBLACK;
+import static us.asciiroth.client.core.Color.SILVER;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
@@ -32,7 +33,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Rock extends AbstractItem {
 
     public Rock() {
-        super("Rock", new Symbol("&bull;", Color.SILVER).setOutside(Color.NEARBLACK));
+        super("Rock", new Symbol("&bull;", SILVER, null, NEARBLACK, null));
     }
 
     @Override
@@ -40,7 +41,7 @@ public class Rock extends AbstractItem {
         Game.get().damage(cell, agent, CombatStats.ROCK_DAMAGE);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Rock>() {
+    public static final Serializer<Rock> SERIALIZER = new TypeOnlySerializer<Rock>() {
         public Rock create(String[] args) {
             return new Rock();
         }

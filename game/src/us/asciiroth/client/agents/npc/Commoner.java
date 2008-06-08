@@ -68,7 +68,7 @@ public class Commoner extends TalkingNPC {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Commoner>() {
+    public static final Serializer<Commoner> SERIALIZER = new BaseSerializer<Commoner>() {
         public Commoner create(String[] args) {
             return new Commoner(State.byName(args[1]), Color.byName(args[2]), args[3], Color.byName(args[4]));
         }

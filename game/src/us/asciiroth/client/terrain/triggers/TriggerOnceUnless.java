@@ -77,7 +77,7 @@ public class TriggerOnceUnless extends TriggerOnce {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<TriggerOnceUnless>() {
+    public static final Serializer<TriggerOnceUnless> SERIALIZER = new BaseSerializer<TriggerOnceUnless>() {
         public TriggerOnceUnless create(String[] args) {
             if (args.length == 5) {
                 return new TriggerOnceUnless(unescTerrain(args[1]), args[2], Color.byName(args[3]), args[4]);    

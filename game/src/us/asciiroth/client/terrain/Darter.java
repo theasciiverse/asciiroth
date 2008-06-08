@@ -15,6 +15,9 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BUILDING_WALL;
+import static us.asciiroth.client.core.Color.NEARBLACK;
+import static us.asciiroth.client.core.Color.SALMON;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
@@ -50,8 +53,8 @@ public class Darter extends Impassable implements Animated, ColorListener {
      * @param state
      */
     private Darter(Direction direction, Color color, State state) {
-        super("Darter", color, new Symbol("&alefsym;", Color.SALMON, Color.NEARBLACK)
-            .setOutside(Color.SALMON, Color.BUILDING_WALL));
+        super("Darter", color, 
+            new Symbol("&alefsym;", SALMON, NEARBLACK, SALMON, BUILDING_WALL));
         if (state == null) {
             throw new RuntimeException("Darter created without a state");
         }
@@ -81,7 +84,7 @@ public class Darter extends Impassable implements Animated, ColorListener {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer <Darter>() {
+    public static final Serializer<Darter> SERIALIZER = new Serializer<Darter>() {
         public Darter create(String[] args) {
             return new Darter(Direction.byName(args[1]), Color.byName(args[2]), State.byName(args[3]));
         }

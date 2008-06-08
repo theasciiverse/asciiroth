@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -48,8 +50,7 @@ public class Rhindle extends AbstractAgent implements Animated {
      * @param color
      */
     public Rhindle(Color color) {
-        super("Rhindle", color, CombatStats.SQUEAKY_CTBH, 
-            new Symbol("&amp;", Color.WHITE).setOutside(Color.BLACK));
+        super("Rhindle", color, CombatStats.SQUEAKY_CTBH, new Symbol("&amp;", WHITE, null, BLACK, null));
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
@@ -65,7 +66,7 @@ public class Rhindle extends AbstractAgent implements Animated {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Rhindle>() {
+    public static final Serializer<Rhindle> SERIALIZER = new BaseSerializer<Rhindle>() {
         public Rhindle create(String[] args) {
             return new Rhindle(Color.byName(args[1]));
         }

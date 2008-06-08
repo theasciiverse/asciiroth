@@ -55,7 +55,7 @@ public class Flagger extends Decorator {
         ctx.getPlayer().getFlags().add(flag, visible);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Flagger>() {
+    public static final Serializer<Flagger> SERIALIZER = new BaseSerializer<Flagger>() {
         public Flagger create(String[] args) {
             return new Flagger(unescTerrain(args[1]), Color.byName(args[2]), args[3], isTrue(args[4]));
         }

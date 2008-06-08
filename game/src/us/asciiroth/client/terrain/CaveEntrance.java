@@ -15,9 +15,11 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.LOW_ROCKS;
+import static us.asciiroth.client.core.Color.NEARBLACK;
+import static us.asciiroth.client.core.Color.SILVER;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
@@ -38,8 +40,8 @@ public class CaveEntrance extends FlatTerrain {
 
     /** Constructor. */
     private CaveEntrance() {
-        super("Cave Entrance", new Symbol("&#8745;", Color.SILVER)
-            .setOutside(Color.NEARBLACK, Color.LOW_ROCKS));
+        super("Cave Entrance", 
+            new Symbol("&#8745;", SILVER, null, NEARBLACK, LOW_ROCKS));
     }
     @Override
     public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
@@ -61,7 +63,7 @@ public class CaveEntrance extends FlatTerrain {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<CaveEntrance>() {
+    public static final Serializer<CaveEntrance> SERIALIZER = new TypeOnlySerializer<CaveEntrance>() {
         public CaveEntrance create(String[] args) {
             return new CaveEntrance();
         }

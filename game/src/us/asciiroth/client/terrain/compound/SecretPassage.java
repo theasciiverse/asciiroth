@@ -45,7 +45,7 @@ public class SecretPassage extends Mimic {
         );
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<SecretPassage>() {
+    public static final Serializer<SecretPassage> SERIALIZER = new TypeOnlySerializer<SecretPassage>() {
         public SecretPassage create(String[] args) {
             return new SecretPassage();
         }

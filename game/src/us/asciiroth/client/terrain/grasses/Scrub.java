@@ -31,7 +31,7 @@ public class Scrub extends Grass {
         super("Scrum", new Symbol("&#8230;", Color.BUSHES, Color.SAND));
     }
     /** Type serializer. */
-    public final static Serializer SERIALIZER = new TypeOnlySerializer<Scrub>() {
+    public final static Serializer<Scrub> SERIALIZER = new TypeOnlySerializer<Scrub>() {
         public Scrub create(String[] args) {
             return new Scrub();
         }

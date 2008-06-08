@@ -58,7 +58,7 @@ public class Cliff extends Decorator {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Cliff>() {
+    public static final Serializer<Cliff> SERIALIZER = new BaseSerializer<Cliff>() {
         public Cliff create(String[] args) {
             return new Cliff(unescTerrain(args[1]));
         }

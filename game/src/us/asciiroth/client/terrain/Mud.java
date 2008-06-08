@@ -1,8 +1,8 @@
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.MUD;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
@@ -17,7 +17,7 @@ import com.google.gwt.user.client.Random;
 public class Mud extends FlatTerrain {
 
     private Mud() {
-        super("Mud", new Symbol("&#160", null, Color.MUD));
+        super("Mud", new Symbol("&#160", null, MUD));
     }
 
     @Override
@@ -30,7 +30,7 @@ public class Mud extends FlatTerrain {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Mud>() {
+    public static final Serializer<Mud> SERIALIZER = new TypeOnlySerializer<Mud>() {
         public Mud create(String[] args) {
             return new Mud();
         }

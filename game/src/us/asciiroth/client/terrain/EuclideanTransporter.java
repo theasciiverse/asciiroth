@@ -1,9 +1,11 @@
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BLUE;
+import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
+import static us.asciiroth.client.core.Color.RED;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
@@ -26,10 +28,10 @@ import com.google.gwt.user.client.Command;
 public class EuclideanTransporter extends FlatTerrain implements Animated {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
-        new Symbol("&otimes;", Color.RED).setOutside(Color.RED, Color.BUILDING_FLOOR),
-        new Symbol("&oplus;", Color.BLUE).setOutside(Color.BLUE, Color.BUILDING_FLOOR),
-        new Symbol("&otimes;", Color.RED).setOutside(Color.RED, Color.BUILDING_FLOOR),
-        new Symbol("&oplus;", Color.BLUE).setOutside(Color.BLUE, Color.BUILDING_FLOOR)
+        new Symbol("&otimes;", RED, null, RED, BUILDING_FLOOR),
+        new Symbol("&oplus;", BLUE, null, BLUE, BUILDING_FLOOR),
+        new Symbol("&otimes;", RED, null, RED, BUILDING_FLOOR),
+        new Symbol("&oplus;", BLUE, null, BLUE, BUILDING_FLOOR)
     };
     
     private final String boardID;
@@ -77,7 +79,7 @@ public class EuclideanTransporter extends FlatTerrain implements Animated {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer<EuclideanTransporter>() {
+    public static final Serializer<EuclideanTransporter> SERIALIZER = new Serializer<EuclideanTransporter>() {
         public EuclideanTransporter create(String[] args) {
             return new EuclideanTransporter(args[1], Integer.parseInt(args[2]), Integer.parseInt(args[3]), State.byName(args[4]));
         }

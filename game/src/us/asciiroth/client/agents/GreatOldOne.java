@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -48,7 +50,7 @@ public class GreatOldOne extends AbstractAgent implements Animated {
      */
     public GreatOldOne(Color color) {
         super("Great Old One", color, CombatStats.INDESTRUCTIBLE, 
-                new Symbol("&xi;", Color.WHITE).setOutside(Color.BLACK)); 
+                new Symbol("&xi;", WHITE, null, BLACK, null)); 
     }
 
     @Override
@@ -69,7 +71,7 @@ public class GreatOldOne extends AbstractAgent implements Animated {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<GreatOldOne>() {
+    public static final Serializer<GreatOldOne> SERIALIZER = new BaseSerializer<GreatOldOne>() {
         public GreatOldOne create(String[] args) {
             return new GreatOldOne(Color.byName(args[1]));
         }

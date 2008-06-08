@@ -15,6 +15,9 @@
  */
 package us.asciiroth.client.agents.npc;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.PALEVIOLETRED;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.agents.AbstractAgent;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Board;
@@ -66,8 +69,8 @@ public abstract class NPC extends AbstractAgent implements Animated {
     public NPC(String name, Color color, int ctbh, String symbol, State state) {
         super(name, color, ctbh,
             state.isOn() ?
-            new Symbol(symbol, Color.PALEVIOLETRED).setOutside(Color.PALEVIOLETRED) :
-            new Symbol(symbol, Color.WHITE).setOutside(Color.BLACK)
+            new Symbol(symbol, PALEVIOLETRED, null, PALEVIOLETRED, null) :
+            new Symbol(symbol, WHITE, null, BLACK, null)
         );
         this.state = state;
     }

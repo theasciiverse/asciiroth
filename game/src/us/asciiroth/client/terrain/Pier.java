@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.PIER;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -28,10 +28,10 @@ public class Pier extends FlatTerrain {
     
     /** Constructor. */
     private Pier() {
-        super("Pier", new Symbol("&#160", null, Color.PIER));
+        super("Pier", new Symbol("&#160", null, PIER));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Pier>() {
+    public static final Serializer<Pier> SERIALIZER = new TypeOnlySerializer<Pier>() {
         public Pier create(String[] args) {
             return new Pier();
         }

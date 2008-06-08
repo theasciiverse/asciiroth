@@ -15,9 +15,10 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
@@ -32,7 +33,7 @@ public class Bullet extends AbstractItem implements Ammunition {
 
     /** Constructor. */
     Bullet() {
-        super("Bullet", new Symbol("&bull;", Color.WHITE).setOutside(Color.BLACK));
+        super("Bullet", new Symbol("&bull;", WHITE, null, BLACK, null));
     }
     public int getFlightDistance() {
         return 22;
@@ -42,7 +43,7 @@ public class Bullet extends AbstractItem implements Ammunition {
         Game.get().damage(agentLoc, agent, CombatStats.BULLET_DAMAGE);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Bullet>() {
+    public static final Serializer<Bullet> SERIALIZER = new TypeOnlySerializer<Bullet>() {
         public Bullet create(String[] args) {
             return new Bullet();
         }

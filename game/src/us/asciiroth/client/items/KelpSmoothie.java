@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.items;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.CHARTREUSE;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Serializer;
@@ -31,7 +31,7 @@ import us.asciiroth.client.event.Events;
 public class KelpSmoothie extends AbstractItem {
 
     public KelpSmoothie() {
-        super("Kelp Smoothie", new Symbol("i", Color.CHARTREUSE));
+        super("Kelp Smoothie", new Symbol("i", CHARTREUSE));
     }
     @Override
     public void onUse(Event event) {
@@ -41,7 +41,7 @@ public class KelpSmoothie extends AbstractItem {
         event.getPlayer().getBag().remove(this);
     }
 
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<KelpSmoothie>() {
+    public static final Serializer<KelpSmoothie> SERIALIZER = new TypeOnlySerializer<KelpSmoothie>() {
         public KelpSmoothie create(String[] args) {
             return new KelpSmoothie();
         }

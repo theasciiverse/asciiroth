@@ -86,7 +86,7 @@ public class TriggerOnce extends Trigger {
         */
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<TriggerOnce>() {
+    public static final Serializer<TriggerOnce> SERIALIZER = new BaseSerializer<TriggerOnce>() {
         public TriggerOnce create(String[] args) {
             if (args.length == 4) {
                 return new TriggerOnce(unescTerrain(args[1]), Color.byName(args[2]), args[3]);    

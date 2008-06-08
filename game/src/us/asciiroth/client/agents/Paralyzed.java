@@ -1,8 +1,8 @@
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.DARKVIOLET;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Symbol;
@@ -26,8 +26,8 @@ public class Paralyzed extends AgentProxy implements Effect {
     public Paralyzed(Agent agent) {
         super(agent);
         Symbol sym = agent.getSymbol();
-        this.symbol = new Symbol(sym.getEntity(), sym.getColor(false), Color.DARKVIOLET)
-            .setOutside(sym.getColor(true), Color.DARKVIOLET);
+        this.symbol = new Symbol(sym.getEntity(), sym.getColor(false), 
+            DARKVIOLET, sym.getColor(true), DARKVIOLET);
     }
     @Override
     public Symbol getSymbol() {

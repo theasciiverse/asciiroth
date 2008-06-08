@@ -42,7 +42,7 @@ public class AgentCreator extends Decorator {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<AgentCreator>() {
+    public static final Serializer<AgentCreator> SERIALIZER = new BaseSerializer<AgentCreator>() {
         public AgentCreator create(String[] args) {
             return new AgentCreator(unescTerrain(args[1]), Color.byName(args[2]), unescAgent(args[3]));
         }

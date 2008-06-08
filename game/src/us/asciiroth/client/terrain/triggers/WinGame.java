@@ -44,7 +44,7 @@ public class WinGame extends Decorator {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<WinGame>() {
+    public static final Serializer<WinGame> SERIALIZER = new BaseSerializer<WinGame>() {
         public WinGame create(String[] args) {
             return new WinGame(unescTerrain(args[1]), Color.byName(args[2]), args[3]);
         }

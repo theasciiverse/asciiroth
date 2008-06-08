@@ -93,7 +93,7 @@ public class Mimic extends Decorator implements TerrainProxy {
         Events.get().fireRerender(cell, this, appearsAs.getSymbol());
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Mimic>() {
+    public static final Serializer<Mimic> SERIALIZER = new BaseSerializer<Mimic>() {
         public Mimic create(String[] args) {
             Terrain appearsAs = unescTerrain(args[1]);
             Terrain actual = unescTerrain(args[2]);

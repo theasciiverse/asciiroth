@@ -15,10 +15,10 @@
  */
 package us.asciiroth.client.items.fish;
 
+import static us.asciiroth.client.core.Color.SALMON;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
@@ -40,7 +40,7 @@ public class Salmon extends Fish {
     private final Fire fire;
 
     private Salmon() {
-        super("Salmon", new Symbol("&prop;", Color.SALMON));
+        super("Salmon", new Symbol("&prop;", SALMON));
         this.fire = (Fire)Registry.get().getPiece(Fire.class);
     }
     
@@ -75,7 +75,7 @@ public class Salmon extends Fish {
         cell.getEffects().add(this.fire);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Salmon>() {
+    public static final Serializer<Salmon> SERIALIZER = new TypeOnlySerializer<Salmon>() {
         public Salmon create(String[] args) {
             return new Salmon();
         }

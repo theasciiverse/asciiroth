@@ -67,7 +67,7 @@ public class TriggerIf extends Trigger {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<TriggerIf>() {
+    public static final Serializer<TriggerIf> SERIALIZER = new BaseSerializer<TriggerIf>() {
         public TriggerIf create(String[] args) {
             if (args.length == 5) {
                 return new TriggerIf(unescTerrain(args[1]), args[2], Color.byName(args[3]), args[4]);    

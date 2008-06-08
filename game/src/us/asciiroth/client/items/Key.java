@@ -38,7 +38,7 @@ public class Key extends AbstractItem {
         event.cancel("Try walking toward a door while holding the key.");
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer<Key>() {
+    public static final Serializer<Key> SERIALIZER = new Serializer<Key>() {
         public Key create(String[] args) {
             return new Key(Color.byName(args[1]));
         }

@@ -15,9 +15,9 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.OCEAN;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
@@ -32,7 +32,7 @@ public class Ocean extends WaterBase {
     
     /** Constructor. */
     protected Ocean() {
-        super("Ocean", new Symbol("&#160;", null, Color.OCEAN));
+        super("Ocean", new Symbol("&#160;", null, OCEAN));
     }
     
     protected Ocean(Symbol symbol) {
@@ -49,7 +49,7 @@ public class Ocean extends WaterBase {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Ocean>() {
+    public static final Serializer<Ocean> SERIALIZER = new TypeOnlySerializer<Ocean>() {
         public Ocean create(String[] args) {
             return new Ocean();
         }

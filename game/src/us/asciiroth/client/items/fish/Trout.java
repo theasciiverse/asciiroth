@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.items.fish;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.SILVER;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Serializer;
@@ -31,7 +31,7 @@ public class Trout extends Fish {
 
     /** Constructor. */
     private Trout() {
-        super("Trout", new Symbol("&prop;", Color.SILVER));
+        super("Trout", new Symbol("&prop;", SILVER));
     }
 
     @Override
@@ -47,7 +47,7 @@ public class Trout extends Fish {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Trout>() {
+    public static final Serializer<Trout> SERIALIZER = new TypeOnlySerializer<Trout>() {
         public Trout create(String[] args) {
             return new Trout();
         }

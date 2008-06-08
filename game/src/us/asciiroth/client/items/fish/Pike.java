@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.items.fish;
 
+import static us.asciiroth.client.core.Color.PEACHPUFF;
 import us.asciiroth.client.agents.AgentUtils;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -30,7 +30,7 @@ public class Pike extends Fish {
 
     /** Constructor. */
     private Pike() {
-        super("Pike", new Symbol("&prop;", Color.PEACHPUFF));
+        super("Pike", new Symbol("&prop;", PEACHPUFF));
     }
 
     @Override
@@ -38,7 +38,7 @@ public class Pike extends Fish {
         AgentUtils.curePoison(event, this);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Pike>() {
+    public static final Serializer<Pike> SERIALIZER = new TypeOnlySerializer<Pike>() {
         public Pike create(String[] args) {
             return new Pike();
         }

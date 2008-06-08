@@ -183,7 +183,7 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
         return terrain2.getSymbol();
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<DualTerrain>() {
+    public static final Serializer<DualTerrain> SERIALIZER = new BaseSerializer<DualTerrain>() {
         public DualTerrain create(String[] args) {
             return new DualTerrain(unescTerrain(args[1]), unescTerrain(args[2]),
                 State.byName(args[3]), Color.byName(args[4]));

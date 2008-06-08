@@ -15,6 +15,9 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.DARKGRAY;
+import static us.asciiroth.client.core.Color.DARKSLATEGRAY;
+import static us.asciiroth.client.core.Color.LIGHTSLATEGRAY;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
@@ -42,14 +45,14 @@ public class Altar extends FlatTerrain {
      */
     public Altar(Direction direction) {
         super("Altar", Color.NONE, 
-            (direction == Direction.WEST) ? new Symbol("[", Color.DARKGRAY, Color.DARKSLATEGRAY) :
-            (direction == Direction.EAST) ? new Symbol("]", Color.DARKGRAY, Color.DARKSLATEGRAY) :
-            (direction == Direction.NONE) ? new Symbol("&pi;", Color.LIGHTSLATEGRAY, Color.DARKSLATEGRAY) :
+            (direction == Direction.WEST) ? new Symbol("[", DARKGRAY, DARKSLATEGRAY) :
+            (direction == Direction.EAST) ? new Symbol("]", DARKGRAY, DARKSLATEGRAY) :
+            (direction == Direction.NONE) ? new Symbol("&pi;", LIGHTSLATEGRAY, DARKSLATEGRAY) :
             null);
         this.direction = direction;
     }
     /** Typer serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Altar>() {
+    public static final Serializer<Altar> SERIALIZER = new BaseSerializer<Altar>() {
         public Altar create(String[] args) {
             return new Altar(Direction.byName(args[1]));
         }

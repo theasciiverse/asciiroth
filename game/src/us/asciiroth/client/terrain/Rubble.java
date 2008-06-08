@@ -1,6 +1,8 @@
 package us.asciiroth.client.terrain;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
+import static us.asciiroth.client.core.Color.BUILDING_WALL;
+import static us.asciiroth.client.core.Color.NEARBLACK;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -12,11 +14,11 @@ public class Rubble extends FlatTerrain {
 
     /** Constructor. */
     public Rubble() {
-        super("Rubble-Strewn Floor", new Symbol("&there4;", Color.NEARBLACK)
-            .setOutside(Color.BUILDING_WALL, Color.BUILDING_FLOOR));
+        super("Rubble-Strewn Floor", 
+            new Symbol("&there4;", NEARBLACK, null, BUILDING_WALL, BUILDING_FLOOR));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Rubble>() {
+    public static final Serializer<Rubble> SERIALIZER = new TypeOnlySerializer<Rubble>() {
         public Rubble create(String[] args) {
             return new Rubble();
         }

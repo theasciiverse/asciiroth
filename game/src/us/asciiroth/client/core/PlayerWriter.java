@@ -34,8 +34,8 @@ public class PlayerWriter extends WriterBase {
         addNumber(b, PlayerReader.Y_KEY, y);
         
         JSONObject flags = new JSONObject();
-        for (Iterator i = player.getFlags().iterator(); i.hasNext();) {
-            String flag = (String)i.next();
+        for (Iterator<String> i = player.getFlags().iterator(); i.hasNext();) {
+            String flag = i.next();
             boolean visible = player.getFlags().isVisible(flag);
             addBoolean(flags, flag, visible);
         }

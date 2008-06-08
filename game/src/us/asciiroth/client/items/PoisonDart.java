@@ -15,10 +15,10 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.SADDLEBROWN;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Flags;
@@ -36,7 +36,7 @@ public class PoisonDart extends AbstractItem implements Ammunition {
 
     /** Constructor. */
     private PoisonDart() {
-        super("Poison Dart", new Symbol("&#39;", Color.SADDLEBROWN));
+        super("Poison Dart", new Symbol("&#39;", SADDLEBROWN));
     }
     public int getFlightDistance() {
         return 12;
@@ -52,7 +52,7 @@ public class PoisonDart extends AbstractItem implements Ammunition {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<PoisonDart>() {
+    public static final Serializer<PoisonDart> SERIALIZER = new TypeOnlySerializer<PoisonDart>() {
         public PoisonDart create(String[] args) {
             return new PoisonDart();
         }

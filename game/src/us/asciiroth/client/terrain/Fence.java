@@ -15,10 +15,10 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BURNTWOOD;
 import us.asciiroth.client.agents.ImmobileAgent;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
@@ -37,7 +37,7 @@ public class Fence extends ImmobileAgent {
         super("Fence", new Symbol(
             (direction == Direction.EAST) ? "=" :
             (direction == Direction.NORTH) ? "I" :
-            "&Dagger;", Color.BURNTWOOD));
+            "&Dagger;", BURNTWOOD));
         this.direction = direction;
         if (direction != Direction.NORTH && direction != Direction.EAST && direction != Direction.NONE) {
             throw new RuntimeException("Fence direction must be north, east or none.");
@@ -48,7 +48,7 @@ public class Fence extends ImmobileAgent {
         
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Fence>() {
+    public static final Serializer<Fence> SERIALIZER = new BaseSerializer<Fence>() {
         public Fence create(String[] args) {
             return new Fence(Direction.byName(args[1]));
         }

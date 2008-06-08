@@ -1,6 +1,8 @@
 package us.asciiroth.client.items;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.ORANGE;
+import static us.asciiroth.client.core.Color.RED;
+import static us.asciiroth.client.core.Color.YELLOW;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -17,10 +19,10 @@ import com.google.gwt.user.client.Random;
 public class Fireball extends Grenade implements Ammunition {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
-        new Symbol("*", Color.RED),
-        new Symbol("*", Color.ORANGE),
-        new Symbol("*", Color.RED),
-        new Symbol("*", Color.YELLOW)
+        new Symbol("*", RED),
+        new Symbol("*", ORANGE),
+        new Symbol("*", RED),
+        new Symbol("*", YELLOW)
     };
     
     /** Constructor. */
@@ -35,7 +37,7 @@ public class Fireball extends Grenade implements Ammunition {
         return SYMBOLS[Random.nextInt(4)];
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Fireball>() {
+    public static final Serializer<Fireball> SERIALIZER = new TypeOnlySerializer<Fireball>() {
         public Fireball create(String[] args) {
             return new Fireball();
         }

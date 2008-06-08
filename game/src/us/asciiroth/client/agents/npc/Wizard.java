@@ -83,7 +83,7 @@ public class Wizard extends TalkingNPC {
         }
     }
     
-    public static final Serializer SERIALIZER = new BaseSerializer<Wizard>() {
+    public static final Serializer<Wizard> SERIALIZER = new BaseSerializer<Wizard>() {
         public Wizard create(String[] args) {
             return new Wizard(State.byName(args[1]), Color.byName(args[2]), args[3], Color.byName(args[4]));
         }

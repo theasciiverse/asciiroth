@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.agents.trees;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.GRASS;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -26,10 +26,10 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Maple extends Tree {
     /** Constructor. */
     private Maple() {
-        super("Maple Tree", new Symbol("&#9827;", Color.GRASS));
+        super("Maple Tree", new Symbol("&#9827;", GRASS));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Maple>() {
+    public static final Serializer<Maple> SERIALIZER = new TypeOnlySerializer<Maple>() {
         public Maple create(String[] args) {
             return new Maple();
         }

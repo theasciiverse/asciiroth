@@ -15,6 +15,9 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
+import static us.asciiroth.client.core.Color.STEELBLUE;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.agents.Boulder;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -48,8 +51,8 @@ public class Door extends AbstractTerrain implements ColorListener {
      */
     private Door(Color color, State state) {
         super(color.getName() + " Door", color, 
-            (state == State.ON) ? new Symbol("&middot;", color).setOutside(color, Color.BUILDING_FLOOR) :
-            (state == State.OFF) ? new Symbol("&middot;", Color.WHITE, color).setOutside(Color.BUILDING_FLOOR, color) : 
+            (state == State.ON) ? new Symbol("&middot;", color, null, color, BUILDING_FLOOR) :
+            (state == State.OFF) ? new Symbol("&middot;", WHITE, color, BUILDING_FLOOR, color) : 
             null
         );
         // new Symbol("&middot;", Color.WHITE, color, Color.BUILDING_FLOOR, color)
@@ -121,7 +124,7 @@ public class Door extends AbstractTerrain implements ColorListener {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer<Door>() {
+    public static final Serializer<Door> SERIALIZER = new Serializer<Door>() {
         public Door create(String[] args) {
             return new Door(Color.byName(args[1]), State.byName(args[2]));
         }
@@ -129,7 +132,7 @@ public class Door extends AbstractTerrain implements ColorListener {
             return Util.format("Door|{0}|{1}", d.color.getName(), d.state.getName());
         }
         public Door example() {
-            return new Door(Color.STEELBLUE, State.OFF);
+            return new Door(STEELBLUE, State.OFF);
         }
         public String template(String key) {
             return "Door|{color}|{state}";

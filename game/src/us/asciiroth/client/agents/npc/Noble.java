@@ -80,7 +80,7 @@ public class Noble extends TalkingNPC {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Noble>() {
+    public static final Serializer<Noble> SERIALIZER = new BaseSerializer<Noble>() {
         public Noble create(String[] args) {
             return new Noble(State.byName(args[1]), Color.byName(args[2]), args[3], 
                 Color.byName(args[4]), unescItem(args[5]));

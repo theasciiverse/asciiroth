@@ -64,8 +64,8 @@ public class NewGameDialog extends CenteredPopupPanel {
         list = new ListBox(false);
         list.setVisibleItemCount(5);
         list.setWidth("200px");
-        for (Iterator i = dict.keySet().iterator(); i.hasNext();) {
-            String title = (String)i.next();
+        for (Iterator<String> i = dict.keySet().iterator(); i.hasNext();) {
+            String title = i.next();
             String url = dict.get(title);
             list.addItem(title, url);
         }

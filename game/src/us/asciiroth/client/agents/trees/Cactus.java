@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.agents.trees;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.DARKOLIVEGREEN;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -26,10 +26,10 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Cactus extends Tree {
     /** Constructor. */
     private Cactus() {
-        super("Cactus", new Symbol("&psi;", Color.DARKOLIVEGREEN));
+        super("Cactus", new Symbol("&psi;", DARKOLIVEGREEN));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Cactus>() {
+    public static final Serializer<Cactus> SERIALIZER = new TypeOnlySerializer<Cactus>() {
         public Cactus create(String[] args) {
             return new Cactus();
         }

@@ -15,7 +15,9 @@
  */
 package us.asciiroth.client.terrain;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -30,11 +32,11 @@ public class ChalkedFloor extends FlatTerrain {
 
     /** Constructor. */
     public ChalkedFloor() {
-        super("Chalked Floor", new Symbol("&#183;", Color.WHITE, Color.BLACK)
-            .setOutside(Color.BLACK, Color.BUILDING_FLOOR));
+        super("Chalked Floor", 
+            new Symbol("&#183;", WHITE, BLACK, BLACK, BUILDING_FLOOR));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<ChalkedFloor>() {
+    public static final Serializer<ChalkedFloor> SERIALIZER = new TypeOnlySerializer<ChalkedFloor>() {
         public ChalkedFloor create(String[] args) {
             return new ChalkedFloor();
         }

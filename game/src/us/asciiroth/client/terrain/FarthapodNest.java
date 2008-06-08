@@ -15,6 +15,10 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.DARKSLATEBLUE;
+import static us.asciiroth.client.core.Color.GRASS;
+import static us.asciiroth.client.core.Color.LIGHTSTEELBLUE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.Farthapod;
 import us.asciiroth.client.board.Cell;
@@ -45,8 +49,8 @@ public class FarthapodNest extends Impassable implements ColorListener {
     public FarthapodNest(Color color) {
         // It looks like it's on grass, damn it. This is a recurring problem... what
         // if you want to go to the bushes.
-        super("Farthapod Nest", color, new Symbol("&equiv;", Color.LIGHTSTEELBLUE, Color.BLACK)
-            .setOutside(Color.DARKSLATEBLUE, Color.GRASS));
+        super("Farthapod Nest", color, 
+            new Symbol("&equiv;", LIGHTSTEELBLUE, BLACK, DARKSLATEBLUE, GRASS));
         this.farthapod = (Farthapod)Registry.get().getPiece("Farthapod|"+color.getName());
     }
     @Override
@@ -72,7 +76,7 @@ public class FarthapodNest extends Impassable implements ColorListener {
     public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         
     }
-    public static final Serializer SERIALIZER = new BaseSerializer<FarthapodNest>() {
+    public static final Serializer<FarthapodNest> SERIALIZER = new BaseSerializer<FarthapodNest>() {
         public FarthapodNest create(String[] args) {
             return new FarthapodNest(Color.byName(args[1]));
         }

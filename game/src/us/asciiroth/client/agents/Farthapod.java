@@ -1,5 +1,7 @@
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.DARKSLATEBLUE;
+import static us.asciiroth.client.core.Color.SILVER;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -33,7 +35,7 @@ public class Farthapod extends AbstractAgent implements Animated {
 
     private Farthapod(Color color) {
         super("Farthapod", color, CombatStats.FARTHAPOD_CTBH, 
-            new Symbol("&curren;", Color.SILVER).setOutside(Color.DARKSLATEBLUE));
+            new Symbol("&curren;", SILVER, null, DARKSLATEBLUE, null));
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 5 == 0) {
@@ -53,7 +55,7 @@ public class Farthapod extends AbstractAgent implements Animated {
         event.getBoard().fireColorEvent(event, color);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Farthapod>() {
+    public static final Serializer<Farthapod> SERIALIZER = new BaseSerializer<Farthapod>() {
         public Farthapod create(String[] args) {
             return new Farthapod(Color.byName(args[1]));
         }

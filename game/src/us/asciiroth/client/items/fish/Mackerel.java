@@ -15,9 +15,9 @@
  */
 package us.asciiroth.client.items.fish;
 
+import static us.asciiroth.client.core.Color.DARKKHAKI;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
@@ -34,7 +34,7 @@ public class Mackerel extends Fish {
 
     /** Constructor. */
     private Mackerel() {
-        super("Mackerel", new Symbol("&prop;", Color.DARKKHAKI));
+        super("Mackerel", new Symbol("&prop;", DARKKHAKI));
     }
     @Override
     public void onUse(Event event) {
@@ -45,7 +45,7 @@ public class Mackerel extends Fish {
         Game.get().damage(cell, agent, CombatStats.SWORD_DAMAGE);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Mackerel>() {
+    public static final Serializer<Mackerel> SERIALIZER = new TypeOnlySerializer<Mackerel>() {
         public Mackerel create(String[] args) {
             return new Mackerel();
         }

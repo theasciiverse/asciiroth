@@ -56,7 +56,7 @@ public class AgentGate extends Decorator {
         return false;
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<AgentGate>() {
+    public static final Serializer<AgentGate> SERIALIZER = new BaseSerializer<AgentGate>() {
         public AgentGate create(String[] args) {
             return new AgentGate(unescTerrain(args[1]));
         }

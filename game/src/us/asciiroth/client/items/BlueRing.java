@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.BLUE;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -31,7 +31,7 @@ import us.asciiroth.client.terrain.WaterBase;
  */
 public class BlueRing extends AbstractItem {
     private BlueRing() {
-        super("Blue Ring", new Symbol("o", Color.BLUE));
+        super("Blue Ring", new Symbol("o", BLUE));
     }
     @Override
     public void onThrow(Event event, Cell cell) {
@@ -57,7 +57,7 @@ public class BlueRing extends AbstractItem {
         event.cancel("To wear the ring, just keep it selected");
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<BlueRing>() {
+    public static final Serializer<BlueRing> SERIALIZER = new TypeOnlySerializer<BlueRing>() {
         public BlueRing create(String[] args) {
             return new BlueRing();
         }

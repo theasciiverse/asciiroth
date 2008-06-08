@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -39,7 +40,7 @@ public class Chest extends AbstractTerrain {
     private final Item item;
     
     private Chest(Item item, Color color) {
-        super(color.getName() + " Chest", color, new Symbol("x", color).setOutside(color, Color.BUILDING_FLOOR));
+        super(color.getName() + " Chest", color, new Symbol("x", color, null, color, BUILDING_FLOOR));
         this.item = item;
     }
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
@@ -73,7 +74,7 @@ public class Chest extends AbstractTerrain {
     }
 
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Chest>() {
+    public static final Serializer<Chest> SERIALIZER = new BaseSerializer<Chest>() {
         public Chest create(String[] args) {
             return (args.length == 2) ?
                 new Chest(null, Color.byName(args[1])) :

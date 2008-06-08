@@ -126,7 +126,7 @@ public class MessageManager extends Timer implements GameListener, MessageListen
             int len = (current.getBag().size() <= 10) ? current.getBag().size() : 10;
             for (int i=0; i < len; i++) {
                 int j = (i < 9) ? (i+1) : 0;
-                Bag.Entry entry = (Bag.Entry)current.getBag().asEntryList().get(i);
+                Bag<Item>.Entry<Item> entry = (Bag<Item>.Entry<Item>)current.getBag().asEntryList().get(i);
                 sb.append(j + ". ");
                 sb.append(Util.renderSymbolAndLabel(
                     hasBoard.getBoard().isOutside(), (Item)entry.getPiece(), entry.getCount()));

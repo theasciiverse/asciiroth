@@ -15,9 +15,9 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.MEDIUMSPRINGGREEN;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
@@ -30,7 +30,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class GlassEye extends AbstractItem {
 
     private GlassEye() {
-        super("The Glass Eye", new Symbol("&Theta;", Color.MEDIUMSPRINGGREEN));
+        super("The Glass Eye", new Symbol("&Theta;", MEDIUMSPRINGGREEN));
     }
     @Override
     public void onSelect(Context context, Cell cell) {
@@ -55,7 +55,7 @@ public class GlassEye extends AbstractItem {
     }
 
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<GlassEye>() {
+    public static final Serializer<GlassEye> SERIALIZER = new TypeOnlySerializer<GlassEye>() {
         public GlassEye create(String[] args) {
             return new GlassEye();
         }

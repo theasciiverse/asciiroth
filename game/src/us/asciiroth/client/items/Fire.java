@@ -15,6 +15,9 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.ORANGE;
+import static us.asciiroth.client.core.Color.RED;
+import static us.asciiroth.client.core.Color.YELLOW;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.trees.Stump;
 import us.asciiroth.client.agents.trees.Tree;
@@ -22,7 +25,6 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Effect;
@@ -44,10 +46,10 @@ import us.asciiroth.client.terrain.WaterBase;
 public class Fire extends AbstractPiece implements Animated, Effect {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
-        new Symbol("&omega;", Color.RED),
-        new Symbol("&omega;", Color.ORANGE),
-        new Symbol("&omega;", Color.RED),
-        new Symbol("&omega;", Color.YELLOW)
+        new Symbol("&omega;", RED),
+        new Symbol("&omega;", ORANGE),
+        new Symbol("&omega;", RED),
+        new Symbol("&omega;", YELLOW)
     };
     
     private Fire() {
@@ -91,7 +93,7 @@ public class Fire extends AbstractPiece implements Animated, Effect {
         }
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Fire>() {
+    public static final Serializer<Fire> SERIALIZER = new TypeOnlySerializer<Fire>() {
         public Fire create(String[] args) {
             return new Fire();
         }

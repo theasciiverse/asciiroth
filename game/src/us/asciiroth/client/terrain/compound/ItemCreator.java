@@ -41,7 +41,7 @@ public class ItemCreator extends Decorator {
         cell.getBag().add(this.item);
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<ItemCreator>() {
+    public static final Serializer<ItemCreator> SERIALIZER = new BaseSerializer<ItemCreator>() {
         public ItemCreator create(String[] args) {
             return new ItemCreator(unescTerrain(args[1]), Color.byName(args[2]), unescItem(args[3]));
         }

@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.agents.trees;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.FOREST;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -26,10 +26,10 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Fir extends Tree {
     /** Constructor. */
     private Fir() {
-        super("Fir Tree", new Symbol("&#9824;", Color.FOREST));
+        super("Fir Tree", new Symbol("&#9824;", FOREST));
     }
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Fir>() {
+    public static final Serializer<Fir> SERIALIZER = new TypeOnlySerializer<Fir>() {
         public Fir create(String[] args) {
             return new Fir();
         }

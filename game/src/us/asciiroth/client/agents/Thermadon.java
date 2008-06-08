@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.FIREBRICK;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -53,7 +54,7 @@ public class Thermadon extends AbstractAgent implements Agent, Animated {
      * @param color
      */
     public Thermadon(Color color) {
-        super("Thermadon", color, CombatStats.THERMADON_CTBH, new Symbol("&ETH;", Color.FIREBRICK));
+        super("Thermadon", color, CombatStats.THERMADON_CTBH, new Symbol("&ETH;", FIREBRICK));
         this.bullet = (Fireball)Registry.get().getPiece(Fireball.class);
     }
     
@@ -78,7 +79,7 @@ public class Thermadon extends AbstractAgent implements Agent, Animated {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Thermadon>() {
+    public static final Serializer<Thermadon> SERIALIZER = new BaseSerializer<Thermadon>() {
         public Thermadon create(String[] args) {
             return new Thermadon(Color.byName(args[1]));
         }

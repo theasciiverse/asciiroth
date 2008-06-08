@@ -84,7 +84,7 @@ public class ColorTransformer extends FlatTerrain {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new Serializer<ColorTransformer>() {
+    public static final Serializer<ColorTransformer> SERIALIZER = new Serializer<ColorTransformer>() {
         public ColorTransformer create(String[] args) {
             return new ColorTransformer(Color.byName(args[1]), Color.byName(args[2]));
         }

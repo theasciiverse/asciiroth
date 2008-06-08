@@ -18,7 +18,6 @@ package us.asciiroth.client.board;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -110,10 +109,8 @@ public class BoardWriter extends WriterBase {
         
         // Terrain legend
         JSONObject legend = new JSONObject();
-        for (Iterator i = terrain.keySet().iterator(); i.hasNext();) {
-            Terrain piece = (Terrain)i.next();
-            String sym = (String)terrain.get(piece);
-            legend.put(sym, new JSONString(Registry.get().getKey(piece)));
+        for (Map.Entry<Terrain, String> entry: terrain.entrySet()) {
+            legend.put(entry.getValue(), new JSONString(Registry.get().getKey(entry.getKey())));
         }
         b.put(BoardReader.TERRAIN_KEY, legend);
         // Log.get().debug("11");

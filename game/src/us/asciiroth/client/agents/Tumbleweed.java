@@ -15,11 +15,12 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.NONE;
+import static us.asciiroth.client.core.Color.SADDLEBROWN;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
@@ -41,7 +42,7 @@ public class Tumbleweed extends AbstractAgent implements Animated {
     private final Direction direction;
     
     public Tumbleweed(Direction direction) {
-        super("Tumbleweed", Color.NONE, CombatStats.INDESTRUCTIBLE, new Symbol("*", Color.SADDLEBROWN));
+        super("Tumbleweed", NONE, CombatStats.INDESTRUCTIBLE, new Symbol("*", SADDLEBROWN));
         this.direction = direction;
     }
     @Override
@@ -56,12 +57,12 @@ public class Tumbleweed extends AbstractAgent implements Animated {
     
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick%20==0) {
-            // Need to test this first becauese findPathInDirection will automatically try and
+            // Need to test this first because findPathInDirection will automatically try and
             // compensate for the board edge by finding a direction going sideways along it, 
             // and that's not how we want to adjust in this situation.
             Cell next = cell.getAdjacentCell(direction);
             if (next != null) {
-                // Now allow normal pathfinding around obstacles to occur.
+                // Now allow normal path-finding around obstacles to occur.
                 Direction dir = AgentUtils.findPathInDirection(cell, this, null, direction, targeting);
                 next = cell.getAdjacentCell(dir);
                 if (next != null) {
@@ -103,7 +104,7 @@ public class Tumbleweed extends AbstractAgent implements Animated {
         }
     }
     
-    public static final Serializer SERIALIZER = new BaseSerializer<Tumbleweed>() {
+    public static final Serializer<Tumbleweed> SERIALIZER = new BaseSerializer<Tumbleweed>() {
         public Tumbleweed create(String[] args) {
             return new Tumbleweed(Direction.byName(args[1]));
         }

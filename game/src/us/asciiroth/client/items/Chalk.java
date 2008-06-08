@@ -15,9 +15,10 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -29,7 +30,7 @@ import us.asciiroth.client.terrain.Floor;
 /**
  * The player can use the chalk to mark <code>ChalkedFloor</code> terrain (and only 
  * <code>ChalkedFloor</code> terrain). Presumably this could be big help in 
- * navigating large, mazelike areas of a scenario.  
+ * navigating large, maze-like areas of a scenario.  
  */
 public class Chalk extends AbstractItem {
 
@@ -37,7 +38,7 @@ public class Chalk extends AbstractItem {
     private final Floor floor;
     
     public Chalk() {
-        super("Chalk", new Symbol("-", Color.WHITE).setOutside(Color.BLACK));
+        super("Chalk", new Symbol("-", WHITE, null, BLACK, null));
         this.chalkedFloor = (ChalkedFloor)Registry.get().getPiece(ChalkedFloor.class);
         this.floor = (Floor)Registry.get().getPiece(Floor.class);
     }
@@ -54,7 +55,7 @@ public class Chalk extends AbstractItem {
         }
     }
     
-    public static final Serializer SERIALIZER = new TypeOnlySerializer<Chalk>() {
+    public static final Serializer<Chalk> SERIALIZER = new TypeOnlySerializer<Chalk>() {
         public Chalk create(String[] args) {
             return new Chalk();
         }

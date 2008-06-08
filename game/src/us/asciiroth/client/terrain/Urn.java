@@ -15,11 +15,13 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
+import static us.asciiroth.client.core.Color.DARKGOLDENROD;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
@@ -43,8 +45,8 @@ public class Urn extends AbstractTerrain {
     private final Item item;
     
     private Urn(Item item) {
-        super("Urn", new Symbol("u", Color.DARKGOLDENROD, Color.BLACK)
-            .setOutside(Color.DARKGOLDENROD, Color.BUILDING_FLOOR));
+        super("Urn", 
+            new Symbol("u", DARKGOLDENROD, BLACK, DARKGOLDENROD, BUILDING_FLOOR));
         this.item = item;
     }
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
@@ -82,7 +84,7 @@ public class Urn extends AbstractTerrain {
     }
     
     /** Type serializer. */
-    public static final Serializer SERIALIZER = new BaseSerializer<Urn>() {
+    public static final Serializer<Urn> SERIALIZER = new BaseSerializer<Urn>() {
         public Urn create(String[] args) {
             return (args.length == 1) ?
                 new Urn(null) : new Urn(unescItem(args[1])); 
