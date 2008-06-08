@@ -151,6 +151,10 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
         adjustHeight();
         try {
             piece = Registry.get().getPiece(key);
+            if (Registry.get().getKey(piece).matches(".*[\\}\\{].*")) {
+                throw new RuntimeException("Not all parameters replaced");
+            }
+
             status.setUrl("icons/bullet_green.png");
             symbol.setHTML(Util.renderSymbolForInstancePalette(piece));
             if (piece.getColor() != Color.NONE) {
