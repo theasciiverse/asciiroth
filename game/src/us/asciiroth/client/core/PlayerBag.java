@@ -19,6 +19,7 @@ import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.EmptyHanded;
 import us.asciiroth.client.items.MeleeWeapon;
 import us.asciiroth.client.items.RangedWeapon;
+import us.asciiroth.client.util.Util;
 
 /**
  * A bag that tracks the player's inventory. What makes the inventory
@@ -81,7 +82,8 @@ public class PlayerBag extends Bag<Item> {
      */
     public Item getByName(String name) {
         for (Entry<Item> entry : entries) {
-            if (entry.getPiece().getName().equals(name)) {
+            Piece p = entry.getPiece(); 
+            if (p.getName().equals(name) || Util.getType(p).equals(name)) {
                 return entry.getPiece();
             }
         }

@@ -242,8 +242,8 @@ public class Board {
         int startY = center.getY();
         
         Cell cell = null;
-        if (includeCenter) {
-            visitor.visit(center, 0);
+        if (includeCenter && !visitor.visit(center, 0)) {
+            return;
         }
         // Three for loops... slow.
         for (int dist = 1; dist < range; dist++) {
@@ -252,19 +252,19 @@ public class Board {
                     // At top and bottom, get every cell along x axis
                     for (int x = -dist; x <= dist; x++) {
                         cell = getCellAt(startX+x,startY+y);
-                        if (cell != null) {
-                            visitor.visit(cell, dist);
+                        if (cell != null && !visitor.visit(cell, dist)) {
+                            return;
                         }
                     }
                 } else {
                     // Just the edges
                     cell = getCellAt(startX+dist,startY+y);
-                    if (cell != null) {
-                        visitor.visit(cell, dist);
+                    if (cell != null && !visitor.visit(cell, dist)) {
+                        return;
                     }
                     cell = getCellAt(startX-dist,startY+y);
-                    if (cell != null) {
-                        visitor.visit(cell, dist);
+                    if (cell != null && !visitor.visit(cell, dist)) {
+                        return;
                     }
                 }
             }

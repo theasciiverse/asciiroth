@@ -22,7 +22,6 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Command;
@@ -65,11 +64,6 @@ public class Fade implements Animated, Effect {
             bg = Color.BLACK; // sheesh.
         }
         Color fg = Util.oscillate(bg, symbol.getColor(outside), 10, tick);
-        
-        Log.get().debug(Util.format("BG: R{0} G{1} B{2}", bg.getRed(), 
-                bg.getGreen(), bg.getBlue()));            
-        Log.get().debug(Util.format("FG: R{0} G{1} B{2}", fg.getRed(), 
-                fg.getGreen(), fg.getBlue()));            
         
         if (!bg.equals(fg)) {
             // The reason we have to assign back to symbol is that the teleporter

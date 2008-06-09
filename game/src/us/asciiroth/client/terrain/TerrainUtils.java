@@ -21,6 +21,7 @@ import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Direction;
+import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.terrain.grasses.Grass;
@@ -32,6 +33,16 @@ import com.google.gwt.user.client.Random;
  *
  */
 public class TerrainUtils {
+
+    public static boolean neverVisited(Event event, Terrain terrain) {
+        String key = Integer.toString(Registry.get().getKey(terrain).hashCode());
+        boolean hasNotHappened = (event.getPlayer().getFlags().not(key));
+        if (hasNotHappened) {
+            event.getPlayer().getFlags().add(key, false);
+        }
+        return hasNotHappened;
+    }
+    
     
     /**
      * Find a random cell that an agent or item could be safely placed on. Used 

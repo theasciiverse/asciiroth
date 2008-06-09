@@ -35,7 +35,6 @@ import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.RangedWeapon;
 import us.asciiroth.client.items.fish.Fish;
 import us.asciiroth.client.terrain.Fence;
-import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
 
@@ -72,9 +71,10 @@ public class AgentUtils {
      */
     public static void updateAdjacent(final Context context) {
         context.getBoard().visitRange(context.getBoard().getCurrentCell(), 3, true, new CellVisitor() {
-            public void visit(Cell cell, int range) {
+            public boolean visit(Cell cell, int range) {
                 cell.getTerrain().onNotAdjacentTo(context, cell);
                 cell.getTerrain().onAdjacentTo(context, cell);
+                return true;
             }
         });
     }
@@ -186,7 +186,6 @@ public class AgentUtils {
             // certain number of cells away, so reverse direction from target. Further, 
             // in the "find player quick" case, tcd and distance are 0 and -1, respectively.
             if (targeting.getFleePlayer() || actualDistance <= targeting.getDistance()) {
-                Log.get().debug("Yes, direction is getting reversed.");
                 dir = dir.getReverseDirection();
             }
             // Now find a viable path to the target and return it

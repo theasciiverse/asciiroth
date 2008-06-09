@@ -51,11 +51,6 @@ public class MainMenu extends CenteredPopupPanel {
         isTestGame = Game.get().isTestGame();
         isDesktopApp = Game.get().getProfile().isAirProvided();
         hasPersistence = Game.get().getProfile().isPersistenceProvided();
-        if (!hasPersistence) {
-            Log.get().debug("No persistence");
-        } else {
-            Log.get().debug("Persistence");
-        }
         
         playGame = new MousyButton("10em", "Play", new ClickListener() {
             public void onClick(Widget sender) {

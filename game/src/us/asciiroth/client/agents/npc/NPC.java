@@ -111,12 +111,13 @@ public abstract class NPC extends AbstractAgent implements Animated {
     
     protected void alliesBecomeHostile(Board board) {
         board.visit(new CellVisitor() {
-            public void visit(Cell cell, int range) {
+            public boolean visit(Cell cell, int range) {
                 Agent agent = cell.getAgent();
                 if (agent != null && agent instanceof NPC && agent.getColor() == color) {
                     cell.removeAgent(agent);
                     cell.setAgent(AgentUtils.getAgentOtherState(agent, State.OFF));
                 }
+                return true;
             }
         });
     }

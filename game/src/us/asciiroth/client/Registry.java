@@ -179,6 +179,7 @@ import us.asciiroth.client.terrain.triggers.TriggerIfNot;
 import us.asciiroth.client.terrain.triggers.TriggerOnce;
 import us.asciiroth.client.terrain.triggers.TriggerOnceIf;
 import us.asciiroth.client.terrain.triggers.TriggerOnceIfNot;
+import us.asciiroth.client.terrain.triggers.TriggerOnceOnDrop;
 import us.asciiroth.client.terrain.triggers.TriggerOnceUnless;
 import us.asciiroth.client.terrain.triggers.TriggerUnless;
 import us.asciiroth.client.terrain.triggers.WinGame;
@@ -531,6 +532,7 @@ public class Registry {
         add(TriggerOnceIf.class, TriggerOnceIf.SERIALIZER);
         add(TriggerOnceUnless.class, TriggerOnceUnless.SERIALIZER);
         add(TriggerOnceIfNot.class, TriggerOnceIfNot.SERIALIZER);
+        add(TriggerOnceOnDrop.class, TriggerOnceOnDrop.SERIALIZER);
         
         add(AgentCreator.class, AgentCreator.SERIALIZER);
         add(ItemCreator.class, ItemCreator.SERIALIZER);

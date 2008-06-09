@@ -309,16 +309,16 @@ public class Game implements HasBoard {
         board = new Board();
         String unsavedMap = (String)player.getUnsavedMaps().get(player.getBoardID());
         if (unsavedMap != null) {
-            Log.get().debug(player.getBoardID() + " unsaved, retrieved from memory");
+            // Log.get().debug(player.getBoardID() + " unsaved, retrieved from memory");
             boardReader.read(boardView, player, board, unsavedMap, command);
         } else {
             store.loadBoard(player.getName(), player.getBoardID(), new StoreLoadCallback() {
                 public void load(String json) {
                     if (json != null) {
-                        Log.get().debug(player.getBoardID() + " retrieved from DB");
+                        // Log.get().debug(player.getBoardID() + " retrieved from DB");
                         boardReader.read(boardView, player, board, json, command);
                     } else {
-                        Log.get().debug(player.getBoardID() + " never visited, retrieved from disk");
+                        // Log.get().debug(player.getBoardID() + " never visited, retrieved from disk");
                         boardLoader.load(boardView, player, board, command);
                     }
                 }
@@ -558,14 +558,16 @@ public class Game implements HasBoard {
         }
         
         board.visitRange(origin, 3, true, new CellVisitor() {
-            public void visit(Cell cell, int range) {
+            public boolean visit(Cell cell, int range) {
                 cell.getTerrain().onNotAdjacentTo(event, cell);
+                return true;
             }
         });
         origin.moveAgentTo(target, player);
         board.visitRange(target, 3, true, new CellVisitor() {
-            public void visit(Cell cell, int range) {
+            public boolean visit(Cell cell, int range) {
                 cell.getTerrain().onAdjacentTo(event, cell);
+                return true;
             }
         });
         if (!target.isBagEmpty()) {

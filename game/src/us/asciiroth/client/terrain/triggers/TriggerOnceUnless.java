@@ -26,6 +26,7 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.terrain.TerrainUtils;
 import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.util.Util;
 
@@ -66,7 +67,7 @@ public class TriggerOnceUnless extends TriggerOnce {
     public void onEnterInternal(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         Player player = event.getPlayer();
         if (!AgentUtils.matchesPlayer(player, test)) {
-            if (hasNotHappened(event)) {
+            if (TerrainUtils.neverVisited(event, this)) {
                 event.getBoard().fireColorEvent(event, color);
             }
         } else {

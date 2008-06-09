@@ -162,7 +162,6 @@ public class MessageManager extends Timer implements GameListener, MessageListen
             panels.add(found);
             found.setTd(el);
         }
-        Log.get().debug("Panel cache: " + panels.size());
         return found;
     }
     

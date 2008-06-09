@@ -26,6 +26,7 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.terrain.TerrainUtils;
 import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.util.Util;
 
@@ -66,7 +67,7 @@ public class TriggerOnceIfNot extends TriggerOnce {
         if (!AgentUtils.matchesPlayer(player, test)) {
             // Now only fire if the key for this trigger instance hasn't already
             // been added as an invisible flag.
-            if (hasNotHappened(event)) {
+            if (TerrainUtils.neverVisited(event, this)) {
                 event.getBoard().fireColorEvent(event, color);
                 String message = getMessage();
                 if (Util.isNotBlank(message)) {

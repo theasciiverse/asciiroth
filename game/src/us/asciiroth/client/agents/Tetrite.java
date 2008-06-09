@@ -35,7 +35,6 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
 
@@ -85,7 +84,6 @@ public class Tetrite extends AbstractAgent implements Animated {
             }
         });
         // Find the largest: 2 or the number of adjacent cells that can be filled
-        Log.get().debug("Adj size: " + adj.size());
         int i = (adj.size() > 2) ? 2 : adj.size();
         while (i > 0) {
             Cell cell = adj.remove(Random.nextInt(adj.size()));

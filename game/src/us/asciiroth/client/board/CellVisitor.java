@@ -12,6 +12,7 @@ public interface CellVisitor {
      * Visit this cell. Returning true will cause the visit method to immediately
      * return this cell to the caller.
      * @param cell
+     * @return  false to abort visit.
      */
-    public void visit(Cell cell, int range);
+    public boolean visit(Cell cell, int range);
 }

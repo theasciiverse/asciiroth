@@ -55,22 +55,25 @@ class TargetingVisitor implements CellVisitor {
     Cell getAdjacentVisitedCell() {
         return this.mostRecentlyVisited;
     }
-    public void visit(Cell cell, int range) {
+    public boolean visit(Cell cell, int range) {
         // Target has been found, but we have no way to bail out of the visitor, 
         // which isn't really desirable.
-        // TODO: Allow the visitors to return a value to bail out
+        // TODO: Allow the visitors to return a value to bail out... this test
+        // should now be unnecessary
         if (targeted != null) {
-            return;
+            return false;
         }
         // That second empty check has a big impact on the performance of the visitor.
         if (targeting.getLikesBones() && !cell.isBagEmpty() && cell.getBag().contains(this.bone)) {
             targeted = cell;
             distance = range;
+            return false;
         }
         // If the target is the player (either to attack or flee), you've found it
         else if ((targeting.getFleePlayer() || targeting.getAttackPlayer()) && cell.containsPlayer()) {
             targeted = cell;
             distance = range;
+            return false;
         }
         // You do have to check for zero, or this will always end up matching a cell (the first
         // visited 0)
@@ -79,7 +82,9 @@ class TargetingVisitor implements CellVisitor {
             if (mostRecentlyVisited == null || cell.getVisited() > mostRecentlyVisited.getVisited()) {
                 mostRecentlyVisited = cell;
                 distance = range;
+                return false;
             }
         }
+        return true;
     }
 }
