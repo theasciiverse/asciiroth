@@ -82,7 +82,7 @@ class TargetingVisitor implements CellVisitor {
             if (mostRecentlyVisited == null || cell.getVisited() > mostRecentlyVisited.getVisited()) {
                 mostRecentlyVisited = cell;
                 distance = range;
-                return false;
+                return true;
             }
         }
         return true;

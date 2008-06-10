@@ -68,7 +68,7 @@ button {
 /*	May be too big at the expense of inventory; may revisit in order to make inv. 13 items 
 	Further, we might want to position absolute and show the whole thing on mouseover, 
 	to hide the native scrollbar. */
-.flagsContent { height: 60px; overflow-y: auto; }
+.flagsContent { height: 40px; overflow-y: auto; }
 
 #invContent { height: 200px; }
 
@@ -145,13 +145,7 @@ button {
     -webkit-border-radius: 4px;
     opacity: 1.0;
 }
-/*
-*::-moz-selection { background-color: inherit; color: inherit; }
-*::selection { background-color: inherit; color: inherit; }
-* { MozUserSelect: none; }
-* { -moz-user-select: none; }
-* { user-select: none; }
-*/
+
 /* Used to mark (or not) the terrain as rendered on the grid. */
 .s { font: 11pt/10.5pt "Liberation Mono", "Courier New", "Courier", monospace; }
 /* The color white is immediately overridden by the explicit color. */
