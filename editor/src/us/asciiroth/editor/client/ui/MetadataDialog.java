@@ -18,6 +18,7 @@ package us.asciiroth.editor.client.ui;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.ui.CenteredPopupPanel;
+import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.ui.MousyButton;
 import us.asciiroth.editor.client.Editor;
 
@@ -120,6 +121,7 @@ public class MetadataDialog extends CenteredPopupPanel {
         }));
     }
     private int parseInt(String value) {
+        Log.get().debug("Value to parse: " + value);
         try {
             return Integer.parseInt(value);
         } catch(Throwable throwable) {

@@ -103,7 +103,6 @@ public class Editor implements HasBoard {
             Player player = new Player(null);
             player.setScenarioURL("");
             player.setBoardID(path); // here, really the file path
-            player.setStartXY(-2, -2);
             boardReader.read(boardEditor, player, board, json, RESET_PALETTE);
         }
     }
@@ -232,8 +231,6 @@ public class Editor implements HasBoard {
         Player player = new Player(null);
         player.setScenarioURL("");
         player.setBoardID("blank");
-        // these aren't detected as "use start position of map"
-        player.setStartXY(-2, -2);
         board = new Board();
         boardLoader.load(boardEditor, player, board, SHOW_LAYOUT_RESET_PALETTE);
     }
