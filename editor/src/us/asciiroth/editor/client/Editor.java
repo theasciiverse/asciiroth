@@ -97,10 +97,12 @@ public class Editor implements HasBoard {
     private BoardLoader boardLoader;
     private BoardWriter boardWriter;
     
+    private Player player;
+    
     private class Loader implements LoadCallback {
         public void execute(String path, String json) {
             setBoardFilePath(path);
-            Player player = new Player(null);
+            player = new Player(null);
             player.setScenarioURL("");
             player.setBoardID(path); // here, really the file path
             boardReader.read(boardEditor, player, board, json, RESET_PALETTE);
@@ -144,6 +146,7 @@ public class Editor implements HasBoard {
     
     private final Command SHOW_LAYOUT_RESET_PALETTE = new Command() {
         public void execute() {
+            board.getCurrentCell().removeAgent(player);
             Element layout = DOM.getElementById("layout");
             DOM.setStyleAttribute(layout, "visibility", "visible");
             instancePalette.resetToBoard(board);
@@ -153,6 +156,7 @@ public class Editor implements HasBoard {
     
     private final Command RESET_PALETTE = new Command() {
         public void execute() {
+            board.getCurrentCell().removeAgent(player);
             instancePalette.resetToBoard(board);
             setDirty(false);
         }
@@ -165,7 +169,8 @@ public class Editor implements HasBoard {
             } else {
                 // Yeah, copy it in there.
                 String s = "us.asciiroth.Launch/Launch.html?"+URL.encode(boardFilePath);
-                RESET_PALETTE.execute();
+                instancePalette.resetToBoard(board);
+                setDirty(false);
                 Window.open(s, "test", "width=800,height=465");
             }
         }
@@ -228,7 +233,7 @@ public class Editor implements HasBoard {
         setBoardFilePath(null);
         // Not great, but the player is how url, x, and y are
         // passed to the board writer/loader.
-        Player player = new Player(null);
+        player = new Player(null);
         player.setScenarioURL("");
         player.setBoardID("blank");
         board = new Board();
