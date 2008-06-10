@@ -3,7 +3,6 @@
 	<inherits name="com.google.gwt.http.HTTP"/>
 	<inherits name="com.google.gwt.i18n.I18N"/>
 	<inherits name="com.google.gwt.json.JSON"/>	
-	<inherits name="com.allen_sauer.gwt.voices.gwt-voices"/>
 	
 	<entry-point class='us.asciiroth.client.Launch'/>
     

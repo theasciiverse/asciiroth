@@ -256,59 +256,40 @@ public class BoardReader {
         board.outside = (outside != null && outside.booleanValue());
     }
     private void parseStartData(Player player, Board board, JSONObject object) {
-        // Also record the X/Y start position on the board, for the editor if
-        // nothing else.
+        // Load these values for the map.
         JSONNumber mapStartX = (JSONNumber)object.get(START_X_KEY);
         JSONNumber mapStartY = (JSONNumber)object.get(START_Y_KEY);
         if (mapStartX != null && mapStartY != null) {
             board.setStartXY((int)mapStartX.doubleValue(), (int)mapStartY.doubleValue());    
         }
-        
-        // Now either the player has to have a set a map position
-        int startX = player.getStartX(); 
-        int startY = player.getStartY();
-
-        // or the board has to have valid start values to position the player
-        if (startX == -1 && startY == -1) {
-            startX = board.getStartX();
-            startY = board.getStartY();
-            // Player is being initialized from the board, so also use 
-            // test inventory if present.
-            
-            // TODO: Actually this doesn't seem to load won't work for a board where you've also set a player
-            // start position...
-            parseStartInventory(player, board, object);
-        }
-        
-        // or else it's an error (the board also starts with -1/-1 for startXY, 
-        // to show it hasn't been set).
-        if (startX == -1 && startY == -1) {
-            throw new RuntimeException("XY not specified and not encoded in map");
-        }
-
-        // It's still possible the player is not on the board. The editor sets the position
-        // to -2/-2 because it really doesn't want the player on the board, at least, not 
-        // for the moment. 
-        Cell cell = board.getCellAt(startX, startY);
-        if (cell != null) {
-            cell.setAgent(player);
-        }
-    }
-    private void parseStartInventory(Player player, Board board, JSONObject object) {
-        // Expects a comma separated list of valid keys that don't include escaping. 
-        // In terms of items I think this is quite adequate as items usually have 
-        // color and that's about it.
         JSONString invStr = (JSONString)object.get(START_INVENTORY);
         if (invStr != null) {
             String inventory = invStr.stringValue();
             board.startInventory = inventory;
-            String[] items = inventory.split(",");
-            for (int i=0; i < items.length; i++) {
-                Item item = (Item)Registry.get().getPiece(items[i].trim());
-                if (item != null) {
-                    player.getBag().add(item);
+        }
+        
+        // Does the player have a position (not -1/-1)
+        int startX = player.getStartX(); 
+        int startY = player.getStartY();
+        
+        if (startX == -1 && startY == -1) {
+            // No, use the start values
+            startX = board.getStartX();
+            startY = board.getStartY();
+            if (board.startInventory != null) {
+                String[] items = board.startInventory.split(",");
+                for (int i=0; i < items.length; i++) {
+                    Item item = (Item)Registry.get().getPiece(items[i].trim());
+                    if (item != null) {
+                        player.getBag().add(item);
+                    }
                 }
             }
+        }
+        // Place the player
+        Cell cell = board.getCellAt(startX, startY);
+        if (cell != null) {
+            cell.setAgent(player);
         }
     }
     private void parseMusic(Board board, JSONObject object) {

@@ -52,13 +52,15 @@ public class Player implements Agent, Animated {
     
     private PlayerSymbol symbol;
 	
-	public Player(InputManager inputManager) {
-        this.inputManager = inputManager;
-        this.bag = new PlayerBag();
-        this.flags = new Flags();
-        this.health = MAX_HEALTH;
-        this.unsavedMaps = new HashMap<String, String>();
-        this.symbol = new PlayerSymbol();
+	public Player(InputManager im) {
+        inputManager = im;
+        bag = new PlayerBag();
+        flags = new Flags();
+        health = MAX_HEALTH;
+        unsavedMaps = new HashMap<String, String>();
+        symbol = new PlayerSymbol();
+        startX = -1;
+        startY = -1;
 	}
     
     // The player as game state store
