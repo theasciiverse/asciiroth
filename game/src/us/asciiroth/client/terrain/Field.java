@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Color.BURLYWOOD;
 import static us.asciiroth.client.core.Color.FORESTGREEN;
+import static us.asciiroth.client.core.Color.TAN;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -30,7 +30,7 @@ public class Field extends FlatTerrain {
     /** Constructor. */
     public Field() {
         //  8760, 10622
-        super("Field", new Symbol("&#8222;", FORESTGREEN, BURLYWOOD));
+        super("Field", new Symbol("&#8222;", FORESTGREEN, TAN));
     }
     public static final Serializer<Field> SERIALIZER = new TypeOnlySerializer<Field>() {
         public Field create(String[] args) {
