@@ -102,9 +102,9 @@ public class Editor implements HasBoard {
     private class Loader implements LoadCallback {
         public void execute(String path, String json) {
             setBoardFilePath(path);
-            player = new Player(null);
-            player.setScenarioURL("");
-            player.setBoardID(path); // here, really the file path
+            player = new Player(null, "Test Player", "", path, -1, -1);
+            // player.setScenarioURL("");
+            // player.setBoardID(path); // here, really the file path
             boardReader.read(boardEditor, player, board, json, RESET_PALETTE);
         }
     }
@@ -233,9 +233,9 @@ public class Editor implements HasBoard {
         setBoardFilePath(null);
         // Not great, but the player is how url, x, and y are
         // passed to the board writer/loader.
-        player = new Player(null);
-        player.setScenarioURL("");
-        player.setBoardID("blank");
+        player = new Player(null, "Test Player", "", "blank", -1, -1);
+        // player.setScenarioURL("");
+        // player.setBoardID("blank");
         board = new Board();
         boardLoader.load(boardEditor, player, board, SHOW_LAYOUT_RESET_PALETTE);
     }
