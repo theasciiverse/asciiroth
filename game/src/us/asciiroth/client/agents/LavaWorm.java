@@ -35,7 +35,7 @@ import us.asciiroth.client.terrain.LavaBase;
  * of lava, or it won't be able to move). Fires a color event when it dies.
  *
  */
-public class LavaWorm extends AbstractAgent implements Animated {
+public class LavaWorm extends AbstractAnimatedAgent implements Animated {
     
     private static final Targeting targeting = new Targeting()
         .attackPlayer(8)

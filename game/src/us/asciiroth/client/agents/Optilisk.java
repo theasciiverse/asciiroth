@@ -20,7 +20,6 @@ import static us.asciiroth.client.core.Color.DARKBLUE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
@@ -39,7 +38,7 @@ import us.asciiroth.client.items.Parabullet;
  * when it dies.
  *
  */
-public class Optilisk extends AbstractAgent implements Animated {
+public class Optilisk extends AbstractAnimatedAgent {
 
     private static final Targeting shootTargeting = new Targeting()
         .attackPlayer(10);

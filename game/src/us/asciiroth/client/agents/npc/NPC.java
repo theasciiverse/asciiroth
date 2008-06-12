@@ -18,13 +18,12 @@ package us.asciiroth.client.agents.npc;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.PALEVIOLETRED;
 import static us.asciiroth.client.core.Color.WHITE;
-import us.asciiroth.client.agents.AbstractAgent;
+import us.asciiroth.client.agents.AbstractAnimatedAgent;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
@@ -62,7 +61,7 @@ import us.asciiroth.client.items.MeleeWeapon;
  * simple quests with these folks. 
  *
  */
-public abstract class NPC extends AbstractAgent implements Animated {
+public abstract class NPC extends AbstractAnimatedAgent {
     
     protected final State state;
     

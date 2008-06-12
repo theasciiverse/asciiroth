@@ -16,6 +16,7 @@
 package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.DARKVIOLET;
+import us.asciiroth.client.agents.AgentProxy;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.agents.Paralyzed;
 import us.asciiroth.client.board.Cell;
@@ -50,15 +51,17 @@ public class Parabullet extends AbstractItem implements Ammunition {
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
+    	if (agent instanceof AgentProxy) {
+    		return;
+    	}
         if (agentLoc.containsPlayer()) {
             Player player = event.getPlayer();
             if (AgentUtils.testResistance(player, Flags.PARALYSIS_RESISTANT)) {
                 return;
             }
+            player.getFlags().add(Flags.PARALYZED, true);
         }
-        if (!(agent instanceof Paralyzed)) {
-            agentLoc.setAgent(new Paralyzed(agent));
-        }
+        agentLoc.setAgent(new Paralyzed(agent));
     }
     @Override
     public Symbol getSymbol() {

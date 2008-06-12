@@ -36,19 +36,28 @@ public class PlayerReader {
     public static final String X_KEY              = "x";
     public static final String Y_KEY              = "y";
     
-    public Player read(InputManager inputManager, String json) {
-        Player player = new Player(inputManager);
+    public Player read(InputManager im, String json) {
+        // Player player = new Player(inputManager);
+    	Player player = null;
         
         JSONValue jsonValue = JSONParser.parse(json);
         JSONObject object = jsonValue.isObject();
         if (object != null) {
-            player.setHealth((int)object.get(HEALTH_KEY).isNumber().doubleValue());
-            player.setName(object.get(NAME_KEY).isString().stringValue());
-            player.setScenarioURL(object.get(BASE_KEY).isString().stringValue());
-            player.setBoardID(object.get(URL_KEY).isString().stringValue());
-            int x = (int)object.get(X_KEY).isNumber().doubleValue();
-            int y = (int)object.get(Y_KEY).isNumber().doubleValue();
+            player = new Player(
+                im,
+        		object.get(NAME_KEY).isString().stringValue(),
+        		object.get(BASE_KEY).isString().stringValue(),
+        		object.get(URL_KEY).isString().stringValue(),
+        		(int)object.get(X_KEY).isNumber().doubleValue(), 
+        		(int)object.get(Y_KEY).isNumber().doubleValue()
+            );
+            /*
+            player.setName();
+            player.setScenarioURL();
+            player.setBoardID();
             player.setStartXY(x, y);
+            */
+            player.setHealth((int)object.get(HEALTH_KEY).isNumber().doubleValue());
             
             addFlags(player, object);
             addBagItems(player, object);

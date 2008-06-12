@@ -47,7 +47,9 @@ public class Chalice extends AbstractItem implements Animated {
     public Chalice() {
         super("The Chalice", SYMBOLS[0]);
     }
-
+    public boolean randomSeed() {
+    	return true;
+    }
     public void onTick(Context ctx, Cell cell, int tick) {
         Events.get().fireRerender(cell, this, SYMBOLS[tick%5]);
     }

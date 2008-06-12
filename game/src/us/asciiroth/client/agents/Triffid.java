@@ -19,7 +19,6 @@ import static us.asciiroth.client.core.Color.DARKGREEN;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
@@ -40,7 +39,7 @@ import us.asciiroth.client.items.PoisonDart;
  * from being able to heal with Healers. So they're a drag.
  *
  */
-public class Triffid extends AbstractAgent implements Animated {
+public class Triffid extends AbstractAnimatedAgent {
     
     private static final Targeting dartTargeting = new Targeting()
         .attackPlayer(10);

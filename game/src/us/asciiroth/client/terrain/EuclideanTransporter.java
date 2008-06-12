@@ -71,7 +71,9 @@ public class EuclideanTransporter extends FlatTerrain implements Animated {
             Events.get().fireMessage(to, "You're standing on a complex device");
         }
     }
-
+    public boolean randomSeed() {
+    	return true;
+    }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (state.isOn() && tick%3==0) {
             Events.get().fireRerender(cell, this, SYMBOLS[tick%4]);

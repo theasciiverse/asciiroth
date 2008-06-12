@@ -19,7 +19,6 @@ import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
@@ -36,7 +35,7 @@ import us.asciiroth.client.core.Symbol;
  * killed.
  *
  */
-public class Rhindle extends AbstractAgent implements Animated {
+public class Rhindle extends AbstractAnimatedAgent {
     
     private static final Targeting targeting = new Targeting()
         .dodgeBullets(90)

@@ -57,6 +57,9 @@ public class Fade implements Animated, Effect {
     public boolean isAboveAgent() {
         return true;
     }
+    public boolean randomSeed() {
+    	return false;
+    }
     public void onTick(Context ctx, Cell cell, int tick) {
         boolean outside = ctx.getBoard().isOutside();
         Color bg = cell.getTerrain().getSymbol().getBackground(outside);

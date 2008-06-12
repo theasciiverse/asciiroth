@@ -32,4 +32,14 @@ public interface Animated {
      * @param tick
      */
     public void onTick(Context ctx, Cell cell, int tick);
+    
+    /**
+     * Should this animation start with a randomly seeded number as 
+     * its first frame? For some animations, this can prevent all 
+     * presentations of the piece on the board executing the same 
+     * animation frame at the same time.
+     * @return
+     */
+    public boolean randomSeed();
+    
 }

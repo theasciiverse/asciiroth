@@ -25,7 +25,6 @@ import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
@@ -44,7 +43,7 @@ import com.google.gwt.user.client.Random;
  * the Tetrite does not have a color and does not fire a color event
  * when it is killed.
  */
-public class Tetrite extends AbstractAgent implements Animated {
+public class Tetrite extends AbstractAnimatedAgent {
     
     private static final Targeting targeting = new Targeting()
         .dodgeBullets(50)

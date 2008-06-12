@@ -47,6 +47,9 @@ public class TerminusEst extends AbstractItem implements MeleeWeapon, Animated {
     public void onHit(Event event, Cell cell, Agent agent) {
         Game.get().damage(cell, agent, CombatStats.TERMINUS_EST_DAMAGE);
     }
+    public boolean randomSeed() {
+    	return true;
+    }
     public void onTick(Context ctx, Cell cell, int tick) {
         Color color = (!cell.getBoard().isOutside()) ?
             Util.oscillate(RED, ORANGE, 8, tick) :

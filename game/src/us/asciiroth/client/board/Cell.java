@@ -20,6 +20,7 @@ import java.util.Date;
 import java.util.List;
 
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.agents.AgentProxy;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Bag;
@@ -220,9 +221,8 @@ public class Cell {
         if (agent instanceof Animated) {
             board.addAnimated(x, y, (Animated)agent);
         }
-        // This only happens once, when the board is loaded, after that, moveAgentTo
-        // is used.
-        if (agent instanceof Player) {
+        // TODO: Remove and replace with an attribute
+        if (agent instanceof Player || (agent instanceof AgentProxy && ((AgentProxy)agent).isPlayer())) {
             board.playerX = x;
             board.playerY = y;
             visited = new Date().getTime();
@@ -259,8 +259,8 @@ public class Cell {
             if (agent instanceof Animated) {
                 board.moveAnimated(x, y, agent, next.getX(), next.getY());
             }
-            // TODO: If any AgentProxy ever moves, this won't be sufficient
-            if (agent instanceof Player) {
+            // TODO: Remove and replace with an attribute! This is getting ridiculous
+            if (agent instanceof Player || (agent instanceof AgentProxy && ((AgentProxy)agent).isPlayer())) {
                 board.playerX = next.getX();
                 board.playerY = next.getY();
                 next.visited = new Date().getTime();

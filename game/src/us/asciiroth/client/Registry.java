@@ -28,6 +28,7 @@ import us.asciiroth.client.agents.KillerBee;
 import us.asciiroth.client.agents.LavaWorm;
 import us.asciiroth.client.agents.LightningLizard;
 import us.asciiroth.client.agents.Optilisk;
+import us.asciiroth.client.agents.Paralyzed;
 import us.asciiroth.client.agents.Pillar;
 import us.asciiroth.client.agents.Rhindle;
 import us.asciiroth.client.agents.Sleestak;
@@ -54,7 +55,9 @@ import us.asciiroth.client.agents.trees.Stump;
 import us.asciiroth.client.agents.trees.Willow;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Piece;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
+import us.asciiroth.client.effects.Fire;
 import us.asciiroth.client.items.Ammunition;
 import us.asciiroth.client.items.Arrow;
 import us.asciiroth.client.items.BlueRing;
@@ -66,7 +69,6 @@ import us.asciiroth.client.items.Chalk;
 import us.asciiroth.client.items.CopperPill;
 import us.asciiroth.client.items.Crowbar;
 import us.asciiroth.client.items.EuclideanShard;
-import us.asciiroth.client.items.Fire;
 import us.asciiroth.client.items.Fireball;
 import us.asciiroth.client.items.FishingPole;
 import us.asciiroth.client.items.GlassEye;
@@ -312,8 +314,10 @@ public class Registry {
             Serializer<?> s = entry.getValue();
             if ((s.example() instanceof Ammunition) || 
                 (s.example() instanceof Fish) || 
-                (s.example() instanceof Effect || 
-                (s.example() instanceof Fireball)))  {
+                (s.example() instanceof Effect) ||
+                (s.example() instanceof Paralyzed) || // cause it won't be an effect for much longer...
+                (s.example() instanceof Fireball) ||
+                (s.example() instanceof Player))  {
                     continue;    
             }
             
@@ -325,21 +329,6 @@ public class Registry {
             entries.put(key, s.template(key));
         }
         return map;
-        /*
-        Map<String, String> templates = new HashMap<String, String>();
-        for (Iterator i = sers.keySet().iterator(); i.hasNext();) {
-            String key = (String)i.next();
-            Serializer s = sers.get(key);
-            String template = s.template(key);
-            // No fish and no ammunition in the map editor...
-            if (!(s.example() instanceof Ammunition) && 
-                !(s.example() instanceof Fish) && 
-                !(s.example() instanceof Effect))  {
-                templates.put(key, template);    
-            }
-        }
-        return templates;
-        */
     }
     /**
      * Get an example instance for the given type. These are used by the editor to illustrate
@@ -484,6 +473,7 @@ public class Registry {
         add(LavaWorm.class, LavaWorm.SERIALIZER);
         add(LightningLizard.class, LightningLizard.SERIALIZER);
         add(Optilisk.class, Optilisk.SERIALIZER);
+        add(Paralyzed.class, Paralyzed.SERIALIZER);
         add(Pillar.class, Pillar.SERIALIZER);
         add(Sleestak.class, Sleestak.SERIALIZER);
         add(Rhindle.class, Rhindle.SERIALIZER);
@@ -547,9 +537,7 @@ public class Registry {
 
         add(Fire.class, Fire.SERIALIZER);
         
-        // Backwards Compatibility
-        // sers.put("Squeaky", Rhindle.SERIALIZER);
-        // sers.put("IckyPotion", KelpSmoothie.SERIALIZER);
+        add(Player.class, Player.SERIALIZER);
     }
     private void add(Class<?> c, Serializer<?> serializer) {
         sers.put(Util.getType(c), serializer);

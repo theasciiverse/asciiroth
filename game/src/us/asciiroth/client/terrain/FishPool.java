@@ -134,7 +134,9 @@ public class FishPool extends WaterBase implements Animated {
         }
         return (Item)Registry.get().getPiece(Trout.class);
     }
-    
+    public boolean randomSeed() {
+    	return true;
+    }
     /**
      * When off, the fish pool periodically tests to see if it should go 
      * "on". When on, after a period, it turns off and moves.

@@ -8,6 +8,7 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 
 /**
@@ -45,6 +46,9 @@ public abstract class AgentProxy implements Agent, Animated {
     }
     public Agent getAgent() {
         return agent;
+    }
+    public boolean isPlayer() {
+    	return (agent instanceof Player);
     }
     public boolean canEnter(Direction direction, Cell from, Cell to) {
         return agent.canEnter(direction, from, to);

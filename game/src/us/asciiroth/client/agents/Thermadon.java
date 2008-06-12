@@ -19,7 +19,6 @@ import static us.asciiroth.client.core.Color.FIREBRICK;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
@@ -36,7 +35,7 @@ import us.asciiroth.client.items.Fireball;
  * Also it is currently pretty slow. Fires a color event when killed.
  *
  */
-public class Thermadon extends AbstractAgent implements Agent, Animated {
+public class Thermadon extends AbstractAnimatedAgent {
 
     private static final Targeting shootTargeting = new Targeting()
         .attackPlayer(6);

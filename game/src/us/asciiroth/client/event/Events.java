@@ -45,13 +45,13 @@ public class Events {
      * until we actually need to support more than one for a given even type.
     private List playerListeners;
     private List inventoryListeners;
-    private List flagsListeners;
+    
     private List cellListeners;
     */
     private List<GameListener> gameListeners;
     private PlayerListener playerListeners;
     private InventoryListener inventoryListeners;
-    private FlagsListener flagsListeners;
+    private List<FlagsListener> flagsListeners;
     private CellListener cellListeners;
     private MessageListener messageListeners;
     
@@ -102,16 +102,10 @@ public class Events {
      * @param listener
      */
     public void addFlagsListener(FlagsListener listener) {
-        /*
         if (flagsListeners == null) {
-            flagsListeners = new ArrayList();
+            flagsListeners = new ArrayList<FlagsListener>();
         }
         flagsListeners.add(listener);
-        */
-        if (flagsListeners != null) {
-            throw new RuntimeException("FlagsListener already set; implement a collection");
-        }
-        flagsListeners = listener;                
     }
     /**
      * Register a cell listener.
@@ -204,16 +198,11 @@ public class Events {
      */
     public void fireFlagsChanged(Flags flags) {
         if (flagsListeners != null) {
-            flagsListeners.onFlagsChanged(flags);
-        }
-        /*
-        if (flagsListeners != null) {
             for (int i=0; i < flagsListeners.size(); i++) {
                 FlagsListener listener = (FlagsListener)flagsListeners.get(i);
-                listener.onFlagsUpdated(flags);
+                listener.onFlagsChanged(flags);
             }
         }
-        */
     }
     /**
      * Fire a cell changed event and notify listeners.

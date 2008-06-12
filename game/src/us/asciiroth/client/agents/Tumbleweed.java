@@ -19,7 +19,6 @@ import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.SADDLEBROWN;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
@@ -35,7 +34,7 @@ import us.asciiroth.client.terrain.TerrainUtils;
  * It doesn't really do anything but lend color to desert boards.
  *
  */
-public class Tumbleweed extends AbstractAgent implements Animated {
+public class Tumbleweed extends AbstractAnimatedAgent {
     
     private static Targeting targeting = new Targeting();
     

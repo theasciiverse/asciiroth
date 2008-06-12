@@ -6,7 +6,7 @@ import us.asciiroth.client.core.Symbol;
 /**
  * A marker interface that indicates subclasses are agents that can fly. 
  */
-public abstract class Flier extends AbstractAgent {
+public abstract class Flier extends AbstractAnimatedAgent {
 
     /**
      * Constructor.

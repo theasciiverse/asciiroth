@@ -35,6 +35,9 @@ public interface Effect extends Piece {
      * finish before the current board can be saved, either to save the
      * game or to move to a new board (otherwise we do not know what 
      * state to leave the board in).
+     * <p>
+     * TODO: Arguably unnecessary. Everything is significant except ammunition,
+     * which does not need to be saved.
      *  
      * @return  true if the effect can be ignored when serializing the board,
      *          false if the serialization must wait until this effect is over

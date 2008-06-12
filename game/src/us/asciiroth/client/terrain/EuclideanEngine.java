@@ -81,7 +81,9 @@ public class EuclideanEngine extends Impassable implements Animated {
             }
         }
     }
-    
+    public boolean randomSeed() {
+    	return true;
+    }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (state.isOn()) {
             Events.get().fireRerender(cell, this, SYMBOLS[tick%3]);

@@ -16,11 +16,14 @@
 package us.asciiroth.client.ui;
 
 import us.asciiroth.client.core.Direction;
+import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.event.FlagsListener;
 import us.asciiroth.client.event.GameListener;
 
 import com.google.gwt.user.client.DOM;
+import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.Timer;
 import com.google.gwt.user.client.ui.FocusPanel;
 import com.google.gwt.user.client.ui.RootPanel;
@@ -31,7 +34,7 @@ import com.google.gwt.user.client.ui.RootPanel;
  * "modeless".
  *
  */
-public class InputManager extends FocusPanel implements GameListener {
+public class InputManager extends FocusPanel implements GameListener, FlagsListener {
 
 	// Movement keys
     public static final int KEY_UP =           38;
@@ -106,8 +109,7 @@ public class InputManager extends FocusPanel implements GameListener {
                 that.setFocus(true);
             }
         };
-        sinkEvents( com.google.gwt.user.client.Event.ONBLUR & 
-                    com.google.gwt.user.client.Event.ONKEYDOWN ); 
+        sinkEvents( Event.ONBLUR & Event.ONKEYDOWN ); 
         RootPanel.get().add(this);
 	}
 	
@@ -115,6 +117,7 @@ public class InputManager extends FocusPanel implements GameListener {
     private int charCode;
     private boolean isSpecialCommand;
     private boolean isThrowCommand;
+    private boolean limitedToGameCommands;
     
     public void onGamePaused() {
         timer.cancel();
@@ -122,10 +125,15 @@ public class InputManager extends FocusPanel implements GameListener {
     public void onGameResumed() {
         timer.scheduleRepeating(1000);
     }
+	public void onFlagsChanged(Flags flags) {
+		// The only issue is that when you start a new game, this isn't reset.
+		limitedToGameCommands = (flags.is(Flags.PARALYZED) || flags.is(Flags.TURNED_TO_STONE));
+	}
+
     @Override
-	public void onBrowserEvent(com.google.gwt.user.client.Event event) {
+	public void onBrowserEvent(Event event) {
         DOM.eventPreventDefault(event);
-        if (com.google.gwt.user.client.Event.ONKEYDOWN == DOM.eventGetType(event)) {
+        if (Event.ONKEYDOWN == DOM.eventGetType(event)) {
             this.charCode = DOM.eventGetKeyCode(event);
             // On the normal keyboard, shift seemed to work better because control with AIR/Safari
             // led to odd side effects. However when you use the number pad, the numbers change 
@@ -137,6 +145,10 @@ public class InputManager extends FocusPanel implements GameListener {
         }
 	}
     
+    /**
+     * 
+     * @param limited	are the allowable actions limited to game controls rather than player control?
+     */
     public void processNextAction() {
         // Need to prevent timers from trying to execute the same action twice, 
         // and need to clear the action so it isn't executed over and over.
@@ -147,9 +159,9 @@ public class InputManager extends FocusPanel implements GameListener {
         charCode = -1;
         
         Events.get().fireClearCurrentCell();
-        if (isThrowCommand) {
+        if (isThrowCommand && !limitedToGameCommands) {
             handleThrow(tempCharCode);
-        } else if (isSpecialCommand) {
+        } else if (isSpecialCommand && !limitedToGameCommands) {
             handleSpecialCommand(tempCharCode);
         } else {
             handleCommand(tempCharCode);
@@ -253,10 +265,15 @@ public class InputManager extends FocusPanel implements GameListener {
         switch(charCode) {
         case KEY_Q:
             Game.get().saveGame();
-            break;
+            return;
         case KEY_ESC:
             Game.get().mainMenu();
-            break;
+            return;
+        }
+        if (limitedToGameCommands) {
+        	return;
+        }
+        switch(charCode) {
         case KEY_A:
             Game.get().selectUp();
             break;

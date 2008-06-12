@@ -52,6 +52,9 @@ public class Die extends AbstractPiece implements Animated, Effect {
             cell.getEffects().remove(this);
         }
     }
+    public boolean randomSeed() {
+    	return false;
+    }
     public boolean isTransient() {
         return true;
     }

@@ -20,7 +20,6 @@ import static us.asciiroth.client.core.Color.ORCHID;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
@@ -39,7 +38,7 @@ import us.asciiroth.client.items.Stoneray;
  * again once stonified, although if a color event occurs thats the 
  * same color as the <code>Cephalid</code>, the player would recover. 
  */
-public class Cephalid extends AbstractAgent implements Animated {
+public class Cephalid extends AbstractAnimatedAgent {
     
     private static final Targeting shootTargeting = new Targeting()
         .attackPlayer(14);

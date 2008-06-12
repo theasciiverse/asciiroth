@@ -85,7 +85,7 @@ public class BoardWriter extends WriterBase {
                     }
                 }
                 // Agent
-                if (cell.getAgent() != null && !cell.containsPlayer()) { 
+                if (cell.getAgent() != null /* && !cell.containsPlayer() */) { 
                     JSONObject obj = new JSONObject();
                     obj.put(BoardReader.X_KEY, new JSONNumber(cell.getX()));
                     obj.put(BoardReader.Y_KEY, new JSONNumber(cell.getY()));

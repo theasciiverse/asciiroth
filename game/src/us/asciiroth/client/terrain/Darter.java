@@ -76,6 +76,9 @@ public class Darter extends Impassable implements Animated, ColorListener {
     public void onDrop(Event event, Cell cell, Item item) {
         event.cancel();
     }
+    public boolean randomSeed() {
+    	return true;
+    }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 5 == 0 && state.isOn()) {
             Direction dir = (direction == Direction.NONE) ? 

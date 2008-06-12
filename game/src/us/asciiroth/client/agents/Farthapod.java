@@ -4,7 +4,6 @@ import static us.asciiroth.client.core.Color.DARKSLATEBLUE;
 import static us.asciiroth.client.core.Color.SILVER;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
@@ -24,7 +23,7 @@ import us.asciiroth.client.core.Symbol;
  * @see us.asciiroth.client.terrain.FarthapodNest
  *
  */
-public class Farthapod extends AbstractAgent implements Animated {
+public class Farthapod extends AbstractAnimatedAgent {
 
     private static final Targeting targeting = new Targeting()
         .dodgeBullets(90) // maybe too tough...

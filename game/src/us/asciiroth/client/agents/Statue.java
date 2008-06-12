@@ -32,8 +32,9 @@ import us.asciiroth.client.util.Util;
 
 /**
  * A statue. Statues represent an agent, and in fact, can be turned
- * into that agent on a color event. Statues can also be smashed 
- * apart with a big hammer... I wonder about that. Might remove it.
+ * into that agent on a color event. However, you can't wrap a player
+ * with this currently because the player cannot be serialized like 
+ * that.
  *
  */
 public class Statue extends AgentProxy implements ColorListener {
@@ -53,12 +54,9 @@ public class Statue extends AgentProxy implements ColorListener {
         this.name = agent.getName() + " Statue";
         this.symbol = new Symbol(agent.getSymbol().getEntity(), LESSNEARBLACK, null, BUILDING_WALL, null);
     }
-    public boolean isTransient() {
-        return false;
-    }
     @Override
     public int changeHealth(int value) {
-        return 100;
+        return 100; 
     }
     @Override
     public Color getColor() {
@@ -76,9 +74,14 @@ public class Statue extends AgentProxy implements ColorListener {
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         event.cancel();
     }
+    public boolean randomSeed() {
+    	return false;
+    }
     @Override
     public void onTick(Context ctx, Cell cell, int tick) {
-        // It's a statue... 
+    	if (isPlayer()) {
+    		super.onTick(ctx, cell, tick);
+    	}
     }
     /**
      * On a color trigger, the statue turns into the agent it represents.

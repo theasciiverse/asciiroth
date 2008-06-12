@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.    
  */
-package us.asciiroth.client.items;
+package us.asciiroth.client.effects;
 
 import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
@@ -60,6 +60,9 @@ public class Fire extends AbstractPiece implements Animated, Effect {
     }
     public boolean isAboveAgent() {
         return true;
+    }
+    public boolean randomSeed() {
+    	return false;
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         Agent agent = cell.getAgent();

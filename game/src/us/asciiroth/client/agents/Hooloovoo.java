@@ -19,7 +19,6 @@ import static us.asciiroth.client.core.Color.DARKSLATEBLUE;
 import static us.asciiroth.client.core.Color.SLATEBLUE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
@@ -45,7 +44,7 @@ import us.asciiroth.client.terrain.TerrainUtils;
  * when killed.
  *
  */
-public class Hooloovoo extends AbstractAgent implements Animated {
+public class Hooloovoo extends AbstractAnimatedAgent {
     
     private static final Targeting targeting = new Targeting()
         .attackPlayer(8).moveRandomly();

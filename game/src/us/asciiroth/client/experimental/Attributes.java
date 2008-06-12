@@ -19,9 +19,12 @@ package us.asciiroth.client.experimental;
  * In order to make effective use of proxies, limited use can be made
  * of the instanceof operator. Instead, attributes are assigned to 
  * pieces to flag basic characteristics of the piece. 
- * 
+ * <p>
  * A bitmask wrapper for managing the attributes of a piece. I'm 
  * hoping the GWT compiler just compiles this away.
+ * <p>
+ * This may be incorporated into the Piece/AbstractPiece classes. It's
+ * a lot of rework, and overlaps with flags.
  *
  */
 public class Attributes {
@@ -52,7 +55,6 @@ public class Attributes {
     public static final long PLAYER_TRACKER                  = 1 << 18;
     public static final long BONE_TRACKER                    = 1 << 19;
     
-    // ie. agent.is(RANDOM_MOVER)
     public static final long RANDOM_MOVER                    = 1 << 20;
     
     /** This piece is capable of being stonified, set on fire, etc. */

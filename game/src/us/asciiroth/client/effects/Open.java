@@ -50,6 +50,9 @@ public class Open implements Animated, Effect {
     public boolean isAboveAgent() {
         return false;
     }
+    public boolean randomSeed() {
+    	return false;
+    }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick < 15) {
             int i = (int)(tick/5);

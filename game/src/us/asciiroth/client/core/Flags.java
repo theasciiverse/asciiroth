@@ -39,6 +39,8 @@ public class Flags {
     public static final String EUCLIDEAN_ONE        = "E1";
     public static final String EUCLIDEAN_TWO        = "E2";
     public static final String EUCLIDEAN_THREE      = "E3";
+	public static final String TURNED_TO_STONE 		= "Turned to Stone";
+	public static final String PARALYZED 			= "Paralyzed";
     
     private Map<String, Boolean> flags;
     

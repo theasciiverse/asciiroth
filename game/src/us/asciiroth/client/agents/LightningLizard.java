@@ -19,7 +19,6 @@ import static us.asciiroth.client.core.Color.DARKORANGE;
 import static us.asciiroth.client.core.Color.ORANGE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
@@ -30,7 +29,7 @@ import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 
-public class LightningLizard extends AbstractAgent implements Animated {
+public class LightningLizard extends AbstractAnimatedAgent {
 
     private static final Targeting moving = new Targeting()
         .attackPlayer(17)

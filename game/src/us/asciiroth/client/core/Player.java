@@ -15,6 +15,10 @@
  */
 package us.asciiroth.client.core;
 
+import static us.asciiroth.client.core.Color.GREEN;
+import static us.asciiroth.client.core.Color.RED;
+import static us.asciiroth.client.core.Color.WHITE;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -36,7 +40,7 @@ import us.asciiroth.client.util.Util;
 public class Player implements Agent, Animated {
     public static final int MAX_HEALTH = 255;
     public static final int THROW_DISTANCE = 10;
-    
+
     private String name;
     private InputManager inputManager;
     private Map<String, String> unsavedMaps;
@@ -51,18 +55,23 @@ public class Player implements Agent, Animated {
     private int healCountDown;
     
     private PlayerSymbol symbol;
-	
-	public Player(InputManager im) {
-        inputManager = im;
-        bag = new PlayerBag();
-        flags = new Flags();
-        health = MAX_HEALTH;
-        unsavedMaps = new HashMap<String, String>();
-        symbol = new PlayerSymbol();
-        startX = -1;
-        startY = -1;
-	}
     
+	public Player(InputManager im, String name, String scenarioURL, String boardID, int x, int y) {
+		this.inputManager = im;
+        this.bag = new PlayerBag();
+        this.flags = new Flags();
+        this.health = MAX_HEALTH;
+        this.unsavedMaps = new HashMap<String, String>();
+        this.symbol = new PlayerSymbol();
+        this.name = name;
+        this.scenarioURL = scenarioURL;
+        this.boardID = boardID;
+        this.startX = x;
+        this.startY = y;
+        
+        // For IM to update key status
+        Events.get().fireFlagsChanged(flags);
+	}
     // The player as game state store
     
     public String getName() {
@@ -120,7 +129,7 @@ public class Player implements Agent, Animated {
         Events.get().fireCellChanged(Game.get().getBoard().getCurrentCell());
         Events.get().firePlayerChanged(this);
         if (health <= 0) {
-            Game.get().gameOver("dead.html", false);
+        	Game.get().gameOver("dead.html", false);
         }
         return health;
     }
@@ -149,23 +158,26 @@ public class Player implements Agent, Animated {
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         event.cancel();
     }
+    public void onDie(Event event, Cell agentLoc) {
+    }
     public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir) {
         Item selected = getBag().getSelected();
+        // NOTE: here I think instanceof is appropriate because we're looking for very 
+        // specific things, not capabilities.
         if ((item instanceof Parabullet || item instanceof Stoneray) && selected instanceof MirrorShield) {
             Ammunition ammo = (Ammunition)item;
             Game.get().shoot(event, itemLoc, this, ammo, dir.getReverseDirection());
         }
-        // Cancel event after shooting or else shooting doesn't work because
-        // of the cancelled event.
+        // Cancel event after shooting or else shooting itself is canceled
         event.cancel(); 
-    }
-    public void onDie(Event event, Cell agentLoc) {
-        // TODO: game over should be called from here.
     }
 
     // Animated
+    public boolean randomSeed() {
+    	return false;
+    }
     public void onTick(Context ctx, Cell cell, int tick) {
-        // While damage count down is positive, decrement and then at zero, rerender
+        // While damage count down is positive, decrement and then at zero, re-render
         if (damageCountDown > 0 && --damageCountDown == 0) {
             Events.get().fireRerender(cell, this, getSymbol());
         }
@@ -177,7 +189,7 @@ public class Player implements Agent, Animated {
     
     private class PlayerSymbol extends Symbol {
         private PlayerSymbol() {
-            super("@", Color.WHITE);
+            super("@", WHITE);
         }
         @Override
         public Color getColor(boolean outside) {
@@ -187,15 +199,29 @@ public class Player implements Agent, Animated {
         @Override
         public Color getBackground(boolean outside) {
             if (healCountDown > 0) {
-                return Color.GREEN;
+                return GREEN;
             } else if (damageCountDown > 0) {
-                return Color.RED;
+                return RED;
             }
             return null;
         }
-        @Override
-        public String getEntity() {
-            return "@";
-        }
     }
+    
+    
+    /**
+     * Type serializer. We do not store player information as part of the board, but AgentProxies,
+     * if they wrap the player, can involve the player in the board serialization. 
+     *
+     */
+    public static Serializer<Player> SERIALIZER = new TypeOnlySerializer<Player>() {
+		public Player create(String[] args) {
+			return Game.get().getPlayer();
+		}
+		@Override
+		public Player example() {
+			return new Player(null, "", "", "", -1, -1);
+		}
+		public String getTag() {return "";}
+    };
+    
 }

@@ -92,9 +92,9 @@ public class AgentUtils {
                 if (testResistance(player, Flags.PARALYSIS_RESISTANT)) {
                     return;
                 }
+                player.getFlags().add(Flags.TURNED_TO_STONE, true);
             }
-            // TODO: In fact if the player is hit, it has to be game over....
-            // try saving player after being turned to stone, it won't work.
+        	// NPC or something else turned to stone
             Statue s = new Statue(agent, color);
             agentLoc.setAgent(s);
         }

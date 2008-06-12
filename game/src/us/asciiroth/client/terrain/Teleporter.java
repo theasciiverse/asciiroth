@@ -67,6 +67,9 @@ public class Teleporter extends LowImpassableTerrain implements Animated {
             to.getEffects().add(fade);
         }
     }
+    public boolean randomSeed() {
+    	return true;
+    }
     public void onTick(Context ctx, Cell cell, int tick) {
         Events.get().fireRerender(cell, this, SYMBOLS[(int)tick % 4]);
     }

@@ -41,8 +41,7 @@ public class AnimationProxy {
         this.x = x;
         this.y = y;
         this.piece = piece;
-        this.tick = (piece instanceof Effect) ? 
-            0 : Random.nextInt(100);
+        this.tick = (piece.randomSeed()) ? Random.nextInt(100) : 0; 
     }
     
     /**

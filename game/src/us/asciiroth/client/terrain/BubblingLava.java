@@ -59,7 +59,9 @@ public class BubblingLava extends LavaBase implements Animated {
         super("Lava", SYMBOLS[0]);
         this.lava = (Lava)Registry.get().getPiece(Lava.class);
     }
-    
+    public boolean randomSeed() {
+    	return true;
+    }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick%4==0) { // 4, 8, 12, 16, 20, 24, 28, 32, 36
             int t = (tick%36)/4;
@@ -81,13 +83,6 @@ public class BubblingLava extends LavaBase implements Animated {
             return TerrainUtils.getRandomCell(cell.getAdjacentCells(filter));
         }
         return null;
-    }
-    /** Bubbling lava is not transient, it should be saved as part of the board.
-     * 
-     * @return  true
-     */
-    public boolean isTransient() {
-        return false;
     }
     
     /** Type serializer. */

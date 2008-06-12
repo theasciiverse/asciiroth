@@ -142,8 +142,6 @@ public class Game implements HasBoard {
         
         new LinkBar();
 
-        inputManager = new InputManager();
-        Events.get().addGameListener(inputManager);
         animator = new AnimationManager();
         Events.get().addGameListener(animator);
         
@@ -151,6 +149,10 @@ public class Game implements HasBoard {
         Events.get().addPlayerListener(playerPalette);
         Events.get().addFlagsListener(playerPalette);
         Events.get().addInventoryListener(new InventoryPalette());
+        
+        inputManager = new InputManager();
+        Events.get().addGameListener(inputManager);
+        Events.get().addFlagsListener(inputManager);
         
         boardView = new BoardView(this);
         boardView.addMouseCellListener(new CellInfoPanel());
@@ -187,6 +189,11 @@ public class Game implements HasBoard {
     /* Accessors (I hate these, but it's simple) */
     /* --------------------------------------------------------------------- */
 
+    // One reference can't get rid of, in Statue serializer
+    public Player getPlayer() {
+    	return player;
+    }
+    
     // There are now 3 references to this that I can't get rid of. 
     public Board getBoard() {
         return board;
@@ -233,11 +240,13 @@ public class Game implements HasBoard {
         // Events.get().fireGameResumed();
         continueGame();
         gameInProgress = true;
-        player = new Player(inputManager);
+        player = new Player(inputManager, "Test Player", "file:///"+profile.getTestScenarioURL(), profile.getTestBoardID(), -1, -1);
+        /*
         player.setName("Test Player");
         player.setScenarioURL("file:///"+profile.getTestScenarioURL());
         player.setBoardID(profile.getTestBoardID());
         player.setStartXY(-1, -1);
+        */
         Events.get().firePlayerChanged(player);
         Events.get().fireInventoryChanged(player.getBag());
         loadBoard(player, LAND_PLAYER);
@@ -245,11 +254,13 @@ public class Game implements HasBoard {
     public void newGame(String name, String scenarioUrl) {
         continueGame();
         gameInProgress = true;
-        player = new Player(inputManager);
+        player = new Player(inputManager, name, scenarioUrl, "start", -1, -1);
+        /*
         player.setName(name);
         player.setScenarioURL(scenarioUrl);
         player.setBoardID("start");
         player.setStartXY(-1, -1);
+        */
         Events.get().firePlayerChanged(player);
         Events.get().fireInventoryChanged(player.getBag());
 

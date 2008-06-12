@@ -84,6 +84,9 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
     public Symbol getSymbol() {
         return item.getSymbol();
     }
+    public boolean randomSeed() {
+    	return false;
+    }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick <= squares) {
             inFlight(Game.get().createEvent(), cell);

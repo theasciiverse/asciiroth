@@ -54,6 +54,9 @@ public class HelmOfTheAsciiroth extends AbstractItem implements Animated {
         }
         Game.get().damage(event.getBoard().getCurrentCell(), event.getPlayer(), 10);
     }
+    public boolean randomSeed() {
+    	return true;
+    }
     public void onTick(Context ctx, Cell cell, int tick) {
         boolean outside = ctx.getBoard().isOutside();
         Color bg = cell.getTerrain().getSymbol().getBackground(outside);

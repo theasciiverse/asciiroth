@@ -115,6 +115,8 @@ public class Board {
         this.adjacentBoards = new HashMap<String, String>();
         this.startX = -1;
         this.startY = -1;
+        this.playerX = -1;
+        this.playerY = -1;
     }
     /**
      * Is the terrain represented by this board above-ground?

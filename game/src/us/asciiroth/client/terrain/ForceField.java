@@ -77,6 +77,9 @@ public class ForceField extends FlatTerrain implements ColorListener, Animated {
     public void onColorEvent(Context ctx, Cell cell) {
         TerrainUtils.toggleCellState(cell, state);
     }
+    public boolean randomSeed() {
+    	return true;
+    }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (state.isOff()) {
             return;

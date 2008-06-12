@@ -286,10 +286,14 @@ public class BoardReader {
                 }
             }
         }
-        // Place the player
-        Cell cell = board.getCellAt(startX, startY);
-        if (cell != null) {
-            cell.setAgent(player);
+        // Place the player. The player is now also serialized as "Player" somewhere
+        // on the board, and so may already be set at this point. Only if the player
+        // isn't already out there do we use startX/startY to position player. 
+        if (board.getCurrentCell() == null) {
+            Cell cell = board.getCellAt(startX, startY);
+            if (cell != null) {
+                cell.setAgent(player);
+            }
         }
     }
     private void parseMusic(Board board, JSONObject object) {
