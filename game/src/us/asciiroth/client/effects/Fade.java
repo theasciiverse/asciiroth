@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.effects;
 
+import static us.asciiroth.client.core.Color.BLACK;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
@@ -22,6 +23,7 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Command;
@@ -64,11 +66,14 @@ public class Fade implements Animated, Effect {
         boolean outside = ctx.getBoard().isOutside();
         Color bg = cell.getTerrain().getSymbol().getBackground(outside);
         if (bg == null) {
-            bg = Color.BLACK; // sheesh.
+            bg = BLACK;
         }
         Color fg = Util.oscillate(bg, symbol.getColor(outside), 10, tick);
         
+        Log.get().debug("bg: " + bg.toString() + ", fg: " + fg.toString());
+        
         if (!bg.equals(fg)) {
+        	Log.get().debug("Colors NOT are equal");
             // The reason we have to assign back to symbol is that the teleporter
             // is also part of the animation and it's looking at getSymbol() when
             // rendering the fade, right in the same loop. If getSymbol() doesn't
@@ -77,6 +82,7 @@ public class Fade implements Animated, Effect {
             this.s = new Symbol(symbol.getEntity(), fg);
             Events.get().fireRerender(cell, this, s);
         } else {
+        	Log.get().debug("Colors are equal");
             cell.getEffects().remove(this);
             command.execute();
         }

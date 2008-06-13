@@ -97,15 +97,27 @@ public class Util {
     
     // It's all magic... I have no idea what this does.
     // Trained monkeys wrote it. Don't touch it. 
-    private static int oscillateComponent(int lower, int higher, int rate, int tick) {
+    private static int oscillateComponent(int lower, int higher, int frames, int tick) {
         if (lower == higher) {
             return lower;
         }
+        if (higher < lower) {
+        	int t = lower;
+    		lower = higher;
+        	higher = t;
+        }
+        int diff = higher-lower;
+        int steps = (int)Math.ceil(diff/frames);
+        int inc = (Math.abs((tick%(frames*2)) - frames) * steps);
+        int finalC = lower + inc;
+        return (finalC < lower) ? lower : (finalC > higher) ? higher : finalC;
+        
+        /*
         int diff = Math.abs(lower-higher);
         // Divide difference by number of steps we wish to walk
-        int steps = (int)Math.ceil(diff/rate);
+        int steps = (int)Math.ceil(diff/frames);
         // convert tick into a walk up and down the steps: abs(-n...0...n) 
-        int inc = (Math.abs((tick%(rate*2)) - rate) * steps);
+        int inc = (Math.abs((tick%(frames*2)) - frames) * steps);
         // depending on whether "higher" is really higher, add or subtract from boundary value
         if (lower<higher) {
             int finalC = lower + inc;
@@ -114,6 +126,7 @@ public class Util {
         // Like at this point the naming breaks down because everything is the opposite
         int finalC = higher + inc;
         return (finalC < higher) ? higher : (finalC > lower) ? lower : finalC;
+        */
     }
     
     public static boolean isNotBlank(String str) {
