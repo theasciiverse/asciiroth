@@ -131,7 +131,7 @@ public class Editor implements HasBoard {
         return isDirty;
     }
     public void setDirty(boolean dirty) {
-        DOM.setStyleAttribute(dirtyIcon, "visibility", dirty ? "visible" : "hidden");
+    	dirtyIcon.getStyle().setProperty("visibility", dirty ? "visible" : "hidden");
         isDirty = dirty;
     }
     public String getBoardFilePath() {
@@ -141,14 +141,16 @@ public class Editor implements HasBoard {
         this.boardFilePath = url;
 
         Element filePath = DOM.getElementById("filePath");
-        DOM.setInnerHTML(filePath, (url == null) ? "<em>&lt;Not Saved&gt;</em>" : url);
+        filePath.setInnerHTML((url == null) ? "<em>&lt;Not Saved&gt;</em>" : url);
     }
     
     private final Command SHOW_LAYOUT_RESET_PALETTE = new Command() {
         public void execute() {
-            board.getCurrentCell().removeAgent(player);
+        	if (board.getCurrentCell() != null) {
+        		board.getCurrentCell().removeAgent(player);
+        	}
             Element layout = DOM.getElementById("layout");
-            DOM.setStyleAttribute(layout, "visibility", "visible");
+            layout.getStyle().setProperty("visibility", "visible");
             instancePalette.resetToBoard(board);
             setDirty(false);
         }
@@ -156,7 +158,9 @@ public class Editor implements HasBoard {
     
     private final Command RESET_PALETTE = new Command() {
         public void execute() {
-            board.getCurrentCell().removeAgent(player);
+        	if (board.getCurrentCell() != null) {
+        		board.getCurrentCell().removeAgent(player);
+        	}
             instancePalette.resetToBoard(board);
             setDirty(false);
         }
