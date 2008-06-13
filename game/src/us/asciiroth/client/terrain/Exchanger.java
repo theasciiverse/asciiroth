@@ -42,7 +42,7 @@ public class Exchanger extends Impassable {
 
     /** Constructor. */
     private Exchanger() {
-        super("Exchanger", 
+        super("Exchanger", 0L, 
             new Symbol("&#247;", LIGHTSLATEGRAY, NEARBLACK, DARKSLATEGRAY, BUILDING_WALL));
     }
     @Override

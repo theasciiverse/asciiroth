@@ -32,7 +32,7 @@ public class Gun extends AbstractItem implements RangedWeapon {
     
     /** Constructor. */
     private Gun() {
-        super("Gun", new Symbol("&not;", WHITE, null, BLACK, null));
+        super("Gun", 0L, new Symbol("&not;", WHITE, null, BLACK, null));
         this.bullet = (Bullet)Registry.get().getPiece(Bullet.class);
     }
     public Ammunition getAmmunition() {

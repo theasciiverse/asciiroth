@@ -32,7 +32,7 @@ public class Wall extends Impassable {
      * used to assembly decorator examples for the map editor.
      */
     public Wall() {
-        super("Wall", new Symbol("&#160;", NONE, NEARBLACK, NONE, BUILDING_WALL));
+        super("Wall", 0L, new Symbol("&#160;", NONE, NEARBLACK, NONE, BUILDING_WALL));
     }
     /** Type serializer. */
     public static final Serializer<Wall> SERIALIZER = new TypeOnlySerializer<Wall>() {

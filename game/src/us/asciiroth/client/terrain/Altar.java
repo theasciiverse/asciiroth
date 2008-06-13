@@ -18,8 +18,8 @@ package us.asciiroth.client.terrain;
 import static us.asciiroth.client.core.Color.DARKGRAY;
 import static us.asciiroth.client.core.Color.DARKSLATEGRAY;
 import static us.asciiroth.client.core.Color.LIGHTSLATEGRAY;
+import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.core.BaseSerializer;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -44,7 +44,7 @@ public class Altar extends FlatTerrain {
      * @param direction
      */
     public Altar(Direction direction) {
-        super("Altar", Color.NONE, 
+        super("Altar", 0L, NONE, 
             (direction == Direction.WEST) ? new Symbol("[", DARKGRAY, DARKSLATEGRAY) :
             (direction == Direction.EAST) ? new Symbol("]", DARKGRAY, DARKSLATEGRAY) :
             (direction == Direction.NONE) ? new Symbol("&pi;", LIGHTSLATEGRAY, DARKSLATEGRAY) :

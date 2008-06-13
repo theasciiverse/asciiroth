@@ -30,7 +30,7 @@ public class Frozen extends AbstractTerrain {
     
     public Frozen(Terrain terrain) {
         super(
-            (terrain instanceof WaterBase) ? "Ice" : "Snow",
+            (terrain instanceof WaterBase) ? "Ice" : "Snow", 0L,
             new Symbol("&#160;", 
                 null, (terrain instanceof WaterBase) ? 
                     LIGHTBLUE : terrain.getSymbol().getBackground(false).getFrozenColor(),

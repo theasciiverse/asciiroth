@@ -16,6 +16,7 @@
 package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.SADDLEBROWN;
+import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -36,7 +37,7 @@ public class PoisonDart extends AbstractItem implements Ammunition {
 
     /** Constructor. */
     private PoisonDart() {
-        super("Poison Dart", new Symbol("&#39;", SADDLEBROWN));
+        super("Poison Dart", 0L, new Symbol("&#39;", SADDLEBROWN));
     }
     public int getFlightDistance() {
         return 12;
@@ -44,7 +45,7 @@ public class PoisonDart extends AbstractItem implements Ammunition {
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.DART_DAMAGE);
-        if (agentLoc.containsPlayer()) {
+        if (agent.is(PLAYER)) {
             Player player = event.getPlayer();
             if (!AgentUtils.testResistance(player, Flags.POISON_RESISTANT)) {
                 player.getFlags().add(Flags.POISONED, true);

@@ -54,7 +54,7 @@ public class Shooter extends Impassable implements Animated, ColorListener {
      * @param state
      */
     private Shooter(Direction direction, Color color, State state) {
-        super("Shooter", color, 
+        super("Shooter", 0L, color, 
             new Symbol("&alefsym;", SALMON, NEARBLACK, SALMON, BUILDING_WALL));
         if (state == null) {
             throw new RuntimeException("Shooter created without a state");

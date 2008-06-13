@@ -38,7 +38,7 @@ public class Chalk extends AbstractItem {
     private final Floor floor;
     
     public Chalk() {
-        super("Chalk", new Symbol("-", WHITE, null, BLACK, null));
+        super("Chalk", 0L, new Symbol("-", WHITE, null, BLACK, null));
         this.chalkedFloor = (ChalkedFloor)Registry.get().getPiece(ChalkedFloor.class);
         this.floor = (Floor)Registry.get().getPiece(Floor.class);
     }

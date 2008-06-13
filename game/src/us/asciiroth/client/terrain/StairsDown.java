@@ -31,7 +31,7 @@ public class StairsDown extends FlatTerrain {
     
     /** Constructor. */
     private StairsDown() {
-        super("Stairs Down", new Symbol("&gt;", WHITE, null, BLACK, BUILDING_FLOOR));
+        super("Stairs Down", 0L, new Symbol("&gt;", WHITE, null, BLACK, BUILDING_FLOOR));
     }
     @Override
     public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {

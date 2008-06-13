@@ -51,7 +51,7 @@ public class Triffid extends AbstractAnimatedAgent {
     private final PoisonDart dart;
     
     public Triffid(Color color) {
-        super("A Triffid", color, CombatStats.TRIFFID_CTBH, new Symbol("&#165;", DARKGREEN));
+        super("A Triffid", 0L, color, CombatStats.TRIFFID_CTBH, new Symbol("&#165;", DARKGREEN));
         this.dart = (PoisonDart)Registry.get().getPiece(PoisonDart.class);
     }
     @Override

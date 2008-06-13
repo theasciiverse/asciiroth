@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client;
 
+import static us.asciiroth.client.experimental.Attributes.NOT_EDITABLE;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -92,7 +94,6 @@ import us.asciiroth.client.items.Sword;
 import us.asciiroth.client.items.TerminusEst;
 import us.asciiroth.client.items.fish.Bass;
 import us.asciiroth.client.items.fish.Carp;
-import us.asciiroth.client.items.fish.Fish;
 import us.asciiroth.client.items.fish.Mackerel;
 import us.asciiroth.client.items.fish.Perch;
 import us.asciiroth.client.items.fish.Pike;
@@ -313,12 +314,9 @@ public class Registry {
             String key = entry.getKey();
             Serializer<?> s = entry.getValue();
             if ((s.example() instanceof Ammunition) || 
-                (s.example() instanceof Fish) || 
-                (s.example() instanceof Effect) ||
-                (s.example() instanceof Paralyzed) || // cause it won't be an effect for much longer...
-                (s.example() instanceof Fireball) ||
-                (s.example() instanceof Player))  {
-                    continue;    
+                (s.example() instanceof Effect) || 
+                (s.example().is(NOT_EDITABLE))) {
+                    continue; 
             }
             
             Map<String, String> entries = map.get(s.getTag());

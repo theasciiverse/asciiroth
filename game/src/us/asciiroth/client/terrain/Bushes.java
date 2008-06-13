@@ -27,7 +27,7 @@ public class Bushes extends FlatTerrain {
     
     /** Constructor. */
     private Bushes() {
-        super("Bushes", new Symbol("&#160", null, BUSHES));
+        super("Bushes", 0L, new Symbol("&#160", null, BUSHES));
     }
     /** Type serializer. */
     public static final Serializer<Bushes> SERIALIZER = new TypeOnlySerializer<Bushes>() {

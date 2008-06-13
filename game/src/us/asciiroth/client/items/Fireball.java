@@ -3,6 +3,7 @@ package us.asciiroth.client.items;
 import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.YELLOW;
+import static us.asciiroth.client.experimental.Attributes.NOT_EDITABLE;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -27,7 +28,7 @@ public class Fireball extends Grenade implements Ammunition {
     
     /** Constructor. */
     private Fireball() {
-        super("Fireball", SYMBOLS[0]);
+        super("Fireball", NOT_EDITABLE, SYMBOLS[0]);
     }
     public int getFlightDistance() {
         return 14;

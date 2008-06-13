@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.items.fish;
 
+import static us.asciiroth.client.experimental.Attributes.NOT_EDITABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.CombatStats;
@@ -37,7 +38,7 @@ public abstract class Fish extends AbstractItem {
         "You eat it. You know, it's not so bad! "
     };
     Fish(String name, Symbol symbol) {
-        super(name, symbol);
+        super(name, NOT_EDITABLE, symbol);
     }
     @Override
     public void onUse(Event event) {

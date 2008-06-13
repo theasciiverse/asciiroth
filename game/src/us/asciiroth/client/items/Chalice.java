@@ -45,7 +45,7 @@ public class Chalice extends AbstractItem implements Animated {
     };
     /** Constructor. */
     public Chalice() {
-        super("The Chalice", SYMBOLS[0]);
+        super("The Chalice", 0L, SYMBOLS[0]);
     }
     public boolean randomSeed() {
     	return true;

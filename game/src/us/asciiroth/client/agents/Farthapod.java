@@ -33,7 +33,7 @@ public class Farthapod extends AbstractAnimatedAgent {
         .trackPlayer();
 
     private Farthapod(Color color) {
-        super("Farthapod", color, CombatStats.FARTHAPOD_CTBH, 
+        super("Farthapod", 0L, color, CombatStats.FARTHAPOD_CTBH, 
             new Symbol("&curren;", SILVER, null, DARKSLATEBLUE, null));
     }
     public void onTick(Context ctx, Cell cell, int tick) {

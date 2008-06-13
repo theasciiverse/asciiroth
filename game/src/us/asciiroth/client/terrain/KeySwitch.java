@@ -44,7 +44,7 @@ public class KeySwitch extends Impassable {
      * @param state
      */
     private KeySwitch(Color color, State state) {
-        super("Switch", color, (state.isOn()) ?
+        super("Switch", 0L, color, (state.isOn()) ?
             new Symbol("?", BLACK, color) :
             new Symbol("&#191;", BLACK, color)    
         );

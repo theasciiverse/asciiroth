@@ -18,6 +18,7 @@ package us.asciiroth.client.effects;
 import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.YELLOW;
+import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.trees.Stump;
 import us.asciiroth.client.agents.trees.Tree;
@@ -53,7 +54,7 @@ public class Fire extends AbstractPiece implements Animated, Effect {
     };
     
     private Fire() {
-        super("Fire", SYMBOLS[0]);
+        super("Fire", 0L, SYMBOLS[0]);
     }
     public boolean isTransient() {
         return true;
@@ -68,7 +69,7 @@ public class Fire extends AbstractPiece implements Animated, Effect {
         Agent agent = cell.getAgent();
         if (tick < 5) {
             // This is that wacky way of saying... it's the player
-            if (cell.containsPlayer()) {
+            if (agent != null && agent.is(PLAYER)) {
                 Game.get().damage(cell, agent, CombatStats.FIRE_DAMAGE);
             }
             Events.get().fireRerender(cell, this, SYMBOLS[tick%4]);

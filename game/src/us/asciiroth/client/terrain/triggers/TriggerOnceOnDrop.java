@@ -44,7 +44,7 @@ public class TriggerOnceOnDrop extends Decorator {
      * @param color
      */
     public TriggerOnceOnDrop(Terrain terrain, Color color, String flag) {
-        super(terrain, color);
+        super(terrain, 0L, color);
         if (flag == null) {
             throw new RuntimeException("Must have flag");
         }

@@ -30,7 +30,7 @@ public class Field extends FlatTerrain {
     /** Constructor. */
     public Field() {
         //  8760, 10622
-        super("Field", new Symbol("&#8222;", FORESTGREEN, TAN));
+        super("Field", 0L, new Symbol("&#8222;", FORESTGREEN, TAN));
     }
     public static final Serializer<Field> SERIALIZER = new TypeOnlySerializer<Field>() {
         public Field create(String[] args) {

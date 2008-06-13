@@ -32,7 +32,7 @@ public class ChalkedFloor extends FlatTerrain {
 
     /** Constructor. */
     public ChalkedFloor() {
-        super("Chalked Floor", 
+        super("Chalked Floor", 0L,
             new Symbol("&#183;", WHITE, BLACK, BLACK, BUILDING_FLOOR));
     }
     /** Type serializer. */

@@ -32,7 +32,7 @@ public class Arrow extends AbstractItem implements Ammunition {
 
     /** Constructor. */
     Arrow() {
-        super("Arrow", new Symbol("&#39;", SADDLEBROWN));
+        super("Arrow", 0L, new Symbol("&#39;", SADDLEBROWN));
     }
     public int getFlightDistance() {
         return 14;

@@ -28,7 +28,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class ShallowWater extends FlatTerrain {
     
     ShallowWater(String name) {
-        super(name, new Symbol("&#160;", null, SURF));
+        super(name, 0L, new Symbol("&#160;", null, SURF));
     }
     /** Constructor. */
     public ShallowWater() {

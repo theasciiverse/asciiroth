@@ -53,7 +53,7 @@ public class Turnstile extends AbstractTerrain implements Animated, ColorListene
      * @param color
      */
     private Turnstile(Direction direction, Color color) {
-        super("Turnstile", color, 
+        super("Turnstile", 0L, color, 
             (direction == Direction.WEST) ? 
                 new Symbol("&#171;", WHITE, BLACK, BLACK, BUILDING_FLOOR) :
                 new Symbol("&#187;", WHITE, BLACK, BLACK, BUILDING_FLOOR)

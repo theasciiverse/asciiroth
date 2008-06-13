@@ -33,7 +33,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Crowbar extends AbstractItem implements MeleeWeapon {
 
     private Crowbar() {
-        super("Crowbar", new Symbol("&int;", WHITE, null, BLACK, null));
+        super("Crowbar", 0L, new Symbol("&int;", WHITE, null, BLACK, null));
     }
 
     @Override

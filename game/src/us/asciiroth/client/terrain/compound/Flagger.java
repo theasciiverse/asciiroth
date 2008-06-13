@@ -43,7 +43,7 @@ public class Flagger extends Decorator {
      * @param visible
      */
     public Flagger(Terrain terrain, Color color, String flag, boolean visible) {
-        super(terrain, color);
+        super(terrain, 0L, color);
         this.flag = flag;
         this.visible = visible;
     }

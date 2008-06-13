@@ -24,7 +24,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 
 public class VineWall extends Impassable {
     public VineWall() {
-        super("Vine-Covered Wall", 
+        super("Vine-Covered Wall", 0L,
             new Symbol("&lambda;", DARKOLIVEGREEN, NEARBLACK, DARKOLIVEGREEN, BUILDING_WALL));
     }
     /** Type serializer. */

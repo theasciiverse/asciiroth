@@ -42,7 +42,7 @@ public class Pit extends LowImpassableTerrain {
 
     /** Constructor. */
     private Pit() {
-        super("Pit", 
+        super("Pit", 0L, 
             new Symbol("&cup;", NEARBLACK, BLACK, BLACK, BUILDING_FLOOR));
     }
     @Override

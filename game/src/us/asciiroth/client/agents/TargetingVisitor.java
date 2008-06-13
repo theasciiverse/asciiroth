@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
@@ -70,7 +71,8 @@ class TargetingVisitor implements CellVisitor {
             return false;
         }
         // If the target is the player (either to attack or flee), you've found it
-        else if ((targeting.getFleePlayer() || targeting.getAttackPlayer()) && cell.containsPlayer()) {
+        else if ((targeting.getFleePlayer() || targeting.getAttackPlayer()) && 
+            cell.getAgent() != null && cell.getAgent().is(PLAYER)) {
             targeted = cell;
             distance = range;
             return false;

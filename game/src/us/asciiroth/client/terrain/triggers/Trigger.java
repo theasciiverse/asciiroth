@@ -47,7 +47,7 @@ public class Trigger extends Decorator {
      * @param message
      */
     Trigger(Terrain terrain, Color color, String message) {
-        super(terrain, color);
+        super(terrain, 0L, color);
         this.message = message;
     }
     Trigger(Terrain terrain, Color color) {

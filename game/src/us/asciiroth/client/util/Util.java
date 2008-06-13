@@ -77,40 +77,45 @@ public class Util {
     /**
      * Given a base color and an alternate, oscillate between them. I'm sure there's
      * better ways to do this, but this works (== looks cool).
-     * @param c1
-     * @param c2
+     * @param from
+     * @param to
      * @param tick
      * @return  new color
      */
-    public static Color oscillate(Color c1, Color c2, int rate, int tick) {
-        if (c1 == null) {
-            c1 = Color.BLACK;
+    public static Color oscillate(Color from, Color to, int rate, int tick) {
+        if (from == null) {
+            from = Color.BLACK;
         }
-        if (c2 == null) {
-            c1 = Color.BLACK;
+        if (to == null) {
+            from = Color.BLACK;
         }
-        int red = oscillateComponent(c1.getRed(), c2.getRed(), rate, tick);
-        int green = oscillateComponent(c1.getGreen(), c2.getGreen(), rate, tick);
-        int blue = oscillateComponent(c1.getBlue(), c2.getBlue(), rate, tick);
+        int red = oscillateComponent(from.getRed(), to.getRed(), rate, tick);
+        int green = oscillateComponent(from.getGreen(), to.getGreen(), rate, tick);
+        int blue = oscillateComponent(from.getBlue(), to.getBlue(), rate, tick);
         return new Color(red, green, blue);
     }
     
     // It's all magic... I have no idea what this does.
-    // Trained monkeys wrote it. Don't touch it. 
-    private static int oscillateComponent(int lower, int higher, int frames, int tick) {
-        if (lower == higher) {
-            return lower;
-        }
-        if (higher < lower) {
-        	int t = lower;
-    		lower = higher;
-        	higher = t;
-        }
-        int diff = higher-lower;
+    // Trained monkeys wrote it. Don't touch it. I hate this method. 
+    private static int oscillateComponent(int start, int end, int frames, int tick) {
+        if (start == end) {
+            return start;
+        }/*
+        if (end < start) {
+        	int t = start;
+    		start = end;
+        	end = t;
+        }*/
+        int diff = Math.abs(end-start);
         int steps = (int)Math.ceil(diff/frames);
         int inc = (Math.abs((tick%(frames*2)) - frames) * steps);
-        int finalC = lower + inc;
-        return (finalC < lower) ? lower : (finalC > higher) ? higher : finalC;
+        
+        if (end < start) {
+            int finalC = (start - inc);
+            return (finalC < end) ? end : (finalC > start) ? start : finalC;
+        }
+        int finalC = (start + inc);
+        return (finalC < start) ? start : (finalC > end) ? end : finalC;
         
         /*
         int diff = Math.abs(lower-higher);

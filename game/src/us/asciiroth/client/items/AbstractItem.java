@@ -35,8 +35,8 @@ public abstract class AbstractItem extends AbstractPiece implements Item {
      * @param name
      * @param symbol
      */
-    public AbstractItem(String name, Symbol symbol) {
-        super(name, symbol);
+    public AbstractItem(String name, long attributes, Symbol symbol) {
+        super(name, attributes, symbol);
     }
     /**
      * Constructor
@@ -44,8 +44,8 @@ public abstract class AbstractItem extends AbstractPiece implements Item {
      * @param color
      * @param symbol
      */
-    public AbstractItem(String name, Color color, Symbol symbol) {
-        super(name, color, symbol);
+    public AbstractItem(String name, long attributes, Color color, Symbol symbol) {
+        super(name, attributes, color, symbol);
     }
     public void onDrop(Event event, Cell cell) {
     }

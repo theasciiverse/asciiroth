@@ -54,7 +54,7 @@ public class BeeHive extends Impassable implements ColorListener {
      * @param color
      */
     public BeeHive(Color color, State state) {
-        super("Bee Hive", color, new Symbol("&cong;", DARKGOLDENROD, GOLD));
+        super("Bee Hive", 0L, color, new Symbol("&cong;", DARKGOLDENROD, GOLD));
         this.state = state;
         this.bee = (KillerBee)Registry.get().getPiece("KillerBee|"+color.getName());
     }

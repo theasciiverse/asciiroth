@@ -29,7 +29,7 @@ public class Weeds extends FlatTerrain {
 
     /** Constructor. */
     public Weeds() {
-        super("Weeds", new Symbol("&#8230;", GRASS, TAN));
+        super("Weeds", 0L, new Symbol("&#8230;", GRASS, TAN));
     }
     /** Type serializer. */
     public static final Serializer<Weeds> SERIALIZER = new TypeOnlySerializer<Weeds>() {

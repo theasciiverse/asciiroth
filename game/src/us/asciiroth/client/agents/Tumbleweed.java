@@ -41,7 +41,7 @@ public class Tumbleweed extends AbstractAnimatedAgent {
     private final Direction direction;
     
     public Tumbleweed(Direction direction) {
-        super("Tumbleweed", NONE, CombatStats.INDESTRUCTIBLE, new Symbol("*", SADDLEBROWN));
+        super("Tumbleweed", 0L, NONE, CombatStats.INDESTRUCTIBLE, new Symbol("*", SADDLEBROWN));
         this.direction = direction;
     }
     @Override

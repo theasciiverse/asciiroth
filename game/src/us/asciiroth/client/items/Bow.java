@@ -31,7 +31,7 @@ public class Bow extends AbstractItem implements RangedWeapon {
     
     /** Constructor. Public so it can be used in example pieces. */
     public Bow() {
-        super("Bow", new Symbol("&#41;", SADDLEBROWN));
+        super("Bow", 0L, new Symbol("&#41;", SADDLEBROWN));
         this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
     }
     public Ammunition getAmmunition() {

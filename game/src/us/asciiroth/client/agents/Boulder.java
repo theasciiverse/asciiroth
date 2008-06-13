@@ -36,7 +36,7 @@ public class Boulder extends AbstractAgent {
 
     /** Constructor. */
     private Boulder() {
-        super("Boulder", NONE, CombatStats.INDESTRUCTIBLE, new Symbol("O", DARKGOLDENROD));
+        super("Boulder", 0L, NONE, CombatStats.INDESTRUCTIBLE, new Symbol("O", DARKGOLDENROD));
     }
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {

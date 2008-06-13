@@ -30,7 +30,7 @@ public class ItemCreator extends Decorator {
      * @param item
      */
     public ItemCreator(Terrain terrain, Color color, Item item) {
-        super(terrain, color);
+        super(terrain, 0L, color);
         this.item = item;
     }
     public Terrain proxy(Terrain terrain) {

@@ -16,6 +16,7 @@
 package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.RED;
+import static us.asciiroth.client.experimental.Attributes.LAVITIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -48,7 +49,7 @@ public class LavaWorm extends AbstractAnimatedAgent implements Animated {
      * @param color     color of event fired when this agent dies
      */
     public LavaWorm(Color color) {
-        super("Lava Worm", color, CombatStats.LAVA_WORM_CTBH, new Symbol("&pound;", RED));
+        super("Lava Worm", LAVITIC, color, CombatStats.LAVA_WORM_CTBH, new Symbol("&pound;", RED));
     }
     @Override
     public boolean canEnter(Direction direction, Cell from, Cell to) {

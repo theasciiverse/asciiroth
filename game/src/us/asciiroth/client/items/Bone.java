@@ -17,6 +17,7 @@ package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Event;
@@ -38,7 +39,7 @@ public class Bone extends AbstractItem {
      *
      */
     public Bone() {
-        super("Bone", new Symbol("&iota;", WHITE, null, BLACK, null));
+        super("Bone", 0L, new Symbol("&iota;", WHITE, null, BLACK, null));
     }
     @Override
     public void onSteppedOn(Event event, Cell agentLoc, Agent agent) {
@@ -46,7 +47,7 @@ public class Bone extends AbstractItem {
         // Wierdly... in reality only agents that like to eat bones should
         // be eating the bones... but there's no way to know this from 
         // targeting.
-        if (!agentLoc.containsPlayer()) {
+        if (!agent.is(PLAYER)) {
             if (Random.nextInt(100) < 10) {
                 agentLoc.getBag().remove(this);
             }

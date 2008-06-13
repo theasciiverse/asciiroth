@@ -36,8 +36,8 @@ public abstract class Impassable extends AbstractTerrain {
      * @param name
      * @param symbol
      */
-    protected Impassable(String name, Symbol symbol) {
-        super(name, symbol);
+    protected Impassable(String name, long attributes, Symbol symbol) {
+        super(name, attributes, symbol);
     }
     /**
      * 
@@ -45,8 +45,8 @@ public abstract class Impassable extends AbstractTerrain {
      * @param color
      * @param symbol
      */
-    protected Impassable(String name, Color color, Symbol symbol) {
-        super(name, color, symbol);
+    protected Impassable(String name, long attributes, Color color, Symbol symbol) {
+        super(name, attributes, color, symbol);
     }
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         return false;

@@ -33,7 +33,7 @@ import us.asciiroth.client.core.Symbol;
 public class Flowers extends FlatTerrain {
 
     private Flowers(Color color) {
-        super("Flowers", color, new Symbol("&#969;", color, GRASS));
+        super("Flowers", 0L, color, new Symbol("&#969;", color, GRASS));
         // It's really nice, but doesn't work on Linux. Disabled until the 
         // possibility of fallback fonts or something exists for this.
         // super("Flowers", color, new Symbol("&#10048;", color, Color.GRASS));

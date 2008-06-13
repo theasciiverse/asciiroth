@@ -38,7 +38,7 @@ public interface Animated {
      * its first frame? For some animations, this can prevent all 
      * presentations of the piece on the board executing the same 
      * animation frame at the same time.
-     * @return
+     * @return  true if a random tick should begin the animated piece's timeline
      */
     public boolean randomSeed();
     

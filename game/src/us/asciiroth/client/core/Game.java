@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.core;
 
+import static us.asciiroth.client.experimental.Attributes.PLAYER;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -493,7 +495,7 @@ public class Game implements HasBoard {
         // dies in the course of all this, or an NPE is thrown.
         Agent nextAgent = next.getAgent();
         if (nextAgent != null) {
-            if (next.containsPlayer()) { 
+            if (nextAgent.is(PLAYER)) { 
                 agent.onHit(event, next, nextAgent, direction);    
             }
             nextAgent.onHitBy(event, agentLoc, agent, direction);

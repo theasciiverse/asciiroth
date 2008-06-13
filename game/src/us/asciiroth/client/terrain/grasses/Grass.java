@@ -34,11 +34,11 @@ public class Grass extends FlatTerrain {
      * @param symbol
      */
     Grass(String name, Symbol symbol) {
-        super(name, symbol);
+        super(name, 0L, symbol);
     }
     /** Constructor. */
     public Grass() {
-        super("Grass", new Symbol("&#160", null, Color.GRASS));
+        super("Grass", 0L, new Symbol("&#160", null, Color.GRASS));
     }
     /** Type serializer. */
     public static final Serializer<Grass> SERIALIZER = new TypeOnlySerializer<Grass>() {

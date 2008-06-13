@@ -17,7 +17,7 @@ import com.google.gwt.user.client.Random;
 public class Mud extends FlatTerrain {
 
     private Mud() {
-        super("Mud", new Symbol("&#160", null, MUD));
+        super("Mud", 0L, new Symbol("&#160", null, MUD));
     }
 
     @Override

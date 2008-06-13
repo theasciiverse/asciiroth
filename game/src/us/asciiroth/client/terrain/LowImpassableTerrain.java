@@ -35,8 +35,8 @@ public abstract class LowImpassableTerrain extends Impassable {
      * @param name
      * @param symbol
      */
-    LowImpassableTerrain(String name, Symbol symbol) {
-        super(name, symbol);
+    LowImpassableTerrain(String name, long attributes, Symbol symbol) {
+        super(name, attributes, symbol);
     }
     @Override
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {

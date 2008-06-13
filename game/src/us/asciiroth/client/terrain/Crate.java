@@ -48,7 +48,7 @@ public class Crate extends AbstractTerrain {
     private final Item item;
     
     private Crate(Item item) {
-        super("Crate", new Symbol("&#8864;", WHITE, null, BLACK, BUILDING_FLOOR));  // "x"
+        super("Crate", 0L, new Symbol("&#8864;", WHITE, null, BLACK, BUILDING_FLOOR));  // "x"
         this.item = item;
     }
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {

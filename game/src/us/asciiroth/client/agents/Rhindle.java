@@ -49,7 +49,7 @@ public class Rhindle extends AbstractAnimatedAgent {
      * @param color
      */
     public Rhindle(Color color) {
-        super("Rhindle", color, CombatStats.SQUEAKY_CTBH, new Symbol("&amp;", WHITE, null, BLACK, null));
+        super("Rhindle", 0L, color, CombatStats.SQUEAKY_CTBH, new Symbol("&amp;", WHITE, null, BLACK, null));
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {

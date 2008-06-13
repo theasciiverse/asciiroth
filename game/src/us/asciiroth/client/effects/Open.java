@@ -53,6 +53,12 @@ public class Open implements Animated, Effect {
     public boolean randomSeed() {
     	return false;
     }
+    public boolean is(long attribute) {
+        return false;
+    }
+    public boolean not(long attribute) {
+        return true;
+    }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick < 15) {
             int i = (int)(tick/5);

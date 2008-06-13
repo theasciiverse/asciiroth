@@ -33,7 +33,7 @@ public class Bullet extends AbstractItem implements Ammunition {
 
     /** Constructor. */
     Bullet() {
-        super("Bullet", new Symbol("&bull;", WHITE, null, BLACK, null));
+        super("Bullet", 0L, new Symbol("&bull;", WHITE, null, BLACK, null));
     }
     public int getFlightDistance() {
         return 22;

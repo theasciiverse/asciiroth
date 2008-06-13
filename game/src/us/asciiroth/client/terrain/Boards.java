@@ -20,7 +20,7 @@ public class Boards extends FlatTerrain {
 
     /** Constructor. */
     public Boards() {
-        super("Board-Strewn Floor", 
+        super("Board-Strewn Floor", 0L,
             new Symbol("&ne;", NEARBLACK, null, BUILDING_WALL, BUILDING_FLOOR));
     }
     @Override

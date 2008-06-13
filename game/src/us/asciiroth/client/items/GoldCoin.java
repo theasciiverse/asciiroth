@@ -30,7 +30,7 @@ public class GoldCoin extends AbstractItem {
      * Constructor.
      */
     public GoldCoin() {
-        super("Gold Coin", new Symbol("&bull;", GOLD, null, GOLDENROD, null));
+        super("Gold Coin", 0L, new Symbol("&bull;", GOLD, null, GOLDENROD, null));
     }
     public static final Serializer<GoldCoin> SERIALIZER = new TypeOnlySerializer<GoldCoin>() {
         public GoldCoin create(String[] args) {

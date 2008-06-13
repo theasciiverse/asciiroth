@@ -44,7 +44,7 @@ public class Switch extends Impassable {
      * @param state
      */
     private Switch(Color color, State state) {
-        super("Switch", color, (state.isOn()) ?
+        super("Switch", 0L, color, (state.isOn()) ?
             new Symbol("!", BLACK, color) :
             (state.isOff()) ? new Symbol("&#161;", BLACK, color) : null
         );

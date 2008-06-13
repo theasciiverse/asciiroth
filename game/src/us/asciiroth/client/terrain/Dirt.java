@@ -28,7 +28,7 @@ public class Dirt extends FlatTerrain {
 
     /** Constructor. */
     public Dirt() {
-        super("Dirt", new Symbol("&#160;", null, TAN));
+        super("Dirt", 0L, new Symbol("&#160;", null, TAN));
     }
     /** Type serializer. */
     public static final Serializer<Dirt> SERIALIZER = new TypeOnlySerializer<Dirt>() {

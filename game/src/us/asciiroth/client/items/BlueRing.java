@@ -31,7 +31,7 @@ import us.asciiroth.client.terrain.WaterBase;
  */
 public class BlueRing extends AbstractItem {
     private BlueRing() {
-        super("Blue Ring", new Symbol("o", BLUE));
+        super("Blue Ring", 0L, new Symbol("o", BLUE));
     }
     @Override
     public void onThrow(Event event, Cell cell) {

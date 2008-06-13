@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.board;
 
+import static us.asciiroth.client.experimental.Attributes.PLAYER;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -381,7 +383,7 @@ public class Cell {
         if (!agent.canEnter(dir, agentLoc, this)) {
             return false;
         }
-        if (!(getAgent() == null || (containsPlayer() && targetPlayer))) {
+        if (!(getAgent() == null || (getAgent().is(PLAYER) && targetPlayer))) {
             return false;
         }
         if (!terrain.canEnter(agent, agentLoc, this, dir)) {

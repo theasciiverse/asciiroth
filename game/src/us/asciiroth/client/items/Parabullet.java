@@ -16,6 +16,7 @@
 package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.DARKVIOLET;
+import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.agents.AgentProxy;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.agents.Paralyzed;
@@ -44,7 +45,7 @@ public class Parabullet extends AbstractItem implements Ammunition {
     
     /** Constructor. */
     Parabullet() {
-        super("Paralysis Bullet", SYMBOLS[0]);
+        super("Paralysis Bullet", 0L, SYMBOLS[0]);
     }
     public int getFlightDistance() {
         return 15;
@@ -54,7 +55,7 @@ public class Parabullet extends AbstractItem implements Ammunition {
     	if (agent instanceof AgentProxy) {
     		return;
     	}
-        if (agentLoc.containsPlayer()) {
+        if (agent.is(PLAYER)) {
             Player player = event.getPlayer();
             if (AgentUtils.testResistance(player, Flags.PARALYSIS_RESISTANT)) {
                 return;

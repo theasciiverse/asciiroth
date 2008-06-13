@@ -50,7 +50,7 @@ public class Cephalid extends AbstractAnimatedAgent {
     private final Stoneray stoneray;
     
     public Cephalid(Color color) {
-        super("Cephalid", color, CombatStats.CEPHALID_CTBH, 
+        super("Cephalid", 0L, color, CombatStats.CEPHALID_CTBH, 
             new Symbol("&euro", ORCHID, null, DARKORCHID, null));
         this.stoneray = (Stoneray)Registry.get().getPiece(Stoneray.class);
     }

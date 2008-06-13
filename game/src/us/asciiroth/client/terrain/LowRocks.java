@@ -28,7 +28,7 @@ public class LowRocks extends FlatTerrain {
 
     /** Constructor. */
     private LowRocks() {
-        super("Low Rocks", new Symbol("&#160;", null, LOW_ROCKS));
+        super("Low Rocks", 0L, new Symbol("&#160;", null, LOW_ROCKS));
     }
     /** Type serializer. */
     public static final Serializer<LowRocks> SERIALIZER = new TypeOnlySerializer<LowRocks>() {

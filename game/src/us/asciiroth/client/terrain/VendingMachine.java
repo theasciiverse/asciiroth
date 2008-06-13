@@ -19,6 +19,7 @@ import static us.asciiroth.client.core.Color.BUILDING_WALL;
 import static us.asciiroth.client.core.Color.GOLD;
 import static us.asciiroth.client.core.Color.GOLDENROD;
 import static us.asciiroth.client.core.Color.NEARBLACK;
+import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -44,7 +45,7 @@ public class VendingMachine extends Impassable {
     private final GoldCoin gold;
     
     public VendingMachine(int cost) {
-        super("Vending Machine ("+cost+"<span style='color: gold'>&bull;</span> apiece)", 
+        super("Vending Machine ("+cost+"<span style='color: gold'>&bull;</span> apiece)", 0L, 
             new Symbol("&#247;", GOLD, NEARBLACK, GOLDENROD, BUILDING_WALL));
         this.cost = cost;
         this.gold = (GoldCoin)Registry.get().getPiece(GoldCoin.class);
@@ -52,7 +53,7 @@ public class VendingMachine extends Impassable {
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         event.cancel();
-        if (!dir.isDiagonal() && from.containsPlayer()) {
+        if (!dir.isDiagonal() && agent.is(PLAYER)) {
         // if (event.getPlayer() == agent) {
             Player player = event.getPlayer();
             Cell otherSide = to.getAdjacentCell(dir);

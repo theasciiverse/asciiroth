@@ -53,7 +53,7 @@ public class Darter extends Impassable implements Animated, ColorListener {
      * @param state
      */
     private Darter(Direction direction, Color color, State state) {
-        super("Darter", color, 
+        super("Darter", 0L, color, 
             new Symbol("&alefsym;", SALMON, NEARBLACK, SALMON, BUILDING_WALL));
         if (state == null) {
             throw new RuntimeException("Darter created without a state");

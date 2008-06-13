@@ -3,6 +3,7 @@ package us.asciiroth.client.terrain;
 import static us.asciiroth.client.core.Color.BLUE;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.RED;
+import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -47,7 +48,7 @@ public class EuclideanTransporter extends FlatTerrain implements Animated {
      * @param state
      */
     private EuclideanTransporter(String boardID, int x, int y, State state) {
-        super("Euclidean Transporter", SYMBOLS[0]);
+        super("Euclidean Transporter", 0L, SYMBOLS[0]);
         this.boardID = boardID;
         this.x = x;
         this.y = y;
@@ -57,7 +58,7 @@ public class EuclideanTransporter extends FlatTerrain implements Animated {
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         if (state.isOn()) {
             event.cancel();
-            if (from.containsPlayer()) {
+            if (agent.is(PLAYER)) {
                 Player player = event.getPlayer();
                 from.removeAgent(player);
                 final Fade fade = new Fade(player.getSymbol(), new Command() {

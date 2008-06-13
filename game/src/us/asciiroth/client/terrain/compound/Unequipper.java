@@ -43,7 +43,7 @@ public class Unequipper extends Decorator {
      * @param item
      */
     public Unequipper(Terrain terrain, Color color, Item item) {
-        super(terrain, color, terrain.getSymbol());
+        super(terrain, 0L, color, terrain.getSymbol());
         this.item = item;
     }
     public Terrain proxy(Terrain terrain) {

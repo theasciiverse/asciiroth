@@ -22,8 +22,8 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
      * @param name
      * @param symbol
      */
-    protected AbstractTerrain(String name, Symbol symbol) {
-        super(name, symbol);
+    protected AbstractTerrain(String name, long attributes, Symbol symbol) {
+        super(name, attributes, symbol);
     }
     /**
      * Constructor.
@@ -31,8 +31,8 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
      * @param color
      * @param symbol
      */
-    protected AbstractTerrain(String name, Color color, Symbol symbol) {
-        super(name, color, symbol);
+    protected AbstractTerrain(String name, long attributes, Color color, Symbol symbol) {
+        super(name, attributes, color, symbol);
     }
     public void onDrop(Event event, Cell itemLoc, Item item) {
     }

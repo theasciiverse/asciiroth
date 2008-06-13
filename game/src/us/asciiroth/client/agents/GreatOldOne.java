@@ -48,7 +48,7 @@ public class GreatOldOne extends AbstractAnimatedAgent {
      * @param color
      */
     public GreatOldOne(Color color) {
-        super("Great Old One", color, CombatStats.INDESTRUCTIBLE, 
+        super("Great Old One", 0L, color, CombatStats.INDESTRUCTIBLE, 
                 new Symbol("&xi;", WHITE, null, BLACK, null)); 
     }
 

@@ -54,7 +54,7 @@ public class Optilisk extends AbstractAnimatedAgent {
      * @param color
      */
     public Optilisk(Color color) {
-        super("Optilisk", color, CombatStats.OPTILISK_CTBH, 
+        super("Optilisk", 0L, color, CombatStats.OPTILISK_CTBH, 
             new Symbol("e", BLUE, null, DARKBLUE, null));
         this.bullet = (Parabullet)Registry.get().getPiece(Parabullet.class);
     }

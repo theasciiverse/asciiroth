@@ -31,7 +31,7 @@ public class StairsUp extends FlatTerrain {
     
     /** Constructor. */
     private StairsUp() {
-        super("Stairs Up", new Symbol("&lt;", WHITE, null, BLACK, BUILDING_FLOOR));
+        super("Stairs Up", 0L, new Symbol("&lt;", WHITE, null, BLACK, BUILDING_FLOOR));
     }
     @Override
     public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {

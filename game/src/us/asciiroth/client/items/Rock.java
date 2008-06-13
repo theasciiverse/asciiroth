@@ -33,7 +33,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Rock extends AbstractItem {
 
     public Rock() {
-        super("Rock", new Symbol("&bull;", SILVER, null, NEARBLACK, null));
+        super("Rock", 0L, new Symbol("&bull;", SILVER, null, NEARBLACK, null));
     }
 
     @Override

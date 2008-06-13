@@ -41,7 +41,7 @@ public class Messenger extends Decorator {
      * @param message
      */
     public Messenger(Terrain terrain, Color color, String message) {
-        super(terrain, color);
+        super(terrain, 0L, color);
         if (message == null) {
             throw new RuntimeException("Message should not be null");
         }

@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain.compound;
 
+import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -41,7 +42,7 @@ public class AgentGate extends Decorator {
      * @param terrain
      */
     public AgentGate(Terrain terrain) {
-        super(terrain);
+        super(terrain, 0L);
     }
     public Terrain proxy(Terrain terrain) {
         return new AgentGate(terrain);
@@ -49,7 +50,7 @@ public class AgentGate extends Decorator {
     @Override
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         // If the to cell has the player in it, the move is an attack, so do it, otherwise don't
-        return (to.containsPlayer());
+        return (to.getAgent().is(PLAYER));
     }
     @Override
     public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {

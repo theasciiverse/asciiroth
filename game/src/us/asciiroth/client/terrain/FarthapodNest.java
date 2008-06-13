@@ -49,7 +49,7 @@ public class FarthapodNest extends Impassable implements ColorListener {
     public FarthapodNest(Color color) {
         // It looks like it's on grass, damn it. This is a recurring problem... what
         // if you want to go to the bushes.
-        super("Farthapod Nest", color, 
+        super("Farthapod Nest", 0L, color, 
             new Symbol("&equiv;", LIGHTSTEELBLUE, BLACK, DARKSLATEBLUE, GRASS));
         this.farthapod = (Farthapod)Registry.get().getPiece("Farthapod|"+color.getName());
     }

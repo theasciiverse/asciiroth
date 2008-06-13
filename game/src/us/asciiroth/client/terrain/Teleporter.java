@@ -5,6 +5,7 @@ import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.SALMON;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -47,7 +48,7 @@ public class Teleporter extends LowImpassableTerrain implements Animated {
      * @param y
      */
     private Teleporter(String boardID, int x, int y) {
-        super("Teleporter", SYMBOLS[3]);
+        super("Teleporter", 0L, SYMBOLS[3]);
         this.boardID = boardID;
         this.x = x;
         this.y = y;
@@ -57,7 +58,7 @@ public class Teleporter extends LowImpassableTerrain implements Animated {
         // TODO: Duplicated in cave entrance...
         event.cancel();
         Player player = event.getPlayer();
-        if (from.containsPlayer()) {
+        if (agent.is(PLAYER)) {
             from.removeAgent(player);
             final Fade fade = new Fade(player.getSymbol(), new Command() {
                 public void execute() {

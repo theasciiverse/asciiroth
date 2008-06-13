@@ -29,7 +29,7 @@ public class PlayerGate extends Decorator {
     private final String message;
     
     public PlayerGate(Terrain terrain, String flag, String message) {
-        super(terrain);
+        super(terrain, 0L);
         if (flag == null) {
             throw new RuntimeException("Flag cannot be null");
         }

@@ -38,7 +38,7 @@ public class LightningLizard extends AbstractAnimatedAgent {
         .likesBones();
     
     public LightningLizard(Color color) {
-        super("Lightning Lizard", color, CombatStats.LIGHTNING_LIZARD_CTBH, 
+        super("Lightning Lizard", 0L, color, CombatStats.LIGHTNING_LIZARD_CTBH, 
             new Symbol("&weierp;", ORANGE, null, DARKORANGE, null));
     }
     @Override

@@ -53,7 +53,7 @@ public class Thermadon extends AbstractAnimatedAgent {
      * @param color
      */
     public Thermadon(Color color) {
-        super("Thermadon", color, CombatStats.THERMADON_CTBH, new Symbol("&ETH;", FIREBRICK));
+        super("Thermadon", 0L, color, CombatStats.THERMADON_CTBH, new Symbol("&ETH;", FIREBRICK));
         this.bullet = (Fireball)Registry.get().getPiece(Fireball.class);
     }
     

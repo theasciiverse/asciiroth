@@ -40,7 +40,7 @@ public class Chest extends AbstractTerrain {
     private final Item item;
     
     private Chest(Item item, Color color) {
-        super(color.getName() + " Chest", color, new Symbol("x", color, null, color, BUILDING_FLOOR));
+        super(color.getName() + " Chest", 0L, color, new Symbol("x", color, null, color, BUILDING_FLOOR));
         this.item = item;
     }
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {

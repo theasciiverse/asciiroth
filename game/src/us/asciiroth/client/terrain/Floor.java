@@ -27,7 +27,7 @@ public class Floor extends FlatTerrain {
     
     /** Constructor. */
     public Floor() {
-        super("Floor", new Symbol("&#183;", VERYBLACK, BLACK, BUILDING_FLOOR, BUILDING_FLOOR));
+        super("Floor", 0L, new Symbol("&#183;", VERYBLACK, BLACK, BUILDING_FLOOR, BUILDING_FLOOR));
     }
     /** Type serializer. */
     public static final Serializer<Floor> SERIALIZER = new TypeOnlySerializer<Floor>() {

@@ -16,6 +16,7 @@
 package us.asciiroth.client.effects;
 
 import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
@@ -40,6 +41,7 @@ public class Fade implements Animated, Effect {
 
     private Command command;
     private Symbol symbol;
+    private Symbol currentSymbol;
     
     /**
      * Constructor.
@@ -50,8 +52,14 @@ public class Fade implements Animated, Effect {
         this.symbol = symbol;
         this.command = command;
     }
+    public String getName() {
+        return "Fade";
+    }
+    public Symbol getSymbol() {
+        return currentSymbol;
+    }
     public Color getColor() {
-        return Color.NONE;
+        return NONE;
     }
     public boolean isTransient() {
         return true;
@@ -61,6 +69,12 @@ public class Fade implements Animated, Effect {
     }
     public boolean randomSeed() {
     	return false;
+    }
+    public boolean is(long attribute) {
+        return false;
+    }
+    public boolean not(long attribute) {
+        return true;
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         boolean outside = ctx.getBoard().isOutside();
@@ -72,27 +86,19 @@ public class Fade implements Animated, Effect {
         
         Log.get().debug("bg: " + bg.toString() + ", fg: " + fg.toString());
         
-        if (!bg.equals(fg)) {
+        if (tick < 10) {
         	Log.get().debug("Colors NOT are equal");
             // The reason we have to assign back to symbol is that the teleporter
             // is also part of the animation and it's looking at getSymbol() when
             // rendering the fade, right in the same loop. If getSymbol() doesn't
             // change, it appears that nothing happens, even though Fade is asking
             // to rerender the cell correctly in all respects. 
-            this.s = new Symbol(symbol.getEntity(), fg);
-            Events.get().fireRerender(cell, this, s);
+            this.currentSymbol = new Symbol(symbol.getEntity(), fg);
+            Events.get().fireRerender(cell, this, currentSymbol);
         } else {
         	Log.get().debug("Colors are equal");
             cell.getEffects().remove(this);
             command.execute();
         }
-    }
-    private Symbol s;
-    
-    public String getName() {
-        return "Fade";
-    }
-    public Symbol getSymbol() {
-        return s;
     }
 }

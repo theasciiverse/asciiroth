@@ -57,7 +57,7 @@ public class Tetrite extends AbstractAnimatedAgent {
      * Constructor.
      */
     public Tetrite(int generation) {
-        super("Tetrite", Color.NONE, CombatStats.TETRITE_CTBH,
+        super("Tetrite", 0L, Color.NONE, CombatStats.TETRITE_CTBH,
             (generation == 0) ? new Symbol("&part;", SEAGREEN) :
             (generation == 1) ? new Symbol("&part;", MEDIUMSEAGREEN) :
             new Symbol("&part;", DARKSEAGREEN));

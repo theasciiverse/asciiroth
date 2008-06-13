@@ -30,7 +30,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class Cloud extends FlatTerrain {
     private Cloud() {
-        super("Cloud", new Symbol("&#160", null, GHOSTWHITE));
+        super("Cloud", 0L, new Symbol("&#160", null, GHOSTWHITE));
     }
     @Override
     public void onDrop(Event event, Cell cell, Item item) {

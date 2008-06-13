@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents.npc;
 
+import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Cell;
@@ -62,7 +63,7 @@ public class Rifleman extends NPC {
         // Assuming NPC is not hostile... which means player isn't wielding
         // a weapon at this NPC. The problem is that this code executes
         // even if you just removed this archer...
-        if (state.isOff() && agentLoc.containsPlayer()) {
+        if (state.isOff() && agent.is(PLAYER)) {
             // The problem 
             Item item = event.getPlayer().getBag().getSelected();
             if (!(item instanceof MeleeWeapon)) {

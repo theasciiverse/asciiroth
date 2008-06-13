@@ -41,7 +41,7 @@ public class Unflagger extends Decorator {
      * @param flag
      */
     public Unflagger(Terrain terrain, Color color, String flag) {
-        super(terrain, color);
+        super(terrain, 0L, color);
         if (flag == null) {
             throw new RuntimeException("Flag cannot be null");
         }

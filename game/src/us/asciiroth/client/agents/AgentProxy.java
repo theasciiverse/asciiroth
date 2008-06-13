@@ -27,13 +27,21 @@ public abstract class AgentProxy implements Agent, Animated {
 
     /** The agent being wrapped. */
     protected final Agent agent;
+    protected final long attributes;
 
     /**
      * Constructor.
      * @param agent
      */
-    public AgentProxy(Agent agent) {
+    public AgentProxy(Agent agent, long attributes) {
         this.agent = agent;
+        this.attributes = attributes;
+    }
+    public boolean is(long attribute) {
+        return (attributes & attribute) == attribute;
+    }
+    public boolean not(long attribute) {
+        return (attributes & attribute) != attribute;
     }
     public String getName() {
         return agent.getName();

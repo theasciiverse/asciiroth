@@ -28,7 +28,7 @@ public class AgentCreator extends Decorator {
      * @param agent
      */
     public AgentCreator(Terrain terrain, Color color, Agent agent) {
-        super(terrain, color);
+        super(terrain, 0L, color);
         this.agent = agent;
     }
     public Terrain proxy(Terrain terrain) {

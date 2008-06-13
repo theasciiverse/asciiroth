@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.experimental.Attributes.AQUATIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
@@ -35,7 +36,7 @@ public class WaterBase extends LowImpassableTerrain {
      * @param symbol
      */
     protected WaterBase(String name, Symbol symbol) {
-        super(name, symbol);
+        super(name, AQUATIC, symbol);
     }
     
     @Override

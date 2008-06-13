@@ -29,7 +29,7 @@ package us.asciiroth.client.core;
  * pieces with different state. So all floor instances are the same instance, for example. 
  * All pieces are cached in the Registry and retrieved via their key. 
  * <p>
- * All pieces should have a public member field named SERIALIZER that implemens a Serializer
+ * All pieces should have a public member field named SERIALIZER that implements a Serializer
  * for the piece (a class that can convert it back and forth from a string that is 
  * embedded in the board JSON). The Serializer should be added to the Registry, see the 
  * code in that class.
@@ -59,4 +59,17 @@ public interface Piece {
      * @return  the Color of this piece
      */
     public Color getColor();
+    /**
+t     * Does this piece have the indicated attribute?
+     * @param attribute
+     * @return  true if piece has the attribute
+     */
+    public boolean is(long attribute);
+    
+    /**
+     * Does this piece not have the indicated attribute?
+     * @param attribute
+     * @return  true if piece does not have the attribute
+     */
+    public boolean not(long attribute);
 }

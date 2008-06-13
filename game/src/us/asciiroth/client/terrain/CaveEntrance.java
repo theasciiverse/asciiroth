@@ -18,6 +18,7 @@ package us.asciiroth.client.terrain;
 import static us.asciiroth.client.core.Color.LOW_ROCKS;
 import static us.asciiroth.client.core.Color.NEARBLACK;
 import static us.asciiroth.client.core.Color.SILVER;
+import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
@@ -40,7 +41,7 @@ public class CaveEntrance extends FlatTerrain {
 
     /** Constructor. */
     private CaveEntrance() {
-        super("Cave Entrance", 
+        super("Cave Entrance", 0L,
             new Symbol("&#8745;", SILVER, null, NEARBLACK, LOW_ROCKS));
     }
     @Override
@@ -54,7 +55,7 @@ public class CaveEntrance extends FlatTerrain {
     }
     @Override
     public void onEnter(final Event event, Agent agent, final Cell from, final Cell to, final Direction dir) {
-        if (from.containsPlayer()) {
+        if (agent.is(PLAYER)) {
             if (event.getBoard().isOutside()) {
                 Events.get().fireMessage(to, "Use the '>' key to enter the cave");    
             } else {

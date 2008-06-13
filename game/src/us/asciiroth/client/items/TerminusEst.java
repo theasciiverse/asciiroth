@@ -41,7 +41,7 @@ public class TerminusEst extends AbstractItem implements MeleeWeapon, Animated {
 
     /** Constructor. */
     public TerminusEst() {
-        super("Terminus Est", new Symbol("&dagger;", RED, null, DARKRED, null));
+        super("Terminus Est", 0L, new Symbol("&dagger;", RED, null, DARKRED, null));
     }
     @Override
     public void onHit(Event event, Cell cell, Agent agent) {

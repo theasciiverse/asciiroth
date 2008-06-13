@@ -68,7 +68,7 @@ public class ForceField extends FlatTerrain implements ColorListener, Animated {
     private final State state;
     
     public ForceField(Direction direction, Color color, State state) {
-        super("Force Field", color, state.isOn() ?
+        super("Force Field", 0L, color, state.isOn() ?
                 ((direction == Direction.NORTH) ? NORTH_SYMBOLS[0] : EAST_SYMBOLS[0]) :
                 ((Terrain)Registry.get().getPiece(Floor.class)).getSymbol());
         this.direction = direction;

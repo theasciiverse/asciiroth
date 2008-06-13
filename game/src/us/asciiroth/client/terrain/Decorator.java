@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
@@ -47,18 +48,18 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      * @param color
      * @param symbol
      */
-    public Decorator(Terrain terrain, Color color, Symbol symbol) {
-        super(terrain.getName(), color, symbol);
+    public Decorator(Terrain terrain, long attributes, Color color, Symbol symbol) {
+        super(terrain.getName(), attributes, color, symbol);
         this.terrain = terrain;
     }
-    public Decorator(Terrain terrain, Symbol symbol) {
-        this(terrain, Color.NONE, symbol);
+    public Decorator(Terrain terrain, long attributes, Symbol symbol) {
+        this(terrain, attributes, NONE, symbol);
     }
-    public Decorator(Terrain terrain, Color color) {
-        this(terrain, color, terrain.getSymbol());
+    public Decorator(Terrain terrain, long attributes, Color color) {
+        this(terrain, attributes, color, terrain.getSymbol());
     }
-    public Decorator(Terrain terrain) {
-        this(terrain, Color.NONE, terrain.getSymbol());
+    public Decorator(Terrain terrain, long attributes) {
+        this(terrain, attributes, NONE, terrain.getSymbol());
     }
     public void onColorEvent(Context ctx, Cell cell) {
         if (terrain instanceof ColorListener) {

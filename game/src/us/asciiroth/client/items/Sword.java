@@ -19,7 +19,7 @@ public class Sword extends AbstractItem implements MeleeWeapon {
 
     /** Constructor. */
     private Sword() {
-        super("Sword", new Symbol("&dagger;", WHITE, null, BLACK, null));
+        super("Sword", 0L, new Symbol("&dagger;", WHITE, null, BLACK, null));
     }
 
     @Override

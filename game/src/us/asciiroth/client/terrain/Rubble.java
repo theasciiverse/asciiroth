@@ -14,7 +14,7 @@ public class Rubble extends FlatTerrain {
 
     /** Constructor. */
     public Rubble() {
-        super("Rubble-Strewn Floor", 
+        super("Rubble-Strewn Floor", 0L, 
             new Symbol("&there4;", NEARBLACK, null, BUILDING_WALL, BUILDING_FLOOR));
     }
     /** Type serializer. */

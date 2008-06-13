@@ -52,7 +52,7 @@ public class EuclideanEngine extends Impassable implements Animated {
      */
     private EuclideanEngine(Color color, State state) {
         // It's really annoying you have to create and toss a symbol here
-        super(color.getName() + " Euclidean Engine", color, 
+        super(color.getName() + " Euclidean Engine", 0L, color, 
             new Symbol("&loz;", color, null, color, BUILDING_FLOOR));
         this.state = state;
         if (state.isOn()) {

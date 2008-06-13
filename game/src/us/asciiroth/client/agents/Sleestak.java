@@ -45,7 +45,7 @@ public class Sleestak extends AbstractAnimatedAgent {
     private final Arrow arrow;
 
     public Sleestak(Color color) {
-        super("Sleestak", color, CombatStats.SLEESTAK_CTBH, new Symbol("S", LIMEGREEN));
+        super("Sleestak", 0L, color, CombatStats.SLEESTAK_CTBH, new Symbol("S", LIMEGREEN));
         this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
     }
     @Override

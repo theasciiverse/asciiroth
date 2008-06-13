@@ -29,7 +29,7 @@ import us.asciiroth.client.core.Symbol;
 public class EuclideanShard extends AbstractItem {
 
     private EuclideanShard(Color color) {
-        super(color.getName() + " Euclidean Shard", color, new Symbol("&diams;", color));
+        super(color.getName() + " Euclidean Shard", 0L, color, new Symbol("&diams;", color));
     }
 
     /** Type serializer. */

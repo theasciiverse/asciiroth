@@ -32,8 +32,8 @@ public abstract class FlatTerrain extends AbstractTerrain {
      * @param name
      * @param symbol
      */
-    public FlatTerrain(String name, Symbol symbol) {
-        super(name, symbol);
+    public FlatTerrain(String name, long attributes, Symbol symbol) {
+        super(name, attributes, symbol);
     }
     /**
      * Constructor.
@@ -41,8 +41,8 @@ public abstract class FlatTerrain extends AbstractTerrain {
      * @param color
      * @param symbol
      */
-    public FlatTerrain(String name, Color color, Symbol symbol) {
-        super(name, color, symbol);
+    public FlatTerrain(String name, long attributes, Color color, Symbol symbol) {
+        super(name, attributes, color, symbol);
     }
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         return (!direction.isVertical());

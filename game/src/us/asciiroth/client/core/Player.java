@@ -18,6 +18,9 @@ package us.asciiroth.client.core;
 import static us.asciiroth.client.core.Color.GREEN;
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.experimental.Attributes.NOT_EDITABLE;
+import static us.asciiroth.client.experimental.Attributes.PLAYER;
+import static us.asciiroth.client.experimental.Attributes.TERRESTRIAL;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -53,6 +56,7 @@ public class Player implements Agent, Animated {
 	private int startY;
     private int damageCountDown;
     private int healCountDown;
+    private long attributes;
     
     private PlayerSymbol symbol;
     
@@ -68,12 +72,18 @@ public class Player implements Agent, Animated {
         this.boardID = boardID;
         this.startX = x;
         this.startY = y;
+        this.attributes = (PLAYER | TERRESTRIAL | NOT_EDITABLE);
         
         // For IM to update key status
         Events.get().fireFlagsChanged(flags);
 	}
     // The player as game state store
-    
+    public boolean is(long attribute) {
+        return (attributes & attribute) == attribute;
+    }
+    public boolean not(long attribute) {
+        return (attributes & attribute) != attribute;
+    }
     public String getName() {
         return name;
     }

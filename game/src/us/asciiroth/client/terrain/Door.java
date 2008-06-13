@@ -50,7 +50,7 @@ public class Door extends AbstractTerrain implements ColorListener {
      * @param state
      */
     private Door(Color color, State state) {
-        super(color.getName() + " Door", color, 
+        super(color.getName() + " Door", 0L, color, 
             (state == State.ON) ? new Symbol("&middot;", color, null, color, BUILDING_FLOOR) :
             (state == State.OFF) ? new Symbol("&middot;", WHITE, color, BUILDING_FLOOR, color) : 
             null

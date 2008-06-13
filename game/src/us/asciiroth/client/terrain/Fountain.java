@@ -41,7 +41,7 @@ public class Fountain extends Impassable implements Animated {
     };
     
     private Fountain() {
-        super("Fountain", SYMBOLS[4]);
+        super("Fountain", 0L, SYMBOLS[4]);
     }
     public boolean randomSeed() {
     	return true;

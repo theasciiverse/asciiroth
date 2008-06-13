@@ -29,7 +29,8 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class MirrorShield extends AbstractItem {
 
     public MirrorShield() {
-        super("The Mirror Shield", new Symbol("&oslash;", WHITE, null, BLACK, null));
+        super("The Mirror Shield", 0L, 
+            new Symbol("&oslash;", WHITE, null, BLACK, null));
     }
 
     public static final Serializer<MirrorShield> SERIALIZER = new TypeOnlySerializer<MirrorShield>() {

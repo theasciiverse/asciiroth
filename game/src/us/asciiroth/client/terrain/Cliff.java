@@ -23,7 +23,7 @@ public class Cliff extends Decorator {
      * @param terrain
      */
     public Cliff(Terrain terrain) {
-        super(terrain);
+        super(terrain, 0L);
     }
     public Terrain proxy(Terrain terrain) {
         return new Cliff(terrain);

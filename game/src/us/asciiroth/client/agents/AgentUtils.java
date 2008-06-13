@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
@@ -87,7 +88,7 @@ public class AgentUtils {
             !(agent instanceof Fence) && 
             !(agent instanceof Pillar)) {
             
-            if (agentLoc.containsPlayer()) {
+            if (agent.is(PLAYER)) {
                 Player player = (Player)agent;
                 if (testResistance(player, Flags.PARALYSIS_RESISTANT)) {
                     return;
@@ -280,8 +281,7 @@ public class AgentUtils {
         }
         // If avoiding LOF, and there's a target cell (Tumbleweed doesn't provide one), 
         // and the target cell's agent is the player...
-        if (targetCell != null && 
-            targetCell.containsPlayer() && 
+        if (targetCell != null && agent.is(PLAYER) && 
             Random.nextInt(100) < targeting.getDodgeBullets()) {
             
             // If the player is wielding a ranged weapon, don't move into the line of fire.

@@ -2,6 +2,7 @@ package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.DARKVIOLET;
 import static us.asciiroth.client.core.Color.NONE;
+import static us.asciiroth.client.experimental.Attributes.NOT_EDITABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -27,7 +28,7 @@ public class Paralyzed extends AgentProxy {
      * @param agent
      */
     public Paralyzed(Agent agent) {
-        super(agent);
+        super(agent, NOT_EDITABLE);
         Symbol sym = agent.getSymbol();
         this.symbol = new Symbol(sym.getEntity(), sym.getColor(false), 
             DARKVIOLET, sym.getColor(true), DARKVIOLET);

@@ -41,7 +41,7 @@ public class ColorTransformer extends FlatTerrain {
     
     private ColorTransformer(Color fromColor, Color toColor) {
         super(fromColor.getName() + " to " + toColor.getName() + " Transformer", 
-            fromColor, new Symbol("2", fromColor, toColor));
+            0L, fromColor, new Symbol("2", fromColor, toColor));
         this.toColor = toColor;
     }
     @Override

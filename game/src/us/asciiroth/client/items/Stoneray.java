@@ -42,7 +42,7 @@ public class Stoneray extends AbstractItem implements Ammunition {
     
     /** Constructor. */
     Stoneray() {
-        super("Stoning Bullet", SYMBOLS[0]);
+        super("Stoning Bullet", 0L, SYMBOLS[0]);
     }
     public int getFlightDistance() {
         return 12;

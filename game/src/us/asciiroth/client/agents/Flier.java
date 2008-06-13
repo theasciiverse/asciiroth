@@ -16,6 +16,6 @@ public abstract class Flier extends AbstractAnimatedAgent {
      * @param symbol
      */
     protected Flier(String name, Color color, int chanceToHit, Symbol symbol) {
-        super(name, color, chanceToHit, symbol);
+        super(name, 0L, color, chanceToHit, symbol);
     }
 }

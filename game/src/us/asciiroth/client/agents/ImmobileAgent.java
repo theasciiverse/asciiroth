@@ -36,7 +36,7 @@ public abstract class ImmobileAgent extends AbstractAgent {
      * @param symbol
      */
     public ImmobileAgent(String name, Symbol symbol) {
-        super(name, NONE, CombatStats.INDESTRUCTIBLE, symbol);
+        super(name, 0L, NONE, CombatStats.INDESTRUCTIBLE, symbol);
     }
     /**
      * Cannot be destroyed by default.

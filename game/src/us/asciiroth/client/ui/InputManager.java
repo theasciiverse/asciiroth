@@ -145,10 +145,6 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
         }
 	}
     
-    /**
-     * 
-     * @param limited	are the allowable actions limited to game controls rather than player control?
-     */
     public void processNextAction() {
         // Need to prevent timers from trying to execute the same action twice, 
         // and need to clear the action so it isn't executed over and over.

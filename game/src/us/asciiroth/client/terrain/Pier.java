@@ -28,7 +28,7 @@ public class Pier extends FlatTerrain {
     
     /** Constructor. */
     private Pier() {
-        super("Pier", new Symbol("&#160", null, PIER));
+        super("Pier", 0L, new Symbol("&#160", null, PIER));
     }
     /** Type serializer. */
     public static final Serializer<Pier> SERIALIZER = new TypeOnlySerializer<Pier>() {

@@ -43,7 +43,7 @@ public class HelmOfTheAsciiroth extends AbstractItem implements Animated {
     
     /** Constructor. */
     public HelmOfTheAsciiroth() {
-        super("The Helm of the Asciiroth", new Symbol("&Omega;", WHITE, null, BLACK, null));
+        super("The Helm of the Asciiroth", 0L, new Symbol("&Omega;", WHITE, null, BLACK, null));
         this.stoneray = (Stoneray)Registry.get().getPiece(Stoneray.class);
     }
     @Override

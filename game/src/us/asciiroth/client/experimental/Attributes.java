@@ -28,7 +28,15 @@ package us.asciiroth.client.experimental;
  *
  */
 public class Attributes {
+    public static final long PLAYER                          = 1 << 0;
     
+    public static final long TERRESTRIAL                     = 1 << 1;
+    public static final long AQUATIC                         = 1 << 2;
+    public static final long LAVITIC                         = 1 << 3;
+
+    public static final long NOT_EDITABLE                    = 1 << 4;
+    
+    /*
     public static final long AMMUNITION                      = 1 << 0;
     public static final long MELEE_WEAPON                    = 1 << 1;
     public static final long RANGED_WEAPON                   = 1 << 2;
@@ -56,16 +64,16 @@ public class Attributes {
     public static final long BONE_TRACKER                    = 1 << 19;
     
     public static final long RANDOM_MOVER                    = 1 << 20;
-    
+    */
     /** This piece is capable of being stonified, set on fire, etc. */
     public static final long ORGANIC                         = 1 << 21;
     
-    private long atts;
     
+    /* Don't remove this.
+     * private long atts;
     public Attributes(long attributes) {
         atts = attributes;
     }
-    
     public void add(long attribute) {
         atts |= attribute;
     }
@@ -78,4 +86,5 @@ public class Attributes {
     public void toggle(long attribute) {
         atts ^= attribute;
     }
+    */
 }

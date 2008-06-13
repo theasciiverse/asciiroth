@@ -15,7 +15,8 @@
  */
 package us.asciiroth.client.terrain;
 
-import us.asciiroth.client.agents.LavaWorm;
+import static us.asciiroth.client.experimental.Attributes.LAVITIC;
+import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
@@ -39,22 +40,22 @@ public class LavaBase extends LowImpassableTerrain {
      * @param symbol
      */
     protected LavaBase(String name, Symbol symbol) {
-        super(name, symbol);
+        super(name, LAVITIC, symbol);
     }
     
     @Override
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return (agent instanceof LavaWorm);
+        return (agent.is(LAVITIC));
     }
     
     @Override
     public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        return (agent instanceof LavaWorm);
+        return (agent.is(LAVITIC));
     }
     
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        if (from.containsPlayer()) {
+        if (agent.is(PLAYER)) {
             Player player = event.getPlayer();
             Item item = player.getBag().getSelected();
             if (item instanceof RedRing) {
@@ -67,21 +68,21 @@ public class LavaBase extends LowImpassableTerrain {
             } else {
                 super.onEnter(event, agent, from, to, dir);
             }
-        } else if (!(agent instanceof LavaWorm)) {
+        } else if (agent.not(LAVITIC)) {
             super.onEnter(event, agent, from, to, dir);
         }
     }
     
     @Override
     public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        if (agent == event.getPlayer()) {
+        if (agent.is(PLAYER)) {
             Item item = event.getPlayer().getBag().getSelected();
             if (item instanceof RedRing) {
                 return;
             } else {
                 super.onExit(event, agent, from, to, dir);
             }
-        } else if (!(agent instanceof LavaWorm)) {
+        } else if (agent.not(LAVITIC)) {
             super.onExit(event, agent, from, to, dir);
         }
     }
