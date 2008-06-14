@@ -17,6 +17,7 @@ package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.SADDLEBROWN;
+import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -41,7 +42,7 @@ public class Tumbleweed extends AbstractAnimatedAgent {
     private final Direction direction;
     
     public Tumbleweed(Direction direction) {
-        super("Tumbleweed", 0L, NONE, CombatStats.INDESTRUCTIBLE, new Symbol("*", SADDLEBROWN));
+        super("Tumbleweed", ORGANIC, NONE, CombatStats.INDESTRUCTIBLE, new Symbol("*", SADDLEBROWN));
         this.direction = direction;
     }
     @Override

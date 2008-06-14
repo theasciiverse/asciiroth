@@ -28,7 +28,7 @@ import us.asciiroth.client.items.AbstractItem;
 import com.google.gwt.user.client.Random;
 
 /**
- * A marker type to weed fish out of the map editor.
+ * Fish.
  *
  */
 public abstract class Fish extends AbstractItem {

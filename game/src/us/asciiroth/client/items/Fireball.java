@@ -3,7 +3,7 @@ package us.asciiroth.client.items;
 import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.YELLOW;
-import static us.asciiroth.client.experimental.Attributes.NOT_EDITABLE;
+import static us.asciiroth.client.experimental.Attributes.AMMUNITION;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -17,7 +17,7 @@ import com.google.gwt.user.client.Random;
  * 
  * TODO: Need to verify that this can be saved.
  */
-public class Fireball extends Grenade implements Ammunition {
+public class Fireball extends Grenade {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
         new Symbol("*", RED),
@@ -28,10 +28,7 @@ public class Fireball extends Grenade implements Ammunition {
     
     /** Constructor. */
     private Fireball() {
-        super("Fireball", NOT_EDITABLE, SYMBOLS[0]);
-    }
-    public int getFlightDistance() {
-        return 14;
+        super("Fireball", AMMUNITION, SYMBOLS[0]);
     }
     @Override
     public Symbol getSymbol() {

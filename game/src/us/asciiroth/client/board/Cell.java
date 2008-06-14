@@ -22,7 +22,6 @@ import java.util.Date;
 import java.util.List;
 
 import us.asciiroth.client.Registry;
-import us.asciiroth.client.agents.AgentProxy;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Bag;
@@ -32,11 +31,11 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.ModifiableSymbol;
 import us.asciiroth.client.core.Piece;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Element;
 
@@ -223,8 +222,8 @@ public class Cell {
         if (agent instanceof Animated) {
             board.addAnimated(x, y, (Animated)agent);
         }
-        // TODO: Remove and replace with an attribute
-        if (agent instanceof Player || (agent instanceof AgentProxy && ((AgentProxy)agent).isPlayer())) {
+        if (agent.is(PLAYER)) {
+            Log.get().debug("Player was set...");
             board.playerX = x;
             board.playerY = y;
             visited = new Date().getTime();
@@ -261,8 +260,7 @@ public class Cell {
             if (agent instanceof Animated) {
                 board.moveAnimated(x, y, agent, next.getX(), next.getY());
             }
-            // TODO: Remove and replace with an attribute! This is getting ridiculous
-            if (agent instanceof Player || (agent instanceof AgentProxy && ((AgentProxy)agent).isPlayer())) {
+            if (agent.is(PLAYER)) {
                 board.playerX = next.getX();
                 board.playerY = next.getY();
                 next.visited = new Date().getTime();

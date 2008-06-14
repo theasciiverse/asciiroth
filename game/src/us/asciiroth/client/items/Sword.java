@@ -2,6 +2,7 @@ package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.experimental.Attributes.MELEE_WEAPON;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.CombatStats;
@@ -15,11 +16,11 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * A sword.
  *
  */
-public class Sword extends AbstractItem implements MeleeWeapon {
+public class Sword extends AbstractItem {
 
     /** Constructor. */
     private Sword() {
-        super("Sword", 0L, new Symbol("&dagger;", WHITE, null, BLACK, null));
+        super("Sword", MELEE_WEAPON, new Symbol("&dagger;", WHITE, null, BLACK, null));
     }
 
     @Override

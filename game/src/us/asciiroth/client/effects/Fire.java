@@ -68,14 +68,12 @@ public class Fire extends AbstractPiece implements Animated, Effect {
     public void onTick(Context ctx, Cell cell, int tick) {
         Agent agent = cell.getAgent();
         if (tick < 5) {
-            // This is that wacky way of saying... it's the player
             if (agent != null && agent.is(PLAYER)) {
                 Game.get().damage(cell, agent, CombatStats.FIRE_DAMAGE);
             }
             Events.get().fireRerender(cell, this, SYMBOLS[tick%4]);
         } else {
             cell.getEffects().remove(this);
-            
             // Fire causes some further changes to terrain.
             if (agent instanceof Tree) {
                 cell.removeAgent(agent);

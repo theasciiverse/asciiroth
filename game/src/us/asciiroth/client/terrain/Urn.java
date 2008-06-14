@@ -18,6 +18,7 @@ package us.asciiroth.client.terrain;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.DARKGOLDENROD;
+import static us.asciiroth.client.experimental.Attributes.MELEE_WEAPON;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -33,7 +34,6 @@ import us.asciiroth.client.effects.Smash;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Arrow;
 import us.asciiroth.client.items.Bullet;
-import us.asciiroth.client.items.MeleeWeapon;
 
 /**
  * A large urn that can have an item inside it. It can be broken with any weapon
@@ -60,7 +60,7 @@ public class Urn extends AbstractTerrain {
         event.cancel();
         if (agent == event.getPlayer()) {
             Item item = event.getPlayer().getBag().getSelected();
-            if (item instanceof MeleeWeapon) {
+            if (item.is(MELEE_WEAPON)) {
                 Events.get().fireMessage(to, "You smash open the urn");
                 smashUrn(to);
             } else {

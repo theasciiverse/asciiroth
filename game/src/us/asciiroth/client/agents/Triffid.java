@@ -16,6 +16,7 @@
 package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.DARKGREEN;
+import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -51,7 +52,7 @@ public class Triffid extends AbstractAnimatedAgent {
     private final PoisonDart dart;
     
     public Triffid(Color color) {
-        super("A Triffid", 0L, color, CombatStats.TRIFFID_CTBH, new Symbol("&#165;", DARKGREEN));
+        super("A Triffid", ORGANIC, color, CombatStats.TRIFFID_CTBH, new Symbol("&#165;", DARKGREEN));
         this.dart = (PoisonDart)Registry.get().getPiece(PoisonDart.class);
     }
     @Override

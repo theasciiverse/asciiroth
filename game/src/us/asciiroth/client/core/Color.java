@@ -106,8 +106,8 @@ public class Color {
     public String toString() {
         // Need to do this so we get consistent output when debugging, otherwise
         // color String can be different.
-        return Util.format("rgb({0},{1},{2})", this.red, this.green, this.blue);
-        // return color;
+        // return Util.format("rgb({0},{1},{2})", this.red, this.green, this.blue);
+        return color;
     }
     
     /**

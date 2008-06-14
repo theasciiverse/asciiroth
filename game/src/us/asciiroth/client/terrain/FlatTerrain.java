@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.experimental.Attributes.TRAVERSABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
@@ -33,7 +34,7 @@ public abstract class FlatTerrain extends AbstractTerrain {
      * @param symbol
      */
     public FlatTerrain(String name, long attributes, Symbol symbol) {
-        super(name, attributes, symbol);
+        super(name, attributes & TRAVERSABLE, symbol);
     }
     /**
      * Constructor.

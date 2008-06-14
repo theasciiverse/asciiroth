@@ -17,6 +17,7 @@ package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -48,7 +49,7 @@ public class GreatOldOne extends AbstractAnimatedAgent {
      * @param color
      */
     public GreatOldOne(Color color) {
-        super("Great Old One", 0L, color, CombatStats.INDESTRUCTIBLE, 
+        super("Great Old One", ORGANIC, color, CombatStats.INDESTRUCTIBLE, 
                 new Symbol("&xi;", WHITE, null, BLACK, null)); 
     }
 

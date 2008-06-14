@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.core;
 
+import static us.asciiroth.client.experimental.Attributes.AMMUNITION;
 import static us.asciiroth.client.experimental.Attributes.PLAYER;
 
 import java.util.HashMap;
@@ -32,7 +33,6 @@ import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.effects.Hit;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.items.Ammunition;
 import us.asciiroth.client.items.RangedWeapon;
 import us.asciiroth.client.store.AirStore;
 import us.asciiroth.client.store.GearsStore;
@@ -419,12 +419,12 @@ public class Game implements HasBoard {
             RangedWeapon weapon = (RangedWeapon)item;
             Event event = createEvent();
             Cell current = board.getCurrentCell();
-            Ammunition ammo = weapon.getAmmunition();
-            shoot(event, current, player, ammo, dir);
+            Item ammo = weapon.getAmmunition();
+            shoot(event, current, player, (Item)ammo, dir);
         }
     }
     
-    public void shoot(Cell agentLoc, Agent agent, Ammunition ammo, Targeting targeting) {
+    public void shoot(Cell agentLoc, Agent agent, Item ammo, Targeting targeting) {
         Direction dir = AgentUtils.getDirectionToCellRangeLimited(
             agentLoc, board.getCurrentCell(), targeting);
         if (dir != null) {
@@ -433,8 +433,8 @@ public class Game implements HasBoard {
         }
     }
 
-    public void shoot(Event event, Cell agentLoc, Agent agent, Ammunition ammo, Direction dir) {
-        InFlightItem flier = new InFlightItem((Item)ammo, dir, agent, ammo.getFlightDistance());
+    public void shoot(Event event, Cell agentLoc, Agent agent, Item ammo, Direction dir) {
+        InFlightItem flier = new InFlightItem(ammo, dir, agent, 100);
         agentLoc.getTerrain().onFlyOver(event, agentLoc, flier);
         if (!event.isCancelled()) {
             agentLoc.getEffects().addInFlightItem(flier);
@@ -474,8 +474,6 @@ public class Game implements HasBoard {
         }
     }
     
-    // TODO: I wonder if onEnter/onExit even have to be called for agents... do they
-    // ever interact with their environment in any way?
     public void agentMove(Event event, Cell agentLoc, Agent agent, Direction direction) {
         Cell next = agentLoc.getAdjacentCell(direction);
         agentLoc.getTerrain().onExit(event, agent, agentLoc, next, direction);
@@ -506,7 +504,7 @@ public class Game implements HasBoard {
         // It has to be agentLoc.getAgent()... don't ask me why.
         agentLoc.moveAgentTo(next, agentLoc.getAgent());
         if (!next.isBagEmpty()) {
-            next.onSteppedOn(event, next, agentLoc.getAgent());
+            next.onSteppedOn(event, next, next.getAgent());
         }
     }
     /**
@@ -622,7 +620,7 @@ public class Game implements HasBoard {
         }
     }
     public void drop(Event event, Cell cell, Item item) {
-        if (item instanceof Ammunition) {
+        if (item.is(AMMUNITION)) {
             item.onThrowEnd(event, cell);
         } else {
             // Clear cancel and test if the terrain allows a drop here, finally,

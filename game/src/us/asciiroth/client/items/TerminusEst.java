@@ -19,6 +19,7 @@ import static us.asciiroth.client.core.Color.DARKORANGE;
 import static us.asciiroth.client.core.Color.DARKRED;
 import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
+import static us.asciiroth.client.experimental.Attributes.MELEE_WEAPON;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -37,11 +38,11 @@ import us.asciiroth.client.util.Util;
  * An artifact and a very capable sword. Taken from Gene Wolfe's 
  * <cite>The Book of the New Sun</cite>. Well worth your time to read.
  */
-public class TerminusEst extends AbstractItem implements MeleeWeapon, Animated {
+public class TerminusEst extends AbstractItem implements Animated {
 
     /** Constructor. */
     public TerminusEst() {
-        super("Terminus Est", 0L, new Symbol("&dagger;", RED, null, DARKRED, null));
+        super("Terminus Est", MELEE_WEAPON, new Symbol("&dagger;", RED, null, DARKRED, null));
     }
     @Override
     public void onHit(Event event, Cell cell, Agent agent) {

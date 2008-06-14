@@ -17,6 +17,7 @@ package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.BLUE;
 import static us.asciiroth.client.core.Color.DARKBLUE;
+import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -54,7 +55,7 @@ public class Optilisk extends AbstractAnimatedAgent {
      * @param color
      */
     public Optilisk(Color color) {
-        super("Optilisk", 0L, color, CombatStats.OPTILISK_CTBH, 
+        super("Optilisk", ORGANIC, color, CombatStats.OPTILISK_CTBH, 
             new Symbol("e", BLUE, null, DARKBLUE, null));
         this.bullet = (Parabullet)Registry.get().getPiece(Parabullet.class);
     }

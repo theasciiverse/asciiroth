@@ -17,6 +17,7 @@ package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.LAVA;
 import static us.asciiroth.client.core.Color.LIGHTPINK;
+import static us.asciiroth.client.experimental.Attributes.LAVITIC;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;
@@ -33,7 +34,7 @@ import us.asciiroth.client.event.Events;
  * like the lava is "spouting". 
  * 
  */
-public class BubblingLava extends LavaBase implements Animated {
+public class BubblingLava extends LowImpassableTerrain implements Animated {
     
     private Lava lava;
     private CellFilter filter = new CellFilter() {
@@ -56,7 +57,7 @@ public class BubblingLava extends LavaBase implements Animated {
     
     /** Constructor. */
     private BubblingLava() {
-        super("Lava", SYMBOLS[0]);
+        super("Lava", LAVITIC, SYMBOLS[0]);
         this.lava = (Lava)Registry.get().getPiece(Lava.class);
     }
     public boolean randomSeed() {

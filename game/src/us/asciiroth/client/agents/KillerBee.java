@@ -1,9 +1,10 @@
 package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.GOLD;
+import static us.asciiroth.client.experimental.Attributes.FLIER;
+import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
@@ -22,14 +23,14 @@ import us.asciiroth.client.core.Symbol;
  * @see us.asciiroth.client.terrain.BeeHive
  *
  */
-public class KillerBee extends Flier implements Animated {
+public class KillerBee extends AbstractAnimatedAgent {
 
     private static final Targeting targeting = new Targeting()
         .attackPlayer(7)
         .moveRandomly();
     
     private KillerBee(Color color) {
-        super("Killer Bee", color, CombatStats.KILLER_BEE_CTBH, new Symbol("a", GOLD));
+        super("Killer Bee", (FLIER | ORGANIC), color, CombatStats.KILLER_BEE_CTBH, new Symbol("a", GOLD));
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 3 == 0) {

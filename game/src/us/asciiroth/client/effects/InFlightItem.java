@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.effects;
 
+import static us.asciiroth.client.experimental.Attributes.AMMUNITION;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
@@ -28,7 +29,6 @@ import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.items.Ammunition;
 
 /**
  *  
@@ -75,7 +75,7 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
         this.squares = squares;
     }
     public boolean isTransient() {
-        return (item instanceof Ammunition);
+        return (item.is(AMMUNITION));
     }
     public boolean isAboveAgent() {
         return false;
@@ -131,9 +131,6 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
     
     protected void endFlight(Event e, Cell cell) {
         cell.getEffects().remove(this);
-        // TODO: item.onFall() is similar to Ammunition... but Ammunition is 
-        // important as a marker interface as it's how we determine a piece is
-        // transient and shouldn't be saved on the board.
         Game.get().drop(e, cell, item);
     }
 }

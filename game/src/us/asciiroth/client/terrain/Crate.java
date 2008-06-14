@@ -38,9 +38,6 @@ import com.google.gwt.user.client.Command;
 /**
  * A large box that can be broken open with a large hammer, to reveal an item. 
  * This essentially hides items on the board.
- * <p>
- * TODO: The fact that the crate just disappears is slightly undesirable, compared
- * to the urn, for example.
  * 
  */
 public class Crate extends AbstractTerrain {

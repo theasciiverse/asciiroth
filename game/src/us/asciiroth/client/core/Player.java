@@ -19,6 +19,7 @@ import static us.asciiroth.client.core.Color.GREEN;
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.WHITE;
 import static us.asciiroth.client.experimental.Attributes.NOT_EDITABLE;
+import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import static us.asciiroth.client.experimental.Attributes.TERRESTRIAL;
 
@@ -27,7 +28,6 @@ import java.util.Map;
 
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.items.Ammunition;
 import us.asciiroth.client.items.MirrorShield;
 import us.asciiroth.client.items.Parabullet;
 import us.asciiroth.client.items.Stoneray;
@@ -72,7 +72,7 @@ public class Player implements Agent, Animated {
         this.boardID = boardID;
         this.startX = x;
         this.startY = y;
-        this.attributes = (PLAYER | TERRESTRIAL | NOT_EDITABLE);
+        this.attributes = (TERRESTRIAL | NOT_EDITABLE | ORGANIC | PLAYER);
         
         // For IM to update key status
         Events.get().fireFlagsChanged(flags);
@@ -175,8 +175,7 @@ public class Player implements Agent, Animated {
         // NOTE: here I think instanceof is appropriate because we're looking for very 
         // specific things, not capabilities.
         if ((item instanceof Parabullet || item instanceof Stoneray) && selected instanceof MirrorShield) {
-            Ammunition ammo = (Ammunition)item;
-            Game.get().shoot(event, itemLoc, this, ammo, dir.getReverseDirection());
+            Game.get().shoot(event, itemLoc, this, item, dir.getReverseDirection());
         }
         // Cancel event after shooting or else shooting itself is canceled
         event.cancel(); 

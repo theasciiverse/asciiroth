@@ -17,6 +17,7 @@ package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.DARKSLATEBLUE;
 import static us.asciiroth.client.core.Color.SLATEBLUE;
+import static us.asciiroth.client.experimental.Attributes.AMMUNITION;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -32,7 +33,6 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.items.Ammunition;
 import us.asciiroth.client.terrain.TerrainUtils;
 
 /**
@@ -84,8 +84,8 @@ public class Hooloovoo extends AbstractAnimatedAgent {
     @Override
     public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir) {
         // Ammo bounces of a Hooloovoo and becomes dangerous to the player
-        if (item instanceof Ammunition) {
-            Game.get().shoot(event, itemLoc, this, (Ammunition)item, dir.getReverseDirection());
+        if (item.is(AMMUNITION)) {
+            Game.get().shoot(event, itemLoc, this, item, dir.getReverseDirection());
             // Cancel event after shooting or else shooting doesn't work because
             // of the canceled event.
             event.cancel(); 

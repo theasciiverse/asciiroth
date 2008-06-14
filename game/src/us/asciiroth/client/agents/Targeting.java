@@ -15,6 +15,9 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.experimental.Attributes.BONE_EATER;
+import us.asciiroth.client.core.Agent;
+
 /**
  * A parameter object that describes how an agent wants to find a target. 
  * The only reason this class is public is that Java has lame packaging 
@@ -30,7 +33,6 @@ public class Targeting {
     private boolean attackPlayer;
     private boolean moveRandomly;
     private boolean trackPlayer;
-    private boolean likesBones;
     
     public Targeting() {
         range = 1;
@@ -42,8 +44,8 @@ public class Targeting {
      * @return  true if this targeting specification only includes directly 
      *          moving toward the player and no other targeting strategy
      */
-    public boolean targetsPlayerDirectly() {
-        return (attackPlayer && !likesBones && !trackPlayer);
+    public boolean targetsPlayerDirectly(Agent agent) {
+        return (attackPlayer && !agent.not(BONE_EATER) && !trackPlayer);
     }
     /**
      * Run away from the player.
@@ -79,15 +81,6 @@ public class Targeting {
         return this;
     }
     /**
-     * This creature likes bones, and if it finds a bone, it will chase after the
-     * bone rather than go after the player.
-     * @return      Targeting
-     */
-    public Targeting likesBones() {
-        this.likesBones = true;
-        return this;
-    }
-    /**
      * Track the player. If the agent moves to within one square of a cell that
      * the player has visited during the current load of the board, and no 
      * better target presents itself, the agent will start following the player's
@@ -117,9 +110,6 @@ public class Targeting {
     }
     boolean getTrackPlayer() {
         return trackPlayer;
-    }
-    boolean getLikesBones() {
-        return likesBones;
     }
     int getDodgeBullets() {
         return dodgeBullets;

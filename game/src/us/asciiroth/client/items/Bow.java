@@ -16,8 +16,10 @@
 package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.SADDLEBROWN;
+import static us.asciiroth.client.experimental.Attributes.RANGED_WEAPON;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -31,10 +33,10 @@ public class Bow extends AbstractItem implements RangedWeapon {
     
     /** Constructor. Public so it can be used in example pieces. */
     public Bow() {
-        super("Bow", 0L, new Symbol("&#41;", SADDLEBROWN));
+        super("Bow", RANGED_WEAPON, new Symbol("&#41;", SADDLEBROWN));
         this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
     }
-    public Ammunition getAmmunition() {
+    public Item getAmmunition() {
         return arrow;
     }
     @Override

@@ -34,7 +34,6 @@ public class GlassEye extends AbstractItem {
     }
     @Override
     public void onSelect(Context context, Cell cell) {
-        // TODO: Message
         AgentUtils.updateAdjacent(context);
     }
     @Override

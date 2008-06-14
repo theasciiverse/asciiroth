@@ -17,6 +17,8 @@ package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.DARKORANGE;
 import static us.asciiroth.client.core.Color.ORANGE;
+import static us.asciiroth.client.experimental.Attributes.BONE_EATER;
+import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -34,11 +36,10 @@ public class LightningLizard extends AbstractAnimatedAgent {
     private static final Targeting moving = new Targeting()
         .attackPlayer(17)
         .dodgeBullets(90)
-        .trackPlayer()
-        .likesBones();
+        .trackPlayer();
     
     public LightningLizard(Color color) {
-        super("Lightning Lizard", 0L, color, CombatStats.LIGHTNING_LIZARD_CTBH, 
+        super("Lightning Lizard", (BONE_EATER | ORGANIC), color, CombatStats.LIGHTNING_LIZARD_CTBH, 
             new Symbol("&weierp;", ORANGE, null, DARKORANGE, null));
     }
     @Override

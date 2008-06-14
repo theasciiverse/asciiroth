@@ -30,9 +30,6 @@ import us.asciiroth.client.terrain.Wall;
  * so that all agents except the player consider that cell impassable, 
  * and will not move through it. This can be used to keep agents in certain
  * areas, if desirable.
- * <p>
- * TODO: If the agent walks right up to the line and the player is standing
- * there, then I think it should attack.
  *
  */
 public class AgentGate extends Decorator {
@@ -50,7 +47,7 @@ public class AgentGate extends Decorator {
     @Override
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         // If the to cell has the player in it, the move is an attack, so do it, otherwise don't
-        return (to.getAgent().is(PLAYER));
+        return (to.getAgent() != null && to.getAgent().is(PLAYER));
     }
     @Override
     public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {

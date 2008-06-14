@@ -16,8 +16,10 @@
 package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.DARKVIOLET;
+import static us.asciiroth.client.experimental.Attributes.RANGED_WEAPON;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -32,10 +34,10 @@ public class Paralyzer extends AbstractItem implements RangedWeapon {
     
     /** Constructor. */
     private Paralyzer() {
-        super("Paralyzer", 0L, new Symbol("&not;", DARKVIOLET));
+        super("Paralyzer", RANGED_WEAPON, new Symbol("&not;", DARKVIOLET));
         this.bullet = (Parabullet)Registry.get().getPiece(Parabullet.class);
     }
-    public Ammunition getAmmunition() {
+    public Item getAmmunition() {
         return bullet;
     }
     @Override

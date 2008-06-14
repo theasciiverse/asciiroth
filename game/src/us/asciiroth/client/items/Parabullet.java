@@ -16,6 +16,7 @@
 package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.DARKVIOLET;
+import static us.asciiroth.client.experimental.Attributes.AMMUNITION;
 import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.agents.AgentProxy;
 import us.asciiroth.client.agents.AgentUtils;
@@ -35,7 +36,7 @@ import com.google.gwt.user.client.Random;
  * A bullet that will paralyze an agent when hit, if the agent isn't resistant
  * to paralysis. 
  */
-public class Parabullet extends AbstractItem implements Ammunition {
+public class Parabullet extends AbstractItem {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
         new Symbol("&#8901;", DARKVIOLET),
@@ -45,10 +46,7 @@ public class Parabullet extends AbstractItem implements Ammunition {
     
     /** Constructor. */
     Parabullet() {
-        super("Paralysis Bullet", 0L, SYMBOLS[0]);
-    }
-    public int getFlightDistance() {
-        return 15;
+        super("Paralysis Bullet", AMMUNITION, SYMBOLS[0]);
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {

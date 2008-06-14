@@ -18,6 +18,8 @@ package us.asciiroth.client.agents.npc;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.PALEVIOLETRED;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.experimental.Attributes.AMMUNITION;
+import static us.asciiroth.client.experimental.Attributes.MELEE_WEAPON;
 import us.asciiroth.client.agents.AbstractAnimatedAgent;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Board;
@@ -30,8 +32,6 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.items.Ammunition;
-import us.asciiroth.client.items.MeleeWeapon;
 
 /**
  * Support for very simple NPC-like behavior. These pieces are currenty experimental.
@@ -89,7 +89,7 @@ public abstract class NPC extends AbstractAnimatedAgent {
         }
         // If state were on then presumably they are all already hostile
         Item item = event.getPlayer().getBag().getSelected();
-        if (item instanceof MeleeWeapon) {
+        if (item.is(MELEE_WEAPON)) {
             alliesBecomeHostile(event.getBoard());    
         }
     }
@@ -102,7 +102,7 @@ public abstract class NPC extends AbstractAnimatedAgent {
         // hit, the new piece is frozen and invisible on the cell. When the
         // NPCs are first going to hostile, just cancel the attack.
         event.cancel();
-        if (item instanceof MeleeWeapon || item instanceof Ammunition) {
+        if (item.is(MELEE_WEAPON) || item.is(AMMUNITION)) {
             // TODO: Here again and absurdly, we don't know where this agent is...
             alliesBecomeHostile(event.getBoard());
         }

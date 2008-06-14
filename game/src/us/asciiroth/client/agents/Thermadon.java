@@ -16,6 +16,8 @@
 package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.FIREBRICK;
+import static us.asciiroth.client.experimental.Attributes.BONE_EATER;
+import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -43,7 +45,6 @@ public class Thermadon extends AbstractAnimatedAgent {
         .dodgeBullets(90)
         .attackPlayer(14)
         .moveRandomly()
-        .likesBones()
         .trackPlayer();
     
     private final Fireball bullet;
@@ -53,7 +54,7 @@ public class Thermadon extends AbstractAnimatedAgent {
      * @param color
      */
     public Thermadon(Color color) {
-        super("Thermadon", 0L, color, CombatStats.THERMADON_CTBH, new Symbol("&ETH;", FIREBRICK));
+        super("Thermadon", (BONE_EATER | ORGANIC), color, CombatStats.THERMADON_CTBH, new Symbol("&ETH;", FIREBRICK));
         this.bullet = (Fireball)Registry.get().getPiece(Fireball.class);
     }
     

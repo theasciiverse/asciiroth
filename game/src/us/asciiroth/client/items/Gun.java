@@ -17,8 +17,10 @@ package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.experimental.Attributes.RANGED_WEAPON;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -32,10 +34,10 @@ public class Gun extends AbstractItem implements RangedWeapon {
     
     /** Constructor. */
     private Gun() {
-        super("Gun", 0L, new Symbol("&not;", WHITE, null, BLACK, null));
+        super("Gun", RANGED_WEAPON, new Symbol("&not;", WHITE, null, BLACK, null));
         this.bullet = (Bullet)Registry.get().getPiece(Bullet.class);
     }
-    public Ammunition getAmmunition() {
+    public Item getAmmunition() {
         return bullet;
     }
     @Override

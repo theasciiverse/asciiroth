@@ -17,6 +17,8 @@ package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.experimental.Attributes.BONE_EATER;
+import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -41,15 +43,14 @@ public class Rhindle extends AbstractAnimatedAgent {
         .dodgeBullets(90)
         .attackPlayer(10)
         .moveRandomly()
-        .trackPlayer()
-        .likesBones();
+        .trackPlayer();
     
     /**
      * Constructor.
      * @param color
      */
     public Rhindle(Color color) {
-        super("Rhindle", 0L, color, CombatStats.SQUEAKY_CTBH, new Symbol("&amp;", WHITE, null, BLACK, null));
+        super("Rhindle", (BONE_EATER | ORGANIC), color, CombatStats.SQUEAKY_CTBH, new Symbol("&amp;", WHITE, null, BLACK, null));
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {

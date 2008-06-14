@@ -16,6 +16,7 @@
 package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.SADDLEBROWN;
+import static us.asciiroth.client.experimental.Attributes.AMMUNITION;
 import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
@@ -33,14 +34,11 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * If this dart hits the player, the player is poisoned, and cannot heal
  * until the poisoning is removed. 
  */
-public class PoisonDart extends AbstractItem implements Ammunition {
+public class PoisonDart extends AbstractItem {
 
     /** Constructor. */
     private PoisonDart() {
-        super("Poison Dart", 0L, new Symbol("&#39;", SADDLEBROWN));
-    }
-    public int getFlightDistance() {
-        return 12;
+        super("Poison Dart", AMMUNITION, new Symbol("&#39;", SADDLEBROWN));
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {

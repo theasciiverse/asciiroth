@@ -17,6 +17,8 @@ package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.MIDNIGHTBLUE;
 import static us.asciiroth.client.core.Color.POWDERBLUE;
+import static us.asciiroth.client.experimental.Attributes.FLIER;
+import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -44,7 +46,7 @@ import us.asciiroth.client.util.Util;
  * not. Corvids fire a color event when they die.
  *
  */
-public class Corvid extends Flier {
+public class Corvid extends AbstractAnimatedAgent {
     
     private static final Symbol[] SYMBOLS = new Symbol[] {
         new Symbol("&and;", POWDERBLUE, null, MIDNIGHTBLUE, null),
@@ -65,7 +67,7 @@ public class Corvid extends Flier {
      * @param item
      */
     public Corvid(Color color, Item item) {
-        super("Corvid", color, CombatStats.CORVID_CTBH, SYMBOLS[0]);
+        super("Corvid", (FLIER | ORGANIC), color, CombatStats.CORVID_CTBH, SYMBOLS[0]);
         this.item = item;
     }
     

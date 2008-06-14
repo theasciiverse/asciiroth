@@ -15,10 +15,12 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.experimental.Attributes.BONE_EATER;
 import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
+import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.items.Bone;
 
 /**
@@ -35,17 +37,19 @@ class TargetingVisitor implements CellVisitor {
     private Cell mostRecentlyVisited;
     private int distance;
     private Targeting targeting;
+    private Agent targeter;
     private Bone bone;
     
     public TargetingVisitor() {
         this.bone = (Bone)Registry.get().getPiece(Bone.class);
     }
     
-    void init(Targeting targeting) {
+    void init(Targeting targeting, Agent targeter) {
         this.targeted = null;
         this.mostRecentlyVisited = null;
         this.distance = 0;
         this.targeting = targeting;
+        this.targeter = targeter;
     }
     Cell getTargetedCell() {
         return this.targeted;
@@ -59,13 +63,11 @@ class TargetingVisitor implements CellVisitor {
     public boolean visit(Cell cell, int range) {
         // Target has been found, but we have no way to bail out of the visitor, 
         // which isn't really desirable.
-        // TODO: Allow the visitors to return a value to bail out... this test
-        // should now be unnecessary
         if (targeted != null) {
             return false;
         }
         // That second empty check has a big impact on the performance of the visitor.
-        if (targeting.getLikesBones() && !cell.isBagEmpty() && cell.getBag().contains(this.bone)) {
+        if (targeter.is(BONE_EATER) && !cell.isBagEmpty() && cell.getBag().contains(this.bone)) {
             targeted = cell;
             distance = range;
             return false;

@@ -17,6 +17,7 @@ package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.experimental.Attributes.MELEE_WEAPON;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.CombatStats;
@@ -30,10 +31,10 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * A crowbar, can be used to open crates, and can also be used as a hammer.
  *
  */
-public class Crowbar extends AbstractItem implements MeleeWeapon {
+public class Crowbar extends AbstractItem {
 
     private Crowbar() {
-        super("Crowbar", 0L, new Symbol("&int;", WHITE, null, BLACK, null));
+        super("Crowbar", MELEE_WEAPON, new Symbol("&int;", WHITE, null, BLACK, null));
     }
 
     @Override

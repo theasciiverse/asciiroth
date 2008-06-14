@@ -15,10 +15,9 @@
  */
 package us.asciiroth.client.core;
 
+import static us.asciiroth.client.experimental.Attributes.WEAPON;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.EmptyHanded;
-import us.asciiroth.client.items.MeleeWeapon;
-import us.asciiroth.client.items.RangedWeapon;
 import us.asciiroth.client.util.Util;
 
 /**
@@ -147,8 +146,7 @@ public class PlayerBag extends Bag<Item> {
     public void selectFirstWeapon() {
         for (int i = 1; i < entries.size(); i++) {
             Bag<Item>.Entry<Item> entry = entries.get(i);
-            if (entry.getPiece() instanceof MeleeWeapon || 
-                entry.getPiece() instanceof RangedWeapon) {
+            if (entry.getPiece().is(WEAPON)) {
                 changeSelection(i);
                 break;
             }

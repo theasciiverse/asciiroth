@@ -42,7 +42,6 @@ public class Sturgeon extends Fish {
             Events.get().fireMessage(event.getBoard().getCurrentCell(), 
                 "(You can already resist paralysis)");
         } else {
-            // TODO: Remove paralysis?
             flags.add(Flags.PARALYSIS_RESISTANT, true);
             Events.get().fireMessage(event.getBoard().getCurrentCell(),
                 "You feel unstoppable...");

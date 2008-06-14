@@ -16,7 +16,9 @@
 package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.RED;
+import static us.asciiroth.client.experimental.Attributes.BONE_EATER;
 import static us.asciiroth.client.experimental.Attributes.LAVITIC;
+import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -29,7 +31,6 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.terrain.LavaBase;
 
 /**
  * An agent that lives and fights in lava (it should not be placed outside
@@ -41,7 +42,6 @@ public class LavaWorm extends AbstractAnimatedAgent implements Animated {
     private static final Targeting targeting = new Targeting()
         .attackPlayer(8)
         .moveRandomly()
-        .likesBones()
         .trackPlayer();
 
     /**
@@ -49,11 +49,12 @@ public class LavaWorm extends AbstractAnimatedAgent implements Animated {
      * @param color     color of event fired when this agent dies
      */
     public LavaWorm(Color color) {
-        super("Lava Worm", LAVITIC, color, CombatStats.LAVA_WORM_CTBH, new Symbol("&pound;", RED));
+        super("Lava Worm", (LAVITIC | BONE_EATER | ORGANIC), color, 
+            CombatStats.LAVA_WORM_CTBH, new Symbol("&pound;", RED));
     }
     @Override
     public boolean canEnter(Direction direction, Cell from, Cell to) {
-        return (to.getApparentTerrain() instanceof LavaBase);
+        return (to.getApparentTerrain().is(LAVITIC));
     }
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {

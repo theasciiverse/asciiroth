@@ -15,7 +15,9 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 import static us.asciiroth.client.experimental.Attributes.PLAYER;
+import static us.asciiroth.client.experimental.Attributes.RANGED_WEAPON;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
@@ -33,9 +35,7 @@ import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.PurpleMushroom;
-import us.asciiroth.client.items.RangedWeapon;
 import us.asciiroth.client.items.fish.Fish;
-import us.asciiroth.client.terrain.Fence;
 
 import com.google.gwt.user.client.Random;
 
@@ -81,13 +81,7 @@ public class AgentUtils {
     }
     
     public static void turnToStone(Cell agentLoc, Agent agent, Color color) {
-        // TODO: This is so error prone. What should I do? Introduce attributes?
-        // Add another marker interface, like Organic?
-        if (!(agent instanceof AgentProxy) && 
-            !(agent instanceof Boulder) && 
-            !(agent instanceof Fence) && 
-            !(agent instanceof Pillar)) {
-            
+        if (agent.is(ORGANIC) && !(agent instanceof AgentProxy)) {
             if (agent.is(PLAYER)) {
                 Player player = (Player)agent;
                 if (testResistance(player, Flags.PARALYSIS_RESISTANT)) {
@@ -170,13 +164,13 @@ public class AgentUtils {
         Cell targetCell = null;
         double actualDistance = 0;
         
-        if (targeting.targetsPlayerDirectly()) {
+        if (targeting.targetsPlayerDirectly(agent)) {
             // This is presumably faster, though I've never clocked it.
             targetCell = agentLoc.getBoard().getCurrentCell();
             dir = getDirectionToCellRangeLimited(agentLoc, targetCell, targeting);
             actualDistance = getDistance(agentLoc, targetCell);
         } else {
-            visitor.init(targeting);
+            visitor.init(targeting, agent);
             agentLoc.getBoard().visitRange(agentLoc, targeting.getRange(), false, visitor);
             dir = getDirectionToCell(agentLoc, visitor.getTargetedCell());
             targetCell = visitor.getTargetedCell();
@@ -226,7 +220,7 @@ public class AgentUtils {
      * @param targeting
      * @return          the closest direction to the indicated direction that the agent is able to move 
      */
-    public static Direction findPathInDirection(Cell agentLoc, Agent agent, Cell targetCell, 
+    public static Direction findPathInDirection(Cell agentLoc, Agent agent, Cell targetCell,
         Direction direction, Targeting targeting) {
         if (isMoveViable(agentLoc, agent, targetCell, direction, targeting)) {
             return direction;
@@ -287,7 +281,7 @@ public class AgentUtils {
             // If the player is wielding a ranged weapon, don't move into the line of fire.
             Player player = (Player)targetCell.getAgent();
             Item selected = player.getBag().getSelected();
-            if ((selected instanceof RangedWeapon || selected instanceof Grenade) && 
+            if ((selected.is(RANGED_WEAPON) || selected instanceof Grenade) && 
                  isStraightPath(next, targetCell)) {
                 return false;
             }

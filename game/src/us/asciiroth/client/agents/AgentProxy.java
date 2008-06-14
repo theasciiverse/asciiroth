@@ -16,11 +16,6 @@ import us.asciiroth.client.core.Symbol;
  * of an agent, usually for a period of time (hence the implementation of the 
  * <code>Animated</code> interface). Examples include paralysis and being turned
  * to stone (or if you prefer, statues that can come to life).
- * <p>
- * TODO: We don't really want an effect here. As elsewhere, we're declaring 
- * effect mostly to get the tick count to start at zero so we can reliably time
- * how long paralyzed is active for. This stand in will actually get serialized
- * because it's an agent.
  *
  */
 public abstract class AgentProxy implements Agent, Animated {
@@ -38,10 +33,10 @@ public abstract class AgentProxy implements Agent, Animated {
         this.attributes = attributes;
     }
     public boolean is(long attribute) {
-        return (attributes & attribute) == attribute;
+    	return (agent.is(attribute) || ((attributes & attribute) == attribute));
     }
     public boolean not(long attribute) {
-        return (attributes & attribute) != attribute;
+    	return (agent.not(attribute) || ((attributes & attribute) != attribute));
     }
     public String getName() {
         return agent.getName();

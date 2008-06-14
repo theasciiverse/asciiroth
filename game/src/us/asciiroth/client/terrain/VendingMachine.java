@@ -54,7 +54,6 @@ public class VendingMachine extends Impassable {
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         event.cancel();
         if (!dir.isDiagonal() && agent.is(PLAYER)) {
-        // if (event.getPlayer() == agent) {
             Player player = event.getPlayer();
             Cell otherSide = to.getAdjacentCell(dir);
             Item otherItem = (Item)otherSide.getBag().last();

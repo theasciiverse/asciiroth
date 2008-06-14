@@ -17,6 +17,7 @@ package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.DARKORCHID;
 import static us.asciiroth.client.core.Color.ORCHID;
+import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -50,7 +51,7 @@ public class Cephalid extends AbstractAnimatedAgent {
     private final Stoneray stoneray;
     
     public Cephalid(Color color) {
-        super("Cephalid", 0L, color, CombatStats.CEPHALID_CTBH, 
+        super("Cephalid", ORGANIC, color, CombatStats.CEPHALID_CTBH, 
             new Symbol("&euro", ORCHID, null, DARKORCHID, null));
         this.stoneray = (Stoneray)Registry.get().getPiece(Stoneray.class);
     }

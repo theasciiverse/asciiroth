@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client;
 
+import static us.asciiroth.client.experimental.Attributes.AMMUNITION;
 import static us.asciiroth.client.experimental.Attributes.NOT_EDITABLE;
 
 import java.util.HashMap;
@@ -60,7 +61,6 @@ import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.effects.Fire;
-import us.asciiroth.client.items.Ammunition;
 import us.asciiroth.client.items.Arrow;
 import us.asciiroth.client.items.BlueRing;
 import us.asciiroth.client.items.Bone;
@@ -313,9 +313,9 @@ public class Registry {
         for (Map.Entry<String, Serializer<?>> entry : sers.entrySet()) {
             String key = entry.getKey();
             Serializer<?> s = entry.getValue();
-            if ((s.example() instanceof Ammunition) || 
-                (s.example() instanceof Effect) || 
-                (s.example().is(NOT_EDITABLE))) {
+            if ((s.example().is(AMMUNITION)) || 
+                (s.example().is(NOT_EDITABLE)) || 
+                (s.example() instanceof Effect)) {
                     continue; 
             }
             

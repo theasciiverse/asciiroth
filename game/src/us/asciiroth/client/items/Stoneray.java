@@ -18,6 +18,7 @@ package us.asciiroth.client.items;
 import static us.asciiroth.client.core.Color.BLUE;
 import static us.asciiroth.client.core.Color.LIGHTBLUE;
 import static us.asciiroth.client.core.Color.NONE;
+import static us.asciiroth.client.experimental.Attributes.AMMUNITION;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -33,7 +34,7 @@ import com.google.gwt.user.client.Random;
  * much <em>Game Over</em>. However, paralysis resistance will prevent being 
  * turned to stone.
  */
-public class Stoneray extends AbstractItem implements Ammunition {
+public class Stoneray extends AbstractItem {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
         new Symbol("&times;", LIGHTBLUE, null, BLUE, null),
@@ -42,10 +43,7 @@ public class Stoneray extends AbstractItem implements Ammunition {
     
     /** Constructor. */
     Stoneray() {
-        super("Stoning Bullet", 0L, SYMBOLS[0]);
-    }
-    public int getFlightDistance() {
-        return 12;
+        super("Stoning Bullet", AMMUNITION, SYMBOLS[0]);
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {

@@ -16,6 +16,7 @@
 package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.SADDLEBROWN;
+import static us.asciiroth.client.experimental.Attributes.AMMUNITION;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.CombatStats;
@@ -28,14 +29,11 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /**
  * An arrow.
  */
-public class Arrow extends AbstractItem implements Ammunition {
+public class Arrow extends AbstractItem {
 
     /** Constructor. */
     Arrow() {
-        super("Arrow", 0L, new Symbol("&#39;", SADDLEBROWN));
-    }
-    public int getFlightDistance() {
-        return 14;
+        super("Arrow", AMMUNITION, new Symbol("&#39;", SADDLEBROWN));
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {

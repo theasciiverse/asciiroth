@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.experimental.Attributes.TRAVERSABLE;
+
 import java.util.List;
 
 import us.asciiroth.client.Registry;
@@ -24,7 +26,6 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Terrain;
-import us.asciiroth.client.terrain.grasses.Grass;
 
 import com.google.gwt.user.client.Random;
 
@@ -45,21 +46,16 @@ public class TerrainUtils {
     
     
     /**
-     * Find a random cell that an agent or item could be safely placed on. Used 
-     * when determining a random teleport location.
+     * Find a random cell that an item could be placed on that the player should 
+     * be able to enter in order to pick up the item (cells that have traversable
+     * terrain). Because this could include squares with agents that are not actually
+     * movable, we also avoid cells with agents on them at the time we look.
      * @param board
      * @return  a cell that can take an agent or item 
      */
     public static Cell findRandomCell(Board board) {
         Cell found = null;
-        while (found == null || (
-              !(found.getApparentTerrain() instanceof Floor) &&
-              !(found.getApparentTerrain() instanceof Grass) && 
-              !(found.getApparentTerrain() instanceof Bushes) &&
-              !(found.getApparentTerrain() instanceof Forest) &&
-              !(found.getApparentTerrain() instanceof Sand) &&
-              !(found.getApparentTerrain() instanceof Cloud)
-        )) {
+        while (found == null || found.getTerrain().not(TRAVERSABLE) || found.getAgent() != null) {
             int x = Random.nextInt(Board.COLUMNS);
             int y = Random.nextInt(Board.ROWS);
             found = board.getCellAt(x, y);

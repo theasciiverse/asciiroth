@@ -16,6 +16,8 @@
 package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.LIMEGREEN;
+import static us.asciiroth.client.experimental.Attributes.BONE_EATER;
+import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -39,13 +41,12 @@ public class Sleestak extends AbstractAnimatedAgent {
         .dodgeBullets(90)
         .attackPlayer(12)
         .moveRandomly()
-        .trackPlayer()
-        .likesBones();
+        .trackPlayer();
 
     private final Arrow arrow;
 
     public Sleestak(Color color) {
-        super("Sleestak", 0L, color, CombatStats.SLEESTAK_CTBH, new Symbol("S", LIMEGREEN));
+        super("Sleestak", (BONE_EATER | ORGANIC), color, CombatStats.SLEESTAK_CTBH, new Symbol("S", LIMEGREEN));
         this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
     }
     @Override

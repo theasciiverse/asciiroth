@@ -16,12 +16,12 @@
 package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.RED;
+import static us.asciiroth.client.experimental.Attributes.LAVITIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
-import us.asciiroth.client.terrain.LavaBase;
 
 /**
  * When this ring is worn, the player can move through lava. However, 
@@ -36,19 +36,19 @@ public class RedRing extends AbstractItem {
     
     @Override
     public void onDeselect(Event event, Cell cell) {
-        if (cell.getApparentTerrain() instanceof LavaBase) {
+        if (cell.getApparentTerrain().is(LAVITIC)) {
             event.cancel("Are you kidding? You'd fry!");
         }
     }
     @Override
     public void onThrow(Event event, Cell cell) {
-        if (cell.getApparentTerrain() instanceof LavaBase) {
+        if (cell.getApparentTerrain().is(LAVITIC)) {
             event.cancel("That would be suicide");
         }
     }
     @Override
     public void onDrop(Event event, Cell cell) {
-        if (cell.getApparentTerrain() instanceof LavaBase) {
+        if (cell.getApparentTerrain().is(LAVITIC)) {
             event.cancel("That would be suicide");
         }
     }

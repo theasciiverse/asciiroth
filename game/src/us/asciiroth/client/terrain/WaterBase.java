@@ -16,6 +16,7 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.experimental.Attributes.AQUATIC;
+import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
@@ -41,25 +42,32 @@ public class WaterBase extends LowImpassableTerrain {
     
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        Player player = event.getPlayer();
-        Item item = player.getBag().getSelected();
-        if (item instanceof BlueRing) {
-            String flag = Util.getType(BlueRing.class);
-            if (player.getFlags().not(flag)) {
-                player.getFlags().add(flag, false);
-                Events.get().fireModalMessage("Gulp... you can breathe! But whatever you do, don't take that ring off!");
+        if (agent.is(PLAYER)) {
+            Player player = event.getPlayer();
+            Item item = player.getBag().getSelected();
+            if (item instanceof BlueRing) {
+                String flag = Util.getType(BlueRing.class);
+                if (player.getFlags().not(flag)) {
+                    player.getFlags().add(flag, false);
+                    Events.get().fireModalMessage("Gulp... you can breathe! But whatever you do, don't take that ring off!");
+                }
             }
-            return;
+        } else if (agent.not(AQUATIC)) {
+            super.onEnter(event, agent, from, to, dir);    
         }
-        super.onEnter(event, agent, from, to, dir);
     }
 
     @Override
     public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        Item item = event.getPlayer().getBag().getSelected();
-        if (item instanceof BlueRing) {
-            return;
+        if (agent.is(PLAYER)) {
+            Item item = event.getPlayer().getBag().getSelected();
+            if (item instanceof BlueRing) {
+                return;
+            } else {
+                super.onExit(event, agent, from, to, dir);    
+            }
+        } else if (agent.not(AQUATIC)) {
+            super.onExit(event, agent, from, to, dir);
         }
-        super.onExit(event, agent, from, to, dir);
     }
 }

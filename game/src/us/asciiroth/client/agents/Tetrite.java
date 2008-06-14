@@ -17,7 +17,10 @@ package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.DARKSEAGREEN;
 import static us.asciiroth.client.core.Color.MEDIUMSEAGREEN;
+import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.SEAGREEN;
+import static us.asciiroth.client.experimental.Attributes.BONE_EATER;
+import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 
 import java.util.List;
 
@@ -26,7 +29,6 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
@@ -48,7 +50,6 @@ public class Tetrite extends AbstractAnimatedAgent {
     private static final Targeting targeting = new Targeting()
         .dodgeBullets(50)
         .attackPlayer(14)
-        .likesBones()
         .moveRandomly();
     
     private final int generation;
@@ -57,7 +58,7 @@ public class Tetrite extends AbstractAnimatedAgent {
      * Constructor.
      */
     public Tetrite(int generation) {
-        super("Tetrite", 0L, Color.NONE, CombatStats.TETRITE_CTBH,
+        super("Tetrite", (BONE_EATER | ORGANIC), NONE, CombatStats.TETRITE_CTBH,
             (generation == 0) ? new Symbol("&part;", SEAGREEN) :
             (generation == 1) ? new Symbol("&part;", MEDIUMSEAGREEN) :
             new Symbol("&part;", DARKSEAGREEN));
