@@ -15,9 +15,9 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Attributes.LAVITIC;
 import static us.asciiroth.client.core.Color.LAVA;
 import static us.asciiroth.client.core.Color.LIGHTPINK;
-import static us.asciiroth.client.experimental.Attributes.LAVITIC;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;

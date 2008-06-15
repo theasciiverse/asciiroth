@@ -1,11 +1,11 @@
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Attributes.PLAYER;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.BUILDING_WALL;
 import static us.asciiroth.client.core.Color.NEARBLACK;
 import static us.asciiroth.client.core.Color.WHITE;
-import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;

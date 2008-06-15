@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.items.fish;
 
-import static us.asciiroth.client.experimental.Attributes.NOT_EDITABLE;
+import static us.asciiroth.client.core.Attributes.NOT_EDITABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.CombatStats;

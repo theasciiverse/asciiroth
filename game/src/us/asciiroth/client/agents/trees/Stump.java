@@ -15,10 +15,10 @@
  */
 package us.asciiroth.client.agents.trees;
 
+import static us.asciiroth.client.core.Attributes.ORGANIC;
+import static us.asciiroth.client.core.Attributes.PENETRABLE;
 import static us.asciiroth.client.core.Color.BURNTWOOD;
 import static us.asciiroth.client.core.Color.SADDLEBROWN;
-import static us.asciiroth.client.experimental.Attributes.ORGANIC;
-import static us.asciiroth.client.experimental.Attributes.PENETRABLE;
 import us.asciiroth.client.agents.ImmobileAgent;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;

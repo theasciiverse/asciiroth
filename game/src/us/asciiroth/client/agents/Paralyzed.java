@@ -1,9 +1,9 @@
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Attributes.NOT_EDITABLE;
+import static us.asciiroth.client.core.Attributes.PARALYZED;
 import static us.asciiroth.client.core.Color.DARKVIOLET;
 import static us.asciiroth.client.core.Color.NONE;
-import static us.asciiroth.client.experimental.Attributes.NOT_EDITABLE;
-import static us.asciiroth.client.experimental.Attributes.PARALYZED;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;

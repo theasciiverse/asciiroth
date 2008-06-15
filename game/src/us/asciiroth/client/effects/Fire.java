@@ -15,11 +15,11 @@
  */
 package us.asciiroth.client.effects;
 
+import static us.asciiroth.client.core.Attributes.AQUATIC;
+import static us.asciiroth.client.core.Attributes.PLAYER;
 import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.YELLOW;
-import static us.asciiroth.client.experimental.Attributes.AQUATIC;
-import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.trees.Stump;
 import us.asciiroth.client.agents.trees.Tree;

@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Attributes.ORGANIC;
 import static us.asciiroth.client.core.Color.DARKGREEN;
-import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;

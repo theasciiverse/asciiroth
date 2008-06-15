@@ -15,9 +15,9 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Attributes.AQUATIC;
+import static us.asciiroth.client.core.Attributes.WATER_RESISTANT;
 import static us.asciiroth.client.core.Color.BLUE;
-import static us.asciiroth.client.experimental.Attributes.AQUATIC;
-import static us.asciiroth.client.experimental.Attributes.WATER_RESISTANT;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;

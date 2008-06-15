@@ -15,11 +15,11 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Attributes.MELEE_WEAPON;
 import static us.asciiroth.client.core.Color.DARKORANGE;
 import static us.asciiroth.client.core.Color.DARKRED;
 import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
-import static us.asciiroth.client.experimental.Attributes.MELEE_WEAPON;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;

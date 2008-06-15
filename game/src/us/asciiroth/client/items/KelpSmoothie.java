@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Attributes.POISON_RESISTANT;
 import static us.asciiroth.client.core.Color.CHARTREUSE;
-import static us.asciiroth.client.experimental.Attributes.POISON_RESISTANT;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;

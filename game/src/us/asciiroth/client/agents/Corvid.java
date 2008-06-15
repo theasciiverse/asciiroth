@@ -15,11 +15,11 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Attributes.FLIER;
+import static us.asciiroth.client.core.Attributes.ORGANIC;
+import static us.asciiroth.client.core.Attributes.THEFT_RESISTANT;
 import static us.asciiroth.client.core.Color.MIDNIGHTBLUE;
 import static us.asciiroth.client.core.Color.POWDERBLUE;
-import static us.asciiroth.client.experimental.Attributes.FLIER;
-import static us.asciiroth.client.experimental.Attributes.ORGANIC;
-import static us.asciiroth.client.experimental.Attributes.THEFT_RESISTANT;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;

@@ -15,13 +15,13 @@
  */
 package us.asciiroth.client.core;
 
+import static us.asciiroth.client.core.Attributes.NOT_EDITABLE;
+import static us.asciiroth.client.core.Attributes.ORGANIC;
+import static us.asciiroth.client.core.Attributes.PLAYER;
+import static us.asciiroth.client.core.Attributes.TERRESTRIAL;
 import static us.asciiroth.client.core.Color.GREEN;
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.WHITE;
-import static us.asciiroth.client.experimental.Attributes.NOT_EDITABLE;
-import static us.asciiroth.client.experimental.Attributes.ORGANIC;
-import static us.asciiroth.client.experimental.Attributes.PLAYER;
-import static us.asciiroth.client.experimental.Attributes.TERRESTRIAL;
 
 import java.util.HashMap;
 import java.util.Map;

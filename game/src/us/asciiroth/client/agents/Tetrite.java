@@ -15,12 +15,12 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Attributes.BONE_EATER;
+import static us.asciiroth.client.core.Attributes.ORGANIC;
 import static us.asciiroth.client.core.Color.DARKSEAGREEN;
 import static us.asciiroth.client.core.Color.MEDIUMSEAGREEN;
 import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.SEAGREEN;
-import static us.asciiroth.client.experimental.Attributes.BONE_EATER;
-import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 
 import java.util.List;
 

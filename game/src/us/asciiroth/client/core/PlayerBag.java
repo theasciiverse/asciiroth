@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.core;
 
-import static us.asciiroth.client.experimental.Attributes.WEAPON;
+import static us.asciiroth.client.core.Attributes.WEAPON;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.EmptyHanded;
 import us.asciiroth.client.util.Util;

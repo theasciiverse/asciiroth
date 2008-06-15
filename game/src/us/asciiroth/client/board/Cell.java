@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.board;
 
-import static us.asciiroth.client.experimental.Attributes.PLAYER;
+import static us.asciiroth.client.core.Attributes.PLAYER;
 
 import java.util.ArrayList;
 import java.util.Date;

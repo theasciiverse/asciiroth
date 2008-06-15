@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Attributes.LAVITIC;
 import static us.asciiroth.client.core.Color.LAVA;
-import static us.asciiroth.client.experimental.Attributes.LAVITIC;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;

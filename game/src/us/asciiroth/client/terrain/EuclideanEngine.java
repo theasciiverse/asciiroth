@@ -15,11 +15,11 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Attributes.EUCLIDEAN_ONE;
+import static us.asciiroth.client.core.Attributes.EUCLIDEAN_THREE;
+import static us.asciiroth.client.core.Attributes.EUCLIDEAN_TWO;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
-import static us.asciiroth.client.experimental.Attributes.EUCLIDEAN_ONE;
-import static us.asciiroth.client.experimental.Attributes.EUCLIDEAN_THREE;
-import static us.asciiroth.client.experimental.Attributes.EUCLIDEAN_TWO;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;
 import us.asciiroth.client.core.Agent;

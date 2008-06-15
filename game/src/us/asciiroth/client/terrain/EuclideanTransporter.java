@@ -1,9 +1,9 @@
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Attributes.PLAYER;
 import static us.asciiroth.client.core.Color.BLUE;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.RED;
-import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;

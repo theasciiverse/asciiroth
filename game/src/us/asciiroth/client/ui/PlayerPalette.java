@@ -15,10 +15,10 @@
  */
 package us.asciiroth.client.ui;
 
+import us.asciiroth.client.core.Attributes;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.event.FlagsListener;
 import us.asciiroth.client.event.PlayerListener;
-import us.asciiroth.client.experimental.Attributes;
 
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.HTML;

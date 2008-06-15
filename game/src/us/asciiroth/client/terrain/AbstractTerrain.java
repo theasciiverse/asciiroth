@@ -1,6 +1,6 @@
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.experimental.Attributes.TRAVERSABLE;
+import static us.asciiroth.client.core.Attributes.TRAVERSABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;

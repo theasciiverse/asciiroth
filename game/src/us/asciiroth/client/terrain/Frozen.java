@@ -1,7 +1,7 @@
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Attributes.AQUATIC;
 import static us.asciiroth.client.core.Color.LIGHTBLUE;
-import static us.asciiroth.client.experimental.Attributes.AQUATIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;

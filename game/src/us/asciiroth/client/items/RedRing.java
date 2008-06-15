@@ -15,9 +15,9 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Attributes.FIRE_RESISTANT;
+import static us.asciiroth.client.core.Attributes.LAVITIC;
 import static us.asciiroth.client.core.Color.RED;
-import static us.asciiroth.client.experimental.Attributes.FIRE_RESISTANT;
-import static us.asciiroth.client.experimental.Attributes.LAVITIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;

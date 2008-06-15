@@ -15,14 +15,14 @@
  */
 package us.asciiroth.client.ui;
 
-import static us.asciiroth.client.experimental.Attributes.PARALYZED;
-import static us.asciiroth.client.experimental.Attributes.TURNED_TO_STONE;
+import static us.asciiroth.client.core.Attributes.PARALYZED;
+import static us.asciiroth.client.core.Attributes.TURNED_TO_STONE;
+import us.asciiroth.client.core.Attributes;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.event.FlagsListener;
 import us.asciiroth.client.event.GameListener;
-import us.asciiroth.client.experimental.Attributes;
 
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Event;

@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.experimental.Attributes.BONE_EATER;
+import static us.asciiroth.client.core.Attributes.BONE_EATER;
 import us.asciiroth.client.core.Agent;
 
 /**

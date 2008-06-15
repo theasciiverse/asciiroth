@@ -1,9 +1,9 @@
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Attributes.BONE_EATER;
+import static us.asciiroth.client.core.Attributes.ORGANIC;
 import static us.asciiroth.client.core.Color.DARKSLATEBLUE;
 import static us.asciiroth.client.core.Color.SILVER;
-import static us.asciiroth.client.experimental.Attributes.BONE_EATER;
-import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;

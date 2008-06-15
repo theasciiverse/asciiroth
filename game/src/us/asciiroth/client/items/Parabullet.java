@@ -15,11 +15,11 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Attributes.AMMUNITION;
+import static us.asciiroth.client.core.Attributes.PARALYSIS_RESISTANT;
+import static us.asciiroth.client.core.Attributes.PARALYZED;
+import static us.asciiroth.client.core.Attributes.PLAYER;
 import static us.asciiroth.client.core.Color.DARKVIOLET;
-import static us.asciiroth.client.experimental.Attributes.AMMUNITION;
-import static us.asciiroth.client.experimental.Attributes.PARALYSIS_RESISTANT;
-import static us.asciiroth.client.experimental.Attributes.PARALYZED;
-import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.agents.AgentProxy;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.agents.Paralyzed;

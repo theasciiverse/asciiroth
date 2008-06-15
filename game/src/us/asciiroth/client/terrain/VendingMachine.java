@@ -15,11 +15,11 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Attributes.PLAYER;
 import static us.asciiroth.client.core.Color.BUILDING_WALL;
 import static us.asciiroth.client.core.Color.GOLD;
 import static us.asciiroth.client.core.Color.GOLDENROD;
 import static us.asciiroth.client.core.Color.NEARBLACK;
-import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;

@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.agents.trees;
 
-import static us.asciiroth.client.experimental.Attributes.ORGANIC;
+import static us.asciiroth.client.core.Attributes.ORGANIC;
 import us.asciiroth.client.agents.ImmobileAgent;
 import us.asciiroth.client.core.Symbol;
 

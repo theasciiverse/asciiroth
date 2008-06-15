@@ -1,8 +1,8 @@
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Attributes.FLIER;
+import static us.asciiroth.client.core.Attributes.ORGANIC;
 import static us.asciiroth.client.core.Color.GOLD;
-import static us.asciiroth.client.experimental.Attributes.FLIER;
-import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;

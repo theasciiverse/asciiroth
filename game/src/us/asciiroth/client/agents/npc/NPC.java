@@ -15,11 +15,11 @@
  */
 package us.asciiroth.client.agents.npc;
 
+import static us.asciiroth.client.core.Attributes.AMMUNITION;
+import static us.asciiroth.client.core.Attributes.MELEE_WEAPON;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.PALEVIOLETRED;
 import static us.asciiroth.client.core.Color.WHITE;
-import static us.asciiroth.client.experimental.Attributes.AMMUNITION;
-import static us.asciiroth.client.experimental.Attributes.MELEE_WEAPON;
 import us.asciiroth.client.agents.AbstractAnimatedAgent;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Board;

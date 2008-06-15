@@ -15,9 +15,9 @@
  */
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.experimental.Attributes.PENETRABLE;
-import static us.asciiroth.client.experimental.Attributes.PLAYER;
-import static us.asciiroth.client.experimental.Attributes.PUSHABLE;
+import static us.asciiroth.client.core.Attributes.PENETRABLE;
+import static us.asciiroth.client.core.Attributes.PLAYER;
+import static us.asciiroth.client.core.Attributes.PUSHABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;

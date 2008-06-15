@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.items.fish;
 
+import static us.asciiroth.client.core.Attributes.THEFT_RESISTANT;
 import static us.asciiroth.client.core.Color.SILVER;
-import static us.asciiroth.client.experimental.Attributes.THEFT_RESISTANT;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;

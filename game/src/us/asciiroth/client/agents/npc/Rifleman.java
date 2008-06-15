@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.agents.npc;
 
-import static us.asciiroth.client.experimental.Attributes.MELEE_WEAPON;
-import static us.asciiroth.client.experimental.Attributes.PLAYER;
+import static us.asciiroth.client.core.Attributes.MELEE_WEAPON;
+import static us.asciiroth.client.core.Attributes.PLAYER;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Cell;
