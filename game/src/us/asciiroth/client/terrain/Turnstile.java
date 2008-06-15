@@ -78,10 +78,12 @@ public class Turnstile extends AbstractTerrain implements Animated, ColorListene
     public Direction getDirection() {
         return direction;
     }
+    @Override
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         // this.direction must be EAST or WEST
         return (this.direction == direction);
     }
+    @Override
     public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         // this.direction must be EAST or WEST
         return (this.direction == direction);

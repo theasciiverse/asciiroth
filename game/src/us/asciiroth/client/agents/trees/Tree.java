@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents.trees;
 
+import static us.asciiroth.client.experimental.Attributes.ORGANIC;
 import us.asciiroth.client.agents.ImmobileAgent;
 import us.asciiroth.client.core.Symbol;
 
@@ -24,6 +25,6 @@ import us.asciiroth.client.core.Symbol;
  */
 public class Tree extends ImmobileAgent {
     public Tree(String name, Symbol symbol) {
-        super(name, symbol);
+        super(name, ORGANIC, symbol);
     }
 }

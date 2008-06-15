@@ -49,12 +49,6 @@ public class Urn extends AbstractTerrain {
             new Symbol("u", DARKGOLDENROD, BLACK, DARKGOLDENROD, BUILDING_FLOOR));
         this.item = item;
     }
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return false;
-    }
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        return false;
-    }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         event.cancel();

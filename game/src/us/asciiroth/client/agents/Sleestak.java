@@ -53,10 +53,6 @@ public class Sleestak extends AbstractAnimatedAgent {
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.SLEESTAK_DAMAGE);
     }
-    @Override
-    public void onDie(Event event, Cell agentLoc) {
-        event.getBoard().fireColorEvent(event, color);
-    }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 12 == 0) {
             Game.get().agentMove(cell, this, moving);

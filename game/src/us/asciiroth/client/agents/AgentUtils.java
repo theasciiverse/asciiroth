@@ -16,8 +16,11 @@
 package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.experimental.Attributes.ORGANIC;
+import static us.asciiroth.client.experimental.Attributes.PARALYSIS_RESISTANT;
 import static us.asciiroth.client.experimental.Attributes.PLAYER;
+import static us.asciiroth.client.experimental.Attributes.POISONED;
 import static us.asciiroth.client.experimental.Attributes.RANGED_WEAPON;
+import static us.asciiroth.client.experimental.Attributes.TURNED_TO_STONE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
@@ -27,7 +30,6 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.State;
@@ -61,7 +63,8 @@ public class AgentUtils {
      * @return          true if the player has the flag or item
      */
     public static boolean matchesPlayer(Player player, String token) {
-        return (player.getFlags().is(token) || player.getBag().getByName(token) != null);
+        // return (player.getFlags().is(token) || player.getBag().getByName(token) != null);
+        return (player.getBag().getByName(token) != null);
     }
     
     /**
@@ -84,10 +87,12 @@ public class AgentUtils {
         if (agent.is(ORGANIC) && !(agent instanceof AgentProxy)) {
             if (agent.is(PLAYER)) {
                 Player player = (Player)agent;
-                if (testResistance(player, Flags.PARALYSIS_RESISTANT)) {
+                if (testResistance(player, PARALYSIS_RESISTANT)) {
                     return;
                 }
-                player.getFlags().add(Flags.TURNED_TO_STONE, true);
+                // Wonder what this is used for...
+                player.add(TURNED_TO_STONE);
+                // player.getFlags().add(Flags.TURNED_TO_STONE, true);
             }
         	// NPC or something else turned to stone
             Statue s = new Statue(agent, color);
@@ -98,7 +103,8 @@ public class AgentUtils {
     public static void heal(Event event, Item healer, int amount) {
         Player player = event.getPlayer();
         int currentValue = player.changeHealth(0);
-        if (player.getFlags().is(Flags.POISONED)) {
+        if (player.is(POISONED)) {
+        // if (player.getFlags().is(Flags.POISONED)) {
             event.cancel("You can't heal, you're poisoned.");
         } else if (currentValue == Player.MAX_HEALTH) {
             if (healer instanceof Fish) {
@@ -116,20 +122,30 @@ public class AgentUtils {
     
     public static void curePoison(Event event, Item healer) {
         Player player = event.getPlayer();
-        if (player.getFlags().not(Flags.POISONED)) {
+        if (player.not(POISONED)) {
+        // if (player.getFlags().not(Flags.POISONED)) {
             if (healer instanceof PurpleMushroom) {
                 event.cancel("Let's not eat strange fungus until we're really desperate, shall we?");    
             } else {
                 event.cancel("If you were poisoned, this would have cured it");
             }
         } else {
-            player.getFlags().remove(Flags.POISONED);
+            player.remove(POISONED);
+            // player.getFlags().remove(Flags.POISONED);
             Events.get().fireModalMessage("The sick feeling goes away. ");
             player.getBag().remove(healer);
         }
     }
 
-    public static boolean testResistance(Player player, String resistance) {
+    public static boolean testResistance(Player player, long resistance) {
+        if (player.is(resistance)) {
+            if (Random.nextInt(100) < 5) {
+                player.remove(resistance);
+            }
+            return true;
+        }
+        return false;
+        /*
         if (player.getFlags().is(resistance)) {
             if (Random.nextInt(100) < 5) {
                 player.getFlags().remove(resistance);
@@ -137,6 +153,7 @@ public class AgentUtils {
             return true;
         }
         return false;
+        */
     }
     
     public static Agent getAgentOtherState(Agent agent, State state) {

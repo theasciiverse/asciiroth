@@ -16,6 +16,7 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.OCEAN;
+import static us.asciiroth.client.experimental.Attributes.AQUATIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
@@ -28,15 +29,15 @@ import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.BlueRing;
 
 /** Ocean. */
-public class Ocean extends WaterBase {
+public class Ocean extends LowImpassableTerrain {
     
     /** Constructor. */
     protected Ocean() {
-        super("Ocean", new Symbol("&#160;", null, OCEAN));
+        super("Ocean", AQUATIC, new Symbol("&#160;", null, OCEAN));
     }
     
     protected Ocean(Symbol symbol) {
-        super("Ocean", symbol);
+        super("Ocean", AQUATIC, symbol);
     }
     
     @Override

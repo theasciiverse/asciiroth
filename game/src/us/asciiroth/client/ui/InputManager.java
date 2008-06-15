@@ -15,12 +15,14 @@
  */
 package us.asciiroth.client.ui;
 
+import static us.asciiroth.client.experimental.Attributes.PARALYZED;
+import static us.asciiroth.client.experimental.Attributes.TURNED_TO_STONE;
 import us.asciiroth.client.core.Direction;
-import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.event.FlagsListener;
 import us.asciiroth.client.event.GameListener;
+import us.asciiroth.client.experimental.Attributes;
 
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Event;
@@ -125,9 +127,10 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     public void onGameResumed() {
         timer.scheduleRepeating(1000);
     }
-	public void onFlagsChanged(Flags flags) {
+	public void onFlagsChanged(long flags) {
 		// The only issue is that when you start a new game, this isn't reset.
-		limitedToGameCommands = (flags.is(Flags.PARALYZED) || flags.is(Flags.TURNED_TO_STONE));
+		limitedToGameCommands = 
+		    (Attributes.is(flags, PARALYZED) || Attributes.is(flags, TURNED_TO_STONE));
 	}
 
     @Override

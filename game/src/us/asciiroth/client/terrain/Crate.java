@@ -48,12 +48,6 @@ public class Crate extends AbstractTerrain {
         super("Crate", 0L, new Symbol("&#8864;", WHITE, null, BLACK, BUILDING_FLOOR));  // "x"
         this.item = item;
     }
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return false;
-    }
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        return false;
-    }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         event.cancel();

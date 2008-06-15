@@ -43,12 +43,6 @@ public class Chest extends AbstractTerrain {
         super(color.getName() + " Chest", 0L, color, new Symbol("x", color, null, color, BUILDING_FLOOR));
         this.item = item;
     }
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return false;
-    }
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        return false;
-    }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         event.cancel();

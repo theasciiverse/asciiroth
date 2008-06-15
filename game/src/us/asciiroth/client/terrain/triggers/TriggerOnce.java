@@ -53,12 +53,26 @@ public class TriggerOnce extends Trigger {
     }
     @Override
     public void onEnterInternal(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        /*
         if (TerrainUtils.neverVisited(event, this)) {
             event.getBoard().fireColorEvent(event, color);
             if (Util.isNotBlank(message)) {
                 Events.get().fireModalMessage(message);
             }
         }
+        */
+        event.getBoard().fireColorEvent(event, color);
+        if (Util.isNotBlank(message)) {
+            Events.get().fireModalMessage(message);
+        }
+        TerrainUtils.removeDecorator(event, this);
+    }
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) return true;
+        if (!(obj instanceof TriggerOnce)) return false;
+        TriggerOnce that = (TriggerOnce)obj;
+        return (color == that.color && message == that.message);
     }
     /** Type serializer. */
     public static final Serializer<TriggerOnce> SERIALIZER = new BaseSerializer<TriggerOnce>() {

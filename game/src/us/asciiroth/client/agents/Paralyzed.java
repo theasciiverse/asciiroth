@@ -3,11 +3,11 @@ package us.asciiroth.client.agents;
 import static us.asciiroth.client.core.Color.DARKVIOLET;
 import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.experimental.Attributes.NOT_EDITABLE;
+import static us.asciiroth.client.experimental.Attributes.PARALYZED;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Context;
-import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.util.Util;
@@ -54,7 +54,8 @@ public class Paralyzed extends AgentProxy {
         // After 40 ticks where the agent gets no onTick method and thus
         // can't move or anything, replace Paralyzed with the original agent.
         if (isPlayer()) {
-        	ctx.getPlayer().getFlags().remove(Flags.PARALYZED);
+            ctx.getPlayer().remove(PARALYZED);
+        	// ctx.getPlayer().getFlags().remove(Flags.PARALYZED);
         }
         cell.setAgent(agent);
     }

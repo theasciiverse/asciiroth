@@ -17,13 +17,8 @@ package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.DARKGOLDENROD;
 import static us.asciiroth.client.core.Color.NONE;
-import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
+import static us.asciiroth.client.experimental.Attributes.PUSHABLE;
 import us.asciiroth.client.core.CombatStats;
-import us.asciiroth.client.core.Direction;
-import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Game;
-import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -36,21 +31,7 @@ public class Boulder extends AbstractAgent {
 
     /** Constructor. */
     private Boulder() {
-        super("Boulder", 0L, NONE, CombatStats.INDESTRUCTIBLE, new Symbol("O", DARKGOLDENROD));
-    }
-    @Override
-    public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        // For the moment, only the player can push the boulder.
-        if (agent == event.getPlayer()) {
-            Game.get().agentMove(event, agentLoc, this, dir);
-        } else {
-            event.cancel();
-        }
-    }
-    @Override
-    public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir) {
-        // Boulders are so big that when you throw things, they bounce off.
-        event.cancel();
+        super("Boulder", PUSHABLE, NONE, CombatStats.INDESTRUCTIBLE, new Symbol("O", DARKGOLDENROD));
     }
     /** Type serializer. */
     public static final Serializer<Boulder> SERIALIZER = new TypeOnlySerializer<Boulder>() {

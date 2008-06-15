@@ -50,10 +50,6 @@ public class Farthapod extends AbstractAnimatedAgent {
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.FARTHAPOD_DAMAGE);
     }
-    @Override
-    public void onDie(Event event, Cell agentLoc) {
-        event.getBoard().fireColorEvent(event, color);
-    }
     /** Type serializer. */
     public static final Serializer<Farthapod> SERIALIZER = new BaseSerializer<Farthapod>() {
         public Farthapod create(String[] args) {

@@ -34,7 +34,7 @@ public abstract class FlatTerrain extends AbstractTerrain {
      * @param symbol
      */
     public FlatTerrain(String name, long attributes, Symbol symbol) {
-        super(name, attributes & TRAVERSABLE, symbol);
+        super(name, (attributes | TRAVERSABLE), symbol);
     }
     /**
      * Constructor.
@@ -45,15 +45,17 @@ public abstract class FlatTerrain extends AbstractTerrain {
     public FlatTerrain(String name, long attributes, Color color, Symbol symbol) {
         super(name, attributes, color, symbol);
     }
+    @Override
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return (!direction.isVertical());
+        return (to.getTerrain().is(TRAVERSABLE));
     }
+    @Override
     public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        return (!direction.isVertical());
+        return (from.getTerrain().is(TRAVERSABLE));
     }
     @Override
     public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        if (dir.isVertical()) {
+        if (dir.isVertical() && from.getTerrain().is(TRAVERSABLE)) {
             event.cancel();
         }
     }

@@ -66,10 +66,6 @@ public class Thermadon extends AbstractAnimatedAgent {
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.THERMADON_DAMAGE);
     }
-    @Override
-    public void onDie(Event event, Cell agentLoc) {
-        event.getBoard().fireColorEvent(event, color);
-    }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 15 == 0) {
             Game.get().shoot(cell, this, bullet, shootTargeting);

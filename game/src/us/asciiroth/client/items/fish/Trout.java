@@ -16,8 +16,9 @@
 package us.asciiroth.client.items.fish;
 
 import static us.asciiroth.client.core.Color.SILVER;
+import static us.asciiroth.client.experimental.Attributes.THEFT_RESISTANT;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Flags;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -37,12 +38,13 @@ public class Trout extends Fish {
     @Override
     public void onUse(Event event) {
         super.onUse(event);
-        Flags flags = event.getPlayer().getFlags();
-        if (flags.is(Flags.THEFT_RESISTANT)) {
+        // Flags flags = event.getPlayer().getFlags();
+        Player player = event.getPlayer();
+        if (player.is(THEFT_RESISTANT)) {
             Events.get().fireMessage(event.getBoard().getCurrentCell(), 
                 "(You are already theft resistant)");
         } else {
-            flags.add(Flags.THEFT_RESISTANT, true);
+            player.add(THEFT_RESISTANT);
             Events.get().fireMessage(event.getBoard().getCurrentCell(), "You feel untouchable...");
         }
     }

@@ -19,6 +19,7 @@ import static us.asciiroth.client.core.Color.MIDNIGHTBLUE;
 import static us.asciiroth.client.core.Color.POWDERBLUE;
 import static us.asciiroth.client.experimental.Attributes.FLIER;
 import static us.asciiroth.client.experimental.Attributes.ORGANIC;
+import static us.asciiroth.client.experimental.Attributes.THEFT_RESISTANT;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -28,7 +29,6 @@ import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
@@ -84,7 +84,7 @@ public class Corvid extends AbstractAnimatedAgent {
         Player player = event.getPlayer();
         Item item = player.getBag().getSelected();
         if (item != PlayerBag.EMPTY_HANDED) {
-            if (AgentUtils.testResistance(player, Flags.THEFT_RESISTANT)) {
+            if (AgentUtils.testResistance(player, THEFT_RESISTANT)) {
                 return;
             }
             player.getBag().remove(item);

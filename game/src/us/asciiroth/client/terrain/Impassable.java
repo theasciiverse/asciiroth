@@ -48,12 +48,6 @@ public abstract class Impassable extends AbstractTerrain {
     protected Impassable(String name, long attributes, Color color, Symbol symbol) {
         super(name, attributes, color, symbol);
     }
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return false;
-    }
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        return false;
-    }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         event.cancel();

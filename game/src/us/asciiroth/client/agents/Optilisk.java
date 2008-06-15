@@ -68,10 +68,6 @@ public class Optilisk extends AbstractAnimatedAgent {
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.OPTILISK_DAMAGE);
     }
-    @Override
-    public void onDie(Event event, Cell agentLoc) {
-        event.getBoard().fireColorEvent(event, color);
-    }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 8 == 0) {
             boolean disabled = (ctx.getBoard().getCurrentCell().getAgent() instanceof Paralyzed);

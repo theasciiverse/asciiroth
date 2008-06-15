@@ -15,20 +15,19 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.experimental.Attributes.AQUATIC;
+import static us.asciiroth.client.experimental.Attributes.FIRE_RESISTANT;
 import static us.asciiroth.client.experimental.Attributes.FLIER;
 import static us.asciiroth.client.experimental.Attributes.LAVITIC;
 import static us.asciiroth.client.experimental.Attributes.PLAYER;
+import static us.asciiroth.client.experimental.Attributes.WATER_RESISTANT;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.InFlightItem;
-import us.asciiroth.client.event.Events;
-import us.asciiroth.client.items.RedRing;
-import us.asciiroth.client.util.Util;
 
 /**
  * An impassable but low terrain like sky, lava or water, that objects can be 
@@ -49,14 +48,16 @@ public abstract class LowImpassableTerrain extends Impassable {
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
         return (
             (agent.is(FLIER)) || 
-            (to.getTerrain().is(LAVITIC) && agent.is(LAVITIC))
+            (to.getTerrain().is(LAVITIC) && agent.is(LAVITIC)) ||
+            (to.getTerrain().is(AQUATIC) && agent.is(AQUATIC))
         );
     }
     @Override
     public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         return (
             (agent.is(FLIER)) ||
-            (from.getTerrain().is(LAVITIC) && agent.is(LAVITIC))
+            (from.getTerrain().is(LAVITIC) && agent.is(LAVITIC)) ||
+            (from.getTerrain().is(AQUATIC) && agent.is(AQUATIC))
         );
     }
     @Override
@@ -70,27 +71,28 @@ public abstract class LowImpassableTerrain extends Impassable {
         // for anyone.
         if (agent.is(PLAYER)) {
             Player player = event.getPlayer();
-            Item item = player.getBag().getSelected();
-            
-            if (item instanceof RedRing && to.getApparentTerrain().is(LAVITIC)) {
-                String flag = Util.getType(RedRing.class);
-                if (player.getFlags().not(flag)) {
-                    player.getFlags().add(flag, false);
-                    Events.get().fireModalMessage("Ai! Hot! No matter what, don't take that red ring off!");
-                }
-            } else {
-                event.cancel();
+            if (player.is(FIRE_RESISTANT) && to.getApparentTerrain().is(LAVITIC)) {
+                return;
+            } else if (player.is(WATER_RESISTANT) && to.getApparentTerrain().is(AQUATIC)) {
+                return;
             }
+        } else if (agent.is(FLIER)) {
+            return;
         }
+        event.cancel();
     }
     @Override
     public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         if (agent.is(PLAYER)) {
-            Item item = event.getPlayer().getBag().getSelected();
-            if (item instanceof RedRing && from.getApparentTerrain().is(LAVITIC)) {
+            Player player = event.getPlayer();
+            if (player.is(FIRE_RESISTANT) && from.getApparentTerrain().is(LAVITIC)) {
+                return;
+            } else if (player.is(WATER_RESISTANT) && from.getApparentTerrain().is(AQUATIC)) {
                 return;
             }
-            event.cancel();
+        } else if (agent.is(FLIER)) {
+            return;
         }
+        event.cancel();
     }
 }

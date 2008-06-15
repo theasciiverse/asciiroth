@@ -53,17 +53,23 @@ public class TriggerOnceOnDrop extends Decorator {
     
     @Override
     public void onDropInternal(Event event, Cell cell, Item item) {
-        
-        if ((flag.equals(item.getName()) || flag.equals(Util.getType(item))) && 
-            TerrainUtils.neverVisited(event, this)) {
+        if ((flag.equals(item.getName()) || flag.equals(Util.getType(item))) /* && 
+            TerrainUtils.neverVisited(event, this)*/ ) {
             event.getBoard().fireColorEvent(event, color);
+            TerrainUtils.removeDecorator(event, this);
         }
     }
 
     public Terrain proxy(Terrain terrain) {
         return new TriggerOnceOnDrop(terrain, color, flag);
     }
-
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) return true;
+        if (!(obj instanceof TriggerOnceOnDrop)) return false;
+        TriggerOnceOnDrop that = (TriggerOnceOnDrop)obj;
+        return (color == that.color && flag == that.flag);
+    }
     /** Type serializer. */
     public static final Serializer<TriggerOnceOnDrop> SERIALIZER = new BaseSerializer<TriggerOnceOnDrop>() {
         public TriggerOnceOnDrop create(String[] args) {

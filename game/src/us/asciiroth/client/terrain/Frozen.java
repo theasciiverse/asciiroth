@@ -1,6 +1,7 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.LIGHTBLUE;
+import static us.asciiroth.client.experimental.Attributes.AQUATIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -30,31 +31,24 @@ public class Frozen extends AbstractTerrain {
     
     public Frozen(Terrain terrain) {
         super(
-            (terrain instanceof WaterBase) ? "Ice" : "Snow", 0L,
+            (terrain.is(AQUATIC)) ? "Ice" : "Snow", 0L,
             new Symbol("&#160;", 
-                null, (terrain instanceof WaterBase) ? 
+                null, (terrain.is(AQUATIC)) ? 
                     LIGHTBLUE : terrain.getSymbol().getBackground(false).getFrozenColor(),
-                null, (terrain instanceof WaterBase) ? 
+                null, (terrain.is(AQUATIC)) ? 
                     LIGHTBLUE : terrain.getSymbol().getBackground(true).getFrozenColor()));
         this.terrain = terrain;
     }
     public Terrain getTerrain() {
         return terrain;
     }
-
+    @Override
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        if (terrain instanceof WaterBase) {
-            return true;
-        }
-        // High rocks and similar still block movement.
-        return terrain.canEnter(agent, from, to, direction);
+        return (terrain.is(AQUATIC)) || terrain.canEnter(agent, from, to, direction);
     }
+    @Override
     public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        if (terrain instanceof WaterBase) {
-            return true;
-        }
-        // High rocks and similar still block movement
-        return terrain.canExit(agent, from, to, direction);
+        return (terrain.is(AQUATIC)) || terrain.canExit(agent, from, to, direction);
     }
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {

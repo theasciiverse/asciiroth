@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.event;
 
-import us.asciiroth.client.core.Flags;
 
 /**
  * A component that listens for updates to the player's flags.
@@ -25,5 +24,8 @@ public interface FlagsListener {
      * The flags for the player have been update.
      * @param flags
      */
-    public void onFlagsChanged(Flags flags);
+    public void onFlagsChanged(long flags);
+    // public void onFlagsChanged(Flags flags);
+    
+    // 
 }

@@ -107,7 +107,9 @@ public abstract class NPC extends AbstractAnimatedAgent {
             alliesBecomeHostile(event.getBoard());
         }
     }
-    
+    @Override
+    public void onDie(Event event, Cell cell) {
+    }
     protected void alliesBecomeHostile(Board board) {
         board.visit(new CellVisitor() {
             public boolean visit(Cell cell, int range) {

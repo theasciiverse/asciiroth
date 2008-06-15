@@ -16,12 +16,14 @@
 package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.BLUE;
+import static us.asciiroth.client.experimental.Attributes.AQUATIC;
+import static us.asciiroth.client.experimental.Attributes.WATER_RESISTANT;
 import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
-import us.asciiroth.client.terrain.WaterBase;
 
 /**
  * When the blue ring is worn, the player can move through water (although
@@ -35,19 +37,27 @@ public class BlueRing extends AbstractItem {
     }
     @Override
     public void onThrow(Event event, Cell cell) {
-        if (cell.getApparentTerrain() instanceof WaterBase) {
+        if (cell.getApparentTerrain().is(AQUATIC)) {
             event.cancel("That would be suicide");
         }
     }
     @Override
+    public void onSelect(Context context, Cell cell) {
+        context.getPlayer().add(WATER_RESISTANT);
+        // context.getPlayer().getFlags().add(Flags.WATER_RESISTANT, true);
+    }
+    @Override
     public void onDeselect(Event event, Cell cell) {
-        if (cell.getApparentTerrain() instanceof WaterBase) {
+        if (cell.getApparentTerrain().is(AQUATIC)) {
             event.cancel("You can't swim. You've got to keep the ring on.");
+        } else {
+            event.getPlayer().remove(WATER_RESISTANT);
+            // event.getPlayer().getFlags().remove(Flags.WATER_RESISTANT);event.getPlayer().getFlags().remove(Flags.WATER_RESISTANT);
         }
     }
     @Override
     public void onDrop(Event event, Cell cell) {
-        if (cell.getApparentTerrain() instanceof WaterBase) {
+        if (cell.getApparentTerrain().is(AQUATIC)) {
             event.cancel("You'd drown. Really.");
         }
     }

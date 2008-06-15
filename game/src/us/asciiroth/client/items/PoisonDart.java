@@ -18,12 +18,13 @@ package us.asciiroth.client.items;
 import static us.asciiroth.client.core.Color.SADDLEBROWN;
 import static us.asciiroth.client.experimental.Attributes.AMMUNITION;
 import static us.asciiroth.client.experimental.Attributes.PLAYER;
+import static us.asciiroth.client.experimental.Attributes.POISONED;
+import static us.asciiroth.client.experimental.Attributes.POISON_RESISTANT;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
@@ -45,8 +46,9 @@ public class PoisonDart extends AbstractItem {
         Game.get().damage(agentLoc, agent, CombatStats.DART_DAMAGE);
         if (agent.is(PLAYER)) {
             Player player = event.getPlayer();
-            if (!AgentUtils.testResistance(player, Flags.POISON_RESISTANT)) {
-                player.getFlags().add(Flags.POISONED, true);
+            if (!AgentUtils.testResistance(player, POISON_RESISTANT)) {
+                player.add(POISONED);
+                // player.getFlags().add(Flags.POISONED, true);
             }
         }
     }

@@ -16,6 +16,7 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.SURF;
+import static us.asciiroth.client.experimental.Attributes.AQUATIC;
 
 import java.util.List;
 
@@ -55,7 +56,7 @@ import com.google.gwt.user.client.Random;
  * LowImpassableTerrain</code>.  
  * 
  */
-public class FishPool extends WaterBase implements Animated {
+public class FishPool extends LowImpassableTerrain implements Animated {
     
     private final Terrain terrain;
     private final State state;
@@ -74,6 +75,7 @@ public class FishPool extends WaterBase implements Animated {
             state.isOn() ?
                 terrain.getName()+" with Fish" : 
                 terrain.getName(),
+            AQUATIC,
             state.isOn() ? 
                 new Symbol("&prop;", SURF, terrain.getSymbol().getBackground(false)) :
                 new Symbol("&#160;", SURF, terrain.getSymbol().getBackground(false))

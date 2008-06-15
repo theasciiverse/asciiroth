@@ -22,10 +22,12 @@ import java.util.List;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.core.TerrainProxy;
 
 import com.google.gwt.user.client.Random;
 
@@ -34,16 +36,19 @@ import com.google.gwt.user.client.Random;
  *
  */
 public class TerrainUtils {
-
-    public static boolean neverVisited(Event event, Terrain terrain) {
-        String key = Integer.toString(Registry.get().getKey(terrain).hashCode());
-        boolean hasNotHappened = (event.getPlayer().getFlags().not(key));
-        if (hasNotHappened) {
-            event.getPlayer().getFlags().add(key, false);
-        }
-        return hasNotHappened;
-    }
     
+    public static void removeDecorator(final Event event, final TerrainProxy terrain) {
+        event.getBoard().visit(new CellVisitor() {
+            public boolean visit(Cell cell, int range) {
+                // real terrains, not apparent terrains, and must force proxy replace
+                if (terrain.equals( cell.getTerrain() )) {
+                    TerrainProxy tp = (TerrainProxy)cell.getTerrain();
+                    cell.setTerrain( tp.getProxiedTerrain(), true );
+                }
+                return false;
+            }
+        });
+    }
     
     /**
      * Find a random cell that an item could be placed on that the player should 

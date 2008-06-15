@@ -23,6 +23,7 @@ import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.ui.BoardView;
+import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.json.client.JSONArray;
 import com.google.gwt.json.client.JSONBoolean;
@@ -292,8 +293,11 @@ public class BoardReader {
         if (board.getCurrentCell() == null) {
             Cell cell = board.getCellAt(startX, startY);
             if (cell != null) {
+                Log.get().debug("Resetting player location");
                 cell.setAgent(player);
             }
+        } else {
+            Log.get().debug("Not resetting player location");
         }
     }
     private void parseMusic(Board board, JSONObject object) {

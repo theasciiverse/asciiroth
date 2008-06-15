@@ -16,12 +16,10 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.BURNTWOOD;
+import static us.asciiroth.client.experimental.Attributes.PENETRABLE;
 import us.asciiroth.client.agents.ImmobileAgent;
-import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Direction;
-import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 
@@ -34,7 +32,7 @@ public class Fence extends ImmobileAgent {
     private final Direction direction;
     
     public Fence(Direction direction) {
-        super("Fence", new Symbol(
+        super("Fence", PENETRABLE, new Symbol(
             (direction == Direction.EAST) ? "=" :
             (direction == Direction.NORTH) ? "I" :
             "&Dagger;", BURNTWOOD));
@@ -42,10 +40,6 @@ public class Fence extends ImmobileAgent {
         if (direction != Direction.NORTH && direction != Direction.EAST && direction != Direction.NONE) {
             throw new RuntimeException("Fence direction must be north, east or none.");
         }
-    }
-    @Override
-    public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir) {
-        
     }
     /** Type serializer. */
     public static final Serializer<Fence> SERIALIZER = new BaseSerializer<Fence>() {

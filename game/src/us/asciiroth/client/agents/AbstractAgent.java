@@ -15,12 +15,16 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.experimental.Attributes.PENETRABLE;
+import static us.asciiroth.client.experimental.Attributes.PLAYER;
+import static us.asciiroth.client.experimental.Attributes.PUSHABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Symbol;
 
@@ -63,11 +67,18 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
     }
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        event.cancel();
+        if (agent.is(PLAYER) && is(PUSHABLE)) {
+            Game.get().agentMove(event, agentLoc, this, dir);
+        } else { /* if (agent.is(PUSHABLE) || agent.is(IMMOBILE)) */ 
+            event.cancel();
+        } 
     }
     public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir) {
-        event.cancel();
+        if (not(PENETRABLE)) {
+            event.cancel();
+        }
     }
     public void onDie(Event event, Cell cell) {
+        event.getBoard().fireColorEvent(event, color);        
     }
 }

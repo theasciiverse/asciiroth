@@ -22,6 +22,7 @@ import us.asciiroth.client.ui.InputManager;
 
 import com.google.gwt.json.client.JSONObject;
 import com.google.gwt.json.client.JSONParser;
+import com.google.gwt.json.client.JSONString;
 import com.google.gwt.json.client.JSONValue;
 
 public class PlayerReader {
@@ -65,6 +66,11 @@ public class PlayerReader {
         return player;
     }
     private void addFlags(Player player, JSONObject object) {
+        // As longs don't really exist in JavaScript, use a string to be safe
+        JSONString flags = object.get(FLAGS_KEY).isString();
+        player.add(Long.parseLong(flags.stringValue()));
+        
+        /*
         JSONObject flags = object.get(FLAGS_KEY).isObject();
         for (Iterator<String> i = flags.keySet().iterator(); i.hasNext();) {
             String flag = i.next();
@@ -72,6 +78,7 @@ public class PlayerReader {
             
             player.getFlags().add(flag, visible);
         }
+        */
     }
     private void addBagItems(Player player, JSONObject object) {
         JSONObject bag = object.get(BAG_KEY).isObject();

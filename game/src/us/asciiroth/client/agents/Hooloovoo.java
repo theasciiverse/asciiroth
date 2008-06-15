@@ -18,6 +18,7 @@ package us.asciiroth.client.agents;
 import static us.asciiroth.client.core.Color.DARKSLATEBLUE;
 import static us.asciiroth.client.core.Color.SLATEBLUE;
 import static us.asciiroth.client.experimental.Attributes.AMMUNITION;
+import static us.asciiroth.client.experimental.Attributes.THEFT_RESISTANT;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -26,7 +27,6 @@ import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
@@ -63,7 +63,7 @@ public class Hooloovoo extends AbstractAnimatedAgent {
         // Currently this is the only option
         Player player = event.getPlayer();
         if (player.getBag().size() > 1) {
-            if (AgentUtils.testResistance(player, Flags.THEFT_RESISTANT)) {
+            if (AgentUtils.testResistance(player, THEFT_RESISTANT)) {
                 return;
             }
             while (player.getBag().size() > 1) {
@@ -78,10 +78,6 @@ public class Hooloovoo extends AbstractAnimatedAgent {
         }
     }
     @Override
-    public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        event.cancel();
-    }
-    @Override
     public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir) {
         // Ammo bounces of a Hooloovoo and becomes dangerous to the player
         if (item.is(AMMUNITION)) {
@@ -90,10 +86,6 @@ public class Hooloovoo extends AbstractAnimatedAgent {
             // of the canceled event.
             event.cancel(); 
         }
-    }
-    @Override
-    public void onDie(Event event, Cell agentLoc) {
-        event.getBoard().fireColorEvent(event, color);
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick%6 == 0) { // going to be too fast...

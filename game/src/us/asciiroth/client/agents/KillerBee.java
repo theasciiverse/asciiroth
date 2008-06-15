@@ -50,10 +50,6 @@ public class KillerBee extends AbstractAnimatedAgent {
         Cell beeCell = agentLoc.getAdjacentCell(dir.getReverseDirection());
         Game.get().die(beeCell, this);
     }
-    @Override
-    public void onDie(Event event, Cell agentLoc) {
-        event.getBoard().fireColorEvent(event, color);
-    }
     /** Type serializer. */
     public static final Serializer<KillerBee> SERIALIZER = new BaseSerializer<KillerBee>() {
         public KillerBee create(String[] args) {

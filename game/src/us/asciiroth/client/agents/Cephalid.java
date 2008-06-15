@@ -64,10 +64,6 @@ public class Cephalid extends AbstractAnimatedAgent {
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         AgentUtils.turnToStone(agentLoc, agent, color);
     }
-    @Override
-    public void onDie(Event event, Cell agentLoc) {
-        event.getBoard().fireColorEvent(event, color);
-    }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 5 == 0) {
             Game.get().agentMove(cell, this, moveTargeting);

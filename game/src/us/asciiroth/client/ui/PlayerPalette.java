@@ -15,10 +15,10 @@
  */
 package us.asciiroth.client.ui;
 
-import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.event.FlagsListener;
 import us.asciiroth.client.event.PlayerListener;
+import us.asciiroth.client.experimental.Attributes;
 
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.HTML;
@@ -49,9 +49,9 @@ public class PlayerPalette extends AttributesPalette implements PlayerListener, 
     public void onPlayerChanged(Player player) {
         updateName(player.getName());
         updateHealth(player.changeHealth(0));
-        updateFlags(player.getFlags());
+        updateFlags(player.flags());
     }
-    public void onFlagsChanged(Flags flags) {
+    public void onFlagsChanged(long flags) {
         updateFlags(flags);
     }
     
@@ -65,8 +65,9 @@ public class PlayerPalette extends AttributesPalette implements PlayerListener, 
     public void updateName(String name) {
         setTitle(name);
     }
-    public void updateFlags(Flags flags) {
-        flagsPanel.setHTML(flags.getVisibleFlags());
+    public void updateFlags(long flags) {
+        flagsPanel.setHTML(Attributes.description(flags));
+        // flagsPanel.setHTML(flags.getVisibleFlags());
     }
     public void updateHealth(int value) {
         int width = computeWidth(120, 255, value);

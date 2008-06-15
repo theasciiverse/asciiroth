@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.agents.npc;
 
-import static us.asciiroth.client.experimental.Attributes.PLAYER;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -59,13 +58,13 @@ public abstract class TalkingNPC extends NPC implements Animated {
         // TODO: This doesn't work, because the agent is replaced and then 
         // the rest of the method executes, and this peaceful NPC, now off the
         // board, fires a color event. There's many things about NPCs that 
-        
+        /*
         if (state.isOff() && agent.is(PLAYER)) {
             if (event.getPlayer().getFlags().is(flag)){
                 event.getBoard().fireColorEvent(event, success);
             } else {
                 event.getBoard().fireColorEvent(event, color);
             }
-        }
+        }*/
     }
 }

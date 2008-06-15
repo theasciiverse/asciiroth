@@ -67,15 +67,27 @@ public class TriggerOnceUnless extends TriggerOnce {
     public void onEnterInternal(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         Player player = event.getPlayer();
         if (!AgentUtils.matchesPlayer(player, test)) {
+            event.getBoard().fireColorEvent(event, color);
+            TerrainUtils.removeDecorator(event, this);
+            /*
             if (TerrainUtils.neverVisited(event, this)) {
                 event.getBoard().fireColorEvent(event, color);
+                TerrainUtils.removeDecorator(event, this);
             }
+            */
         } else {
             String message = getMessage();
             if (Util.isNotBlank(message)) {
                 Events.get().fireModalMessage(message);
             }
         }
+    }
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) return true;
+        if (!(obj instanceof TriggerOnceUnless)) return false;
+        TriggerOnceUnless that = (TriggerOnceUnless)obj;
+        return (color == that.color && message == that.message && test == that.test);
     }
     /** Type serializer. */
     public static final Serializer<TriggerOnceUnless> SERIALIZER = new BaseSerializer<TriggerOnceUnless>() {

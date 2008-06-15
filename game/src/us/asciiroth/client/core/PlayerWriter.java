@@ -15,8 +15,6 @@
  */
 package us.asciiroth.client.core;
 
-import java.util.Iterator;
-
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.WriterBase;
 import us.asciiroth.client.items.EmptyHanded;
@@ -33,6 +31,7 @@ public class PlayerWriter extends WriterBase {
         addNumber(b, PlayerReader.X_KEY, x);
         addNumber(b, PlayerReader.Y_KEY, y);
         
+        /*
         JSONObject flags = new JSONObject();
         for (Iterator<String> i = player.getFlags().iterator(); i.hasNext();) {
             String flag = i.next();
@@ -40,6 +39,9 @@ public class PlayerWriter extends WriterBase {
             addBoolean(flags, flag, visible);
         }
         b.put(PlayerReader.FLAGS_KEY, flags);
+        */
+        String flags = Long.toString(player.flags());
+        addString(b, PlayerReader.FLAGS_KEY, flags);
         
         JSONObject bag = new JSONObject();
         for (Bag<Item>.Entry<Item> entry : player.getBag().asEntryList()) {

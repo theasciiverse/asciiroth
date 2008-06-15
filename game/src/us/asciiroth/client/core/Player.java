@@ -32,6 +32,7 @@ import us.asciiroth.client.items.MirrorShield;
 import us.asciiroth.client.items.Parabullet;
 import us.asciiroth.client.items.Stoneray;
 import us.asciiroth.client.ui.InputManager;
+import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
 /**
@@ -48,7 +49,6 @@ public class Player implements Agent, Animated {
     private InputManager inputManager;
     private Map<String, String> unsavedMaps;
     private PlayerBag bag;
-    private Flags flags;
     private int health;
     private String scenarioURL;
     private String boardID;
@@ -63,7 +63,6 @@ public class Player implements Agent, Animated {
 	public Player(InputManager im, String name, String scenarioURL, String boardID, int x, int y) {
 		this.inputManager = im;
         this.bag = new PlayerBag();
-        this.flags = new Flags();
         this.health = MAX_HEALTH;
         this.unsavedMaps = new HashMap<String, String>();
         this.symbol = new PlayerSymbol();
@@ -75,7 +74,7 @@ public class Player implements Agent, Animated {
         this.attributes = (TERRESTRIAL | NOT_EDITABLE | ORGANIC | PLAYER);
         
         // For IM to update key status
-        Events.get().fireFlagsChanged(flags);
+        Events.get().fireFlagsChanged(attributes);
 	}
     // The player as game state store
     public boolean is(long attribute) {
@@ -83,6 +82,17 @@ public class Player implements Agent, Animated {
     }
     public boolean not(long attribute) {
         return (attributes & attribute) != attribute;
+    }
+    public void add(long attribute) { 
+        attributes |= attribute;
+        Events.get().fireFlagsChanged(attributes);
+    }
+    public void remove(long attribute) { 
+        attributes &= ~attribute; 
+        Events.get().fireFlagsChanged(attributes);
+    }
+    public long flags() {
+        return attributes;
     }
     public String getName() {
         return name;
@@ -113,9 +123,6 @@ public class Player implements Agent, Animated {
     }
     public PlayerBag getBag() {
         return bag;
-    }
-    public Flags getFlags() {
-        return flags;
     }
     public void setHealth(int health) {
         this.health = health;
@@ -216,7 +223,6 @@ public class Player implements Agent, Animated {
         }
     }
     
-    
     /**
      * Type serializer. We do not store player information as part of the board, but AgentProxies,
      * if they wrap the player, can involve the player in the board serialization. 
@@ -224,6 +230,7 @@ public class Player implements Agent, Animated {
      */
     public static Serializer<Player> SERIALIZER = new TypeOnlySerializer<Player>() {
 		public Player create(String[] args) {
+		    Log.get().debug("Player is being serialized");
 			return Game.get().getPlayer();
 		}
 		@Override

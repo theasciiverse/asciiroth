@@ -17,6 +17,9 @@ package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
+import static us.asciiroth.client.experimental.Attributes.EUCLIDEAN_ONE;
+import static us.asciiroth.client.experimental.Attributes.EUCLIDEAN_THREE;
+import static us.asciiroth.client.experimental.Attributes.EUCLIDEAN_TWO;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;
 import us.asciiroth.client.core.Agent;
@@ -25,8 +28,8 @@ import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
@@ -91,8 +94,9 @@ public class EuclideanEngine extends Impassable implements Animated {
     }
     
     private void powerEuclideanTransporter(Event event, Cell lastActivated) {
-        Flags flags = event.getPlayer().getFlags();
-        if (flags.is(Flags.EUCLIDEAN_THREE)) {
+        Player player = event.getPlayer();
+        // Flags flags = event.getPlayer().getFlags();
+        if (player.is(EUCLIDEAN_THREE)) {
             Cell cell = event.getBoard().find(new CellFilter() {
                 public boolean matches(Cell cell, Direction dir) {
                     return (cell.getTerrain() instanceof EuclideanTransporter);
@@ -101,12 +105,12 @@ public class EuclideanEngine extends Impassable implements Animated {
             Events.get().fireMessage(lastActivated, 
                 "As the last engine starts, the Euclidean Transporter also powers up.");
             TerrainUtils.toggleCellState(cell, State.OFF);
-        } else if (flags.is(Flags.EUCLIDEAN_TWO)) {
-            flags.add(Flags.EUCLIDEAN_THREE, false);
-        } else if (flags.is(Flags.EUCLIDEAN_ONE)) {
-            flags.add(Flags.EUCLIDEAN_TWO, false);
+        } else if (player.is(EUCLIDEAN_TWO)) {
+            player.add(EUCLIDEAN_THREE);
+        } else if (player.is(EUCLIDEAN_ONE)) {
+            player.add(EUCLIDEAN_TWO);
         } else {
-            flags.add(Flags.EUCLIDEAN_ONE, false);
+            player.add(EUCLIDEAN_ONE);
         }
     }
     

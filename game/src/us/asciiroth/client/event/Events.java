@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.PlayerBag;
@@ -196,7 +195,7 @@ public class Events {
      * Fire a flags changed event and notify listeners.
      * @param flags
      */
-    public void fireFlagsChanged(Flags flags) {
+    public void fireFlagsChanged(long flags) {
         if (flagsListeners != null) {
             for (int i=0; i < flagsListeners.size(); i++) {
                 FlagsListener listener = (FlagsListener)flagsListeners.get(i);

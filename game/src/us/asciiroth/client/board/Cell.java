@@ -35,7 +35,6 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Element;
 
@@ -223,7 +222,6 @@ public class Cell {
             board.addAnimated(x, y, (Animated)agent);
         }
         if (agent.is(PLAYER)) {
-            Log.get().debug("Player was set...");
             board.playerX = x;
             board.playerY = y;
             visited = new Date().getTime();

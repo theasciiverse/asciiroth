@@ -1,5 +1,6 @@
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.experimental.Attributes.TRAVERSABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
@@ -33,6 +34,12 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
      */
     protected AbstractTerrain(String name, long attributes, Color color, Symbol symbol) {
         super(name, attributes, color, symbol);
+    }
+    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
+        return (to.getTerrain().is(TRAVERSABLE));
+    }
+    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
+        return (from.getTerrain().is(TRAVERSABLE));
     }
     public void onDrop(Event event, Cell itemLoc, Item item) {
     }

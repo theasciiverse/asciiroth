@@ -67,14 +67,28 @@ public class TriggerOnceIfNot extends TriggerOnce {
         if (!AgentUtils.matchesPlayer(player, test)) {
             // Now only fire if the key for this trigger instance hasn't already
             // been added as an invisible flag.
+            event.getBoard().fireColorEvent(event, color);
+            String message = getMessage();
+            if (Util.isNotBlank(message)) {
+                Events.get().fireModalMessage(message);
+            }
+            TerrainUtils.removeDecorator(event, this);
+            /*
             if (TerrainUtils.neverVisited(event, this)) {
                 event.getBoard().fireColorEvent(event, color);
                 String message = getMessage();
                 if (Util.isNotBlank(message)) {
                     Events.get().fireModalMessage(message);
                 }
-            }
+            }*/
         }
+    }
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) return true;
+        if (!(obj instanceof TriggerOnceIfNot)) return false;
+        TriggerOnceIfNot that = (TriggerOnceIfNot)obj;
+        return (color == that.color && message == that.message && test == that.test);
     }
     /** Type serializer. */
     public static final Serializer<TriggerOnceIfNot> SERIALIZER = new BaseSerializer<TriggerOnceIfNot>() {

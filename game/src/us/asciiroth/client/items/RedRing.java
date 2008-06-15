@@ -16,8 +16,10 @@
 package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.RED;
+import static us.asciiroth.client.experimental.Attributes.FIRE_RESISTANT;
 import static us.asciiroth.client.experimental.Attributes.LAVITIC;
 import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -33,11 +35,18 @@ public class RedRing extends AbstractItem {
     private RedRing() {
         super("Red Ring", 0L, new Symbol("o", RED));
     }
-    
+    @Override
+    public void onSelect(Context context, Cell cell) {
+        context.getPlayer().add(FIRE_RESISTANT);
+        // context.getPlayer().getFlags().add(Flags.FIRE_RESISTANT, true);
+    }
     @Override
     public void onDeselect(Event event, Cell cell) {
         if (cell.getApparentTerrain().is(LAVITIC)) {
             event.cancel("Are you kidding? You'd fry!");
+        } else {
+            event.getPlayer().remove(FIRE_RESISTANT);
+            // event.getPlayer().getFlags().remove(Flags.FIRE_RESISTANT);
         }
     }
     @Override

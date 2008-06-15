@@ -29,10 +29,10 @@
     <target name="compile" depends="prepare"
         description="Produces JavaScript web site. Java only compiled for jar file">
         <java className="com.google.gwt.dev.GWTCompiler" fork="true">
-	    <jvmarg value="-Xmx512m"/>
+	        <jvmarg value="-Xmx512m"/>
             <classpath refid="classpath"/>
             <arg value="-style"/>
-            <arg value="PRETTY"/>
+            <arg value="OBF"/>
             <arg value="-out"/>
             <arg value="${app.dir}"/>
             <arg value="${app.entry.class}"/>
@@ -51,8 +51,8 @@
     <target name="hosted" depends="prepare"
         description="Run the hosted mode browser">
         <java classname="com.google.gwt.dev.GWTShell" fork="true">
-            <jvmarg value="-Xms100M"/>
-            <jvmarg value="-Xmx250M"/>
+            <jvmarg value="-Xms256M"/>
+            <jvmarg value="-Xmx512M"/>
             <classpath refid="classpath"/>
             <arg value="-out" />
             <arg value="${app.dir}"/>
@@ -67,8 +67,8 @@
         	<jvmarg value="-Xnoagent"/>
         	<jvmarg value="-Djava.compiler=NONE"/>
         	<jvmarg value="-Xrunjdwp:transport=dt_socket,server=y,address=3408,suspend=y"/>
-            <jvmarg value="-Xms100M"/>
-            <jvmarg value="-Xmx250M"/>
+            <jvmarg value="-Xms256M"/>
+            <jvmarg value="-Xmx512M"/>
             <classpath refid="classpath"/>
             <arg value="-out" />
             <arg value="${app.dir}"/>
