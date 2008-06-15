@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Attributes.PUSHABLE;
+import static us.asciiroth.client.core.Flags.PUSHABLE;
 import static us.asciiroth.client.core.Color.DARKGOLDENROD;
 import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.core.CombatStats;

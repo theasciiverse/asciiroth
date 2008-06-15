@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.items;
 
-import static us.asciiroth.client.core.Attributes.AMMUNITION;
+import static us.asciiroth.client.core.Flags.AMMUNITION;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.board.Cell;

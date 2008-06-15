@@ -1,7 +1,7 @@
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Attributes.BONE_EATER;
-import static us.asciiroth.client.core.Attributes.ORGANIC;
+import static us.asciiroth.client.core.Flags.BONE_EATER;
+import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Color.DARKSLATEBLUE;
 import static us.asciiroth.client.core.Color.SILVER;
 import us.asciiroth.client.board.Cell;

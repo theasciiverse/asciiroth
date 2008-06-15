@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Attributes.PLAYER;
+import static us.asciiroth.client.core.Flags.PLAYER;
 import static us.asciiroth.client.core.Color.LOW_ROCKS;
 import static us.asciiroth.client.core.Color.NEARBLACK;
 import static us.asciiroth.client.core.Color.SILVER;

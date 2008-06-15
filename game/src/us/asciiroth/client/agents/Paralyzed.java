@@ -1,7 +1,7 @@
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Attributes.NOT_EDITABLE;
-import static us.asciiroth.client.core.Attributes.PARALYZED;
+import static us.asciiroth.client.core.Flags.NOT_EDITABLE;
+import static us.asciiroth.client.core.Flags.PARALYZED;
 import static us.asciiroth.client.core.Color.DARKVIOLET;
 import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.board.Cell;

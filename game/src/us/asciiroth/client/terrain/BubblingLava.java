@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Attributes.LAVITIC;
+import static us.asciiroth.client.core.Flags.LAVITIC;
 import static us.asciiroth.client.core.Color.LAVA;
 import static us.asciiroth.client.core.Color.LIGHTPINK;
 import us.asciiroth.client.Registry;

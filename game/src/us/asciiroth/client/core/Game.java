@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.core;
 
-import static us.asciiroth.client.core.Attributes.AMMUNITION;
-import static us.asciiroth.client.core.Attributes.PLAYER;
+import static us.asciiroth.client.core.Flags.AMMUNITION;
+import static us.asciiroth.client.core.Flags.PLAYER;
 
 import java.util.HashMap;
 import java.util.List;

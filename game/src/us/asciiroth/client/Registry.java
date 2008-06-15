@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client;
 
-import static us.asciiroth.client.core.Attributes.AMMUNITION;
-import static us.asciiroth.client.core.Attributes.NOT_EDITABLE;
+import static us.asciiroth.client.core.Flags.AMMUNITION;
+import static us.asciiroth.client.core.Flags.NOT_EDITABLE;
 
 import java.util.HashMap;
 import java.util.Map;

@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Attributes.AQUATIC;
+import static us.asciiroth.client.core.Flags.AQUATIC;
 import static us.asciiroth.client.core.Color.OCEAN;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;

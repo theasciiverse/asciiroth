@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.items;
 
-import static us.asciiroth.client.core.Attributes.FIRE_RESISTANT;
-import static us.asciiroth.client.core.Attributes.LAVITIC;
+import static us.asciiroth.client.core.Flags.FIRE_RESISTANT;
+import static us.asciiroth.client.core.Flags.LAVITIC;
 import static us.asciiroth.client.core.Color.RED;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Context;

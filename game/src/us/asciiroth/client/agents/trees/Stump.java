@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.agents.trees;
 
-import static us.asciiroth.client.core.Attributes.ORGANIC;
-import static us.asciiroth.client.core.Attributes.PENETRABLE;
+import static us.asciiroth.client.core.Flags.ORGANIC;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Color.BURNTWOOD;
 import static us.asciiroth.client.core.Color.SADDLEBROWN;
 import us.asciiroth.client.agents.ImmobileAgent;

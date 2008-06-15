@@ -1,6 +1,6 @@
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Attributes.PLAYER;
+import static us.asciiroth.client.core.Flags.PLAYER;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;

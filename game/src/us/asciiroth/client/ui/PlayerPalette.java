@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.ui;
 
-import us.asciiroth.client.core.Attributes;
+import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.event.FlagsListener;
 import us.asciiroth.client.event.PlayerListener;
@@ -66,7 +66,7 @@ public class PlayerPalette extends AttributesPalette implements PlayerListener, 
         setTitle(name);
     }
     public void updateFlags(long flags) {
-        flagsPanel.setHTML(Attributes.description(flags));
+        flagsPanel.setHTML(Flags.description(flags));
         // flagsPanel.setHTML(flags.getVisibleFlags());
     }
     public void updateHealth(int value) {

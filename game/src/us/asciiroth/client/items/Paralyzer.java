@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.items;
 
-import static us.asciiroth.client.core.Attributes.RANGED_WEAPON;
+import static us.asciiroth.client.core.Flags.RANGED_WEAPON;
 import static us.asciiroth.client.core.Color.DARKVIOLET;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.core.Event;

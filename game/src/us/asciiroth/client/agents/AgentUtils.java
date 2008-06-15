@@ -15,12 +15,12 @@
  */
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Attributes.ORGANIC;
-import static us.asciiroth.client.core.Attributes.PARALYSIS_RESISTANT;
-import static us.asciiroth.client.core.Attributes.PLAYER;
-import static us.asciiroth.client.core.Attributes.POISONED;
-import static us.asciiroth.client.core.Attributes.RANGED_WEAPON;
-import static us.asciiroth.client.core.Attributes.TURNED_TO_STONE;
+import static us.asciiroth.client.core.Flags.ORGANIC;
+import static us.asciiroth.client.core.Flags.PARALYSIS_RESISTANT;
+import static us.asciiroth.client.core.Flags.PLAYER;
+import static us.asciiroth.client.core.Flags.POISONED;
+import static us.asciiroth.client.core.Flags.RANGED_WEAPON;
+import static us.asciiroth.client.core.Flags.TURNED_TO_STONE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;

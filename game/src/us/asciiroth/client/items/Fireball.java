@@ -1,6 +1,6 @@
 package us.asciiroth.client.items;
 
-import static us.asciiroth.client.core.Attributes.AMMUNITION;
+import static us.asciiroth.client.core.Flags.AMMUNITION;
 import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.YELLOW;

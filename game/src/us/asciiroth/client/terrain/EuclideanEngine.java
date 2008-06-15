@@ -15,9 +15,9 @@
  */
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Attributes.EUCLIDEAN_ONE;
-import static us.asciiroth.client.core.Attributes.EUCLIDEAN_THREE;
-import static us.asciiroth.client.core.Attributes.EUCLIDEAN_TWO;
+import static us.asciiroth.client.core.Flags.EUCLIDEAN_ONE;
+import static us.asciiroth.client.core.Flags.EUCLIDEAN_THREE;
+import static us.asciiroth.client.core.Flags.EUCLIDEAN_TWO;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import us.asciiroth.client.board.Cell;

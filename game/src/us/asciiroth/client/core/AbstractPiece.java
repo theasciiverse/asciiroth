@@ -36,7 +36,7 @@ public abstract class AbstractPiece implements Piece {
     protected final Color color;
     
     /**
-     * Attributes.
+     * Flags.
      */
     protected final long attributes;
     

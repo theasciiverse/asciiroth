@@ -15,9 +15,9 @@
  */
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Attributes.FLIER;
-import static us.asciiroth.client.core.Attributes.ORGANIC;
-import static us.asciiroth.client.core.Attributes.THEFT_RESISTANT;
+import static us.asciiroth.client.core.Flags.FLIER;
+import static us.asciiroth.client.core.Flags.ORGANIC;
+import static us.asciiroth.client.core.Flags.THEFT_RESISTANT;
 import static us.asciiroth.client.core.Color.MIDNIGHTBLUE;
 import static us.asciiroth.client.core.Color.POWDERBLUE;
 import us.asciiroth.client.Registry;

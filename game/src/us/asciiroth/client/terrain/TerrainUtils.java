@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Attributes.TRAVERSABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 
 import java.util.List;
 

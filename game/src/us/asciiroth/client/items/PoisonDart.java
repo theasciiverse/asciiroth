@@ -15,10 +15,10 @@
  */
 package us.asciiroth.client.items;
 
-import static us.asciiroth.client.core.Attributes.AMMUNITION;
-import static us.asciiroth.client.core.Attributes.PLAYER;
-import static us.asciiroth.client.core.Attributes.POISONED;
-import static us.asciiroth.client.core.Attributes.POISON_RESISTANT;
+import static us.asciiroth.client.core.Flags.AMMUNITION;
+import static us.asciiroth.client.core.Flags.PLAYER;
+import static us.asciiroth.client.core.Flags.POISONED;
+import static us.asciiroth.client.core.Flags.POISON_RESISTANT;
 import static us.asciiroth.client.core.Color.SADDLEBROWN;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;

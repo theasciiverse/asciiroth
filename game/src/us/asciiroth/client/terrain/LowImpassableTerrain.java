@@ -15,12 +15,12 @@
  */
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Attributes.AQUATIC;
-import static us.asciiroth.client.core.Attributes.FIRE_RESISTANT;
-import static us.asciiroth.client.core.Attributes.FLIER;
-import static us.asciiroth.client.core.Attributes.LAVITIC;
-import static us.asciiroth.client.core.Attributes.PLAYER;
-import static us.asciiroth.client.core.Attributes.WATER_RESISTANT;
+import static us.asciiroth.client.core.Flags.AQUATIC;
+import static us.asciiroth.client.core.Flags.FIRE_RESISTANT;
+import static us.asciiroth.client.core.Flags.FLIER;
+import static us.asciiroth.client.core.Flags.LAVITIC;
+import static us.asciiroth.client.core.Flags.PLAYER;
+import static us.asciiroth.client.core.Flags.WATER_RESISTANT;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;

@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.effects;
 
-import static us.asciiroth.client.core.Attributes.AQUATIC;
-import static us.asciiroth.client.core.Attributes.PLAYER;
+import static us.asciiroth.client.core.Flags.AQUATIC;
+import static us.asciiroth.client.core.Flags.PLAYER;
 import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.YELLOW;

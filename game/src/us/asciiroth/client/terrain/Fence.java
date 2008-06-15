@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Attributes.PENETRABLE;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Color.BURNTWOOD;
 import us.asciiroth.client.agents.ImmobileAgent;
 import us.asciiroth.client.core.BaseSerializer;

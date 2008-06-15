@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.effects;
 
-import static us.asciiroth.client.core.Attributes.AMMUNITION;
+import static us.asciiroth.client.core.Flags.AMMUNITION;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;

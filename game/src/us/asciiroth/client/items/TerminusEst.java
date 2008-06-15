@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.items;
 
-import static us.asciiroth.client.core.Attributes.MELEE_WEAPON;
+import static us.asciiroth.client.core.Flags.MELEE_WEAPON;
 import static us.asciiroth.client.core.Color.DARKORANGE;
 import static us.asciiroth.client.core.Color.DARKRED;
 import static us.asciiroth.client.core.Color.ORANGE;

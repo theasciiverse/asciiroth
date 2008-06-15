@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Attributes.AMMUNITION;
-import static us.asciiroth.client.core.Attributes.THEFT_RESISTANT;
+import static us.asciiroth.client.core.Flags.AMMUNITION;
+import static us.asciiroth.client.core.Flags.THEFT_RESISTANT;
 import static us.asciiroth.client.core.Color.DARKSLATEBLUE;
 import static us.asciiroth.client.core.Color.SLATEBLUE;
 import us.asciiroth.client.board.Cell;

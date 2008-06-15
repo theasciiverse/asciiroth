@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.items.fish;
 
-import static us.asciiroth.client.core.Attributes.POISONED;
-import static us.asciiroth.client.core.Attributes.POISON_RESISTANT;
+import static us.asciiroth.client.core.Flags.POISONED;
+import static us.asciiroth.client.core.Flags.POISON_RESISTANT;
 import static us.asciiroth.client.core.Color.PLUM;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Player;
