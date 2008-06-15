@@ -243,12 +243,6 @@ public class Game implements HasBoard {
         continueGame();
         gameInProgress = true;
         player = new Player(inputManager, "Test Player", "file:///"+profile.getTestScenarioURL(), profile.getTestBoardID(), -1, -1);
-        /*
-        player.setName("Test Player");
-        player.setScenarioURL("file:///"+profile.getTestScenarioURL());
-        player.setBoardID(profile.getTestBoardID());
-        player.setStartXY(-1, -1);
-        */
         Events.get().firePlayerChanged(player);
         Events.get().fireInventoryChanged(player.getBag());
         loadBoard(player, LAND_PLAYER);
@@ -257,12 +251,6 @@ public class Game implements HasBoard {
         continueGame();
         gameInProgress = true;
         player = new Player(inputManager, name, scenarioUrl, "start", -1, -1);
-        /*
-        player.setName(name);
-        player.setScenarioURL(scenarioUrl);
-        player.setBoardID("start");
-        player.setStartXY(-1, -1);
-        */
         Events.get().firePlayerChanged(player);
         Events.get().fireInventoryChanged(player.getBag());
 
@@ -476,7 +464,7 @@ public class Game implements HasBoard {
     
     public void agentMove(Event event, Cell agentLoc, Agent agent, Direction direction) {
         Cell next = agentLoc.getAdjacentCell(direction);
-        agentLoc.getTerrain().onExit(event, agent, agentLoc, next, direction);
+        agentLoc.getTerrain().onAgentExit(event, agent, agentLoc, next, direction);
         if (event.isCancelled()) {
             return;
         }
@@ -485,7 +473,7 @@ public class Game implements HasBoard {
             event.cancel();
             return;
         }
-        next.getTerrain().onEnter(event, agent, agentLoc, next, direction);
+        next.getTerrain().onAgentEnter(event, agent, agentLoc, next, direction);
         if (event.isCancelled()) {
             return;
         }

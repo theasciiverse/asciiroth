@@ -15,12 +15,9 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.TRAVERSABLE;
-import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.Direction;
-import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Symbol;
 
 /**
@@ -35,7 +32,7 @@ public abstract class FlatTerrain extends AbstractTerrain {
      * @param symbol
      */
     public FlatTerrain(String name, long flags, Symbol symbol) {
-        super(name, (flags | TRAVERSABLE), symbol);
+        super(name, (flags | TRAVERSABLE | PENETRABLE), symbol);
     }
     /**
      * Constructor.
@@ -46,19 +43,5 @@ public abstract class FlatTerrain extends AbstractTerrain {
      */
     public FlatTerrain(String name, long flags, Color color, Symbol symbol) {
         super(name, flags, color, symbol);
-    }
-    @Override
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return (to.getTerrain().is(TRAVERSABLE));
-    }
-    @Override
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        return (from.getTerrain().is(TRAVERSABLE));
-    }
-    @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        if (dir.isVertical() && from.getTerrain().is(TRAVERSABLE)) {
-            event.cancel();
-        }
     }
 }

@@ -15,14 +15,12 @@
  */
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Flags.PLAYER;
 import static us.asciiroth.client.core.Color.BUILDING_WALL;
 import static us.asciiroth.client.core.Color.GOLD;
 import static us.asciiroth.client.core.Color.GOLDENROD;
 import static us.asciiroth.client.core.Color.NEARBLACK;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
@@ -51,10 +49,9 @@ public class VendingMachine extends Impassable {
         this.gold = (GoldCoin)Registry.get().getPiece(GoldCoin.class);
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
         event.cancel();
-        if (!dir.isDiagonal() && agent.is(PLAYER)) {
-            Player player = event.getPlayer();
+        if (!dir.isDiagonal()) {
             Cell otherSide = to.getAdjacentCell(dir);
             Item otherItem = (Item)otherSide.getBag().last();
             int purse = player.getBag().getCount(gold);

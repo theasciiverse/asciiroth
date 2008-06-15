@@ -65,12 +65,12 @@ public interface Terrain extends Piece {
      * cancelled. This event is fired for the player as well as all 
      * other agents.
      * @param event
-     * @param agent
+     * @param player
      * @param from
      * @param to
      * @param dir
      */
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir);
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir);
     /**
      * Agent attempting to exit the <code>from</code> cell, heading 
      * toward the <code>to</code> cell. The terrain being used is the 
@@ -79,12 +79,17 @@ public interface Terrain extends Piece {
      * leave this cell. The move will be cancelled. This event is fired for the 
      * player as well as all other agents
      * @param event
-     * @param agent
+     * @param player
      * @param from
      * @param to
      * @param dir
      */
-    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir);
+    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir);
+    
+    public void onAgentEnter(Event event, Agent agent, Cell from, Cell to, Direction dir);
+    
+    public void onAgentExit(Event event, Agent agent, Cell from, Cell to, Direction dir);
+    
     /**
      * Terrain has an item flying over it. If the event is cancelled
      * at this point, the item will fall to the ground on this cell.

@@ -25,6 +25,7 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TerrainProxy;
@@ -88,13 +89,21 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
     public boolean not(long flag) {
         return terrain.not(flag);
     }
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        terrain.onEnter(event, agent, from, to, dir);
-        onEnterInternal(event, agent, from, to, dir);    
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+        terrain.onEnter(event, player, from, to, dir);
+        onEnterInternal(event, player, from, to, dir);    
     }
-    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        terrain.onExit(event, agent, from, to, dir);
-        onExitInternal(event, agent, from, to, dir);
+    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {
+        terrain.onExit(event, player, from, to, dir);
+        onExitInternal(event, player, from, to, dir);
+    }
+    public void onAgentEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        terrain.onAgentEnter(event, agent, from, to, dir);
+        onAgentEnterInternal(event, agent, from, to, dir);    
+    }
+    public void onAgentExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        terrain.onAgentExit(event, agent, from, to, dir);
+        onAgentExitInternal(event, agent, from, to, dir);
     }
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
         terrain.onFlyOver(event, cell, flier);
@@ -116,12 +125,34 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      * Override this method in subclasses in order to augment the onEnter 
      * behavior of the decorated terrain.
      * @param event
+     * @param player
+     * @param from
+     * @param to
+     * @param dir
+     */
+    public void onEnterInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
+    }
+    /**
+     * Override this method in subclasses in order to augment the onExit 
+     * behavior of the decorated terrain.
+     * @param event
+     * @param player
+     * @param from
+     * @param to
+     * @param dir
+     */
+    public void onExitInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
+    }
+    /**
+     * Override this method in subclasses in order to augment the onAgentEnter 
+     * behavior of the decorated terrain.
+     * @param event
      * @param agent
      * @param from
      * @param to
      * @param dir
      */
-    public void onEnterInternal(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onAgentEnterInternal(Event event, Agent agent, Cell from, Cell to, Direction dir) {
     }
     /**
      * Override this method in subclasses in order to augment the onExit 
@@ -132,7 +163,7 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      * @param to
      * @param dir
      */
-    public void onExitInternal(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onAgentExitInternal(Event event, Agent agent, Cell from, Cell to, Direction dir) {
     }
     /**
      * Override this method in subclasses in order to augment the onFlyOver 

@@ -18,9 +18,9 @@ package us.asciiroth.client.terrain;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.HIGH_ROCKS;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -38,7 +38,8 @@ public class ImpassableCliffs extends Impassable {
         super("Impassable Cliffs", 0L, new Symbol("&and;", BLACK, HIGH_ROCKS));
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+        // Just adding an explanatory message here.
         event.cancel(to, "The rocks are just too steep to climb here.");
     }
     /** Type serializer. */

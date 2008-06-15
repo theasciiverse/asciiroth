@@ -28,6 +28,7 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
@@ -89,13 +90,25 @@ public class Turnstile extends AbstractTerrain implements Animated, ColorListene
         return (this.direction == direction);
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+        if (!canEnter(player, from, to, dir)) {
+            event.cancel();
+        }
+    }
+    @Override
+    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {
+        if (!canExit(player, from, to, dir)) {
+            event.cancel();
+        }
+    }
+    @Override
+    public void onAgentEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         if (!canEnter(agent, from, to, dir)) {
             event.cancel();
         }
     }
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onAgentExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         if (!canExit(agent, from, to, dir)) {
             event.cancel();
         }

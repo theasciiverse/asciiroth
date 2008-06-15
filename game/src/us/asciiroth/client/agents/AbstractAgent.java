@@ -70,7 +70,7 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         if (agent.is(PLAYER) && is(PUSHABLE)) {
             Game.get().agentMove(event, agentLoc, this, dir);
-        } else { /* if (agent.is(PUSHABLE) || agent.is(IMMOBILE)) */ 
+        } else {
             event.cancel();
         } 
     }

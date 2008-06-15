@@ -5,6 +5,7 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.util.Util;
@@ -45,18 +46,17 @@ public class Cliff extends Decorator {
         return b;
     }
     @Override
-    public void onEnterInternal(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onEnterInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
         if (from.getApparentTerrain() != this.terrain) {
             event.cancel("It's too steep to climb up here.");
         }
     }
     @Override
-    public void onExitInternal(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onExitInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
         if (to.getApparentTerrain() != this.terrain) {
             event.cancel("It's too steep to climb down here.");
         }
     }
-    
     /** Type serializer. */
     public static final Serializer<Cliff> SERIALIZER = new BaseSerializer<Cliff>() {
         public Cliff create(String[] args) {

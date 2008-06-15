@@ -15,17 +15,17 @@
  */
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Flags.MELEE_WEAPON;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.DARKGOLDENROD;
+import static us.asciiroth.client.core.Flags.MELEE_WEAPON;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
@@ -50,16 +50,14 @@ public class Urn extends AbstractTerrain {
         this.item = item;
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
         event.cancel();
-        if (agent == event.getPlayer()) {
-            Item item = event.getPlayer().getBag().getSelected();
-            if (item.is(MELEE_WEAPON)) {
-                Events.get().fireMessage(to, "You smash open the urn");
-                smashUrn(to);
-            } else {
-                Events.get().fireMessage(to, "The urn is too large");
-            }
+        Item item = player.getBag().getSelected();
+        if (item.is(MELEE_WEAPON)) {
+            Events.get().fireMessage(to, "You smash open the urn");
+            smashUrn(to);
+        } else {
+            Events.get().fireMessage(to, "The urn is too large");
         }
     }
     @Override

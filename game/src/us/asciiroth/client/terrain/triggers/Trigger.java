@@ -16,11 +16,11 @@
 package us.asciiroth.client.terrain.triggers;
 
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.event.Events;
@@ -68,7 +68,7 @@ public class Trigger extends Decorator {
         return message;
     }
     @Override
-    public void onEnterInternal(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onEnterInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
         event.getBoard().fireColorEvent(event, color);
         if (Util.isNotBlank(message)) {
             Events.get().fireMessage(to, message);

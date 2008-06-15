@@ -16,14 +16,15 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
@@ -40,33 +41,30 @@ public class Chest extends AbstractTerrain {
     private final Item item;
     
     private Chest(Item item, Color color) {
-        super(color.getName() + " Chest", 0L, color, new Symbol("x", color, null, color, BUILDING_FLOOR));
+        super(color.getName() + " Chest", PENETRABLE, color, 
+            new Symbol("x", color, null, color, BUILDING_FLOOR));
         this.item = item;
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        event.cancel();
-        if (agent == event.getPlayer()) {
-            Item item = event.getPlayer().getBag().getSelected();
-            if (item instanceof Key) {
-                if (item.getColor() == this.color) {
-                    if (this.item == null) {
-                        Events.get().fireMessage(to, "You unlock the chest, but it is empty");                    
-                        to.setTerrain((Terrain)Registry.get().getPiece(Floor.class));
-                    } else {
-                        Events.get().fireMessage(to, "You unlock the chest, and find a "+this.item.getName()+" inside");
-                        to.getBag().add(this.item);
-                        to.setTerrain((Terrain)Registry.get().getPiece(Floor.class));
-                    }
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+        Item item = player.getBag().getSelected();
+        if (item instanceof Key) {
+            if (item.getColor() == this.color) {
+                if (this.item == null) {
+                    Events.get().fireMessage(to, "You unlock the chest, but it is empty");                    
+                    to.setTerrain((Terrain)Registry.get().getPiece(Floor.class));
                 } else {
-                    Events.get().fireMessage(to, "The key is not the right color");
+                    Events.get().fireMessage(to, "You unlock the chest, and find a "+this.item.getName()+" inside");
+                    to.getBag().add(this.item);
+                    to.setTerrain((Terrain)Registry.get().getPiece(Floor.class));
                 }
             } else {
-                Events.get().fireMessage(to, "A large locked chest blocks your way");
+                Events.get().fireMessage(to, "The key is not the right color");
             }
+        } else {
+            Events.get().fireMessage(to, "A large locked chest blocks your way");
         }
     }
-
     /** Type serializer. */
     public static final Serializer<Chest> SERIALIZER = new BaseSerializer<Chest>() {
         public Chest create(String[] args) {

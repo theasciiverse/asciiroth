@@ -15,14 +15,13 @@
  */
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Flags.PLAYER;
 import static us.asciiroth.client.core.Color.LOW_ROCKS;
 import static us.asciiroth.client.core.Color.NEARBLACK;
 import static us.asciiroth.client.core.Color.SILVER;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -45,22 +44,20 @@ public class CaveEntrance extends FlatTerrain {
             new Symbol("&#8745;", SILVER, null, NEARBLACK, LOW_ROCKS));
     }
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {
         // Don't allow movement up/down that's not in the right direction given 
         // orientation of the cave.
         if ((event.getBoard().isOutside() && dir == Direction.UP) || 
-            (!event.getBoard().isOutside() && dir == Direction.DOWN)) {
+           (!event.getBoard().isOutside() && dir == Direction.DOWN)) {
             event.cancel();
         }
     }
     @Override
-    public void onEnter(final Event event, Agent agent, final Cell from, final Cell to, final Direction dir) {
-        if (agent.is(PLAYER)) {
-            if (event.getBoard().isOutside()) {
-                Events.get().fireMessage(to, "Use the '>' key to enter the cave");    
-            } else {
-                Events.get().fireMessage(to, "Use the '<' key to exit the cave");
-            }
+    public void onEnter(final Event event, Player player, final Cell from, final Cell to, final Direction dir) {
+        if (event.getBoard().isOutside()) {
+            Events.get().fireMessage(to, "Use the '>' key to enter the cave");    
+        } else {
+            Events.get().fireMessage(to, "Use the '<' key to exit the cave");
         }
     }
     /** Type serializer. */

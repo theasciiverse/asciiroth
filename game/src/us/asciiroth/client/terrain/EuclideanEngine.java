@@ -15,14 +15,13 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Flags.EUCLIDEAN_ONE;
 import static us.asciiroth.client.core.Flags.EUCLIDEAN_THREE;
 import static us.asciiroth.client.core.Flags.EUCLIDEAN_TWO;
-import static us.asciiroth.client.core.Color.BLACK;
-import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
@@ -67,13 +66,13 @@ public class EuclideanEngine extends Impassable implements Animated {
         }
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
         event.cancel();
         if (state.isOff()) {
-            Item item = event.getPlayer().getBag().getSelected();
+            Item item = player.getBag().getSelected();
             if (item instanceof EuclideanShard) {
                 if (item.getColor() == color) {
-                    event.getPlayer().getBag().remove(item);
+                    player.getBag().remove(item);
                     TerrainUtils.toggleCellState(to, state);
                     powerEuclideanTransporter(event, to);
                 } else {

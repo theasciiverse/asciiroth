@@ -19,9 +19,9 @@ import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -34,7 +34,7 @@ public class StairsUp extends FlatTerrain {
         super("Stairs Up", 0L, new Symbol("&lt;", WHITE, null, BLACK, BUILDING_FLOOR));
     }
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {
         if (dir == Direction.DOWN) {
             event.cancel();
         }

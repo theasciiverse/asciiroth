@@ -17,7 +17,6 @@ package us.asciiroth.client.terrain.triggers;
 
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
@@ -60,10 +59,9 @@ public class TriggerOnceIf extends TriggerOnce {
         return test;
     }
     @Override
-    public void onEnterInternal(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        Player player = event.getPlayer();
+    public void onEnterInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
         if (AgentUtils.matchesPlayer(player, test)) {
-            super.onEnterInternal(event, agent, from, to, dir);    
+            super.onEnterInternal(event, player, from, to, dir);    
         }
     }
     /** Type serializer. */

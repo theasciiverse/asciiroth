@@ -8,6 +8,7 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -28,8 +29,15 @@ public class Boards extends FlatTerrain {
         return (super.canEnter(agent, from, to, direction) && !isOpening(to));
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        super.onEnter(event, agent, from, to, dir);
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+        super.onEnter(event, player, from, to, dir);
+        if (isOpening(to)) {
+            event.cancel();
+        }
+    }
+    @Override
+    public void onAgentEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        super.onAgentEnter(event, agent, from, to, dir);
         if (isOpening(to)) {
             event.cancel();
         }

@@ -1,6 +1,5 @@
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Flags.PLAYER;
 import static us.asciiroth.client.core.Color.BLUE;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.RED;
@@ -55,21 +54,24 @@ public class EuclideanTransporter extends FlatTerrain implements Animated {
         this.state = state;
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
         if (state.isOn()) {
             event.cancel();
-            if (agent.is(PLAYER)) {
-                Player player = event.getPlayer();
-                from.removeAgent(player);
-                final Fade fade = new Fade(player.getSymbol(), new Command() {
-                    public void execute() {
-                        Game.get().teleport(boardID, x, y);
-                    }
-                });
-                to.getEffects().add(fade);
-            }
+            from.removeAgent(player);
+            final Fade fade = new Fade(player.getSymbol(), new Command() {
+                public void execute() {
+                    Game.get().teleport(boardID, x, y);
+                }
+            });
+            to.getEffects().add(fade);
         } else {
             Events.get().fireMessage(to, "You're standing on a complex device");
+        }
+    }
+    @Override
+    public void onAgentEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        if (state.isOn()) {
+            event.cancel();
         }
     }
     public boolean randomSeed() {

@@ -27,6 +27,7 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.PlayerBag;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
@@ -77,26 +78,35 @@ public class Door extends AbstractTerrain implements ColorListener {
         return (!direction.isDiagonal());
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
         if (dir.isDiagonal() || dir.isVertical()) {
             event.cancel();
-        } else if (agent == event.getPlayer()) {
-            PlayerBag bag = event.getPlayer().getBag();
+        } else {
+            PlayerBag bag = player.getBag();
             Item item = bag.getSelected();
             if (state.isOff()) {
                 enterClosedDoor(event, to, bag, item);
             } else {
                 enterOpenDoor(event, to, bag, item);        
             }
-        } else if (state == State.OFF) {
-            event.cancel();
-        } else if (agent instanceof Boulder) {
-            // You won't see this message because it's not the from or to cell.
-            event.cancel(to, "It's too big.");
         }
     }
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onAgentEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        if (agent instanceof Boulder) {
+            event.cancel(to, "It's too big.");
+        } else if (dir.isDiagonal() || dir.isVertical() || state == State.OFF) {
+            event.cancel();
+        }
+    }
+    @Override
+    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {
+        if (dir.isDiagonal() || dir.isVertical()) {
+            event.cancel();
+        }
+    }
+    @Override
+    public void onAgentExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         if (dir.isDiagonal() || dir.isVertical()) {
             event.cancel();
         }

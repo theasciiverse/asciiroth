@@ -17,7 +17,6 @@ package us.asciiroth.client.terrain.triggers;
 
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
@@ -30,10 +29,6 @@ import us.asciiroth.client.terrain.TerrainUtils;
 import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.util.Util;
 
-/**
- * Trigger that will fire one time, unless the player has a specific flag or a specific item.
- * Shows a message as well, if it exists.  
- */
 public class TriggerOnceIfNot extends TriggerOnce {
 
     private final String test;
@@ -62,8 +57,7 @@ public class TriggerOnceIfNot extends TriggerOnce {
         return test;
     }
     @Override
-    public void onEnterInternal(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        Player player = event.getPlayer();
+    public void onEnterInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
         if (!AgentUtils.matchesPlayer(player, test)) {
             // Now only fire if the key for this trigger instance hasn't already
             // been added as an invisible flag.
@@ -73,14 +67,6 @@ public class TriggerOnceIfNot extends TriggerOnce {
                 Events.get().fireModalMessage(message);
             }
             TerrainUtils.removeDecorator(event, this);
-            /*
-            if (TerrainUtils.neverVisited(event, this)) {
-                event.getBoard().fireColorEvent(event, color);
-                String message = getMessage();
-                if (Util.isNotBlank(message)) {
-                    Events.get().fireModalMessage(message);
-                }
-            }*/
         }
     }
     @Override

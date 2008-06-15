@@ -22,7 +22,6 @@ import java.util.List;
 
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.ColorListener;
@@ -72,11 +71,9 @@ public class Reflector extends Impassable implements ColorListener {
         rotate(cell);
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
         event.cancel();
-        if (agent == event.getPlayer()) {
-            rotate(to);
-        }
+        rotate(to);
     }
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {

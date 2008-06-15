@@ -15,13 +15,13 @@
  */
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Flags.AQUATIC;
 import static us.asciiroth.client.core.Color.OCEAN;
+import static us.asciiroth.client.core.Flags.AQUATIC;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -41,12 +41,12 @@ public class Ocean extends LowImpassableTerrain {
     }
     
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        Item item = event.getPlayer().getBag().getSelected();
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+        Item item = player.getBag().getSelected();
         if (item instanceof BlueRing) {
             Events.get().fireMessage(to, "You can breathe underwater with the ring on, but the cold, the dark and the pressure are too much to continue");
         }
-        super.onEnter(event, agent, from, to, dir);
+        super.onEnter(event, player, from, to, dir);
     }
     
     /** Type serializer. */

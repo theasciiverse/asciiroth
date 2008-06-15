@@ -24,6 +24,7 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
@@ -133,18 +134,32 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
             terrain2.onDrop(event, cell, item);
         }
     }
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
         if (state.isOn()) {
-            terrain1.onEnter(event, agent, from, to, dir);
+            terrain1.onEnter(event, player, from, to, dir);
         } else {
-            terrain2.onEnter(event, agent, from, to, dir);
+            terrain2.onEnter(event, player, from, to, dir);
         }
     }
-    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {
         if (state.isOn()) {
-            terrain1.onExit(event, agent, from, to, dir);
+            terrain1.onExit(event, player, from, to, dir);
         } else {
-            terrain2.onExit(event, agent, from, to, dir);
+            terrain2.onExit(event, player, from, to, dir);
+        }
+    }
+    public void onAgentEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        if (state.isOn()) {
+            terrain1.onAgentEnter(event, agent, from, to, dir);
+        } else {
+            terrain2.onAgentEnter(event, agent, from, to, dir);
+        }
+    }
+    public void onAgentExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        if (state.isOn()) {
+            terrain1.onAgentExit(event, agent, from, to, dir);
+        } else {
+            terrain2.onAgentExit(event, agent, from, to, dir);
         }
     }
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {

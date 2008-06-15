@@ -1,13 +1,11 @@
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Flags.PLAYER;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.SALMON;
 import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
@@ -54,19 +52,16 @@ public class Teleporter extends LowImpassableTerrain implements Animated {
         this.y = y;
     }
     @Override
-    public void onEnter(final Event event, Agent agent, final Cell from, final Cell to, Direction dir) {
+    public void onEnter(final Event event, Player player, final Cell from, final Cell to, Direction dir) {
         // TODO: Duplicated in cave entrance...
         event.cancel();
-        Player player = event.getPlayer();
-        if (agent.is(PLAYER)) {
-            from.removeAgent(player);
-            final Fade fade = new Fade(player.getSymbol(), new Command() {
-                public void execute() {
-                    Game.get().teleport(boardID, x, y);
-                }
-            });
-            to.getEffects().add(fade);
-        }
+        from.removeAgent(player);
+        final Fade fade = new Fade(player.getSymbol(), new Command() {
+            public void execute() {
+                Game.get().teleport(boardID, x, y);
+            }
+        });
+        to.getEffects().add(fade);
     }
     public boolean randomSeed() {
     	return true;

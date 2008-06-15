@@ -20,10 +20,10 @@ import static us.asciiroth.client.core.Color.DARKSLATEGRAY;
 import static us.asciiroth.client.core.Color.LIGHTSLATEGRAY;
 import static us.asciiroth.client.core.Color.NEARBLACK;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.PlayerBag;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -46,18 +46,18 @@ public class Exchanger extends Impassable {
             new Symbol("&#247;", LIGHTSLATEGRAY, NEARBLACK, DARKSLATEGRAY, BUILDING_WALL));
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
         event.cancel();
-        if (!dir.isDiagonal() && event.getPlayer() == agent) {
+        if (!dir.isDiagonal()) {
             Cell otherSide = to.getAdjacentCell(dir);
             Item otherItem = (Item)otherSide.getBag().last();
-            Item selected = event.getPlayer().getBag().getSelected();
+            Item selected = player.getBag().getSelected();
             if (selected instanceof Rock) {
                 Events.get().fireMessage(to, "The exchanger does not accept rocks");
             } else if (selected != PlayerBag.EMPTY_HANDED && otherItem != null) {
                 otherSide.getBag().remove(otherItem);
                 otherSide.getBag().add(selected);
-                event.getPlayer().getBag().exchange(otherItem);
+                player.getBag().exchange(otherItem);
             }
         }
     }

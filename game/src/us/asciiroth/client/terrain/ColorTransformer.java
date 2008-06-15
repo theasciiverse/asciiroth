@@ -16,12 +16,12 @@
 package us.asciiroth.client.terrain;
 
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.InFlightItem;
@@ -45,31 +45,20 @@ public class ColorTransformer extends FlatTerrain {
         this.toColor = toColor;
     }
     @Override
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return true;
-    }
-    @Override
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        return true;
-    }
-    
-    @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        if (event.getPlayer() == agent) {
-            StringBuffer sb = new StringBuffer();
-            for (Bag<Item>.Entry<Item> entry : event.getPlayer().getBag().asEntryList()) {
-                Item item = entry.getPiece();
-                if (item.getColor() == color) {
-                    sb.append(item.getName() + " changes to the color " + toColor.getName()+ "<br>");
-                    // We have toColor do this in place.
-                    item = Util.getItemOtherColor(item, toColor);
-                    entry.setPiece(item);
-                    Events.get().fireInventoryChanged(event.getPlayer().getBag());
-                }
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+        StringBuffer sb = new StringBuffer();
+        for (Bag<Item>.Entry<Item> entry : player.getBag().asEntryList()) {
+            Item item = entry.getPiece();
+            if (item.getColor() == color) {
+                sb.append(item.getName() + " changes to the color " + toColor.getName()+ "<br>");
+                // We have toColor do this in place.
+                item = Util.getItemOtherColor(item, toColor);
+                entry.setPiece(item);
+                Events.get().fireInventoryChanged(event.getPlayer().getBag());
             }
-            if (sb.length() > 0) {
-                Events.get().fireModalMessage(sb.toString());
-            }
+        }
+        if (sb.length() > 0) {
+            Events.get().fireModalMessage(sb.toString());
         }
     }
     
@@ -80,7 +69,6 @@ public class ColorTransformer extends FlatTerrain {
             item = Util.getItemOtherColor(item, toColor);
             flier.setItem(item);
         }
-        super.onFlyOver(event, cell, flier);
     }
     
     /** Type serializer. */

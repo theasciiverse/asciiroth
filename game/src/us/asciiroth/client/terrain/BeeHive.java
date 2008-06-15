@@ -32,6 +32,7 @@ import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
@@ -67,50 +68,41 @@ public class BeeHive extends Impassable implements ColorListener {
         }
     }
     @Override
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return super.canEnter(agent, from, to, direction);
-    }
-    @Override
     public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        if (agent instanceof KillerBee) {
-            return true;
-        }
-        return super.canExit(agent, from, to, direction);
+        return (agent instanceof KillerBee);
     }
     
     /**
      * You really shouldn't walk into a bee hive. These bees fight to the death.
      */
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        super.onEnter(event, agent, from, to, dir);
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+        event.cancel();
         annoyHive(to);
     }
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
-        super.onFlyOver(event, cell, flier);
+        event.cancel();
         annoyHive(cell);
     }
     private void annoyHive(final Cell to) {
-        if (state.isOn()) {
-            return;
-        }
-        List<Cell> cells = to.getAdjacentCells(new CellFilter() {
-            public boolean matches(Cell cell, Direction dir) {
-                return cell.canEnter(to, bee, dir, false);
+        if (state.isOff()) {
+            List<Cell> cells = to.getAdjacentCells(new CellFilter() {
+                public boolean matches(Cell cell, Direction dir) {
+                    return cell.canEnter(to, bee, dir, false);
+                }
+            });
+            for (Cell cell : cells) {
+                cell.setAgent(this.bee);
             }
-        });
-        for (Cell cell : cells) {
-            cell.setAgent(this.bee);
+            TerrainUtils.toggleCellState(to, state);
         }
-        TerrainUtils.toggleCellState(to, state);
     }
     /**
      * The bees can get out, however.
      */
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        
+    public void onAgentExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
     }
     public static final Serializer<BeeHive> SERIALIZER = new BaseSerializer<BeeHive>() {
         public BeeHive create(String[] args) {

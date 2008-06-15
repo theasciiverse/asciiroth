@@ -18,11 +18,11 @@ package us.asciiroth.client.terrain;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.STEELBLUE;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
@@ -59,13 +59,13 @@ public class KeySwitch extends Impassable {
         return state;
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
         event.cancel();
         if (dir.isDiagonal()) {
             Events.get().fireMessage(to, "You must use it square on");
             return;
         }
-        Item item = event.getPlayer().getBag().getSelected();
+        Item item = player.getBag().getSelected();
         if (item instanceof Key) {
             if (item.getColor() == color) {
                 TerrainUtils.toggleCellState(to, state);

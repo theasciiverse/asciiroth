@@ -1,6 +1,5 @@
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Flags.PLAYER;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.BUILDING_WALL;
@@ -11,6 +10,7 @@ import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
@@ -21,6 +21,8 @@ import us.asciiroth.client.event.Events;
 /**
  * A gate. Agents (all agents, not just the player) can move through a gate straight on,
  * but must stop to open it first.
+ * 
+ * TODO: Clean up, redundant methods.
  */
 public class Gate extends FlatTerrain {
 
@@ -46,7 +48,7 @@ public class Gate extends FlatTerrain {
         return (!direction.isDiagonal());
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
         if (dir.isDiagonal()) {
             event.cancel();
         }
@@ -54,14 +56,11 @@ public class Gate extends FlatTerrain {
             Terrain t = TerrainUtils.getTerrainOtherState(this, state);
             to.setTerrain(t);
             event.cancel();
-            if (agent.is(PLAYER)) {
-                Events.get().fireMessage(to, "You open the gate");    
-            }
+            Events.get().fireMessage(to, "You open the gate");    
         }
     }
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        super.onExit(event, agent, from, to, dir);
+    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {
         if (dir.isDiagonal()) {
             event.cancel();
         }
@@ -70,6 +69,20 @@ public class Gate extends FlatTerrain {
             from.setTerrain(t);
         }
     }
+    @Override
+    public void onAgentEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        if (state == State.OFF) {
+            Terrain t = TerrainUtils.getTerrainOtherState(this, state);
+            to.setTerrain(t);
+            event.cancel();
+        }
+    }
+    @Override
+    public void onAgentExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+        Terrain t = TerrainUtils.getTerrainOtherState(this, state);
+        from.setTerrain(t);
+    }
+    
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
         if (flier.getDirection().isDiagonal()) {

@@ -17,12 +17,10 @@ package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Flags.AQUATIC;
 import static us.asciiroth.client.core.Flags.FIRE_RESISTANT;
-import static us.asciiroth.client.core.Flags.FLIER;
 import static us.asciiroth.client.core.Flags.LAVITIC;
-import static us.asciiroth.client.core.Flags.PLAYER;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.WATER_RESISTANT;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Player;
@@ -43,55 +41,24 @@ public abstract class LowImpassableTerrain extends Impassable {
      * @param symbol
      */
     LowImpassableTerrain(String name, long flags, Symbol symbol) {
-        super(name, flags, symbol);
-    }
-    @Override
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return (
-            (agent.is(FLIER)) || 
-            (to.getTerrain().is(LAVITIC) && agent.is(LAVITIC)) ||
-            (to.getTerrain().is(AQUATIC) && agent.is(AQUATIC))
-        );
-    }
-    @Override
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        return (
-            (agent.is(FLIER)) ||
-            (from.getTerrain().is(LAVITIC) && agent.is(LAVITIC)) ||
-            (from.getTerrain().is(AQUATIC) && agent.is(AQUATIC))
-        );
+        super(name, flags | PENETRABLE, symbol);
     }
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
         // No event cancel.
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        // We know they can enter... we tested the agents beforehand. This is 
-        // all that should be necessary. We shouldn't have to cancel the event
-        // for anyone.
-        if (agent.is(PLAYER)) {
-            Player player = event.getPlayer();
-            if (player.is(FIRE_RESISTANT) && to.getApparentTerrain().is(LAVITIC)) {
-                return;
-            } else if (player.is(WATER_RESISTANT) && to.getApparentTerrain().is(AQUATIC)) {
-                return;
-            }
-        } else if (agent.is(FLIER)) {
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+        if ((player.is(FIRE_RESISTANT) && to.getApparentTerrain().is(LAVITIC)) ||
+            (player.is(WATER_RESISTANT) && to.getApparentTerrain().is(AQUATIC)) ) {
             return;
         }
         event.cancel();
     }
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        if (agent.is(PLAYER)) {
-            Player player = event.getPlayer();
-            if (player.is(FIRE_RESISTANT) && from.getApparentTerrain().is(LAVITIC)) {
-                return;
-            } else if (player.is(WATER_RESISTANT) && from.getApparentTerrain().is(AQUATIC)) {
-                return;
-            }
-        } else if (agent.is(FLIER)) {
+    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {
+        if ((player.is(FIRE_RESISTANT) && to.getApparentTerrain().is(LAVITIC)) ||
+            (player.is(WATER_RESISTANT) && to.getApparentTerrain().is(AQUATIC)) ) {
             return;
         }
         event.cancel();

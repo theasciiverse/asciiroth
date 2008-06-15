@@ -16,17 +16,21 @@
 package us.asciiroth.client.terrain;
 
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.items.Grenade;
 
 /**
  * A terrain that is impassable. Items cannot be thrown across it.
+ * The funny thing now about this super class is what it does not do,
+ * which is set TRAVERSABLE or PENETRABLE, yet it does cancel events
+ * and the failure to call super implementation methods means that this
+ * is currently necessary.
  *
  */
 public abstract class Impassable extends AbstractTerrain {
@@ -51,11 +55,11 @@ public abstract class Impassable extends AbstractTerrain {
         super(name, flags, color, symbol);
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
         event.cancel();
     }
     @Override
-    public void onExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {
         event.cancel();
     }
     @Override

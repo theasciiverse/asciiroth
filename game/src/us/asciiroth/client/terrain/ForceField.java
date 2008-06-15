@@ -22,7 +22,6 @@ import static us.asciiroth.client.core.Color.VIOLET;
 import static us.asciiroth.client.core.Color.YELLOW;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
@@ -31,6 +30,7 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.PlayerBag;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
@@ -91,11 +91,11 @@ public class ForceField extends FlatTerrain implements ColorListener, Animated {
         }
     }
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        if (state.isOff() || event.getPlayer().getBag().size() == 1) {
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+        if (state.isOff() || player.getBag().size() == 1) {
             return;
         }
-        PlayerBag bag = event.getPlayer().getBag();
+        PlayerBag bag = player.getBag();
         if (bag.size() == 1) { // empty-handed
             return;
         }

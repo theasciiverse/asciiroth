@@ -15,15 +15,14 @@
  */
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Flags.AQUATIC;
 import static us.asciiroth.client.core.Color.SURF;
+import static us.asciiroth.client.core.Flags.AQUATIC;
 
 import java.util.List;
 
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Context;
@@ -85,15 +84,14 @@ public class FishPool extends LowImpassableTerrain implements Animated {
     }
 
     @Override
-    public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        Player player = event.getPlayer();
-        Item item = event.getPlayer().getBag().getSelected();
+    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+        Item item = player.getBag().getSelected();
         if (state.isOn()) {
             if (item instanceof FishingPole) {
                 catchFish(event, player, to);
             }
         }
-        super.onEnter(event, agent, from, to, dir);
+        super.onEnter(event, player, from, to, dir);
     }
     
     private void catchFish(Event event, Player player, Cell to) {
