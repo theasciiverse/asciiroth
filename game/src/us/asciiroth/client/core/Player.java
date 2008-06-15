@@ -56,7 +56,7 @@ public class Player implements Agent, Animated {
 	private int startY;
     private int damageCountDown;
     private int healCountDown;
-    private long attributes;
+    private long flags;
     
     private PlayerSymbol symbol;
     
@@ -71,28 +71,28 @@ public class Player implements Agent, Animated {
         this.boardID = boardID;
         this.startX = x;
         this.startY = y;
-        this.attributes = (TERRESTRIAL | NOT_EDITABLE | ORGANIC | PLAYER);
+        this.flags = (TERRESTRIAL | NOT_EDITABLE | ORGANIC | PLAYER);
         
         // For IM to update key status
-        Events.get().fireFlagsChanged(attributes);
+        Events.get().fireFlagsChanged(flags);
 	}
     // The player as game state store
-    public boolean is(long attribute) {
-        return (attributes & attribute) == attribute;
+    public boolean is(long flag) {
+        return (flags & flag) == flag;
     }
-    public boolean not(long attribute) {
-        return (attributes & attribute) != attribute;
+    public boolean not(long flag) {
+        return (flags & flag) != flag;
     }
-    public void add(long attribute) { 
-        attributes |= attribute;
-        Events.get().fireFlagsChanged(attributes);
+    public void add(long flag) { 
+        flags |= flag;
+        Events.get().fireFlagsChanged(flags);
     }
-    public void remove(long attribute) { 
-        attributes &= ~attribute; 
-        Events.get().fireFlagsChanged(attributes);
+    public void remove(long flag) { 
+        flags &= ~flag; 
+        Events.get().fireFlagsChanged(flags);
     }
-    public long flags() {
-        return attributes;
+    public long getFlags() {
+        return flags;
     }
     public String getName() {
         return name;

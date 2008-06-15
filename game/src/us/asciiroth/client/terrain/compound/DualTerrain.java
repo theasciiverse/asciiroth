@@ -89,11 +89,11 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
         }
         return new DualTerrain(terrain1, terrain, state, color);
     }
-    public boolean is(long attribute) {
-        return (state.isOn()) ? terrain1.is(attribute) : terrain2.is(attribute);
+    public boolean is(long flag) {
+        return (state.isOn()) ? terrain1.is(flag) : terrain2.is(flag);
     }
-    public boolean not(long attribute) {
-        return (state.isOn()) ? terrain1.not(attribute) : terrain2.not(attribute);
+    public boolean not(long flag) {
+        return (state.isOn()) ? terrain1.not(flag) : terrain2.not(flag);
     }
     public Color getColor() {
         return color;

@@ -31,19 +31,21 @@ public abstract class FlatTerrain extends AbstractTerrain {
     /**
      * Constructor.
      * @param name
+     * @param flags
      * @param symbol
      */
-    public FlatTerrain(String name, long attributes, Symbol symbol) {
-        super(name, (attributes | TRAVERSABLE), symbol);
+    public FlatTerrain(String name, long flags, Symbol symbol) {
+        super(name, (flags | TRAVERSABLE), symbol);
     }
     /**
      * Constructor.
      * @param name
+     * @param flags
      * @param color
      * @param symbol
      */
-    public FlatTerrain(String name, long attributes, Color color, Symbol symbol) {
-        super(name, attributes, color, symbol);
+    public FlatTerrain(String name, long flags, Color color, Symbol symbol) {
+        super(name, flags, color, symbol);
     }
     @Override
     public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {

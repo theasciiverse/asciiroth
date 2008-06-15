@@ -17,7 +17,7 @@ package us.asciiroth.client.items;
 
 import us.asciiroth.client.core.Item;
 
-// TODO: Not entirely desirable that this is an attribute and an interface. 
+// TODO: Not entirely desirable that this is a flag and an interface. 
 public interface RangedWeapon {
     /**
      * Return the ammunition type for this weapon.

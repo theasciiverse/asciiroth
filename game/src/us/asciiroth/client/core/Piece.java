@@ -60,16 +60,16 @@ public interface Piece {
      */
     public Color getColor();
     /**
-t     * Does this piece have the indicated attribute?
-     * @param attribute
-     * @return  true if piece has the attribute
+t     * Does this piece have the indicated flag?
+     * @param flag
+     * @return  true if piece has the flag
      */
-    public boolean is(long attribute);
+    public boolean is(long flag);
     
     /**
-     * Does this piece not have the indicated attribute?
-     * @param attribute
-     * @return  true if piece does not have the attribute
+     * Does this piece not have the indicated flag?
+     * @param flag
+     * @return  true if piece does not have the flag
      */
-    public boolean not(long attribute);
+    public boolean not(long flag);
 }

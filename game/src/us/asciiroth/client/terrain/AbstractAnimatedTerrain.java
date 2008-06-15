@@ -6,12 +6,12 @@ import us.asciiroth.client.core.Symbol;
 
 public abstract class AbstractAnimatedTerrain extends AbstractTerrain implements Animated {
 
-	public AbstractAnimatedTerrain(String name, long attributes, Color color, Symbol symbol) {
-		super(name, attributes, color, symbol);
+	public AbstractAnimatedTerrain(String name, long flags, Color color, Symbol symbol) {
+		super(name, flags, color, symbol);
 	}
 
-	public AbstractAnimatedTerrain(String name, long attributes, Symbol symbol) {
-		super(name, attributes, symbol);
+	public AbstractAnimatedTerrain(String name, long flags, Symbol symbol) {
+		super(name, flags, symbol);
 	}
 
 	public boolean randomSeed() {

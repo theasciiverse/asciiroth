@@ -42,11 +42,12 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
     /**
      * Constructor.
      * @param name
+     * @param flags
      * @param chanceToHit
      * @param symbol
      */
-    public AbstractAgent(String name, long attributes, Color color, int chanceToHit, Symbol symbol) {
-        super(name, attributes, color, symbol);
+    public AbstractAgent(String name, long flags, Color color, int chanceToHit, Symbol symbol) {
+        super(name, flags, color, symbol);
         this.chanceToHit = chanceToHit;
     }
     

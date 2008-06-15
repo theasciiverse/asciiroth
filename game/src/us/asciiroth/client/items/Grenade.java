@@ -22,8 +22,8 @@ public class Grenade extends AbstractItem {
     /** Fire that explodes into adjacent cells upon a hit. */
     protected final Fire fire;
     
-    Grenade(String name, long attributes, Symbol symbol) {
-        super(name, attributes, symbol);
+    Grenade(String name, long flags, Symbol symbol) {
+        super(name, flags, symbol);
         this.fire = (Fire)Registry.get().getPiece(Fire.class);
     }
     /** Constructor. */

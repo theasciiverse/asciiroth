@@ -69,10 +69,10 @@ public class Fade implements Animated, Effect {
     public boolean randomSeed() {
     	return false;
     }
-    public boolean is(long attribute) {
+    public boolean is(long flag) {
         return false;
     }
-    public boolean not(long attribute) {
+    public boolean not(long flag) {
         return true;
     }
     public void onTick(Context ctx, Cell cell, int tick) {

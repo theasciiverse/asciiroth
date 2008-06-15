@@ -34,19 +34,21 @@ public abstract class Impassable extends AbstractTerrain {
     /**
      * Constructor.
      * @param name
+     * @param flags
      * @param symbol
      */
-    protected Impassable(String name, long attributes, Symbol symbol) {
-        super(name, attributes, symbol);
+    protected Impassable(String name, long flags, Symbol symbol) {
+        super(name, flags, symbol);
     }
     /**
-     * 
+     * Constructor
      * @param name
+     * @param flags
      * @param color
      * @param symbol
      */
-    protected Impassable(String name, long attributes, Color color, Symbol symbol) {
-        super(name, attributes, color, symbol);
+    protected Impassable(String name, long flags, Color color, Symbol symbol) {
+        super(name, flags, color, symbol);
     }
     @Override
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {

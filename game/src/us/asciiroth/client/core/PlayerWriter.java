@@ -40,7 +40,7 @@ public class PlayerWriter extends WriterBase {
         }
         b.put(PlayerReader.FLAGS_KEY, flags);
         */
-        String flags = Long.toString(player.flags());
+        String flags = Long.toString(player.getFlags());
         addString(b, PlayerReader.FLAGS_KEY, flags);
         
         JSONObject bag = new JSONObject();

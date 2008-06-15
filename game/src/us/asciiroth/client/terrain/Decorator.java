@@ -35,6 +35,9 @@ import us.asciiroth.client.effects.InFlightItem;
  * looking like that terrain but behaving differently. Decorators receive color events, 
  * and if the wrapped terrain implements <code>ColorListener</code>, the wrapped piece 
  * will receive the color event as well.
+ * <p>
+ * TODO: Unlike agent proxy, this piece cannot augment the flags of the underlyng piece...
+ * inded it doesn't look like they would work at all.
  *  
  */
 public abstract class Decorator extends AbstractPiece implements Terrain, TerrainProxy, ColorListener {
@@ -45,21 +48,22 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
     /**
      * Constructor.
      * @param terrain
+     * @param flags
      * @param color
      * @param symbol
      */
-    public Decorator(Terrain terrain, long attributes, Color color, Symbol symbol) {
-        super(terrain.getName(), attributes, color, symbol);
+    public Decorator(Terrain terrain, long flags, Color color, Symbol symbol) {
+        super(terrain.getName(), flags, color, symbol);
         this.terrain = terrain;
     }
-    public Decorator(Terrain terrain, long attributes, Symbol symbol) {
-        this(terrain, attributes, NONE, symbol);
+    public Decorator(Terrain terrain, long flags, Symbol symbol) {
+        this(terrain, flags, NONE, symbol);
     }
-    public Decorator(Terrain terrain, long attributes, Color color) {
-        this(terrain, attributes, color, terrain.getSymbol());
+    public Decorator(Terrain terrain, long flags, Color color) {
+        this(terrain, flags, color, terrain.getSymbol());
     }
-    public Decorator(Terrain terrain, long attributes) {
-        this(terrain, attributes, NONE, terrain.getSymbol());
+    public Decorator(Terrain terrain, long flags) {
+        this(terrain, flags, NONE, terrain.getSymbol());
     }
     public void onColorEvent(Context ctx, Cell cell) {
         if (terrain instanceof ColorListener) {
@@ -75,6 +79,14 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
     }
     public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         return terrain.canExit(agent, from, to, direction);
+    }
+    @Override
+    public boolean is(long flag) {
+        return terrain.is(flag);
+    }
+    @Override
+    public boolean not(long flag) {
+        return terrain.not(flag);
     }
     public void onEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
         terrain.onEnter(event, agent, from, to, dir);
