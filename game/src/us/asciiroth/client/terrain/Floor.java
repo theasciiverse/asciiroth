@@ -18,16 +18,18 @@ package us.asciiroth.client.terrain;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.VERYBLACK;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /** Dungeon floor. */
-public class Floor extends FlatTerrain {
+public class Floor extends AbstractTerrain {
     
     /** Constructor. */
     public Floor() {
-        super("Floor", 0L, new Symbol("&#183;", VERYBLACK, BLACK, BUILDING_FLOOR, BUILDING_FLOOR));
+        super("Floor", (TRAVERSABLE | PENETRABLE), new Symbol("&#183;", VERYBLACK, BLACK, BUILDING_FLOOR, BUILDING_FLOOR));
     }
     /** Type serializer. */
     public static final Serializer<Floor> SERIALIZER = new TypeOnlySerializer<Floor>() {

@@ -16,6 +16,8 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.GHOSTWHITE;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
@@ -28,9 +30,9 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * on a cloud, it'll fall right through and be lost.
  *
  */
-public class Cloud extends FlatTerrain {
+public class Cloud extends AbstractTerrain {
     private Cloud() {
-        super("Cloud", 0L, new Symbol("&#160", null, GHOSTWHITE));
+        super("Cloud", (PENETRABLE | TRAVERSABLE), new Symbol("&#160", null, GHOSTWHITE));
     }
     @Override
     public void onDrop(Event event, Cell cell, Item item) {

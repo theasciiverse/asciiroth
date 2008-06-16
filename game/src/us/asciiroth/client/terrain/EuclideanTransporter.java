@@ -3,6 +3,8 @@ package us.asciiroth.client.terrain;
 import static us.asciiroth.client.core.Color.BLUE;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.RED;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -25,7 +27,7 @@ import com.google.gwt.user.client.Command;
  * for Euclidean Engines need to be activated on the board before this transporter will
  * switch from the off to the on state, and allow the player to transport).
  */
-public class EuclideanTransporter extends FlatTerrain implements Animated {
+public class EuclideanTransporter extends AbstractTerrain implements Animated {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
         new Symbol("&otimes;", RED, null, RED, BUILDING_FLOOR),
@@ -47,7 +49,7 @@ public class EuclideanTransporter extends FlatTerrain implements Animated {
      * @param state
      */
     private EuclideanTransporter(String boardID, int x, int y, State state) {
-        super("Euclidean Transporter", 0L, SYMBOLS[0]);
+        super("Euclidean Transporter", (TRAVERSABLE | PENETRABLE), SYMBOLS[0]);
         this.boardID = boardID;
         this.x = x;
         this.y = y;

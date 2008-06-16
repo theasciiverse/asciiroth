@@ -17,6 +17,8 @@ package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.GRASS;
 import static us.asciiroth.client.core.Color.PINK;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
@@ -30,10 +32,10 @@ import us.asciiroth.client.core.Symbol;
  * only vaguely resemble tulips... if I find a better symbol I'll use it). 
  *
  */
-public class Flowers extends FlatTerrain {
+public class Flowers extends AbstractTerrain {
 
     private Flowers(Color color) {
-        super("Flowers", 0L, color, new Symbol("&#969;", color, GRASS));
+        super("Flowers", (TRAVERSABLE | PENETRABLE), color, new Symbol("&#969;", color, GRASS));
         // It's really nice, but doesn't work on Linux. Disabled until the 
         // possibility of fallback fonts or something exists for this.
         // super("Flowers", color, new Symbol("&#10048;", color, Color.GRASS));

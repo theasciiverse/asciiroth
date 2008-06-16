@@ -16,6 +16,8 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.PIER;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -24,11 +26,11 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * A pier that you can walk on.
  *
  */
-public class Pier extends FlatTerrain {
+public class Pier extends AbstractTerrain {
     
     /** Constructor. */
     private Pier() {
-        super("Pier", 0L, new Symbol("&#160", null, PIER));
+        super("Pier", (TRAVERSABLE | PENETRABLE), new Symbol("&#160", null, PIER));
     }
     /** Type serializer. */
     public static final Serializer<Pier> SERIALIZER = new TypeOnlySerializer<Pier>() {

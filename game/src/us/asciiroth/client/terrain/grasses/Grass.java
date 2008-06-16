@@ -15,18 +15,20 @@
  */
 package us.asciiroth.client.terrain.grasses;
 
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
-import us.asciiroth.client.terrain.FlatTerrain;
+import us.asciiroth.client.terrain.AbstractTerrain;
 
 /**
  * Grass that you can walk on. There are various grasses for decorative 
  * purposes but all are simple passable terrains.
  *
  */
-public class Grass extends FlatTerrain {
+public class Grass extends AbstractTerrain {
     
     /**
      * Constructor.
@@ -34,11 +36,11 @@ public class Grass extends FlatTerrain {
      * @param symbol
      */
     Grass(String name, Symbol symbol) {
-        super(name, 0L, symbol);
+        super(name, (TRAVERSABLE | PENETRABLE), symbol);
     }
     /** Constructor. */
     public Grass() {
-        super("Grass", 0L, new Symbol("&#160", null, Color.GRASS));
+        super("Grass", (TRAVERSABLE | PENETRABLE), new Symbol("&#160", null, Color.GRASS));
     }
     /** Type serializer. */
     public static final Serializer<Grass> SERIALIZER = new TypeOnlySerializer<Grass>() {

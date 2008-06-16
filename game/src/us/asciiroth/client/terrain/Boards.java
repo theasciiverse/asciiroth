@@ -3,6 +3,8 @@ package us.asciiroth.client.terrain;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.BUILDING_WALL;
 import static us.asciiroth.client.core.Color.NEARBLACK;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
@@ -17,11 +19,11 @@ import us.asciiroth.client.effects.Open;
 /**
  * Floor that has crate boards on it. 
  */
-public class Boards extends FlatTerrain {
+public class Boards extends AbstractTerrain {
 
     /** Constructor. */
     public Boards() {
-        super("Board-Strewn Floor", 0L,
+        super("Board-Strewn Floor", (PENETRABLE | TRAVERSABLE),
             new Symbol("&ne;", NEARBLACK, null, BUILDING_WALL, BUILDING_FLOOR));
     }
     @Override

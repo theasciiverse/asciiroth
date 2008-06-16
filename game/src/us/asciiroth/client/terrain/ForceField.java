@@ -20,6 +20,8 @@ import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.STEELBLUE;
 import static us.asciiroth.client.core.Color.VIOLET;
 import static us.asciiroth.client.core.Color.YELLOW;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
@@ -49,7 +51,7 @@ import us.asciiroth.client.util.Util;
  * for example. 
  *
  */
-public class ForceField extends FlatTerrain implements ColorListener, Animated {
+public class ForceField extends AbstractTerrain implements ColorListener, Animated {
 
     private static final Symbol[] NORTH_SYMBOLS = new Symbol[] {
         new Symbol("|", RED),
@@ -68,7 +70,7 @@ public class ForceField extends FlatTerrain implements ColorListener, Animated {
     private final State state;
     
     public ForceField(Direction direction, Color color, State state) {
-        super("Force Field", 0L, color, state.isOn() ?
+        super("Force Field", (TRAVERSABLE | PENETRABLE), color, state.isOn() ?
                 ((direction == Direction.NORTH) ? NORTH_SYMBOLS[0] : EAST_SYMBOLS[0]) :
                 ((Terrain)Registry.get().getPiece(Floor.class)).getSymbol());
         this.direction = direction;

@@ -16,6 +16,8 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.TAN;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -24,11 +26,11 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * Dirt. Has no special properties. Used for paths mostly.
  *
  */
-public class Dirt extends FlatTerrain {
+public class Dirt extends AbstractTerrain {
 
     /** Constructor. */
     public Dirt() {
-        super("Dirt", 0L, new Symbol("&#160;", null, TAN));
+        super("Dirt", (TRAVERSABLE | PENETRABLE), new Symbol("&#160;", null, TAN));
     }
     /** Type serializer. */
     public static final Serializer<Dirt> SERIALIZER = new TypeOnlySerializer<Dirt>() {

@@ -17,6 +17,8 @@ package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.GRASS;
 import static us.asciiroth.client.core.Color.TAN;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -25,11 +27,11 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * Weeds. Decorative.
  *
  */
-public class Weeds extends FlatTerrain {
+public class Weeds extends AbstractTerrain {
 
     /** Constructor. */
     public Weeds() {
-        super("Weeds", 0L, new Symbol("&#8230;", GRASS, TAN));
+        super("Weeds", (TRAVERSABLE | PENETRABLE), new Symbol("&#8230;", GRASS, TAN));
     }
     /** Type serializer. */
     public static final Serializer<Weeds> SERIALIZER = new TypeOnlySerializer<Weeds>() {

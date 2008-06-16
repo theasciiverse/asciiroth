@@ -5,6 +5,8 @@ import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.BUILDING_WALL;
 import static us.asciiroth.client.core.Color.NEARBLACK;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -24,7 +26,7 @@ import us.asciiroth.client.event.Events;
  * 
  * TODO: Clean up, redundant methods.
  */
-public class Gate extends FlatTerrain {
+public class Gate extends AbstractTerrain {
 
     private final State state; 
     
@@ -33,7 +35,7 @@ public class Gate extends FlatTerrain {
      * @param state
      */
     public Gate(State state) {
-        super("Gate", 0L, state.isOff() ?
+        super("Gate", (TRAVERSABLE | PENETRABLE), state.isOff() ?
             new Symbol("#", WHITE, null, BLACK, BUILDING_FLOOR) : 
             new Symbol("#", NEARBLACK, null, BUILDING_WALL, BUILDING_FLOOR)
         );

@@ -17,6 +17,8 @@ package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.HIGH_ROCKS;
 import static us.asciiroth.client.core.Color.LOW_ROCKS;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
@@ -28,11 +30,11 @@ import us.asciiroth.client.effects.InFlightItem;
  * High rocks can also be traversed, but nothing can fly over them. 
  *
  */
-public class HighRocks extends FlatTerrain {
+public class HighRocks extends AbstractTerrain {
 
     /** Constructor. */
     private HighRocks() {
-        super("High Rocks", 0L, new Symbol("^", HIGH_ROCKS, LOW_ROCKS));
+        super("High Rocks", (TRAVERSABLE | PENETRABLE), new Symbol("^", HIGH_ROCKS, LOW_ROCKS));
     }
     /**
      * Although the player can pass over this terrain, he or she cannot

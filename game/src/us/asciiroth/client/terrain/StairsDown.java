@@ -18,6 +18,8 @@ package us.asciiroth.client.terrain;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
@@ -27,11 +29,11 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /** Stairs down. */
-public class StairsDown extends FlatTerrain {
+public class StairsDown extends AbstractTerrain {
     
     /** Constructor. */
     private StairsDown() {
-        super("Stairs Down", 0L, new Symbol("&gt;", WHITE, null, BLACK, BUILDING_FLOOR));
+        super("Stairs Down", (TRAVERSABLE | PENETRABLE), new Symbol("&gt;", WHITE, null, BLACK, BUILDING_FLOOR));
     }
     @Override
     public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {

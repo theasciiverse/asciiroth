@@ -1,6 +1,8 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.MUD;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
@@ -14,10 +16,10 @@ import com.google.gwt.user.client.Random;
 /**
  * Mud. Agents get caught in it sometimes when trying to move out.
  */
-public class Mud extends FlatTerrain {
+public class Mud extends AbstractTerrain {
 
     private Mud() {
-        super("Mud", 0L, new Symbol("&#160", null, MUD));
+        super("Mud", (TRAVERSABLE | PENETRABLE), new Symbol("&#160", null, MUD));
     }
 
     @Override

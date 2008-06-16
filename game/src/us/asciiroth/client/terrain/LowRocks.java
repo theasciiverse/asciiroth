@@ -16,6 +16,8 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.LOW_ROCKS;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -24,11 +26,11 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * These rocks can be traversed. 
  *
  */
-public class LowRocks extends FlatTerrain {
+public class LowRocks extends AbstractTerrain {
 
     /** Constructor. */
     private LowRocks() {
-        super("Low Rocks", 0L, new Symbol("&#160;", null, LOW_ROCKS));
+        super("Low Rocks", (TRAVERSABLE | PENETRABLE), new Symbol("&#160;", null, LOW_ROCKS));
     }
     /** Type serializer. */
     public static final Serializer<LowRocks> SERIALIZER = new TypeOnlySerializer<LowRocks>() {

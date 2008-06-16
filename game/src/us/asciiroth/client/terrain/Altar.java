@@ -19,6 +19,8 @@ import static us.asciiroth.client.core.Color.DARKGRAY;
 import static us.asciiroth.client.core.Color.DARKSLATEGRAY;
 import static us.asciiroth.client.core.Color.LIGHTSLATEGRAY;
 import static us.asciiroth.client.core.Color.NONE;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Serializer;
@@ -35,7 +37,7 @@ import us.asciiroth.client.core.Symbol;
  * between two brackets facing inward toward the pi symbol.
  *
  */
-public class Altar extends FlatTerrain {
+public class Altar extends AbstractTerrain {
 
     private final Direction direction;
     
@@ -44,7 +46,7 @@ public class Altar extends FlatTerrain {
      * @param direction
      */
     public Altar(Direction direction) {
-        super("Altar", 0L, NONE, 
+        super("Altar", (PENETRABLE | TRAVERSABLE), NONE, 
             (direction == Direction.WEST) ? new Symbol("[", DARKGRAY, DARKSLATEGRAY) :
             (direction == Direction.EAST) ? new Symbol("]", DARKGRAY, DARKSLATEGRAY) :
             (direction == Direction.NONE) ? new Symbol("&pi;", LIGHTSLATEGRAY, DARKSLATEGRAY) :

@@ -16,6 +16,8 @@
 package us.asciiroth.client.items.fish;
 
 import static us.asciiroth.client.core.Color.SALMON;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -27,8 +29,6 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.effects.Fire;
-import us.asciiroth.client.terrain.FlatTerrain;
-import us.asciiroth.client.terrain.LowImpassableTerrain;
 
 /**
  * Salmon do nothing when eaten, but when they are thrown they act like grenades.
@@ -65,9 +65,8 @@ public class Salmon extends Fish {
             Direction dir = Direction.getAdjacentDirections().get(i);
             Cell adj = cell.getAdjacentCell(dir);
             if (adj != null) {
-                // TODO: this terrain/apparent terrain stuff sure is going to be buggy.
-                if (adj.getApparentTerrain() instanceof FlatTerrain || 
-                    adj.getApparentTerrain() instanceof LowImpassableTerrain) {
+                // TODO: This has to be copied in fireball or something like that.
+                if (adj.getApparentTerrain().is(TRAVERSABLE) || adj.getApparentTerrain().is(PENETRABLE)) {
                     adj.getEffects().add(this.fire);    
                 }
             }

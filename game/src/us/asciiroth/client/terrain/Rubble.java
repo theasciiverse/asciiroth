@@ -3,6 +3,8 @@ package us.asciiroth.client.terrain;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.BUILDING_WALL;
 import static us.asciiroth.client.core.Color.NEARBLACK;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -10,11 +12,11 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /**
  * Floor that has rubble on it. 
  */
-public class Rubble extends FlatTerrain {
+public class Rubble extends AbstractTerrain {
 
     /** Constructor. */
     public Rubble() {
-        super("Rubble-Strewn Floor", 0L, 
+        super("Rubble-Strewn Floor", (TRAVERSABLE | PENETRABLE), 
             new Symbol("&there4;", NEARBLACK, null, BUILDING_WALL, BUILDING_FLOOR));
     }
     /** Type serializer. */

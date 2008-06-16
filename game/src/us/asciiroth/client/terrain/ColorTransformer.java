@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Color;
@@ -35,13 +37,13 @@ import us.asciiroth.client.util.Util;
  * is true even if the items are thrown across this terrain type.    
  *
  */
-public class ColorTransformer extends FlatTerrain {
+public class ColorTransformer extends AbstractTerrain {
 
     private final Color toColor;
     
     private ColorTransformer(Color fromColor, Color toColor) {
         super(fromColor.getName() + " to " + toColor.getName() + " Transformer", 
-            0L, fromColor, new Symbol("2", fromColor, toColor));
+            (PENETRABLE | TRAVERSABLE), fromColor, new Symbol("2", fromColor, toColor));
         this.toColor = toColor;
     }
     @Override

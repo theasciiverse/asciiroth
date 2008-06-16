@@ -18,6 +18,8 @@ package us.asciiroth.client.terrain;
 import static us.asciiroth.client.core.Color.LOW_ROCKS;
 import static us.asciiroth.client.core.Color.NEARBLACK;
 import static us.asciiroth.client.core.Color.SILVER;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
@@ -36,11 +38,11 @@ import us.asciiroth.client.event.Events;
  * be something that you would place near rocks.
  *
  */
-public class CaveEntrance extends FlatTerrain {
+public class CaveEntrance extends AbstractTerrain {
 
     /** Constructor. */
     private CaveEntrance() {
-        super("Cave Entrance", 0L,
+        super("Cave Entrance", (PENETRABLE | TRAVERSABLE),
             new Symbol("&#8745;", SILVER, null, NEARBLACK, LOW_ROCKS));
     }
     @Override

@@ -18,6 +18,8 @@ package us.asciiroth.client.terrain;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -28,11 +30,11 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * of "Elbereth" at some point.
  *
  */
-public class ChalkedFloor extends FlatTerrain {
+public class ChalkedFloor extends AbstractTerrain {
 
     /** Constructor. */
     public ChalkedFloor() {
-        super("Chalked Floor", 0L,
+        super("Chalked Floor", (PENETRABLE | TRAVERSABLE),
             new Symbol("&#183;", WHITE, BLACK, BLACK, BUILDING_FLOOR));
     }
     /** Type serializer. */
