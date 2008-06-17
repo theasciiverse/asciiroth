@@ -119,9 +119,6 @@ public class Turnstile extends AbstractTerrain implements Animated, ColorListene
             event.cancel();
         }
     }
-    @Override
-    public void onDrop(Event event, Cell cell, Item item) {
-    }
     public boolean randomSeed() {
     	return true;
     }

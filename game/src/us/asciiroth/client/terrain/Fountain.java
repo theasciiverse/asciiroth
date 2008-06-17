@@ -30,7 +30,7 @@ import us.asciiroth.client.event.Events;
  * movement across it, however.
  *
  */
-public class Fountain extends Impassable implements Animated {
+public class Fountain extends AbstractTerrain implements Animated {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
         new Symbol("&#183;", SURF, OCEAN),

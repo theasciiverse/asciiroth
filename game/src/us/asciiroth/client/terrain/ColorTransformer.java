@@ -52,7 +52,7 @@ public class ColorTransformer extends AbstractTerrain {
         for (Bag<Item>.Entry<Item> entry : player.getBag().asEntryList()) {
             Item item = entry.getPiece();
             if (item.getColor() == color) {
-                sb.append(item.getName() + " changes to the color " + toColor.getName()+ "<br>");
+                sb.append(item.getName() + " changes to the color " + toColor.getName()+ "<br/>");
                 // We have toColor do this in place.
                 item = Util.getItemOtherColor(item, toColor);
                 entry.setPiece(item);

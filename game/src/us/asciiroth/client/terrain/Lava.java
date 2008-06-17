@@ -15,14 +15,14 @@
  */
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Flags.LAVITIC;
 import static us.asciiroth.client.core.Color.LAVA;
+import static us.asciiroth.client.core.Flags.LAVITIC;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /** Lava. */
-public class Lava extends LowImpassableTerrain {
+public class Lava extends AbstractTerrain {
     
     /** Constructor. */
     private Lava() {

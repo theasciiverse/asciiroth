@@ -26,7 +26,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * A wall. Cannot be traversed in any way, ever.
  *
  */
-public class Wall extends Impassable {
+public class Wall extends AbstractTerrain {
     
     /** Constructor. This constructor is public so that it can be 
      * used to assembly decorator examples for the map editor.

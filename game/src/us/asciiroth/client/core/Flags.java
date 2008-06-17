@@ -34,35 +34,40 @@ import java.util.List;
 public class Flags {
     public static final long PLAYER                         = 1 << 0;
     public static final long TERRESTRIAL                    = 1 << 1;
-    public static final long AQUATIC                        = 1 << 2;
-    public static final long LAVITIC                        = 1 << 3;
-    public static final long FLIER                          = 1 << 4;
     
-    public static final long NOT_EDITABLE                   = 1 << 5;
+    // You could see AQUATIC/LAVITIC as PENETRABLE & ETHEREAL... and perhaps
+    // should incorporate those flags.
+    public static final long TRAVERSABLE                    = 1 << 2;
+    public static final long PENETRABLE                     = 1 << 3; /* Allows throwing through/over. */
+    public static final long ETHEREAL                       = 1 << 4;
     
-    public static final long AMMUNITION                     = 1 << 6;
-    public static final long WEAPON                         = 1 << 7;
-    public static final long MELEE_WEAPON                   = (1 << 8) | WEAPON;
-    public static final long RANGED_WEAPON                  = (1 << 9) | WEAPON;
-    public static final long BONE_EATER						= 1 << 10;
+    public static final long AQUATIC                        = (1 << 5) | PENETRABLE | ETHEREAL;
+    public static final long LAVITIC                        = (1 << 6) | PENETRABLE | ETHEREAL;
+    public static final long FLIER                          = 1 << 7;
     
-    public static final long TRAVERSABLE                    = 1 << 11;
-    public static final long PENETRABLE                     = 1 << 12; /* Allows throwing through/over. */
-    public static final long ORGANIC                        = 1 << 13;
+    public static final long NOT_EDITABLE                   = 1 << 8;
     
-    public static final long PUSHABLE                       = 1 << 14;
+    public static final long AMMUNITION                     = 1 << 9;
+    public static final long WEAPON                         = 1 << 10;
+    public static final long MELEE_WEAPON                   = (1 << 11) | WEAPON;
+    public static final long RANGED_WEAPON                  = (1 << 12) | WEAPON;
+    public static final long BONE_EATER						= 1 << 13;
     
-    public static final long FIRE_RESISTANT                 = 1 << 15;
-    public static final long WATER_RESISTANT                = 1 << 16;
-    public static final long THEFT_RESISTANT                = 1 << 17;
-    public static final long POISON_RESISTANT               = 1 << 18; 
-    public static final long PARALYSIS_RESISTANT            = 1 << 19;
-    public static final long POISONED                       = 1 << 20; 
-    public static final long EUCLIDEAN_ONE                  = 1 << 21;
-    public static final long EUCLIDEAN_TWO                  = 1 << 22;
-    public static final long EUCLIDEAN_THREE                = 1 << 23;
-    public static final long TURNED_TO_STONE                = 1 << 24;
-    public static final long PARALYZED                      = 1 << 25;
+    public static final long ORGANIC                        = 1 << 14;
+    
+    public static final long PUSHABLE                       = 1 << 15;
+    
+    public static final long FIRE_RESISTANT                 = 1 << 16;
+    public static final long WATER_RESISTANT                = 1 << 17;
+    public static final long THEFT_RESISTANT                = 1 << 18;
+    public static final long POISON_RESISTANT               = 1 << 19; 
+    public static final long PARALYSIS_RESISTANT            = 1 << 20;
+    public static final long POISONED                       = 1 << 21; 
+    public static final long EUCLIDEAN_ONE                  = 1 << 22;
+    public static final long EUCLIDEAN_TWO                  = 1 << 23;
+    public static final long EUCLIDEAN_THREE                = 1 << 24;
+    public static final long TURNED_TO_STONE                = 1 << 25;
+    public static final long PARALYZED                      = 1 << 26;
     
     public static final String description(long flags) {
         List<String> list = new ArrayList<String>();

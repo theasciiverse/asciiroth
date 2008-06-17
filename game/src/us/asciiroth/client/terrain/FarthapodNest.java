@@ -38,7 +38,7 @@ import us.asciiroth.client.util.Util;
  * color events, presumably triggered by dying <code>Farthapod</code>s, and creates replacements. 
  *
  */
-public class FarthapodNest extends Impassable implements ColorListener {
+public class FarthapodNest extends AbstractTerrain implements ColorListener {
 
     private final Farthapod farthapod;
     

@@ -37,7 +37,7 @@ import us.asciiroth.client.util.Util;
  * but it only excepts gold coins in variable amounts (and it doesn't put the
  * gold on the other side... the gold is just gone).
  */
-public class VendingMachine extends Impassable {
+public class VendingMachine extends AbstractTerrain {
 
     private final int cost;
     private final GoldCoin gold;

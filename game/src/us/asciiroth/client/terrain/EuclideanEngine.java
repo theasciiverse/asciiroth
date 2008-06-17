@@ -42,7 +42,7 @@ import us.asciiroth.client.util.Util;
  * use of the Euclidean Transporter, a difficult-to-activate piece that is 
  * the endgame for the TOA scenario.
  */
-public class EuclideanEngine extends Impassable implements Animated {
+public class EuclideanEngine extends AbstractTerrain implements Animated {
     
     private final State state;
     private Symbol[] SYMBOLS; // not created until activated

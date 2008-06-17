@@ -38,7 +38,7 @@ import us.asciiroth.client.items.Rock;
  * no way around it, otherwise the exchange won't mean very much. 
  *
  */
-public class Exchanger extends Impassable {
+public class Exchanger extends AbstractTerrain {
 
     /** Constructor. */
     private Exchanger() {

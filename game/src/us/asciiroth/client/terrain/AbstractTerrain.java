@@ -1,10 +1,13 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Flags.AQUATIC;
+import static us.asciiroth.client.core.Flags.FIRE_RESISTANT;
 import static us.asciiroth.client.core.Flags.FLIER;
 import static us.asciiroth.client.core.Flags.LAVITIC;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.TRAVERSABLE;
+import static us.asciiroth.client.core.Flags.ETHEREAL;
+import static us.asciiroth.client.core.Flags.WATER_RESISTANT;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
@@ -17,6 +20,7 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.effects.InFlightItem;
+import us.asciiroth.client.items.Grenade;
 
 /**
  * A simple abstract adapter for the terrain interface. 
@@ -64,12 +68,27 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
         );
     }
     public void onDrop(Event event, Cell itemLoc, Item item) {
+        if (itemLoc.getTerrain().is(ETHEREAL) && !(item instanceof Grenade)) {
+            event.cancel();
+        }
     }
+    
     public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+        if (to.getTerrain().is(LAVITIC) && player.is(FIRE_RESISTANT) || 
+            to.getTerrain().is(AQUATIC) && player.is(WATER_RESISTANT)) {
+            return;
+        }
+        if (to.getTerrain().not(TRAVERSABLE)) {
+            event.cancel();
+        }
     }
     public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {
+        if (from.getTerrain().is(LAVITIC) && player.is(FIRE_RESISTANT) || 
+            from.getTerrain().is(AQUATIC) && player.is(WATER_RESISTANT)) {
+            return;
+        }
         // Certain classes like cave entrance and stairs override this very general behavior
-        if (dir.isVertical()) {
+        if (from.getTerrain().not(TRAVERSABLE) || dir.isVertical()) {
             event.cancel();
         }
     }

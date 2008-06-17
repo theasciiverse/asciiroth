@@ -22,7 +22,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
-public class VineWall extends Impassable {
+public class VineWall extends AbstractTerrain {
     public VineWall() {
         super("Vine-Covered Wall", 0L,
             new Symbol("&lambda;", DARKOLIVEGREEN, NEARBLACK, DARKOLIVEGREEN, BUILDING_WALL));

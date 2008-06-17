@@ -25,7 +25,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * too specialized, perhaps can be "Wood" or something.
  *
  */
-public class WoodPiling extends Impassable {
+public class WoodPiling extends AbstractTerrain {
     /** Constructor. */
     private WoodPiling() {
         super("Wood Piling", 0L, new Symbol("&#160;", null, WOOD_PILING));

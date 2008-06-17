@@ -31,7 +31,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * to leave the cell except to another cell of the same terrain.
  *
  */
-public class ImpassableCliffs extends Impassable {
+public class ImpassableCliffs extends AbstractTerrain {
 
     /** Constructor. */
     private ImpassableCliffs() {

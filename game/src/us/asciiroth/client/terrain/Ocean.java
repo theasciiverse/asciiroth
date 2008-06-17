@@ -17,6 +17,7 @@ package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.OCEAN;
 import static us.asciiroth.client.core.Flags.AQUATIC;
+import static us.asciiroth.client.core.Flags.WATER_RESISTANT;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
@@ -29,7 +30,7 @@ import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.BlueRing;
 
 /** Ocean. */
-public class Ocean extends LowImpassableTerrain {
+public class Ocean extends AbstractTerrain {
     
     /** Constructor. */
     protected Ocean() {
@@ -42,11 +43,13 @@ public class Ocean extends LowImpassableTerrain {
     
     @Override
     public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+        event.cancel();
         Item item = player.getBag().getSelected();
         if (item instanceof BlueRing) {
             Events.get().fireMessage(to, "You can breathe underwater with the ring on, but the cold, the dark and the pressure are too much to continue");
+        } else if (player.is(WATER_RESISTANT)){
+            Events.get().fireMessage(to, "The cold, the dark, and the pressure are too much for you.");
         }
-        super.onEnter(event, player, from, to, dir);
     }
     
     /** Type serializer. */

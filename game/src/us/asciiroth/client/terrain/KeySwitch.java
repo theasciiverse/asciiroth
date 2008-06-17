@@ -34,7 +34,7 @@ import us.asciiroth.client.util.Util;
  * A kind of switch that can only be flipped through the use of 
  * a key that matches the <code>KeySwitch</code>'s color.
  */
-public class KeySwitch extends Impassable {
+public class KeySwitch extends AbstractTerrain {
     
     private final State state;
     

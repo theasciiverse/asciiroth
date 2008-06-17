@@ -17,6 +17,7 @@ package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.SURF;
 import static us.asciiroth.client.core.Flags.AQUATIC;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
 
 import java.util.List;
 
@@ -55,7 +56,7 @@ import com.google.gwt.user.client.Random;
  * LowImpassableTerrain</code>.  
  * 
  */
-public class FishPool extends LowImpassableTerrain implements Animated {
+public class FishPool extends AbstractTerrain implements Animated {
     
     private final Terrain terrain;
     private final State state;
@@ -86,10 +87,8 @@ public class FishPool extends LowImpassableTerrain implements Animated {
     @Override
     public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
         Item item = player.getBag().getSelected();
-        if (state.isOn()) {
-            if (item instanceof FishingPole) {
-                catchFish(event, player, to);
-            }
+        if (state.isOn() && item instanceof FishingPole) {
+            catchFish(event, player, to);
         }
         super.onEnter(event, player, from, to, dir);
     }

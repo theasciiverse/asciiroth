@@ -15,14 +15,14 @@
  */
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Flags.AQUATIC;
 import static us.asciiroth.client.core.Color.OCEAN;
+import static us.asciiroth.client.core.Flags.AQUATIC;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /** Water that is too deep to walk across. */
-public class Water extends LowImpassableTerrain {
+public class Water extends AbstractTerrain {
     
     /** Constructor. Public so it can be used in examples. */
     public Water() {

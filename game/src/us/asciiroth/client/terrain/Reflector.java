@@ -43,7 +43,7 @@ import us.asciiroth.client.util.Util;
  * picked up energy from the reflector.
  * 
  */
-public class Reflector extends Impassable implements ColorListener {
+public class Reflector extends AbstractTerrain implements ColorListener {
 
     private static final List<Direction> directions = new ArrayList<Direction>();
     static {
@@ -127,7 +127,6 @@ public class Reflector extends Impassable implements ColorListener {
         }
         return incoming.getReverseDirection();
     }
-    
     
     private void rotate(Cell cell) {
         int index = directions.indexOf(direction);

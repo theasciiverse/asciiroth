@@ -34,7 +34,7 @@ import us.asciiroth.client.util.Util;
  * on the board, matching the switch's color.
  *
  */
-public class Switch extends Impassable {
+public class Switch extends AbstractTerrain {
 
     private final State state;
     
@@ -61,7 +61,7 @@ public class Switch extends Impassable {
     }
     @Override
     public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
-        super.onEnter(event, player, from, to, dir);
+        event.cancel();
         if (dir.isDiagonal()) {
             Events.get().fireMessage(to, "You must use it square on");
             return;
@@ -78,7 +78,7 @@ public class Switch extends Impassable {
      */
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
-        super.onFlyOver(event, cell, flier);
+        event.cancel();
         if (!flier.isTransient()) {
             TerrainUtils.toggleCellState(cell, state);
             event.getBoard().fireColorEvent(event, color);

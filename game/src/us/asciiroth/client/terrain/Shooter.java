@@ -28,7 +28,6 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
-import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
@@ -41,7 +40,7 @@ import us.asciiroth.client.util.Util;
  * is specified.
  *
  */
-public class Shooter extends Impassable implements Animated, ColorListener {
+public class Shooter extends AbstractTerrain implements Animated, ColorListener {
 
     private final Direction direction;
     private final State state;
@@ -72,10 +71,6 @@ public class Shooter extends Impassable implements Animated, ColorListener {
         if (flier.getItem() != bullet) {
             event.cancel();
         }
-    }
-    @Override
-    public void onDrop(Event event, Cell cell, Item item) {
-        event.cancel();
     }
     public boolean randomSeed() {
     	return true;

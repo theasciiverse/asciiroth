@@ -29,7 +29,8 @@ public class Floor extends AbstractTerrain {
     
     /** Constructor. */
     public Floor() {
-        super("Floor", (TRAVERSABLE | PENETRABLE), new Symbol("&#183;", VERYBLACK, BLACK, BUILDING_FLOOR, BUILDING_FLOOR));
+        super("Floor", (TRAVERSABLE | PENETRABLE), 
+            new Symbol("&#183;", VERYBLACK, BLACK, BUILDING_FLOOR, BUILDING_FLOOR));
     }
     /** Type serializer. */
     public static final Serializer<Floor> SERIALIZER = new TypeOnlySerializer<Floor>() {

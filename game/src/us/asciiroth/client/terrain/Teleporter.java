@@ -5,6 +5,7 @@ import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.SALMON;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Context;
@@ -26,7 +27,7 @@ import com.google.gwt.user.client.Command;
  * game will fail if the map is not valid. 
  *
  */
-public class Teleporter extends LowImpassableTerrain implements Animated {
+public class Teleporter extends AbstractTerrain implements Animated {
 
     private final String boardID;
     private final int x;
@@ -46,7 +47,7 @@ public class Teleporter extends LowImpassableTerrain implements Animated {
      * @param y
      */
     private Teleporter(String boardID, int x, int y) {
-        super("Teleporter", 0L, SYMBOLS[3]);
+        super("Teleporter", PENETRABLE, SYMBOLS[3]);
         this.boardID = boardID;
         this.x = x;
         this.y = y;

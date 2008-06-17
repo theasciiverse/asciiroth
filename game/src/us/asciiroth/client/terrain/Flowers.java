@@ -40,14 +40,6 @@ public class Flowers extends AbstractTerrain {
         // possibility of fallback fonts or something exists for this.
         // super("Flowers", color, new Symbol("&#10048;", color, Color.GRASS));
     }
-    @Override
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return true;
-    }
-    @Override
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        return true;
-    }
     /** Type serializer. */
     public static final Serializer<Flowers> SERIALIZER = new Serializer<Flowers>() {
         public Flowers create(String[] args) {

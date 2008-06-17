@@ -18,6 +18,7 @@ package us.asciiroth.client.terrain;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.NEARBLACK;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.Boulder;
 import us.asciiroth.client.board.Cell;
@@ -40,11 +41,11 @@ import us.asciiroth.client.util.Util;
  * it should fall into a pit, it'll disappear. Boulders can be used to "plug" 
  * pits and turn them into passable <code>Floor</code> terrain. 
  */
-public class Pit extends LowImpassableTerrain {
+public class Pit extends AbstractTerrain {
 
     /** Constructor. */
     private Pit() {
-        super("Pit", 0L, 
+        super("Pit", PENETRABLE, 
             new Symbol("&cup;", NEARBLACK, BLACK, BLACK, BUILDING_FLOOR));
     }
     @Override

@@ -16,6 +16,8 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.SKYBLUE;
+import static us.asciiroth.client.core.Flags.ETHEREAL;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -24,10 +26,11 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * Blue sky. Items can be thrown across it but it is not traversable.
  *
  */
-public class Sky extends LowImpassableTerrain {
+public class Sky extends AbstractTerrain {
 
     private Sky() {
-        super("Sky", 0L, new Symbol("&#160", null, SKYBLUE));
+        super("Sky", (ETHEREAL | PENETRABLE), 
+            new Symbol("&#160", null, SKYBLUE));
     }
     /** Type serializer. */
     public static final Serializer<Sky> SERIALIZER = new TypeOnlySerializer<Sky>() {

@@ -40,7 +40,7 @@ import us.asciiroth.client.util.Util;
  * no direction is specified. 
  *
  */
-public class Darter extends Impassable implements Animated, ColorListener {
+public class Darter extends AbstractTerrain implements Animated, ColorListener {
 
     private final Direction direction;
     private final State state;
@@ -71,10 +71,6 @@ public class Darter extends Impassable implements Animated, ColorListener {
         if (flier.getItem() != dart) {
             event.cancel();
         }
-    }
-    @Override
-    public void onDrop(Event event, Cell cell, Item item) {
-        event.cancel();
     }
     public boolean randomSeed() {
     	return true;

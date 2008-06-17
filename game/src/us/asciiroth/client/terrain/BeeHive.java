@@ -45,7 +45,7 @@ import us.asciiroth.client.util.Util;
  * on the board. 
  *
  */
-public class BeeHive extends Impassable implements ColorListener {
+public class BeeHive extends AbstractTerrain implements ColorListener {
 
     private final State state;
     private final KillerBee bee;
@@ -71,7 +71,6 @@ public class BeeHive extends Impassable implements ColorListener {
     public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
         return (agent instanceof KillerBee);
     }
-    
     /**
      * You really shouldn't walk into a bee hive. These bees fight to the death.
      */
