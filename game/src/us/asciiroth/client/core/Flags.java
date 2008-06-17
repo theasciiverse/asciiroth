@@ -35,8 +35,6 @@ public class Flags {
     public static final long PLAYER                         = 1 << 0;
     public static final long TERRESTRIAL                    = 1 << 1;
     
-    // You could see AQUATIC/LAVITIC as PENETRABLE & ETHEREAL... and perhaps
-    // should incorporate those flags.
     public static final long TRAVERSABLE                    = 1 << 2;
     public static final long PENETRABLE                     = 1 << 3; /* Allows throwing through/over. */
     public static final long ETHEREAL                       = 1 << 4;
