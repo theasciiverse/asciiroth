@@ -125,8 +125,18 @@ public class CellEditor extends CenteredPopupPanel {
                     renderCell(cell);
                 }
             });
+            grid.setWidget(currentRow++, 2, def);
         } else if (piece instanceof Item) {
-            def = new Hyperlink("Remove", "def");
+            def = new Hyperlink("Add", "add");
+            def.addClickListener(new ClickListener() {
+                public void onClick(Widget sender) {
+                    Editor.get().setDirty(true);
+                    cell.getBag().add((Item)piece);
+                    renderCell(cell);
+                }
+            });
+            grid.setWidget(currentRow, 2, def);
+            def = new Hyperlink("Remove", "remove");
             def.addClickListener(new ClickListener() {
                 public void onClick(Widget sender) {
                     Editor.get().setDirty(true);
@@ -134,8 +144,9 @@ public class CellEditor extends CenteredPopupPanel {
                     renderCell(cell);
                 }
             });
+            grid.setWidget(currentRow++, 3, def);
         } else if (piece instanceof Agent) {
-            def = new Hyperlink("Remove", "def");
+            def = new Hyperlink("Remove", "remove");
             def.addClickListener(new ClickListener() {
                 public void onClick(Widget sender) {
                     Editor.get().setDirty(true);
@@ -143,9 +154,8 @@ public class CellEditor extends CenteredPopupPanel {
                     renderCell(cell);
                 }
             });
+            grid.setWidget(currentRow++, 2, def);
         }
-        grid.setWidget(currentRow, 2, def);
-        currentRow++;
     }
     
 }

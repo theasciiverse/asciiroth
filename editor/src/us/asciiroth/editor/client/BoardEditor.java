@@ -50,22 +50,22 @@ public class BoardEditor extends BoardView implements MouseCellListener {
         // to be painful. (Or not. This is just the map editor.)
         brushPalette = Editor.get().getBrushPalette();
     }
-    public void onMouseDown(Element td, Cell cell, boolean shifted, boolean ctrl) {
+    public void onMouseDown(Element td, Cell cell, boolean shifted) {
         if (shifted) {
             showCellEditor(td, cell);
         } else {
             dragging = true;
-            paint(td, cell, true, ctrl);
+            paint(td, cell, true);
         }
     }
-    public void onMouseOver(Element td, Cell cell, boolean shifted, boolean ctrl) {
+    public void onMouseOver(Element td, Cell cell, boolean shifted) {
         if (dragging && cell != lastCell) {
             lastCell = cell;
-            paint(td, cell, false, ctrl);
+            paint(td, cell, false);
         }
         brushPalette.setXY(cell.getX(), cell.getY());
     }
-    public void onMouseUp(Element td, Cell cell, boolean shifted, boolean ctrl) {
+    public void onMouseUp(Element td, Cell cell, boolean shifted) {
         dragging = false;
     }    
     public Terrain getDefaultTerrain() {
@@ -127,7 +127,7 @@ public class BoardEditor extends BoardView implements MouseCellListener {
      *  to the painting of terrain only. Neither items nor agents are usefully laid down
      *  this way.
      */
-    private void paint(Element td, Cell cell, boolean doAll, boolean ctrlPressed) {
+    private void paint(Element td, Cell cell, boolean doAll) {
         Editor.get().setDirty(true);
         InstanceEditor editor = Editor.get().getInstancePalette().getSelectedEditor();
         
@@ -154,7 +154,7 @@ public class BoardEditor extends BoardView implements MouseCellListener {
                     paintTerrain(cell, (Terrain)piece);
                 } else if (piece instanceof Item && doAll) {
                     Item item = (Item)piece;
-                    if (!ctrlPressed && cell.getBag().contains(item)) {
+                    if (cell.getBag().contains(item)) {
                         cell.getBag().remove(item);
                     } else {
                         cell.getBag().add(item);    

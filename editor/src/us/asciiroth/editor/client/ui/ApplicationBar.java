@@ -18,7 +18,6 @@ package us.asciiroth.editor.client.ui;
 import us.asciiroth.client.ui.HTMLDialog;
 import us.asciiroth.editor.client.Editor;
 
-import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.ui.Button;
 import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.HorizontalPanel;
@@ -50,8 +49,8 @@ public class ApplicationBar extends HorizontalPanel {
                 }
                 adjMapDialog.setPopupPositionAndShow(new PopupPanel.PositionCallback() {
                     public void setPosition(int offsetWidth, int offsetHeight) {
-                        int left = DOM.getAbsoluteLeft(adjMapButton.getElement())  - offsetWidth;
-                        int top = DOM.getAbsoluteTop(adjMapButton.getElement()) + adjMapButton.getOffsetHeight();
+                        int left = adjMapButton.getElement().getAbsoluteLeft()  - offsetWidth;
+                        int top = adjMapButton.getElement().getAbsoluteTop() + adjMapButton.getOffsetHeight();
                         adjMapDialog.setPopupPosition(left, top);
                     }
                 });

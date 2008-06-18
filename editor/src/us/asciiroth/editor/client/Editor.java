@@ -288,6 +288,6 @@ public class Editor implements HasBoard {
             namegen = new NameGenerator();
         }
         Element el = DOM.getElementById("makeName");
-        DOM.setInnerHTML(el, namegen.getName());
+        el.setInnerHTML(namegen.getName());
     }
 }

@@ -21,7 +21,6 @@ import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.util.Util;
 import us.asciiroth.editor.client.ui.InstancePalette;
 
-import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.FocusListener;
@@ -132,7 +131,7 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
     private boolean adjusted;
     
     private void adjustHeight() {
-        int h = DOM.getElementPropertyInt(field.getElement(), "scrollHeight");
+        int h = field.getElement().getPropertyInt("scrollHeight");
         
         // Log.get().debug(Integer.toString(h));
         if (h > 0) {
