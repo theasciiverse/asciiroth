@@ -47,7 +47,7 @@ public class ColorTransformer extends AbstractTerrain {
         this.toColor = toColor;
     }
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         StringBuffer sb = new StringBuffer();
         for (Bag<Item>.Entry<Item> entry : player.getBag().asEntryList()) {
             Item item = entry.getPiece();

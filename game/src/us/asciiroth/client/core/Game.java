@@ -88,6 +88,7 @@ public class Game implements HasBoard {
     private ConfirmQuitDialog confirmQuitDialog;
     private MainMenu mainMenu;
     private Element layout;
+    private Element loading;
     
     // IO
     // Yeow. That's a lot of readers/writers. Encapsulate? Combine?
@@ -126,6 +127,7 @@ public class Game implements HasBoard {
      */
     private Game() {
         layout = DOM.getElementById("layout");
+        loading = DOM.getElementById("loading");
     }
     
     public void init() {
@@ -269,7 +271,7 @@ public class Game implements HasBoard {
         if (loadingTimer != null) {
             return;
         }
-        DOM.setStyleAttribute(DOM.getElementById("loading"), "visibility", "visible");
+        loading.getStyle().setProperty("visibility", "visible");
         loadingTimer = new Timer() {
             @Override
             public void run() {
@@ -293,7 +295,7 @@ public class Game implements HasBoard {
         loadingTimer.scheduleRepeating(100);
     }
     public void loadGame(String name) {
-        DOM.setStyleAttribute(DOM.getElementById("loading"), "visibility", "visible");
+        loading.getStyle().setProperty("visibility", "visible");
         store.loadGame(name, new StoreLoadCallback() {
             public void load(String json) {
                 gameInProgress = true;
@@ -306,7 +308,7 @@ public class Game implements HasBoard {
         });
     }
     public void loadBoard(final Player player, final Command command) {
-        DOM.setStyleAttribute(DOM.getElementById("loading"), "visibility", "visible");
+        loading.getStyle().setProperty("visibility", "visible");
         board = new Board();
         String unsavedMap = (String)player.getUnsavedMaps().get(player.getBoardID());
         if (unsavedMap != null) {
@@ -338,13 +340,14 @@ public class Game implements HasBoard {
         gameInProgress = false;
         if (hasWon) {
             Timer timer = new Timer() {
+                private Element body = RootPanel.getBodyElement();
                 private int i=0;
                 @Override
                 public void run() {
-                    DOM.setStyleAttribute(RootPanel.getBodyElement(), "background-color", Color.random().toString());
+                    body.getStyle().setProperty("background-color", Color.random().toString());
                     if (i++ >= 20) {
                         cancel();
-                        DOM.setStyleAttribute(RootPanel.getBodyElement(), "background-color", Color.BLACK.toString());
+                        body.getStyle().setProperty("background-color", Color.BLACK.toString());
                         if (gameOverDialog == null) {
                             gameOverDialog = new GameOverDialog();
                             gameOverDialog.setWidth("19em");
@@ -464,7 +467,7 @@ public class Game implements HasBoard {
     
     public void agentMove(Event event, Cell agentLoc, Agent agent, Direction direction) {
         Cell next = agentLoc.getAdjacentCell(direction);
-        agentLoc.getTerrain().onAgentExit(event, agent, agentLoc, next, direction);
+        agentLoc.getTerrain().onAgentExit(event, agent, agentLoc, direction);
         if (event.isCancelled()) {
             return;
         }
@@ -473,7 +476,7 @@ public class Game implements HasBoard {
             event.cancel();
             return;
         }
-        next.getTerrain().onAgentEnter(event, agent, agentLoc, next, direction);
+        next.getTerrain().onAgentEnter(event, agent, next, direction);
         if (event.isCancelled()) {
             return;
         }
@@ -508,7 +511,7 @@ public class Game implements HasBoard {
             for (Cell adj : current.getAdjacentCells(null)) {
                 adj.getTerrain().onAdjacentTo(event, current);    
             }
-            current.getTerrain().onEnter(event, player, current, current, null);
+            current.getTerrain().onEnter(event, player, current, null);
         }
     }
     
@@ -517,8 +520,8 @@ public class Game implements HasBoard {
      */
     public void landWithoutEvents() {
         Events.get().fireHideAllMessages();
-        DOM.setStyleAttribute(DOM.getElementById("layout"), "visibility", "visible");
-        DOM.setStyleAttribute(DOM.getElementById("loading"), "visibility", "hidden");
+        layout.getStyle().setProperty("visibility", "visible");
+        loading.getStyle().setProperty("visibility", "hidden");
         loadingTimer = null;
     }
     
@@ -527,7 +530,7 @@ public class Game implements HasBoard {
         Cell origin = board.getCurrentCell();
         Cell target = origin.getAdjacentCell(direction);
         
-        origin.getTerrain().onExit(event, player, origin, target, direction);
+        origin.getTerrain().onExit(event, player, origin, direction);
         if (event.isCancelled()) {
             return;
         }
@@ -539,7 +542,7 @@ public class Game implements HasBoard {
             moveOffBoard(event, direction);
             return;
         }
-        target.getTerrain().onEnter(event, player, origin, target, direction);
+        target.getTerrain().onEnter(event, player, target, direction);
         if (event.isCancelled()) {
             return;
         }
@@ -731,7 +734,7 @@ public class Game implements HasBoard {
         } else if (url == null){
             event.cancel("Currently this leads nowhere");
         } else {
-            DOM.setStyleAttribute(DOM.getElementById("loading"), "visibility", "visible");
+            loading.getStyle().setProperty("visibility", "visible");
             loadingTimer = new Timer() {
                 @Override
                 public void run() {

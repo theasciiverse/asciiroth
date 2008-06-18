@@ -19,10 +19,7 @@ import static us.asciiroth.client.core.Color.GRASS;
 import static us.asciiroth.client.core.Color.PINK;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.TRAVERSABLE;
-import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 

@@ -49,7 +49,7 @@ public class Mimic extends Decorator implements TerrainProxy {
      * @param color         the color of this terrain for color events
      */
     Mimic(Terrain appearsAs, Terrain actual, Color color) {
-        super(actual, 0L, color);
+        super(actual, 0, color);
         this.appearsAs = appearsAs;
     }
     /**
@@ -63,15 +63,15 @@ public class Mimic extends Decorator implements TerrainProxy {
      * Agents are fooled and treat terrain as it appears.
      */
     @Override
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return appearsAs.canEnter(agent, from, to, direction);
+    public boolean canEnter(Agent agent, Cell cell, Direction direction) {
+        return appearsAs.canEnter(agent, cell, direction);
     }
     /**
      * Agents are fooled and treat terrain as it appears.
      */
     @Override
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        return appearsAs.canExit(agent, from, to, direction);
+    public boolean canExit(Agent agent, Cell cell, Direction direction) {
+        return appearsAs.canExit(agent, cell, direction);
     }
     @Override
     public Terrain getProxiedTerrain() {

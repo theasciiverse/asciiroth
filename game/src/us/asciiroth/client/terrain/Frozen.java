@@ -31,7 +31,7 @@ public class Frozen extends AbstractTerrain {
     
     public Frozen(Terrain terrain) {
         super(
-            (terrain.is(AQUATIC)) ? "Ice" : "Snow", 0L,
+            (terrain.is(AQUATIC)) ? "Ice" : "Snow", 0,
             new Symbol("&#160;", 
                 null, (terrain.is(AQUATIC)) ? 
                     LIGHTBLUE : terrain.getSymbol().getBackground(false).getFrozenColor(),
@@ -43,12 +43,12 @@ public class Frozen extends AbstractTerrain {
         return terrain;
     }
     @Override
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return (terrain.is(AQUATIC)) || terrain.canEnter(agent, from, to, direction);
+    public boolean canEnter(Agent agent, Cell cell, Direction direction) {
+        return (terrain.is(AQUATIC)) || terrain.canEnter(agent, cell, direction);
     }
     @Override
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        return (terrain.is(AQUATIC)) || terrain.canExit(agent, from, to, direction);
+    public boolean canExit(Agent agent, Cell cell, Direction direction) {
+        return (terrain.is(AQUATIC)) || terrain.canExit(agent, cell, direction);
     }
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {

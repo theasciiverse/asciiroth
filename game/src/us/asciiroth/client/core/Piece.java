@@ -64,12 +64,12 @@ t     * Does this piece have the indicated flag?
      * @param flag
      * @return  true if piece has the flag
      */
-    public boolean is(long flag);
+    public boolean is(int flag);
     
     /**
      * Does this piece not have the indicated flag?
      * @param flag
      * @return  true if piece does not have the flag
      */
-    public boolean not(long flag);
+    public boolean not(int flag);
 }

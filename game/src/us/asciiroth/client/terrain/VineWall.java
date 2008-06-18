@@ -24,7 +24,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 
 public class VineWall extends AbstractTerrain {
     public VineWall() {
-        super("Vine-Covered Wall", 0L,
+        super("Vine-Covered Wall", 0,
             new Symbol("&lambda;", DARKOLIVEGREEN, NEARBLACK, DARKOLIVEGREEN, BUILDING_WALL));
     }
     /** Type serializer. */

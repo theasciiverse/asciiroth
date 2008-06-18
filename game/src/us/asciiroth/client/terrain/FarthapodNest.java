@@ -49,12 +49,12 @@ public class FarthapodNest extends AbstractTerrain implements ColorListener {
     public FarthapodNest(Color color) {
         // It looks like it's on grass, damn it. This is a recurring problem... what
         // if you want to go to the bushes.
-        super("Farthapod Nest", 0L, color, 
+        super("Farthapod Nest", 0, color, 
             new Symbol("&equiv;", LIGHTSTEELBLUE, BLACK, DARKSLATEBLUE, GRASS));
         this.farthapod = (Farthapod)Registry.get().getPiece("Farthapod|"+color.getName());
     }
     @Override
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
+    public boolean canExit(Agent agent, Cell cell, Direction direction) {
         return (agent instanceof Farthapod);
     }
     public void onColorEvent(Context ctx, Cell cell) {
@@ -66,7 +66,7 @@ public class FarthapodNest extends AbstractTerrain implements ColorListener {
      * The farthapods can get out, however.
      */
     @Override
-    public void onAgentExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onAgentExit(Event event, Agent agent, Cell cell, Direction dir) {
         
     }
     public static final Serializer<FarthapodNest> SERIALIZER = new BaseSerializer<FarthapodNest>() {

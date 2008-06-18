@@ -137,7 +137,7 @@ public class AgentUtils {
         }
     }
 
-    public static boolean testResistance(Player player, long resistance) {
+    public static boolean testResistance(Player player, int resistance) {
         if (player.is(resistance)) {
             if (Random.nextInt(100) < 5) {
                 player.remove(resistance);
@@ -284,7 +284,7 @@ public class AgentUtils {
         if (next == null) {
             return false;
         }
-        if (!from.getTerrain().canExit(agent, from, next, dir)) {
+        if (!from.getTerrain().canExit(agent, from, dir)) {
             return false;
         }
         if (!next.canEnter(next, agent, dir, targeting.getAttackPlayer())) {

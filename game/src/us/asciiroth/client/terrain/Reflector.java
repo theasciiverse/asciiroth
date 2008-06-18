@@ -56,7 +56,7 @@ public class Reflector extends AbstractTerrain implements ColorListener {
     private final Direction direction;
     
     public Reflector(Direction direction, Color color) {
-        super("Reflector", 0L, color, 
+        super("Reflector", 0, color, 
             (direction == Direction.NORTH) ? new Symbol("|", color, SILVER) :
             (direction == Direction.NORTHEAST) ? new Symbol("/", color, SILVER) :
             (direction == Direction.EAST) ? new Symbol("&#151;", color, SILVER) :
@@ -71,9 +71,9 @@ public class Reflector extends AbstractTerrain implements ColorListener {
         rotate(cell);
     }
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         event.cancel();
-        rotate(to);
+        rotate(cell);
     }
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {

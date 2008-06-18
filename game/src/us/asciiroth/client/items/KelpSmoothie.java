@@ -31,7 +31,7 @@ import us.asciiroth.client.event.Events;
 public class KelpSmoothie extends AbstractItem {
 
     public KelpSmoothie() {
-        super("Kelp Smoothie", 0L, new Symbol("i", CHARTREUSE));
+        super("Kelp Smoothie", 0, new Symbol("i", CHARTREUSE));
     }
     @Override
     public void onUse(Event event) {

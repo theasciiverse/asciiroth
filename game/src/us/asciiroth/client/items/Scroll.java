@@ -36,7 +36,7 @@ public class Scroll extends AbstractItem {
     private final String url;
     
     public Scroll(String name, String url) {
-        super(name, 0L, new Symbol("&sect;", WHITE, null, BLACK, null));
+        super(name, 0, new Symbol("&sect;", WHITE, null, BLACK, null));
         this.url = url;
         if (name == null || url == null || !url.endsWith(".html")) {
             throw new RuntimeException("Scroll name or url is null");

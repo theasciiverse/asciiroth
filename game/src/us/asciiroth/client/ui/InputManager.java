@@ -17,14 +17,13 @@ package us.asciiroth.client.ui;
 
 import static us.asciiroth.client.core.Flags.PARALYZED;
 import static us.asciiroth.client.core.Flags.TURNED_TO_STONE;
-import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Direction;
+import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.event.FlagsListener;
 import us.asciiroth.client.event.GameListener;
 
-import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.Timer;
 import com.google.gwt.user.client.ui.FocusPanel;
@@ -127,7 +126,7 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     public void onGameResumed() {
         timer.scheduleRepeating(1000);
     }
-	public void onFlagsChanged(long flags) {
+	public void onFlagsChanged(int flags) {
 		// The only issue is that when you start a new game, this isn't reset.
 		limitedToGameCommands = 
 		    (Flags.is(flags, PARALYZED) || Flags.is(flags, TURNED_TO_STONE));
@@ -135,16 +134,16 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
 
     @Override
 	public void onBrowserEvent(Event event) {
-        DOM.eventPreventDefault(event);
-        if (Event.ONKEYDOWN == DOM.eventGetType(event)) {
-            this.charCode = DOM.eventGetKeyCode(event);
+        event.preventDefault();
+        if (event.getTypeInt() == Event.ONKEYDOWN) {
+            this.charCode = event.getKeyCode();
             // On the normal keyboard, shift seemed to work better because control with AIR/Safari
             // led to odd side effects. However when you use the number pad, the numbers change 
             // when you press shift, you don't get the same charCode. So there, the control key is
             // necessary. Opera doesn't recognize the keys on the keypad as being 
             // any different at all, so numpad support for Opera (but that's just one of a number
             // of issues on Opera... it just likes to be different).
-            this.isSpecialCommand = DOM.eventGetShiftKey(event) || DOM.eventGetCtrlKey(event);
+            this.isSpecialCommand = event.getShiftKey() || event.getCtrlKey();
         }
 	}
     

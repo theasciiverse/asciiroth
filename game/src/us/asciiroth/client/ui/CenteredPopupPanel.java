@@ -74,8 +74,8 @@ public abstract class CenteredPopupPanel extends PopupPanel {
     }
     @Override
     public boolean onEventPreview(Event event) {
-        if (Event.ONKEYDOWN == DOM.eventGetType(event)) {
-            int charCode = DOM.eventGetKeyCode(event);
+        if (event.getTypeInt() == Event.ONKEYDOWN) {
+            int charCode = event.getKeyCode();
             if (charCode == InputManager.KEY_ESC) {
                 cancel();
                 return false;

@@ -42,47 +42,47 @@ public class Gate extends AbstractTerrain {
         this.state = state;
     }
     @Override
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
+    public boolean canEnter(Agent agent, Cell cell, Direction direction) {
         return (!direction.isDiagonal());
     }
     @Override
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
+    public boolean canExit(Agent agent, Cell cell, Direction direction) {
         return (!direction.isDiagonal());
     }
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         if (dir.isDiagonal()) {
             event.cancel();
         }
         if (!event.isCancelled() && state == State.OFF) {
             Terrain t = TerrainUtils.getTerrainOtherState(this, state);
-            to.setTerrain(t);
+            cell.setTerrain(t);
             event.cancel();
-            Events.get().fireMessage(to, "You open the gate");    
+            Events.get().fireMessage(cell, "You open the gate");    
         }
     }
     @Override
-    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onExit(Event event, Player player, Cell cell, Direction dir) {
         if (dir.isDiagonal()) {
             event.cancel();
         }
         if (!event.isCancelled()) {
             Terrain t = TerrainUtils.getTerrainOtherState(this, state);
-            from.setTerrain(t);
+            cell.setTerrain(t);
         }
     }
     @Override
-    public void onAgentEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onAgentEnter(Event event, Agent agent, Cell cell, Direction dir) {
         if (state == State.OFF) {
             Terrain t = TerrainUtils.getTerrainOtherState(this, state);
-            to.setTerrain(t);
+            cell.setTerrain(t);
             event.cancel();
         }
     }
     @Override
-    public void onAgentExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onAgentExit(Event event, Agent agent, Cell cell, Direction dir) {
         Terrain t = TerrainUtils.getTerrainOtherState(this, state);
-        from.setTerrain(t);
+        cell.setTerrain(t);
     }
     
     @Override

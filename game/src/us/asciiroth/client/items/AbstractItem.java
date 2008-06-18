@@ -36,7 +36,7 @@ public abstract class AbstractItem extends AbstractPiece implements Item {
      * @param flags
      * @param symbol
      */
-    public AbstractItem(String name, long flags, Symbol symbol) {
+    public AbstractItem(String name, int flags, Symbol symbol) {
         super(name, flags, symbol);
     }
     /**
@@ -46,7 +46,7 @@ public abstract class AbstractItem extends AbstractPiece implements Item {
      * @param color
      * @param symbol
      */
-    public AbstractItem(String name, long flags, Color color, Symbol symbol) {
+    public AbstractItem(String name, int flags, Color color, Symbol symbol) {
         super(name, flags, color, symbol);
     }
     public void onDrop(Event event, Cell cell) {

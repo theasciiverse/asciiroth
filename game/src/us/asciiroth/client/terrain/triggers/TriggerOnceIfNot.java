@@ -57,7 +57,7 @@ public class TriggerOnceIfNot extends TriggerOnce {
         return test;
     }
     @Override
-    public void onEnterInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
         if (!AgentUtils.matchesPlayer(player, test)) {
             // Now only fire if the key for this trigger instance hasn't already
             // been added as an invisible flag.

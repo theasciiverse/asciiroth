@@ -68,7 +68,7 @@ public class PlayerReader {
     private void addFlags(Player player, JSONObject object) {
         // As longs don't really exist in JavaScript, use a string to be safe
         JSONString flags = object.get(FLAGS_KEY).isString();
-        player.add(Long.parseLong(flags.stringValue()));
+        player.add(Integer.parseInt(flags.stringValue()));
         
         /*
         JSONObject flags = object.get(FLAGS_KEY).isObject();

@@ -38,7 +38,7 @@ public abstract class AbstractPiece implements Piece {
     /**
      * Flags.
      */
-    protected final long flags;
+    protected final int flags;
     
     /**
      * Constructor.
@@ -46,7 +46,7 @@ public abstract class AbstractPiece implements Piece {
      * @param flags
      * @param symbol
      */
-    public AbstractPiece(String name, long flags, Color color, Symbol symbol) {
+    public AbstractPiece(String name, int flags, Color color, Symbol symbol) {
         if (name == null || name.length() == 0) {
             throw new RuntimeException("Piece must have name");
         }
@@ -61,7 +61,7 @@ public abstract class AbstractPiece implements Piece {
         this.color = color;
         this.flags = flags;
     }
-    public AbstractPiece(String name, long flags, Symbol symbol) {
+    public AbstractPiece(String name, int flags, Symbol symbol) {
         this(name, flags, Color.NONE, symbol);
     }
     public String getName() {
@@ -77,10 +77,10 @@ public abstract class AbstractPiece implements Piece {
     public Symbol getSymbol() {
         return symbol;
     }
-    public boolean is(long flag) {
+    public boolean is(int flag) {
         return (flags & flag) == flag;
     }
-    public boolean not(long flag) {
+    public boolean not(int flag) {
         return (flags & flag) != flag;
     }
 }

@@ -33,44 +33,41 @@ public interface Terrain extends Piece {
      * the cell. Error on the side of caution and return false if the answer
      * is ambiguous. 
      * @param agent
-     * @param from
-     * @param to
+     * @param cell
      * @param direction
      * @return  true if the agent can enter the terrain moving between the 
      *          two cells using the indicated direction
      * @see us.asciiroth.client.board.Cell#canEnter(Cell, Agent, Direction, boolean)
      */
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction);
+    public boolean canEnter(Agent agent, Cell cell, Direction direction);
     /**
      * Can the (non-player) agent exit this terrain? Without regard to side 
      * effects, this method should determine if the agent can actually move into 
      * the cell. Error on the side of caution and return false if the answer
      * is ambiguous. 
      * @param agent
-     * @param from
-     * @param to
+     * @param cell
      * @param direction
      * @return  true if the agent can leave this cell going in the indicated 
      *          direction
      * @see us.asciiroth.client.board.Cell#canEnter(Cell, Agent, Direction, boolean)
      */
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction);
+    public boolean canExit(Agent agent, Cell cell, Direction direction);
     
     /**
      * Agent attempting to leave the <code>from</code> cell, heading 
      * toward the <code>to</code> cell. The terrain being used is the 
      * terrain of the <code>to</code> cell. The agent is still in the 
-     * <code>from</cell cell. If the event is cancelled at this point, 
+     * <code>from</cell cell. If the event is canceled at this point, 
      * the agent will not be able enter this cell. The move will be 
-     * cancelled. This event is fired for the player as well as all 
+     * canceled. This event is fired for the player as well as all 
      * other agents.
      * @param event
      * @param player
-     * @param from
-     * @param to
+     * @param cell
      * @param dir
      */
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir);
+    public void onEnter(Event event, Player player, Cell cell, Direction dir);
     /**
      * Agent attempting to exit the <code>from</code> cell, heading 
      * toward the <code>to</code> cell. The terrain being used is the 
@@ -80,15 +77,14 @@ public interface Terrain extends Piece {
      * player as well as all other agents
      * @param event
      * @param player
-     * @param from
-     * @param to
+     * @param cell
      * @param dir
      */
-    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir);
+    public void onExit(Event event, Player player, Cell cell, Direction dir);
     
-    public void onAgentEnter(Event event, Agent agent, Cell from, Cell to, Direction dir);
+    public void onAgentEnter(Event event, Agent agent, Cell cell, Direction dir);
     
-    public void onAgentExit(Event event, Agent agent, Cell from, Cell to, Direction dir);
+    public void onAgentExit(Event event, Agent agent, Cell cell, Direction dir);
     
     /**
      * Terrain has an item flying over it. If the event is cancelled

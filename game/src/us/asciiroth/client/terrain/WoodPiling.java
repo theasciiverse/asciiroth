@@ -28,7 +28,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class WoodPiling extends AbstractTerrain {
     /** Constructor. */
     private WoodPiling() {
-        super("Wood Piling", 0L, new Symbol("&#160;", null, WOOD_PILING));
+        super("Wood Piling", 0, new Symbol("&#160;", null, WOOD_PILING));
     }
     /** Type serializer. */
     public static final Serializer<WoodPiling> SERIALIZER = new TypeOnlySerializer<WoodPiling>() {

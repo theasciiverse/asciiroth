@@ -43,30 +43,30 @@ public class VendingMachine extends AbstractTerrain {
     private final GoldCoin gold;
     
     public VendingMachine(int cost) {
-        super("Vending Machine ("+cost+"<span style='color: gold'>&bull;</span> apiece)", 0L, 
+        super("Vending Machine ("+cost+"<span style='color: gold'>&bull;</span> apiece)", 0, 
             new Symbol("&#247;", GOLD, NEARBLACK, GOLDENROD, BUILDING_WALL));
         this.cost = cost;
         this.gold = (GoldCoin)Registry.get().getPiece(GoldCoin.class);
     }
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         event.cancel();
         if (!dir.isDiagonal()) {
-            Cell otherSide = to.getAdjacentCell(dir);
+            Cell otherSide = cell.getAdjacentCell(dir);
             Item otherItem = (Item)otherSide.getBag().last();
             int purse = player.getBag().getCount(gold);
             
             if (otherItem == null) {
-                Events.get().fireMessage(to, "The vending machine is empty");
+                Events.get().fireMessage(cell, "The vending machine is empty");
             } else if (purse < cost) {
-                Events.get().fireMessage(to, "You need "+cost+" gold coins");
+                Events.get().fireMessage(cell, "You need "+cost+" gold coins");
             } else {
                 for (int i=0; i < cost; i++) {
                     player.getBag().remove(gold);
                 }
                 otherSide.getBag().remove(otherItem);
                 player.getBag().add(otherItem);
-                Events.get().fireMessage(to, Util.def("You purchase {0}", otherItem));
+                Events.get().fireMessage(cell, Util.def("You purchase {0}", otherItem));
             }
         }
     }

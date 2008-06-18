@@ -33,7 +33,7 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
      * @param flags
      * @param symbol
      */
-    protected AbstractTerrain(String name, long flags, Symbol symbol) {
+    protected AbstractTerrain(String name, int flags, Symbol symbol) {
         super(name, flags, symbol);
     }
     /**
@@ -43,7 +43,7 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
      * @param color
      * @param symbol
      */
-    protected AbstractTerrain(String name, long flags, Color color, Symbol symbol) {
+    protected AbstractTerrain(String name, int flags, Color color, Symbol symbol) {
         super(name, flags, color, symbol);
     }
     
@@ -51,20 +51,20 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
     // different than lavitic/aquatic... the latter can only move in those mediums,
     // while the former can use those mediums and more
     
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
+    public boolean canEnter(Agent agent, Cell cell, Direction direction) {
         return (
-            to.getTerrain().is(TRAVERSABLE) ||
-            (to.getTerrain().is(PENETRABLE) && agent.is(FLIER)) ||     
-            (to.getTerrain().is(LAVITIC) && agent.is(LAVITIC)) ||
-            (to.getTerrain().is(AQUATIC) && agent.is(AQUATIC))
+             cell.getTerrain().is(TRAVERSABLE) ||
+            (cell.getTerrain().is(PENETRABLE) && agent.is(FLIER)) ||     
+            (cell.getTerrain().is(LAVITIC) && agent.is(LAVITIC)) ||
+            (cell.getTerrain().is(AQUATIC) && agent.is(AQUATIC))
         );
     }
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
+    public boolean canExit(Agent agent, Cell cell, Direction direction) {
         return (
-             from.getTerrain().is(TRAVERSABLE) ||
-            (from.getTerrain().is(PENETRABLE) && agent.is(FLIER)) ||     
-            (from.getTerrain().is(LAVITIC) && agent.is(LAVITIC)) ||
-            (from.getTerrain().is(AQUATIC) && agent.is(AQUATIC))
+             cell.getTerrain().is(TRAVERSABLE) ||
+            (cell.getTerrain().is(PENETRABLE) && agent.is(FLIER)) ||     
+            (cell.getTerrain().is(LAVITIC) && agent.is(LAVITIC)) ||
+            (cell.getTerrain().is(AQUATIC) && agent.is(AQUATIC))
         );
     }
     public void onDrop(Event event, Cell itemLoc, Item item) {
@@ -73,32 +73,32 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
         }
     }
     
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
-        if (to.getTerrain().is(LAVITIC) && player.is(FIRE_RESISTANT) || 
-            to.getTerrain().is(AQUATIC) && player.is(WATER_RESISTANT)) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
+        if (cell.getTerrain().is(LAVITIC) && player.is(FIRE_RESISTANT) || 
+            cell.getTerrain().is(AQUATIC) && player.is(WATER_RESISTANT)) {
             return;
         }
-        if (to.getTerrain().not(TRAVERSABLE)) {
+        if (cell.getTerrain().not(TRAVERSABLE)) {
             event.cancel();
         }
     }
-    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {
-        if (from.getTerrain().is(LAVITIC) && player.is(FIRE_RESISTANT) || 
-            from.getTerrain().is(AQUATIC) && player.is(WATER_RESISTANT)) {
+    public void onExit(Event event, Player player, Cell cell, Direction dir) {
+        if (cell.getTerrain().is(LAVITIC) && player.is(FIRE_RESISTANT) || 
+            cell.getTerrain().is(AQUATIC) && player.is(WATER_RESISTANT)) {
             return;
         }
         // Certain classes like cave entrance and stairs override this very general behavior
-        if (from.getTerrain().not(TRAVERSABLE) || dir.isVertical()) {
+        if (cell.getTerrain().not(TRAVERSABLE) || dir.isVertical()) {
             event.cancel();
         }
     }
-    public void onAgentEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        if (!canEnter(agent, from, to, dir)) {
+    public void onAgentEnter(Event event, Agent agent, Cell cell, Direction dir) {
+        if (!canEnter(agent, cell, dir)) {
             event.cancel();
         }
     }
-    public void onAgentExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        if (!canExit(agent, from, to, dir)) {
+    public void onAgentExit(Event event, Agent agent, Cell cell, Direction dir) {
+        if (!canExit(agent, cell, dir)) {
             event.cancel();
         }
     }

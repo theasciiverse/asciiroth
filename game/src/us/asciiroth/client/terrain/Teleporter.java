@@ -53,16 +53,16 @@ public class Teleporter extends AbstractTerrain implements Animated {
         this.y = y;
     }
     @Override
-    public void onEnter(final Event event, Player player, final Cell from, final Cell to, Direction dir) {
+    public void onEnter(final Event event, Player player, final Cell cell, Direction dir) {
         // TODO: Duplicated in cave entrance...
         event.cancel();
-        from.removeAgent(player);
+        cell.getAdjacentCell(dir.getReverseDirection()).removeAgent(player);
         final Fade fade = new Fade(player.getSymbol(), new Command() {
             public void execute() {
                 Game.get().teleport(boardID, x, y);
             }
         });
-        to.getEffects().add(fade);
+        cell.getEffects().add(fade);
     }
     public boolean randomSeed() {
     	return true;

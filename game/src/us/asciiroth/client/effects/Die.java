@@ -43,7 +43,7 @@ public class Die extends AbstractPiece implements Animated, Effect {
     
     /** Constructor. */
     public Die() {
-        super("Death Effect", 0L, FRAMES[0]);
+        super("Death Effect", 0, FRAMES[0]);
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick < FRAMES.length) {

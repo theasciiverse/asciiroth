@@ -54,7 +54,7 @@ public class Hooloovoo extends AbstractAnimatedAgent {
      * @param color
      */
     public Hooloovoo(Color color) {
-        super("Hooloovoo", 0L, color, CombatStats.HOOLOOVOO_CTBH, 
+        super("Hooloovoo", 0, color, CombatStats.HOOLOOVOO_CTBH, 
             new Symbol("H", SLATEBLUE, DARKSLATEBLUE));
     }
     

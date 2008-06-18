@@ -46,7 +46,7 @@ public class CaveEntrance extends AbstractTerrain {
             new Symbol("&#8745;", SILVER, null, NEARBLACK, LOW_ROCKS));
     }
     @Override
-    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onExit(Event event, Player player, Cell cell, Direction dir) {
         // Don't allow movement up/down that's not in the right direction given 
         // orientation of the cave.
         if ((event.getBoard().isOutside() && dir == Direction.UP) || 
@@ -55,11 +55,11 @@ public class CaveEntrance extends AbstractTerrain {
         }
     }
     @Override
-    public void onEnter(final Event event, Player player, final Cell from, final Cell to, final Direction dir) {
+    public void onEnter(final Event event, Player player, final Cell cell, final Direction dir) {
         if (event.getBoard().isOutside()) {
-            Events.get().fireMessage(to, "Use the '>' key to enter the cave");    
+            Events.get().fireMessage(cell, "Use the '>' key to enter the cave");    
         } else {
-            Events.get().fireMessage(to, "Use the '<' key to exit the cave");
+            Events.get().fireMessage(cell, "Use the '<' key to exit the cave");
         }
     }
     /** Type serializer. */

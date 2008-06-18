@@ -33,7 +33,6 @@ import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Grenade;
-import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
 /**
@@ -49,25 +48,22 @@ public class Pit extends AbstractTerrain {
             new Symbol("&cup;", NEARBLACK, BLACK, BLACK, BUILDING_FLOOR));
     }
     @Override
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
+    public boolean canEnter(Agent agent, Cell cell, Direction direction) {
         return (agent instanceof Boulder);
     }
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
-        event.cancel(to, "This pit is too big to cross");
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
+        event.cancel(cell, "This pit is too big to cross");
     }
     @Override
-    public void onAgentEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        Log.get().debug("onAgentEnter");
+    public void onAgentEnter(Event event, Agent agent, Cell cell, Direction dir) {
         // TODO: Only boulders can enter in the first place... so this is redundant I believe
         if (agent instanceof Boulder) {
-            Log.get().debug("Boulder");
-            from.removeAgent(agent);
+            cell.getAdjacentCell(dir.getReverseDirection()).removeAgent(agent);
             Terrain floor = (Terrain)Registry.get().getPiece(Floor.class);
-            to.setTerrain(floor);
-            Events.get().fireMessage(to, "The pit is filled by the boulder");
+            cell.setTerrain(floor);
+            Events.get().fireMessage(cell, "The pit is filled by the boulder");
         } else {
-            Log.get().debug("cancelled");
             event.cancel();
         }
     }

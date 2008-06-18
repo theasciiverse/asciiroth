@@ -54,7 +54,7 @@ public class Fire extends AbstractPiece implements Animated, Effect {
     };
     
     private Fire() {
-        super("Fire", 0L, SYMBOLS[0]);
+        super("Fire", 0, SYMBOLS[0]);
     }
     public boolean isTransient() {
         return true;

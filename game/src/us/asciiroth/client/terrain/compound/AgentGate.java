@@ -39,18 +39,18 @@ public class AgentGate extends Decorator {
      * @param terrain
      */
     public AgentGate(Terrain terrain) {
-        super(terrain, 0L);
+        super(terrain, 0);
     }
     public Terrain proxy(Terrain terrain) {
         return new AgentGate(terrain);
     }
     @Override
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
+    public boolean canEnter(Agent agent, Cell cell, Direction direction) {
         // If the to cell has the player in it, the move is an attack, so do it, otherwise don't
-        return (to.getAgent() != null && to.getAgent().is(PLAYER));
+        return (cell.getAgent() != null && cell.getAgent().is(PLAYER));
     }
     @Override
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
+    public boolean canExit(Agent agent, Cell cell, Direction direction) {
         return false;
     }
     /** Type serializer. */

@@ -17,7 +17,6 @@ package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.SURF;
 import static us.asciiroth.client.core.Flags.AQUATIC;
-import static us.asciiroth.client.core.Flags.PENETRABLE;
 
 import java.util.List;
 
@@ -85,12 +84,12 @@ public class FishPool extends AbstractTerrain implements Animated {
     }
 
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         Item item = player.getBag().getSelected();
         if (state.isOn() && item instanceof FishingPole) {
-            catchFish(event, player, to);
+            catchFish(event, player, cell);
         }
-        super.onEnter(event, player, from, to, dir);
+        super.onEnter(event, player, cell, dir);
     }
     
     private void catchFish(Event event, Player player, Cell to) {

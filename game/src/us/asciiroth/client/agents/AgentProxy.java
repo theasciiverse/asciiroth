@@ -22,21 +22,21 @@ public abstract class AgentProxy implements Agent, Animated {
 
     /** The agent being wrapped. */
     protected final Agent agent;
-    protected final long flags;
+    protected final int flags;
 
     /**
      * Constructor.
      * @param agent
      * @param flags
      */
-    public AgentProxy(Agent agent, long flags) {
+    public AgentProxy(Agent agent, int flags) {
         this.agent = agent;
         this.flags = flags;
     }
-    public boolean is(long flag) {
+    public boolean is(int flag) {
     	return (agent.is(flag) || ((flags & flag) == flag));
     }
-    public boolean not(long flag) {
+    public boolean not(int flag) {
     	return (agent.not(flag) || ((flags & flag) != flag));
     }
     public String getName() {

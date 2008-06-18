@@ -11,7 +11,6 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
-import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
 
@@ -25,13 +24,13 @@ public class Mud extends AbstractTerrain {
     }
 
     @Override
-    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onExit(Event event, Player player, Cell cell, Direction dir) {
         if (dir.isVertical()) {
             event.cancel();
             return;
         }
         // It's more likely you'll get stuck in the middle of the mud...
-        int chanceToExit = (to.getApparentTerrain() instanceof Mud) ? 70 : 30;
+        int chanceToExit = (cell.getApparentTerrain() instanceof Mud) ? 70 : 30;
         if (dir.isVertical() || Random.nextInt(100) < chanceToExit) {
             event.cancel("You're stuck in the mud");
         }

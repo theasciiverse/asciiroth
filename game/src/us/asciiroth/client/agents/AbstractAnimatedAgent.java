@@ -6,7 +6,7 @@ import us.asciiroth.client.core.Symbol;
 
 public abstract class AbstractAnimatedAgent extends AbstractAgent implements Animated {
 	
-	public AbstractAnimatedAgent(String name, long flags, Color color, int chanceToHit, Symbol symbol) {
+	public AbstractAnimatedAgent(String name, int flags, Color color, int chanceToHit, Symbol symbol) {
 		super(name, flags, color, chanceToHit, symbol);
 	}
 

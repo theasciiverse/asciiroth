@@ -30,7 +30,7 @@ public class PurpleMushroom extends AbstractItem {
 
     /** Constructor. */
     private PurpleMushroom() {
-        super("Purple Mushroom", 0L, new Symbol("&#9824;", PURPLE));
+        super("Purple Mushroom", 0, new Symbol("&#9824;", PURPLE));
     }
     @Override
     public void onUse(Event event) {

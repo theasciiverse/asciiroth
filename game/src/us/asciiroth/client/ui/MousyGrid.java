@@ -58,36 +58,35 @@ public class MousyGrid extends Grid implements SourcesMouseCellEvents {
     }-*/;
     @Override
     public void onBrowserEvent(Event event) {
-        DOM.eventPreventDefault(event);
+        event.preventDefault();
         super.onBrowserEvent(event);
         if (listeners != null) {
             Element td = getEventTargetCell(event);
             if (td == null) {
               return;
             }
-            boolean shifted = DOM.eventGetShiftKey(event);
-            boolean ctrl = DOM.eventGetCtrlKey(event);
+            boolean shifted = event.getShiftKey();
             Cell cell = null;
-            switch(DOM.eventGetType(event)) {
+            switch(event.getTypeInt()) {
             // TODO: You can drag off the grid, and then dragging doesn't disable. 
             // You would think the mouseout event would fix this but it isn't working.
             // It doesn't even appear to fire.  
             case Event.ONMOUSEDOWN:
                 cell = findCell(event);
                 if (cell != null) {
-                    listeners.fireMouseDown(td, cell, shifted, ctrl);
+                    listeners.fireMouseDown(td, cell, shifted);
                 }
                 break;
             case Event.ONMOUSEUP:
                 cell = findCell(event);
                 if (cell != null) {
-                    listeners.fireMouseUp(td, cell, shifted, ctrl);
+                    listeners.fireMouseUp(td, cell, shifted);
                 }
                 break;
             case Event.ONMOUSEOVER:
                 cell = findCell(event);
                 if (cell != null) {
-                    listeners.fireMouseOver(td, cell, shifted, ctrl);
+                    listeners.fireMouseOver(td, cell, shifted);
                 }
                 break;
             }
@@ -95,6 +94,8 @@ public class MousyGrid extends Grid implements SourcesMouseCellEvents {
     }
     
     private Cell findCell(Event event) {
+        // You run into the strangeness in this method of two competing
+        // Element APIs. Not very slick.
         Element td = getEventTargetCell(event);
         if (td == null) {
           return null;

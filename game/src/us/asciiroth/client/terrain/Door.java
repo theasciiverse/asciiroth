@@ -51,7 +51,7 @@ public class Door extends AbstractTerrain implements ColorListener {
      * @param state
      */
     private Door(Color color, State state) {
-        super(color.getName() + " Door", 0L, color, 
+        super(color.getName() + " Door", 0, color, 
             (state == State.ON) ? new Symbol("&middot;", color, null, color, BUILDING_FLOOR) :
             (state == State.OFF) ? new Symbol("&middot;", WHITE, color, BUILDING_FLOOR, color) : 
             null
@@ -70,43 +70,43 @@ public class Door extends AbstractTerrain implements ColorListener {
         return state;
     }
     @Override
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
+    public boolean canEnter(Agent agent, Cell cell, Direction direction) {
         return (state.isOn() && !direction.isDiagonal());
     }
     @Override
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
+    public boolean canExit(Agent agent, Cell cell, Direction direction) {
         return (!direction.isDiagonal());
     }
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         if (dir.isDiagonal() || dir.isVertical()) {
             event.cancel();
         } else {
             PlayerBag bag = player.getBag();
             Item item = bag.getSelected();
             if (state.isOff()) {
-                enterClosedDoor(event, to, bag, item);
+                enterClosedDoor(event, cell, bag, item);
             } else {
-                enterOpenDoor(event, to, bag, item);        
+                enterOpenDoor(event, cell, bag, item);        
             }
         }
     }
     @Override
-    public void onAgentEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onAgentEnter(Event event, Agent agent, Cell cell, Direction dir) {
         if (agent instanceof Boulder) {
-            event.cancel(to, "It's too big.");
+            event.cancel(cell, "It's too big.");
         } else if (dir.isDiagonal() || dir.isVertical() || state == State.OFF) {
             event.cancel();
         }
     }
     @Override
-    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onExit(Event event, Player player, Cell cell, Direction dir) {
         if (dir.isDiagonal() || dir.isVertical()) {
             event.cancel();
         }
     }
     @Override
-    public void onAgentExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onAgentExit(Event event, Agent agent, Cell cell, Direction dir) {
         if (dir.isDiagonal() || dir.isVertical()) {
             event.cancel();
         }

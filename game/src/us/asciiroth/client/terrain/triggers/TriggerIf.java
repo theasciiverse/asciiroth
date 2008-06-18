@@ -59,9 +59,9 @@ public class TriggerIf extends Trigger {
         return test;
     }
     @Override
-    public void onEnterInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
         if (AgentUtils.matchesPlayer(player, test)) {
-            super.onEnterInternal(event, player, from, to, dir);    
+            super.onEnterInternal(event, player, cell, dir);    
         }
     }
     /** Type serializer. */

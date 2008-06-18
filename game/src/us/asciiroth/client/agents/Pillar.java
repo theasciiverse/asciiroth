@@ -30,7 +30,7 @@ public class Pillar extends ImmobileAgent {
     
     /** Constructor. */
     private Pillar() {
-        super("Pillar", 0L, 
+        super("Pillar", 0, 
             new Symbol("&#182;", LESSNEARBLACK, null, BUILDING_WALL, BUILDING_FLOOR));
     }
     @Override

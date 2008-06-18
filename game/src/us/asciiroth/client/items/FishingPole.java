@@ -32,7 +32,7 @@ public class FishingPole extends AbstractItem {
 
     /** Constructor. */
     private FishingPole() {
-        super("Fishing Pole", 0L, new Symbol("&rceil;", SADDLEBROWN));
+        super("Fishing Pole", 0, new Symbol("&rceil;", SADDLEBROWN));
     }
 
     /** Type serializer. */

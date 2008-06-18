@@ -47,7 +47,7 @@ public class Trigger extends Decorator {
      * @param message
      */
     Trigger(Terrain terrain, Color color, String message) {
-        super(terrain, 0L, color);
+        super(terrain, 0, color);
         this.message = message;
     }
     Trigger(Terrain terrain, Color color) {
@@ -68,10 +68,10 @@ public class Trigger extends Decorator {
         return message;
     }
     @Override
-    public void onEnterInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
         event.getBoard().fireColorEvent(event, color);
         if (Util.isNotBlank(message)) {
-            Events.get().fireMessage(to, message);
+            Events.get().fireMessage(cell, message);
         }
     }
     /** Type serializer. */

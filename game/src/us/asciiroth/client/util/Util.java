@@ -27,7 +27,6 @@ import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.core.client.JavaScriptObject;
 import com.google.gwt.core.client.GWT.UncaughtExceptionHandler;
-import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;
 
 /**
@@ -300,7 +299,7 @@ public class Util {
         if (opacity > 1.0) {
             opacity = 1.0;
         }
-        DOM.setStyleAttribute(el, "opacity", Double.toString(opacity));
+        el.getStyle().setProperty("opacity", Double.toString(opacity));
     }    
     
     /**

@@ -31,7 +31,7 @@ import us.asciiroth.client.event.Events;
 public class CopperPill extends AbstractItem {
 
     public CopperPill() {
-        super("Copper Pill", 0L, new Symbol("&theta", PERU));
+        super("Copper Pill", 0, new Symbol("&theta", PERU));
     }
     
     @Override

@@ -55,7 +55,7 @@ public class BeeHive extends AbstractTerrain implements ColorListener {
      * @param color
      */
     public BeeHive(Color color, State state) {
-        super("Bee Hive", 0L, color, new Symbol("&cong;", DARKGOLDENROD, GOLD));
+        super("Bee Hive", 0, color, new Symbol("&cong;", DARKGOLDENROD, GOLD));
         this.state = state;
         this.bee = (KillerBee)Registry.get().getPiece("KillerBee|"+color.getName());
     }
@@ -68,16 +68,16 @@ public class BeeHive extends AbstractTerrain implements ColorListener {
         }
     }
     @Override
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
+    public boolean canExit(Agent agent, Cell cell, Direction direction) {
         return (agent instanceof KillerBee);
     }
     /**
      * You really shouldn't walk into a bee hive. These bees fight to the death.
      */
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         event.cancel();
-        annoyHive(to);
+        annoyHive(cell);
     }
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
@@ -101,7 +101,7 @@ public class BeeHive extends AbstractTerrain implements ColorListener {
      * The bees can get out, however.
      */
     @Override
-    public void onAgentExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onAgentExit(Event event, Agent agent, Cell cell, Direction dir) {
     }
     public static final Serializer<BeeHive> SERIALIZER = new BaseSerializer<BeeHive>() {
         public BeeHive create(String[] args) {

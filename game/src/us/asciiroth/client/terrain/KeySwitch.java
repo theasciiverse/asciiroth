@@ -44,7 +44,7 @@ public class KeySwitch extends AbstractTerrain {
      * @param state
      */
     private KeySwitch(Color color, State state) {
-        super("Switch", 0L, color, (state.isOn()) ?
+        super("Switch", 0, color, (state.isOn()) ?
             new Symbol("?", BLACK, color) :
             new Symbol("&#191;", BLACK, color)    
         );
@@ -59,22 +59,22 @@ public class KeySwitch extends AbstractTerrain {
         return state;
     }
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         event.cancel();
         if (dir.isDiagonal()) {
-            Events.get().fireMessage(to, "You must use it square on");
+            Events.get().fireMessage(cell, "You must use it square on");
             return;
         }
         Item item = player.getBag().getSelected();
         if (item instanceof Key) {
             if (item.getColor() == color) {
-                TerrainUtils.toggleCellState(to, state);
+                TerrainUtils.toggleCellState(cell, state);
                 event.getBoard().fireColorEvent(event, color);
             } else {
-                Events.get().fireMessage(to, "That key is the wrong color");
+                Events.get().fireMessage(cell, "That key is the wrong color");
             }
         } else {
-            Events.get().fireMessage(to, "This switch requires a key to operate");
+            Events.get().fireMessage(cell, "This switch requires a key to operate");
         }
     }
     /** Type serializer. */

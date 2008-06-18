@@ -42,18 +42,18 @@ public class Exchanger extends AbstractTerrain {
 
     /** Constructor. */
     private Exchanger() {
-        super("Exchanger", 0L, 
+        super("Exchanger", 0, 
             new Symbol("&#247;", LIGHTSLATEGRAY, NEARBLACK, DARKSLATEGRAY, BUILDING_WALL));
     }
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         event.cancel();
         if (!dir.isDiagonal()) {
-            Cell otherSide = to.getAdjacentCell(dir);
+            Cell otherSide = cell.getAdjacentCell(dir);
             Item otherItem = (Item)otherSide.getBag().last();
             Item selected = player.getBag().getSelected();
             if (selected instanceof Rock) {
-                Events.get().fireMessage(to, "The exchanger does not accept rocks");
+                Events.get().fireMessage(cell, "The exchanger does not accept rocks");
             } else if (selected != PlayerBag.EMPTY_HANDED && otherItem != null) {
                 otherSide.getBag().remove(otherItem);
                 otherSide.getBag().add(selected);

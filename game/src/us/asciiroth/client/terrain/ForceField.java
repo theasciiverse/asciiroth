@@ -93,7 +93,7 @@ public class ForceField extends AbstractTerrain implements ColorListener, Animat
         }
     }
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         if (state.isOff() || player.getBag().size() == 1) {
             return;
         }
@@ -106,7 +106,7 @@ public class ForceField extends AbstractTerrain implements ColorListener, Animat
             if (!(item instanceof EmptyHanded)) {
                 int count = bag.getCount(item);
                 for (int j=0; j < count; j++) {
-                    from.getBag().add(item);
+                    cell.getAdjacentCell(dir.getReverseDirection()).getBag().add(item);
                     bag.remove(item);
                 }
             }

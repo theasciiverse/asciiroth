@@ -44,7 +44,7 @@ public class Switch extends AbstractTerrain {
      * @param state
      */
     private Switch(Color color, State state) {
-        super("Switch", 0L, color, (state.isOn()) ?
+        super("Switch", 0, color, (state.isOn()) ?
             new Symbol("!", BLACK, color) :
             (state.isOff()) ? new Symbol("&#161;", BLACK, color) : null
         );
@@ -60,13 +60,13 @@ public class Switch extends AbstractTerrain {
         return state;
     }
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         event.cancel();
         if (dir.isDiagonal()) {
-            Events.get().fireMessage(to, "You must use it square on");
+            Events.get().fireMessage(cell, "You must use it square on");
             return;
         }
-        TerrainUtils.toggleCellState(to, state);
+        TerrainUtils.toggleCellState(cell, state);
         event.getBoard().fireColorEvent(event, color);
     }
     /**

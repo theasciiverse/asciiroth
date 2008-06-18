@@ -24,36 +24,37 @@ public class Cliff extends Decorator {
      * @param terrain
      */
     public Cliff(Terrain terrain) {
-        super(terrain, 0L);
+        super(terrain, 0);
     }
     public Terrain proxy(Terrain terrain) {
         return new Cliff(terrain);
     }
     @Override
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        boolean b = super.canEnter(agent, from, to, direction);
+    public boolean canEnter(Agent agent, Cell cell, Direction direction) {
+        boolean b = super.canEnter(agent, cell, direction);
         if (b) {
-            b = (from.getApparentTerrain() != this.terrain);
+            b = (cell.getAdjacentCell(direction.getReverseDirection())
+                    .getApparentTerrain() != this.terrain);
         }
         return b;
     }
     @Override
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        boolean b = super.canExit(agent, from, to, direction);
+    public boolean canExit(Agent agent, Cell cell, Direction direction) {
+        boolean b = super.canExit(agent, cell, direction);
         if (b) {
-            b = (from.getApparentTerrain() != this.terrain);
+            b = (cell.getApparentTerrain() != this.terrain);
         }
         return b;
     }
     @Override
-    public void onEnterInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
-        if (from.getApparentTerrain() != this.terrain) {
+    public void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
+        if (cell.getApparentTerrain() != this.terrain) {
             event.cancel("It's too steep to climb up here.");
         }
     }
     @Override
-    public void onExitInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
-        if (to.getApparentTerrain() != this.terrain) {
+    public void onExitInternal(Event event, Player player, Cell cell, Direction dir) {
+        if (cell.getApparentTerrain() != this.terrain) {
             event.cancel("It's too steep to climb down here.");
         }
     }

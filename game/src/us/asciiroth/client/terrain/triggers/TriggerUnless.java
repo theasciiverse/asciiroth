@@ -62,13 +62,13 @@ public class TriggerUnless extends Trigger {
         return test;
     }
     @Override
-    public void onEnterInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
         if (!AgentUtils.matchesPlayer(player, test)) {
             event.getBoard().fireColorEvent(event, color);
         } else {
             String message = getMessage();
             if (Util.isNotBlank(message)) {
-                Events.get().fireMessage(to, message);
+                Events.get().fireMessage(cell, message);
             }
         }
     }

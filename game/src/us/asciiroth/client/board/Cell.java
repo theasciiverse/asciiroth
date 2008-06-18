@@ -382,7 +382,7 @@ public class Cell {
         if (!(getAgent() == null || (getAgent().is(PLAYER) && targetPlayer))) {
             return false;
         }
-        if (!terrain.canEnter(agent, agentLoc, this, dir)) {
+        if (!terrain.canEnter(agent, this, dir)) {
             return false;
         }
         return true;

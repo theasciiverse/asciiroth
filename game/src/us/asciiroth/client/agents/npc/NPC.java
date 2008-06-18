@@ -66,7 +66,7 @@ public abstract class NPC extends AbstractAnimatedAgent {
     protected final State state;
     
     public NPC(String name, Color color, int ctbh, String symbol, State state) {
-        super(name, 0L, color, ctbh,
+        super(name, 0, color, ctbh,
             state.isOn() ?
             new Symbol(symbol, PALEVIOLETRED, null, PALEVIOLETRED, null) :
             new Symbol(symbol, WHITE, null, BLACK, null)

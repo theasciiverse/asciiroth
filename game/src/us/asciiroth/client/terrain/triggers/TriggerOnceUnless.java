@@ -63,7 +63,7 @@ public class TriggerOnceUnless extends TriggerOnce {
         return test;
     }
     @Override
-    public void onEnterInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
         if (!AgentUtils.matchesPlayer(player, test)) {
             event.getBoard().fireColorEvent(event, color);
             TerrainUtils.removeDecorator(event, this);

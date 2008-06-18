@@ -4,7 +4,10 @@
 </head>
 <body>
 <noscript>Doh, JavaScript is disabled.</noscript>
-<div id="layout">
+<!-- Because CSS is loaded by GWT, layout is visible for split second before start.
+	Use style att to fix that.
+ -->
+<div id="layout" style="visibility: hidden">
     <table align="center" cellpadding="3" border="0">
         <tr>
             <td id="title" colspan="2">The Tombs of Asciiroth</td>
@@ -15,6 +18,7 @@
         </tr>
     </table>
     <div id="linkBar"></div>
+    <div id="loading">Please Wait&hellip;</div>
 </div>
 <script src="us.asciiroth.Launch.nocache.js"></script>
 </body>

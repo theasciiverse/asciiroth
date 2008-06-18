@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.ui;
 
-import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.ui.Button;
 import com.google.gwt.user.client.ui.ClickListener;
@@ -36,12 +35,16 @@ public class MousyButton extends Button {
     }
     @Override
     public void onBrowserEvent(Event event) {
-        if (DOM.eventGetType(event) == Event.ONMOUSEOVER) {
+        switch(event.getTypeInt()) {
+        case Event.ONMOUSEOVER:
             addStyleName("n-hover");
-        } else if (DOM.eventGetType(event) == Event.ONMOUSEOUT) {
+            break;
+        case Event.ONMOUSEOUT:
             removeStyleName("n-hover");
-        } else if (DOM.eventGetType(event) == Event.ONCLICK) {
+            break;
+        case Event.ONCLICK:
             removeStyleName("n-hover");
+            break;
         }
         super.onBrowserEvent(event);
     }

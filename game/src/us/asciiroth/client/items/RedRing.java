@@ -33,7 +33,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class RedRing extends AbstractItem {
 
     private RedRing() {
-        super("Red Ring", 0L, new Symbol("o", RED));
+        super("Red Ring", 0, new Symbol("o", RED));
     }
     @Override
     public void onSelect(Context context, Cell cell) {

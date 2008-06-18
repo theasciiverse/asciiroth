@@ -53,17 +53,17 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      * @param color
      * @param symbol
      */
-    public Decorator(Terrain terrain, long flags, Color color, Symbol symbol) {
+    public Decorator(Terrain terrain, int flags, Color color, Symbol symbol) {
         super(terrain.getName(), flags, color, symbol);
         this.terrain = terrain;
     }
-    public Decorator(Terrain terrain, long flags, Symbol symbol) {
+    public Decorator(Terrain terrain, int flags, Symbol symbol) {
         this(terrain, flags, NONE, symbol);
     }
-    public Decorator(Terrain terrain, long flags, Color color) {
+    public Decorator(Terrain terrain, int flags, Color color) {
         this(terrain, flags, color, terrain.getSymbol());
     }
-    public Decorator(Terrain terrain, long flags) {
+    public Decorator(Terrain terrain, int flags) {
         this(terrain, flags, NONE, terrain.getSymbol());
     }
     public void onColorEvent(Context ctx, Cell cell) {
@@ -75,35 +75,35 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
     public Terrain getProxiedTerrain() {
         return terrain;
     }
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return terrain.canEnter(agent, from, to, direction);
+    public boolean canEnter(Agent agent, Cell cell, Direction direction) {
+        return terrain.canEnter(agent, cell, direction);
     }
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
-        return terrain.canExit(agent, from, to, direction);
+    public boolean canExit(Agent agent, Cell cell, Direction direction) {
+        return terrain.canExit(agent, cell, direction);
     }
     @Override
-    public boolean is(long flag) {
+    public boolean is(int flag) {
         return terrain.is(flag);
     }
     @Override
-    public boolean not(long flag) {
+    public boolean not(int flag) {
         return terrain.not(flag);
     }
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
-        terrain.onEnter(event, player, from, to, dir);
-        onEnterInternal(event, player, from, to, dir);    
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
+        terrain.onEnter(event, player, cell, dir);
+        onEnterInternal(event, player, cell, dir);    
     }
-    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {
-        terrain.onExit(event, player, from, to, dir);
-        onExitInternal(event, player, from, to, dir);
+    public void onExit(Event event, Player player, Cell cell, Direction dir) {
+        terrain.onExit(event, player, cell, dir);
+        onExitInternal(event, player, cell, dir);
     }
-    public void onAgentEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        terrain.onAgentEnter(event, agent, from, to, dir);
-        onAgentEnterInternal(event, agent, from, to, dir);    
+    public void onAgentEnter(Event event, Agent agent, Cell cell, Direction dir) {
+        terrain.onAgentEnter(event, agent, cell, dir);
+        onAgentEnterInternal(event, agent, cell, dir);    
     }
-    public void onAgentExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        terrain.onAgentExit(event, agent, from, to, dir);
-        onAgentExitInternal(event, agent, from, to, dir);
+    public void onAgentExit(Event event, Agent agent, Cell cell, Direction dir) {
+        terrain.onAgentExit(event, agent, cell, dir);
+        onAgentExitInternal(event, agent, cell, dir);
     }
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
         terrain.onFlyOver(event, cell, flier);
@@ -126,44 +126,40 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      * behavior of the decorated terrain.
      * @param event
      * @param player
-     * @param from
-     * @param to
+     * @param cell
      * @param dir
      */
-    public void onEnterInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
     }
     /**
      * Override this method in subclasses in order to augment the onExit 
      * behavior of the decorated terrain.
      * @param event
      * @param player
-     * @param from
-     * @param to
+     * @param cell
      * @param dir
      */
-    public void onExitInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onExitInternal(Event event, Player player, Cell cell, Direction dir) {
     }
     /**
      * Override this method in subclasses in order to augment the onAgentEnter 
      * behavior of the decorated terrain.
      * @param event
      * @param agent
-     * @param from
-     * @param to
+     * @param cell
      * @param dir
      */
-    public void onAgentEnterInternal(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onAgentEnterInternal(Event event, Agent agent, Cell cell, Direction dir) {
     }
     /**
      * Override this method in subclasses in order to augment the onExit 
      * behavior of the decorated terrain.
      * @param event
      * @param agent
-     * @param from
-     * @param to
+     * @param cell
      * @param dir
      */
-    public void onAgentExitInternal(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onAgentExitInternal(Event event, Agent agent, Cell cell, Direction dir) {
     }
     /**
      * Override this method in subclasses in order to augment the onFlyOver 

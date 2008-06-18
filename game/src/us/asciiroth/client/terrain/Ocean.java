@@ -42,13 +42,15 @@ public class Ocean extends AbstractTerrain {
     }
     
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         event.cancel();
         Item item = player.getBag().getSelected();
         if (item instanceof BlueRing) {
-            Events.get().fireMessage(to, "You can breathe underwater with the ring on, but the cold, the dark and the pressure are too much to continue");
+            Events.get().fireMessage(cell, 
+                "You can breathe underwater with the ring on, but the cold, the dark and the pressure are too much to continue");
         } else if (player.is(WATER_RESISTANT)){
-            Events.get().fireMessage(to, "The cold, the dark, and the pressure are too much for you.");
+            Events.get().fireMessage(cell, 
+                "The cold, the dark, and the pressure are too much for you.");
         }
     }
     

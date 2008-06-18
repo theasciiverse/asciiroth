@@ -27,7 +27,6 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
-import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
@@ -53,7 +52,7 @@ public class Darter extends AbstractTerrain implements Animated, ColorListener {
      * @param state
      */
     private Darter(Direction direction, Color color, State state) {
-        super("Darter", 0L, color, 
+        super("Darter", 0, color, 
             new Symbol("&alefsym;", SALMON, NEARBLACK, SALMON, BUILDING_WALL));
         if (state == null) {
             throw new RuntimeException("Darter created without a state");

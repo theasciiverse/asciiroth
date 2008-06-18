@@ -29,7 +29,7 @@ public class WinGame extends Decorator {
      * @param url
      */
     public WinGame(Terrain terrain, Color color, String url) {
-        super(terrain, 0L, color);
+        super(terrain, 0, color);
         this.url = url;
         if (this.url == null || !this.url.endsWith(".html")) {
             throw new RuntimeException("WinGame does not specify an URL");

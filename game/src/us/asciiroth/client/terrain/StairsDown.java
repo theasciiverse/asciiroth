@@ -36,7 +36,7 @@ public class StairsDown extends AbstractTerrain {
         super("Stairs Down", (TRAVERSABLE | PENETRABLE), new Symbol("&gt;", WHITE, null, BLACK, BUILDING_FLOOR));
     }
     @Override
-    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onExit(Event event, Player player, Cell cell, Direction dir) {
         if (dir == Direction.UP) {
             event.cancel();
         }

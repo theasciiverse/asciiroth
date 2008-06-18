@@ -52,7 +52,7 @@ public class TriggerOnce extends Trigger {
         this(terrain, color, null);
     }
     @Override
-    public void onEnterInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
         event.getBoard().fireColorEvent(event, color);
         if (Util.isNotBlank(message)) {
             Events.get().fireModalMessage(message);

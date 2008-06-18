@@ -32,42 +32,42 @@ import java.util.List;
  * 
  */
 public class Flags {
-    public static final long PLAYER                         = 1 << 0;
-    public static final long TERRESTRIAL                    = 1 << 1;
+    public static final int PLAYER                         = 1 << 0;
+    public static final int TERRESTRIAL                    = 1 << 1;
     
-    public static final long TRAVERSABLE                    = 1 << 2;
-    public static final long PENETRABLE                     = 1 << 3; /* Allows throwing through/over. */
-    public static final long ETHEREAL                       = 1 << 4;
+    public static final int TRAVERSABLE                    = 1 << 2; /* Allows travel through */
+    public static final int PENETRABLE                     = 1 << 3; /* Allows throwing through/over. */
+    public static final int ETHEREAL                       = 1 << 4; /* Stuff that falls on it disappears. */
     
-    public static final long AQUATIC                        = (1 << 5) | PENETRABLE | ETHEREAL;
-    public static final long LAVITIC                        = (1 << 6) | PENETRABLE | ETHEREAL;
-    public static final long FLIER                          = 1 << 7;
+    public static final int AQUATIC                        = (1 << 5) | PENETRABLE | ETHEREAL;
+    public static final int LAVITIC                        = (1 << 6) | PENETRABLE | ETHEREAL;
+    public static final int FLIER                          = 1 << 7;
     
-    public static final long NOT_EDITABLE                   = 1 << 8;
+    public static final int NOT_EDITABLE                   = 1 << 8;
     
-    public static final long AMMUNITION                     = 1 << 9;
-    public static final long WEAPON                         = 1 << 10;
-    public static final long MELEE_WEAPON                   = (1 << 11) | WEAPON;
-    public static final long RANGED_WEAPON                  = (1 << 12) | WEAPON;
-    public static final long BONE_EATER						= 1 << 13;
+    public static final int AMMUNITION                     = 1 << 9;
+    public static final int WEAPON                         = 1 << 10;
+    public static final int MELEE_WEAPON                   = (1 << 11) | WEAPON;
+    public static final int RANGED_WEAPON                  = (1 << 12) | WEAPON;
+    public static final int BONE_EATER						= 1 << 13;
     
-    public static final long ORGANIC                        = 1 << 14;
+    public static final int ORGANIC                        = 1 << 14;
     
-    public static final long PUSHABLE                       = 1 << 15;
+    public static final int PUSHABLE                       = 1 << 15;
     
-    public static final long FIRE_RESISTANT                 = 1 << 16;
-    public static final long WATER_RESISTANT                = 1 << 17;
-    public static final long THEFT_RESISTANT                = 1 << 18;
-    public static final long POISON_RESISTANT               = 1 << 19; 
-    public static final long PARALYSIS_RESISTANT            = 1 << 20;
-    public static final long POISONED                       = 1 << 21; 
-    public static final long EUCLIDEAN_ONE                  = 1 << 22;
-    public static final long EUCLIDEAN_TWO                  = 1 << 23;
-    public static final long EUCLIDEAN_THREE                = 1 << 24;
-    public static final long TURNED_TO_STONE                = 1 << 25;
-    public static final long PARALYZED                      = 1 << 26;
+    public static final int FIRE_RESISTANT                 = 1 << 16;
+    public static final int WATER_RESISTANT                = 1 << 17;
+    public static final int THEFT_RESISTANT                = 1 << 18;
+    public static final int POISON_RESISTANT               = 1 << 19; 
+    public static final int PARALYSIS_RESISTANT            = 1 << 20;
+    public static final int POISONED                       = 1 << 21; 
+    public static final int EUCLIDEAN_ONE                  = 1 << 22;
+    public static final int EUCLIDEAN_TWO                  = 1 << 23;
+    public static final int EUCLIDEAN_THREE                = 1 << 24;
+    public static final int TURNED_TO_STONE                = 1 << 25;
+    public static final int PARALYZED                      = 1 << 26;
     
-    public static final String description(long flags) {
+    public static final String description(int flags) {
         List<String> list = new ArrayList<String>();
         addIfPresent(list, flags, FIRE_RESISTANT, "Fire Resistant");
         addIfPresent(list, flags, POISONED, "Poisoned");
@@ -90,15 +90,15 @@ public class Flags {
         return sb.toString();
     }
     
-    private static void addIfPresent(List<String> list, long flags, long flag, String label) {
+    private static void addIfPresent(List<String> list, int flags, int flag, String label) {
         if ((flags & flag) == flag) {
             list.add(label);
         }
     }
-    public static boolean is(long flags, long flag) {
+    public static boolean is(int flags, int flag) {
         return ((flags & flag) == flag);
     }
-    public static boolean not(long flags, long flag) {
+    public static boolean not(int flags, int flag) {
         return ((flags & flag) != flag);
     }
 }

@@ -22,13 +22,13 @@ public class Grenade extends AbstractItem {
     /** Fire that explodes into adjacent cells upon a hit. */
     protected final Fire fire;
     
-    Grenade(String name, long flags, Symbol symbol) {
+    Grenade(String name, int flags, Symbol symbol) {
         super(name, flags, symbol);
         this.fire = (Fire)Registry.get().getPiece(Fire.class);
     }
     /** Constructor. */
     public Grenade() {
-        super("Grenade", 0L, new Symbol("&sigma", OLIVE));
+        super("Grenade", 0, new Symbol("&sigma", OLIVE));
         this.fire = (Fire)Registry.get().getPiece(Fire.class);
     }
     @Override
@@ -42,7 +42,7 @@ public class Grenade extends AbstractItem {
         // A bit of a cheat...
         cell.getAdjacentCells(new CellFilter() {
             public boolean matches(Cell cell, Direction from) {
-                if (cell.getApparentTerrain().canEnter(event.getPlayer(), cell, cell, from)) {
+                if (cell.getApparentTerrain().canEnter(event.getPlayer(), cell, from)) {
                     cell.getEffects().add(fire);        
                 }
                 return false;

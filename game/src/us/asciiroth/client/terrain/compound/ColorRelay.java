@@ -43,7 +43,7 @@ public class ColorRelay extends Decorator {
     private final Color relayTo;
     
     private ColorRelay(Terrain terrain, Color color, Color relayTo) {
-        super(terrain, 0L, color);
+        super(terrain, 0, color);
         this.relayTo = relayTo;
     }
     public Terrain proxy(Terrain terrain) {

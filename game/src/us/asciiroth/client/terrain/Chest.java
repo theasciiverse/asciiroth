@@ -46,23 +46,23 @@ public class Chest extends AbstractTerrain {
         this.item = item;
     }
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         Item item = player.getBag().getSelected();
         if (item instanceof Key) {
             if (item.getColor() == this.color) {
                 if (this.item == null) {
-                    Events.get().fireMessage(to, "You unlock the chest, but it is empty");                    
-                    to.setTerrain((Terrain)Registry.get().getPiece(Floor.class));
+                    Events.get().fireMessage(cell, "You unlock the chest, but it is empty");                    
+                    cell.setTerrain((Terrain)Registry.get().getPiece(Floor.class));
                 } else {
-                    Events.get().fireMessage(to, "You unlock the chest, and find a "+this.item.getName()+" inside");
-                    to.getBag().add(this.item);
-                    to.setTerrain((Terrain)Registry.get().getPiece(Floor.class));
+                    Events.get().fireMessage(cell, "You unlock the chest, and find a "+this.item.getName()+" inside");
+                    cell.getBag().add(this.item);
+                    cell.setTerrain((Terrain)Registry.get().getPiece(Floor.class));
                 }
             } else {
-                Events.get().fireMessage(to, "The key is not the right color");
+                Events.get().fireMessage(cell, "The key is not the right color");
             }
         } else {
-            Events.get().fireMessage(to, "A large locked chest blocks your way");
+            Events.get().fireMessage(cell, "A large locked chest blocks your way");
         }
     }
     /** Type serializer. */

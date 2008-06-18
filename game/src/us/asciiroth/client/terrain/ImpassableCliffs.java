@@ -35,12 +35,12 @@ public class ImpassableCliffs extends AbstractTerrain {
 
     /** Constructor. */
     private ImpassableCliffs() {
-        super("Impassable Cliffs", 0L, new Symbol("&and;", BLACK, HIGH_ROCKS));
+        super("Impassable Cliffs", 0, new Symbol("&and;", BLACK, HIGH_ROCKS));
     }
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         // Just adding an explanatory message here.
-        event.cancel(to, "The rocks are just too steep to climb here.");
+        event.cancel(cell, "The rocks are just too steep to climb here.");
     }
     /** Type serializer. */
     public static final Serializer<ImpassableCliffs> SERIALIZER = new TypeOnlySerializer<ImpassableCliffs>() {

@@ -56,7 +56,7 @@ public class Player implements Agent, Animated {
 	private int startY;
     private int damageCountDown;
     private int healCountDown;
-    private long flags;
+    private int flags;
     
     private PlayerSymbol symbol;
     
@@ -77,21 +77,21 @@ public class Player implements Agent, Animated {
         Events.get().fireFlagsChanged(flags);
 	}
     // The player as game state store
-    public boolean is(long flag) {
+    public boolean is(int flag) {
         return (flags & flag) == flag;
     }
-    public boolean not(long flag) {
+    public boolean not(int flag) {
         return (flags & flag) != flag;
     }
-    public void add(long flag) { 
+    public void add(int flag) { 
         flags |= flag;
         Events.get().fireFlagsChanged(flags);
     }
-    public void remove(long flag) { 
+    public void remove(int flag) { 
         flags &= ~flag; 
         Events.get().fireFlagsChanged(flags);
     }
-    public long getFlags() {
+    public int getFlags() {
         return flags;
     }
     public String getName() {

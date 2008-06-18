@@ -20,7 +20,7 @@ import us.asciiroth.client.board.Cell;
 import com.google.gwt.user.client.Element;
 
 public interface MouseCellListener {
-    public void onMouseDown(Element td, Cell cell, boolean shifted, boolean ctrl);
-    public void onMouseOver(Element td, Cell cell, boolean shifted, boolean ctrl);
-    public void onMouseUp(Element td, Cell cell, boolean shifted, boolean ctrl);
+    public void onMouseDown(Element td, Cell cell, boolean shifted);
+    public void onMouseOver(Element td, Cell cell, boolean shifted);
+    public void onMouseUp(Element td, Cell cell, boolean shifted);
 }

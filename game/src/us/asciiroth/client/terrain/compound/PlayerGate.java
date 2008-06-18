@@ -29,7 +29,7 @@ public class PlayerGate extends Decorator {
     private final String message;
     
     public PlayerGate(Terrain terrain, String flag, String message) {
-        super(terrain, 0L);
+        super(terrain, 0);
         if (flag == null) {
             throw new RuntimeException("Flag cannot be null");
         }
@@ -37,7 +37,7 @@ public class PlayerGate extends Decorator {
         this.message = message;
     }
     @Override
-    public void onEnterInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
         if (!AgentUtils.matchesPlayer(player, flag)) {
             event.cancel();
             if (Util.isNotBlank(message)) {

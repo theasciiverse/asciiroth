@@ -195,7 +195,7 @@ public class Events {
      * Fire a flags changed event and notify listeners.
      * @param flags
      */
-    public void fireFlagsChanged(long flags) {
+    public void fireFlagsChanged(int flags) {
         if (flagsListeners != null) {
             for (int i=0; i < flagsListeners.size(); i++) {
                 FlagsListener listener = (FlagsListener)flagsListeners.get(i);

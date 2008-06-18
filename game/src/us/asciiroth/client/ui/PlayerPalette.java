@@ -51,23 +51,15 @@ public class PlayerPalette extends AttributesPalette implements PlayerListener, 
         updateHealth(player.changeHealth(0));
         updateFlags(player.getFlags());
     }
-    public void onFlagsChanged(long flags) {
+    public void onFlagsChanged(int flags) {
         updateFlags(flags);
     }
     
-    /*
-    public void updatePlayer(Player player) {
-        updateName(player.getName());
-        updateHealth(player.damage(0));
-        updateFlags(player.getFlags());
-    }
-    */
     public void updateName(String name) {
         setTitle(name);
     }
-    public void updateFlags(long flags) {
+    public void updateFlags(int flags) {
         flagsPanel.setHTML(Flags.description(flags));
-        // flagsPanel.setHTML(flags.getVisibleFlags());
     }
     public void updateHealth(int value) {
         int width = computeWidth(120, 255, value);

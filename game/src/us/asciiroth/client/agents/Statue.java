@@ -49,7 +49,7 @@ public class Statue extends AgentProxy implements ColorListener {
      * @param color
      */
     public Statue(Agent agent, Color color) {
-        super(agent, 0L);
+        super(agent, 0);
         this.color = color;
         this.name = agent.getName() + " Statue";
         this.symbol = new Symbol(agent.getSymbol().getEntity(), LESSNEARBLACK, null, BUILDING_WALL, null);

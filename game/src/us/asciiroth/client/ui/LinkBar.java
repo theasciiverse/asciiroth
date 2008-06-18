@@ -18,7 +18,6 @@ package us.asciiroth.client.ui;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.util.Util;
 
-import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Window;
 import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.HTML;
@@ -77,9 +76,6 @@ public class LinkBar {
             }
         });
         
-        HTML loading = new HTML("Please Wait&hellip;");
-        DOM.setElementAttribute(loading.getElement(), "id", "loading");
-        
         // Create link bar
         RootPanel linkBar = RootPanel.get("linkBar");
         if (!Game.get().isTestGame()) {
@@ -100,6 +96,5 @@ public class LinkBar {
             linkBar.add(quit);
         }        
         linkBar.add(new HTML(" | &copy; 2008 Alx Dark "));
-        linkBar.add(loading);
     }
 }

@@ -19,7 +19,6 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.util.Util;
 
-import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.Timer;
@@ -53,7 +52,7 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
     @Override
     public void onBrowserEvent(com.google.gwt.user.client.Event event) {
         super.onBrowserEvent(event);
-        if (DOM.eventGetType(event) == Event.ONMOUSEOVER) {
+        if (event.getTypeInt() == Event.ONMOUSEOVER) {
             hide();
         }
     }
@@ -62,8 +61,8 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
         setPopupPositionAndShow(new PopupPanel.PositionCallback() {
             public void setPosition(int offsetWidth, int offsetHeight) {
                 // TODO: We'd like to get the width of the TD
-                int left = DOM.getAbsoluteLeft(td) + 30;
-                int top = DOM.getAbsoluteTop(td);
+                int left = td.getAbsoluteLeft() + 30;
+                int top = td.getAbsoluteTop();
                 setPopupPosition(left, top);
                 cellInfo.cancel();
                 cellInfo.schedule(2000);
@@ -71,9 +70,9 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
         });
     }
     
-    public void onMouseDown(Element td, Cell cell, boolean shifted, boolean ctrl) {
+    public void onMouseDown(Element td, Cell cell, boolean shifted) {
     }
-    public void onMouseOver(Element td, Cell cell, boolean shifted, boolean ctrl) {
+    public void onMouseOver(Element td, Cell cell, boolean shifted) {
         if (!Game.get().isGamePaused() && td != lastTd) {
             // This lastTd thing prevents the panel from flickering in 
             // Firefox 2 when you hover over cell with animation.
@@ -81,6 +80,6 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
             display(td, cell);    
         }
     }
-    public void onMouseUp(Element td, Cell cell, boolean shifted, boolean ctrl) {
+    public void onMouseUp(Element td, Cell cell, boolean shifted) {
     }
 }

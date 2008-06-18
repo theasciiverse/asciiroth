@@ -47,7 +47,7 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
      * @param squares
      */
     public InFlightItem(Item item, Direction direction, Agent originator, int squares) {
-        super(item.getName(), 0L, item.getSymbol());
+        super(item.getName(), 0, item.getSymbol());
         this.item = item;
         this.direction = direction;
         this.originator = originator;

@@ -29,7 +29,7 @@ public class Healer extends AbstractItem {
     
     /** Constructor. */
     private Healer() {
-        super("Healer", 0L, new Symbol("&#9829;", RED));
+        super("Healer", 0, new Symbol("&#9829;", RED));
     }
     @Override
     public void onUse(Event event) {

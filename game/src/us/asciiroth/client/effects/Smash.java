@@ -49,10 +49,10 @@ public class Smash implements Animated, Effect {
     public boolean randomSeed() {
     	return false;
     }
-    public boolean is(long flag) {
+    public boolean is(int flag) {
         return false;
     }
-    public boolean not(long flag) {
+    public boolean not(int flag) {
         return true;
     }
     public void onTick(Context ctx, Cell cell, int tick) {

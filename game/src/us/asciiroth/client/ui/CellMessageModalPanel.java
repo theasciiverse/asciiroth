@@ -52,8 +52,8 @@ public class CellMessageModalPanel extends CellPanel {
     }
     @Override
     public boolean onEventPreview(Event event) {
-        if (Event.ONKEYDOWN == DOM.eventGetType(event)) {
-            int charCode = DOM.eventGetKeyCode(event);
+        if (event.getTypeInt() == Event.ONKEYDOWN) {
+            int charCode = event.getKeyCode();
             if (charCode == InputManager.KEY_ESC || charCode == InputManager.KEY_RETURN) {
                 hide();
             }
@@ -63,11 +63,9 @@ public class CellMessageModalPanel extends CellPanel {
     public void display(final Element td) {
         setPopupPositionAndShow(new PositionCallback() {
             public void setPosition(int offsetWidth, int offsetHeight) {
-                int offset = (isLeft) ? 
-                    offsetWidth : 
-                    -(Integer.parseInt(DOM.getElementProperty(td, "offsetWidth"))+6);
-                int left = (DOM.getAbsoluteLeft(td) - offset); 
-                int top = DOM.getAbsoluteTop(td);
+                int offset = (isLeft) ? offsetWidth : -(td.getOffsetWidth()+6);
+                int left = td.getAbsoluteLeft() - offset; 
+                int top = td.getAbsoluteTop();
                 
                 if (left < 5) { // It gets moved back, right on top of player.
                     left = 5;

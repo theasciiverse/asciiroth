@@ -45,17 +45,17 @@ public class Crate extends AbstractTerrain {
     private final Item item;
     
     private Crate(Item item) {
-        super("Crate", 0L, new Symbol("&#8864;", WHITE, null, BLACK, BUILDING_FLOOR));  // "x"
+        super("Crate", 0, new Symbol("&#8864;", WHITE, null, BLACK, BUILDING_FLOOR));  // "x"
         this.item = item;
     }
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         event.cancel();
         Item item = event.getPlayer().getBag().getSelected();
         if (item instanceof Crowbar) {
-            openCrate(to);
+            openCrate(cell);
         } else {
-            Events.get().fireMessage(to, "A large crate. It cannot be moved but it could be pried open");
+            Events.get().fireMessage(cell, "A large crate. It cannot be moved but it could be pried open");
         }
     }
     private void openCrate(final Cell to) {

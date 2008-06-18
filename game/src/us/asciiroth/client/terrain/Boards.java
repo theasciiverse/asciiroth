@@ -27,20 +27,20 @@ public class Boards extends AbstractTerrain {
             new Symbol("&ne;", NEARBLACK, null, BUILDING_WALL, BUILDING_FLOOR));
     }
     @Override
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
-        return (super.canEnter(agent, from, to, direction) && !isOpening(to));
+    public boolean canEnter(Agent agent, Cell cell, Direction direction) {
+        return (super.canEnter(agent, cell, direction) && !isOpening(cell));
     }
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
-        super.onEnter(event, player, from, to, dir);
-        if (isOpening(to)) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
+        super.onEnter(event, player, cell, dir);
+        if (isOpening(cell)) {
             event.cancel();
         }
     }
     @Override
-    public void onAgentEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        super.onAgentEnter(event, agent, from, to, dir);
-        if (isOpening(to)) {
+    public void onAgentEnter(Event event, Agent agent, Cell cell, Direction dir) {
+        super.onAgentEnter(event, agent, cell, dir);
+        if (isOpening(cell)) {
             event.cancel();
         }
     }

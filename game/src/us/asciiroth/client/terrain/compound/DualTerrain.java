@@ -90,10 +90,10 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
         }
         return new DualTerrain(terrain1, terrain, state, color);
     }
-    public boolean is(long flag) {
+    public boolean is(int flag) {
         return (state.isOn()) ? terrain1.is(flag) : terrain2.is(flag);
     }
-    public boolean not(long flag) {
+    public boolean not(int flag) {
         return (state.isOn()) ? terrain1.not(flag) : terrain2.not(flag);
     }
     public Color getColor() {
@@ -115,17 +115,17 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
     public Terrain getProxiedTerrain() {
         return (state.isOn()) ? terrain1 : terrain2;
     }
-    public boolean canEnter(Agent agent, Cell from, Cell to, Direction direction) {
+    public boolean canEnter(Agent agent, Cell cell, Direction direction) {
         if (state.isOn()) {
-            return terrain1.canEnter(agent, from, to, direction);
+            return terrain1.canEnter(agent, cell, direction);
         }
-        return terrain2.canEnter(agent, from, to, direction);
+        return terrain2.canEnter(agent, cell, direction);
     }
-    public boolean canExit(Agent agent, Cell from, Cell to, Direction direction) {
+    public boolean canExit(Agent agent, Cell cell, Direction direction) {
         if (state.isOn()) {
-            return terrain1.canExit(agent, from, to, direction);
+            return terrain1.canExit(agent, cell, direction);
         }
-        return terrain2.canExit(agent, from, to, direction);
+        return terrain2.canExit(agent, cell, direction);
     }
     public void onDrop(Event event, Cell cell, Item item) {
         if (state.isOn()) {
@@ -134,32 +134,32 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
             terrain2.onDrop(event, cell, item);
         }
     }
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         if (state.isOn()) {
-            terrain1.onEnter(event, player, from, to, dir);
+            terrain1.onEnter(event, player, cell, dir);
         } else {
-            terrain2.onEnter(event, player, from, to, dir);
+            terrain2.onEnter(event, player, cell, dir);
+        }   
+    }
+    public void onExit(Event event, Player player, Cell cell, Direction dir) {
+        if (state.isOn()) {
+            terrain1.onExit(event, player, cell, dir);
+        } else {
+            terrain2.onExit(event, player, cell, dir);
         }
     }
-    public void onExit(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onAgentEnter(Event event, Agent agent, Cell cell, Direction dir) {
         if (state.isOn()) {
-            terrain1.onExit(event, player, from, to, dir);
+            terrain1.onAgentEnter(event, agent, cell, dir);
         } else {
-            terrain2.onExit(event, player, from, to, dir);
+            terrain2.onAgentEnter(event, agent, cell, dir);
         }
     }
-    public void onAgentEnter(Event event, Agent agent, Cell from, Cell to, Direction dir) {
+    public void onAgentExit(Event event, Agent agent, Cell cell, Direction dir) {
         if (state.isOn()) {
-            terrain1.onAgentEnter(event, agent, from, to, dir);
+            terrain1.onAgentExit(event, agent, cell, dir);
         } else {
-            terrain2.onAgentEnter(event, agent, from, to, dir);
-        }
-    }
-    public void onAgentExit(Event event, Agent agent, Cell from, Cell to, Direction dir) {
-        if (state.isOn()) {
-            terrain1.onAgentExit(event, agent, from, to, dir);
-        } else {
-            terrain2.onAgentExit(event, agent, from, to, dir);
+            terrain2.onAgentExit(event, agent, cell, dir);
         }
     }
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {

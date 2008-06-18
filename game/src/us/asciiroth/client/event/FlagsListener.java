@@ -24,7 +24,7 @@ public interface FlagsListener {
      * The flags for the player have been update.
      * @param flags
      */
-    public void onFlagsChanged(long flags);
+    public void onFlagsChanged(int flags);
     // public void onFlagsChanged(Flags flags);
     
     // 

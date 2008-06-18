@@ -45,19 +45,19 @@ public class Urn extends AbstractTerrain {
     private final Item item;
     
     private Urn(Item item) {
-        super("Urn", 0L,
+        super("Urn", 0,
             new Symbol("u", DARKGOLDENROD, BLACK, DARKGOLDENROD, BUILDING_FLOOR));
         this.item = item;
     }
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         event.cancel();
         Item item = player.getBag().getSelected();
         if (item.is(MELEE_WEAPON)) {
-            Events.get().fireMessage(to, "You smash open the urn");
-            smashUrn(to);
+            Events.get().fireMessage(cell, "You smash open the urn");
+            smashUrn(cell);
         } else {
-            Events.get().fireMessage(to, "The urn is too large");
+            Events.get().fireMessage(cell, "The urn is too large");
         }
     }
     @Override

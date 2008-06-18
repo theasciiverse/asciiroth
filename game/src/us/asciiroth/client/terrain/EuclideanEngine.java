@@ -54,7 +54,7 @@ public class EuclideanEngine extends AbstractTerrain implements Animated {
      */
     private EuclideanEngine(Color color, State state) {
         // It's really annoying you have to create and toss a symbol here
-        super(color.getName() + " Euclidean Engine", 0L, color, 
+        super(color.getName() + " Euclidean Engine", 0, color, 
             new Symbol("&loz;", color, null, color, BUILDING_FLOOR));
         this.state = state;
         if (state.isOn()) {
@@ -66,20 +66,20 @@ public class EuclideanEngine extends AbstractTerrain implements Animated {
         }
     }
     @Override
-    public void onEnter(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         event.cancel();
         if (state.isOff()) {
             Item item = player.getBag().getSelected();
             if (item instanceof EuclideanShard) {
                 if (item.getColor() == color) {
                     player.getBag().remove(item);
-                    TerrainUtils.toggleCellState(to, state);
-                    powerEuclideanTransporter(event, to);
+                    TerrainUtils.toggleCellState(cell, state);
+                    powerEuclideanTransporter(event, cell);
                 } else {
-                    Events.get().fireMessage(to, "The shard is not the right color for this engine");
+                    Events.get().fireMessage(cell, "The shard is not the right color for this engine");
                 }
             } else if (!(item instanceof EmptyHanded)) {
-                Events.get().fireMessage(to, "It isn't working, and the " + item.getName() + " doesn't seem to help");
+                Events.get().fireMessage(cell, "It isn't working, and the " + item.getName() + " doesn't seem to help");
             }
         }
     }

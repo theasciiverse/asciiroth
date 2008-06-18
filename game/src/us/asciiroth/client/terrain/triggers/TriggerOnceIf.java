@@ -53,15 +53,15 @@ public class TriggerOnceIf extends TriggerOnce {
     /**
      * A test value; there must be a flag or an item by this name in order for 
      * the trigger to fire.
-     * @return      the value needed for this triger to fire.
+     * @return      the value needed for this trigger to fire.
      */
     public String getTest() {
         return test;
     }
     @Override
-    public void onEnterInternal(Event event, Player player, Cell from, Cell to, Direction dir) {
+    public void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
         if (AgentUtils.matchesPlayer(player, test)) {
-            super.onEnterInternal(event, player, from, to, dir);    
+            super.onEnterInternal(event, player, cell, dir);    
         }
     }
     /** Type serializer. */

@@ -46,7 +46,7 @@ public class Equipper extends Decorator {
      * @param item
      */
     public Equipper(Terrain terrain, Color color, Item item) {
-        super(terrain, 0L, color, terrain.getSymbol());
+        super(terrain, 0, color, terrain.getSymbol());
         this.item = item;
     }
     public Terrain proxy(Terrain terrain) {

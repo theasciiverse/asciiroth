@@ -41,7 +41,7 @@ public class Fountain extends AbstractTerrain implements Animated {
     };
     
     private Fountain() {
-        super("Fountain", 0L, SYMBOLS[4]);
+        super("Fountain", 0, SYMBOLS[4]);
     }
     public boolean randomSeed() {
     	return true;
