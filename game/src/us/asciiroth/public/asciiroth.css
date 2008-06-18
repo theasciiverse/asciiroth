@@ -58,7 +58,7 @@ button {
     spacing when certain characters are rendered in the cells. Right now IE does not 
     show some of the letters... presume there's a differen font being used. */
 .n-grid td span { display: block; font: 11pt/10.5pt "Liberation Mono", "Courier New", "Courier", monospace;
-	width: 1em; cursor: default; } /* 8pt */
+	width: 1em; cursor: default; cursor: url("cursor.png"), auto; } /* 8pt */
 
 #sideViews { width: 200px; vertical-align: top; }
 .paddingTable { padding: 2px 4px; }
@@ -96,12 +96,13 @@ button {
     -webkit-border-bottom-right-radius: 4px;
 }
 .healthBar { border: 1px inset #800000; width: 120px; }
+.hover { border: 1px dotted #555 ! important; }
 
-.selectedItem { background-color: #555; padding: 3px 4px; border-radius: 2px; 
-    -moz-border-radius: 2px; -webkit-border-radius: 2px;
+.selectedItem { background-color: #555; padding: 2px 3px; border-radius: 2px; 
+    -moz-border-radius: 2px; -webkit-border-radius: 2px; border: 1px solid #555;
 }
-.notSelectedItem { padding: 3px 4px; border-radius: 2px; -moz-border-radius: 2px;
-    -webkit-border-radius: 2px;
+.notSelectedItem { padding: 2px 3px; border-radius: 2px; -moz-border-radius: 2px;
+    -webkit-border-radius: 2px; border: 1px solid #222;
 }
 .n-arrow { font: 11pt/10pt "Liberation Mono", "Courier New", "Courier", monospace; opacity: .9; }
 .n-error { color: #B22222; }

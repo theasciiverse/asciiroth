@@ -18,7 +18,6 @@ package us.asciiroth.client.board;
 import static us.asciiroth.client.core.Flags.PLAYER;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 import us.asciiroth.client.Registry;
@@ -63,10 +62,10 @@ public class Cell {
      */
     protected int y;
     /**
-     * When was this cell last visited by the player, in millis
-     * since the epoch? Used for breacrumb pathfinding.
+     * When was this cell last visited by the player, as an 
+     * incremented count. Used for breadcrumb path-finding.
      */
-    protected long visited;
+    protected int visited;
     
     
     private Element td;
@@ -224,7 +223,7 @@ public class Cell {
         if (agent.is(PLAYER)) {
             board.playerX = x;
             board.playerY = y;
-            visited = new Date().getTime();
+            visited = board.visitCount++; // new Date().getTime();
         }
         Events.get().fireCellChanged(this);
     }
@@ -261,7 +260,7 @@ public class Cell {
             if (agent.is(PLAYER)) {
                 board.playerX = next.getX();
                 board.playerY = next.getY();
-                next.visited = new Date().getTime();
+                next.visited = board.visitCount++; // new Date().getTime();
             }
         }
         Events.get().fireCellChanged(this);

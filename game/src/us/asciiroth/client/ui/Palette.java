@@ -15,9 +15,16 @@
  */
 package us.asciiroth.client.ui;
 
+import us.asciiroth.client.core.Game;
+
+import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.FlowPanel;
+import com.google.gwt.user.client.ui.FocusPanel;
 import com.google.gwt.user.client.ui.Label;
+import com.google.gwt.user.client.ui.MouseListenerAdapter;
+import com.google.gwt.user.client.ui.MouseWheelListener;
+import com.google.gwt.user.client.ui.MouseWheelVelocity;
 import com.google.gwt.user.client.ui.Widget;
 
 /**
@@ -40,8 +47,21 @@ public class Palette extends Composite {
         panel.add(title);
         content = new FlowPanel();
         content.setStyleName("content");
-        
-        panel.add(content);
+
+        FocusPanel focuser = new FocusPanel(content);
+        focuser.addMouseWheelListener(new MouseWheelListener() {
+            public void onMouseWheel(Widget sender, MouseWheelVelocity velocity) {
+                // TODO: Mozilla actually does the reverse of what AIR does, so
+                // these don't actually agree.
+                if (velocity.getDeltaY() < -2) {
+                    Game.get().selectUp();
+                } else if (velocity.getDeltaY() > 2){
+                    Game.get().selectDown();
+                }
+            }
+        });
+        panel.add(focuser);
+        // panel.add(content);
         initWidget(panel);
     }
     @Override

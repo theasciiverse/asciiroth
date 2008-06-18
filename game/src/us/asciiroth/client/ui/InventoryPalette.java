@@ -23,9 +23,12 @@ import us.asciiroth.client.core.PlayerBag;
 import us.asciiroth.client.event.InventoryListener;
 import us.asciiroth.client.util.Util;
 
+import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.HTML;
+import com.google.gwt.user.client.ui.MouseListenerAdapter;
 import com.google.gwt.user.client.ui.RootPanel;
 import com.google.gwt.user.client.ui.VerticalPanel;
+import com.google.gwt.user.client.ui.Widget;
 
 /**
  * Would like to rationalize this so that there's an intervening
@@ -45,7 +48,7 @@ public class InventoryPalette extends Palette implements InventoryListener {
         setBodyWidget(inventory);
         RootPanel.get("sideViews").add(this);
     }
-    public void onInventoryChanged(PlayerBag bag) {
+    public void onInventoryChanged(final PlayerBag bag) {
         inventory.clear();
         
         // It seems like this should be simpler.
@@ -69,6 +72,26 @@ public class InventoryPalette extends Palette implements InventoryListener {
             Bag<Item>.Entry<Item> entry = entries.get(i);
             HTML html = new HTML(Util.renderSymbolAndLabel(false, entry.getPiece(), entry.getCount()));
             html.setStyleName(bag.isSelected(entry) ? "selectedItem" : "notSelectedItem");
+            html.addClickListener(new ClickListener() {
+                public void onClick(Widget sender) {
+                    // TODO: This isn't good enough because you need the offset
+                    // of the panel as a whole. It if has been scrolled, it's 
+                    // not showing everything from position 0
+                    VerticalPanel p = (VerticalPanel)sender.getParent();
+                    int pos = p.getWidgetIndex(sender);
+                    bag.select(pos);
+                }
+            });
+            html.addMouseListener(new MouseListenerAdapter() {
+                @Override
+                public void onMouseEnter(Widget sender) {
+                    sender.addStyleName("hover");
+                }
+                @Override
+                public void onMouseLeave(Widget sender) {
+                    sender.removeStyleName("hover");
+                }
+            });
             inventory.add(html);
         }
     }

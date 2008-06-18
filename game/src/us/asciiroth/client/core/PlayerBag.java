@@ -54,6 +54,9 @@ public class PlayerBag extends Bag<Item> {
     public void selectEmptyHanded() {
         changeSelection(0);
     }
+    public void select(int index) {
+        changeSelection(index);
+    }
     /** 
      * Is this entry selected
      * @param entry

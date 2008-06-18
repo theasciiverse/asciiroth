@@ -18,6 +18,7 @@ package us.asciiroth.client.terrain;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.core.Flags.PENETRABLE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
@@ -45,7 +46,8 @@ public class Crate extends AbstractTerrain {
     private final Item item;
     
     private Crate(Item item) {
-        super("Crate", 0, new Symbol("&#8864;", WHITE, null, BLACK, BUILDING_FLOOR));  // "x"
+        super("Crate", PENETRABLE, 
+            new Symbol("&#8864;", WHITE, null, BLACK, BUILDING_FLOOR));  // "x"
         this.item = item;
     }
     @Override

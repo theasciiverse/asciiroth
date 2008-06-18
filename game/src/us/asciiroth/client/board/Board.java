@@ -55,6 +55,12 @@ public class Board {
     int playerX;
     int playerY;
     /**
+     * An indicator of when the player last visited the cell. Each
+     * time the player moves, this value is copied to the cell and
+     * incremented
+     */
+    int visitCount;
+    /**
      * Recorded for use by the map editor, but otherwise not used.
      */
     String startInventory;

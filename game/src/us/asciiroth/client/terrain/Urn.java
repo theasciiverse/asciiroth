@@ -66,6 +66,7 @@ public class Urn extends AbstractTerrain {
             event.cancel();
             smashUrn(cell);
         }
+        // Otherwise acts as PENETRABLE, stuff flies over.
     }
     private void smashUrn(final Cell to) {
         if (this.item != null) {
