@@ -38,6 +38,7 @@ import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.fish.Fish;
+import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
 
@@ -92,7 +93,6 @@ public class AgentUtils {
                 }
                 // Wonder what this is used for...
                 player.add(TURNED_TO_STONE);
-                // player.getFlags().add(Flags.TURNED_TO_STONE, true);
             }
         	// NPC or something else turned to stone
             Statue s = new Statue(agent, color);
@@ -104,7 +104,6 @@ public class AgentUtils {
         Player player = event.getPlayer();
         int currentValue = player.changeHealth(0);
         if (player.is(POISONED)) {
-        // if (player.getFlags().is(Flags.POISONED)) {
             event.cancel("You can't heal, you're poisoned.");
         } else if (currentValue == Player.MAX_HEALTH) {
             if (healer instanceof Fish) {
@@ -123,7 +122,6 @@ public class AgentUtils {
     public static void curePoison(Event event, Item healer) {
         Player player = event.getPlayer();
         if (player.not(POISONED)) {
-        // if (player.getFlags().not(Flags.POISONED)) {
             if (healer instanceof PurpleMushroom) {
                 event.cancel("Let's not eat strange fungus until we're really desperate, shall we?");    
             } else {
@@ -131,7 +129,6 @@ public class AgentUtils {
             }
         } else {
             player.remove(POISONED);
-            // player.getFlags().remove(Flags.POISONED);
             Events.get().fireModalMessage("The sick feeling goes away. ");
             player.getBag().remove(healer);
         }
@@ -145,15 +142,6 @@ public class AgentUtils {
             return true;
         }
         return false;
-        /*
-        if (player.getFlags().is(resistance)) {
-            if (Random.nextInt(100) < 5) {
-                player.getFlags().remove(resistance);
-            }
-            return true;
-        }
-        return false;
-        */
     }
     
     public static Agent getAgentOtherState(Agent agent, State state) {
@@ -290,17 +278,23 @@ public class AgentUtils {
         if (!next.canEnter(next, agent, dir, targeting.getAttackPlayer())) {
             return false;
         }
+        
+        int r = Random.nextInt(1000);
+        
         // If avoiding LOF, and there's a target cell (Tumbleweed doesn't provide one), 
         // and the target cell's agent is the player...
-        if (targetCell != null && agent.is(PLAYER) && 
-            Random.nextInt(100) < targeting.getDodgeBullets()) {
-            
+        if (targetCell != null && agent.is(PLAYER) && Random.nextInt(100) < targeting.getDodgeBullets()) {
+            Log.get().debug(r+ " Dodging...");
             // If the player is wielding a ranged weapon, don't move into the line of fire.
             Player player = (Player)targetCell.getAgent();
             Item selected = player.getBag().getSelected();
-            if ((selected.is(RANGED_WEAPON) || selected instanceof Grenade) && 
-                 isStraightPath(next, targetCell)) {
+            // Could use selected.is(WEAPON)&& selected.not(MELEE_WEAPON) if we run out of bits
+            if ((selected.is(RANGED_WEAPON) || selected instanceof Grenade) &&
+                isStraightPath(next, targetCell)) {
+                Log.get().debug(r + " Trying to dodge ranged weapon");
                 return false;
+            } else {
+                Log.get().debug(r + " Not dodging because not considered ranged weapon");
             }
         }
         // TODO: With the above test, this may be redundant but seems quick to examine

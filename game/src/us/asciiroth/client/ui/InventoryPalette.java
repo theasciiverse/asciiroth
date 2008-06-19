@@ -18,14 +18,19 @@ package us.asciiroth.client.ui;
 import java.util.List;
 
 import us.asciiroth.client.core.Bag;
+import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.PlayerBag;
 import us.asciiroth.client.event.InventoryListener;
 import us.asciiroth.client.util.Util;
 
+import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.ui.ClickListener;
+import com.google.gwt.user.client.ui.FocusPanel;
 import com.google.gwt.user.client.ui.HTML;
 import com.google.gwt.user.client.ui.MouseListenerAdapter;
+import com.google.gwt.user.client.ui.MouseWheelListener;
+import com.google.gwt.user.client.ui.MouseWheelVelocity;
 import com.google.gwt.user.client.ui.RootPanel;
 import com.google.gwt.user.client.ui.VerticalPanel;
 import com.google.gwt.user.client.ui.Widget;
@@ -38,6 +43,7 @@ import com.google.gwt.user.client.ui.Widget;
 public class InventoryPalette extends Palette implements InventoryListener {
     private static final int INV_LENGTH = 11;
     private VerticalPanel inventory;
+    private FocusPanel focuser;
     
     public InventoryPalette() {
         super();
@@ -45,11 +51,29 @@ public class InventoryPalette extends Palette implements InventoryListener {
         inventory = new VerticalPanel();
         inventory.setStyleName("paddingTable");
         inventory.setWidth("100%");
-        setBodyWidget(inventory);
+
+        focuser = new FocusPanel(inventory);
+        focuser.addMouseWheelListener(new MouseWheelListener() {
+            public void onMouseWheel(Widget sender, MouseWheelVelocity velocity) {
+                // Necessary for FF3 not to move selection twice...
+                DOM.eventPreventDefault(DOM.eventGetCurrentEvent());
+                if (velocity.isNorth()) {
+                    Game.get().selectUp();
+                } else if (velocity.isSouth()){
+                    Game.get().selectDown();
+                }
+            }
+        });
+        setBodyWidget(focuser);
         RootPanel.get("sideViews").add(this);
     }
     public void onInventoryChanged(final PlayerBag bag) {
         inventory.clear();
+        // Resetting this widget fixes a rendering bug in FF3
+        // where the rounded border on the bottom of the div 
+        // is not updated when you add items.
+        // TODO: Maybe we can remove this some day. :-)
+        setBodyWidget(focuser);
         
         // It seems like this should be simpler.
         int selIndex = bag.getIndex(bag.getSelected());
@@ -69,17 +93,13 @@ public class InventoryPalette extends Palette implements InventoryListener {
         
         List<Bag<Item>.Entry<Item>> entries = bag.asEntryList();
         for (int i=start; i < end; i++) {
+            final int j = i;
             Bag<Item>.Entry<Item> entry = entries.get(i);
             HTML html = new HTML(Util.renderSymbolAndLabel(false, entry.getPiece(), entry.getCount()));
             html.setStyleName(bag.isSelected(entry) ? "selectedItem" : "notSelectedItem");
             html.addClickListener(new ClickListener() {
                 public void onClick(Widget sender) {
-                    // TODO: This isn't good enough because you need the offset
-                    // of the panel as a whole. It if has been scrolled, it's 
-                    // not showing everything from position 0
-                    VerticalPanel p = (VerticalPanel)sender.getParent();
-                    int pos = p.getWidgetIndex(sender);
-                    bag.select(pos);
+                    bag.select(j);
                 }
             });
             html.addMouseListener(new MouseListenerAdapter() {

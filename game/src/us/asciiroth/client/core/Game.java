@@ -33,7 +33,6 @@ import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.effects.Hit;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.items.RangedWeapon;
 import us.asciiroth.client.store.AirStore;
 import us.asciiroth.client.store.GearsStore;
 import us.asciiroth.client.store.MemoryStore;
@@ -404,14 +403,13 @@ public class Game implements HasBoard {
     /* In-game actions
     /* --------------------------------------------------------------------- */
     
-    public void fireItem(Direction dir) {
+    public void fireWeapon(Direction dir) {
         Item item = player.getBag().getSelected();
-        if (item instanceof RangedWeapon) {
-            RangedWeapon weapon = (RangedWeapon)item;
+        Item ammo = item.onFire();
+        if (ammo != null) {
             Event event = createEvent();
             Cell current = board.getCurrentCell();
-            Item ammo = weapon.getAmmunition();
-            shoot(event, current, player, (Item)ammo, dir);
+            shoot(event, current, player, ammo, dir);
         }
     }
     

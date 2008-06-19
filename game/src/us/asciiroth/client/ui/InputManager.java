@@ -224,38 +224,38 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
         case KEY_K:
         case KEY_UP:
         case KEY_NUM_8:
-            Game.get().fireItem(Direction.NORTH);
+            Game.get().fireWeapon(Direction.NORTH);
             break;
         case KEY_J:
         case KEY_DOWN:
         case KEY_NUM_2:
-            Game.get().fireItem(Direction.SOUTH);
+            Game.get().fireWeapon(Direction.SOUTH);
             break;
         case KEY_L:
         case KEY_RIGHT:
         case KEY_NUM_6:
-            Game.get().fireItem(Direction.EAST);
+            Game.get().fireWeapon(Direction.EAST);
             break;
         case KEY_H:
         case KEY_LEFT:
         case KEY_NUM_4:
-            Game.get().fireItem(Direction.WEST);
+            Game.get().fireWeapon(Direction.WEST);
             break;
         case KEY_U:
         case KEY_NUM_9:
-            Game.get().fireItem(Direction.NORTHEAST);
+            Game.get().fireWeapon(Direction.NORTHEAST);
             break;
         case KEY_B:
         case KEY_NUM_1:
-            Game.get().fireItem(Direction.SOUTHWEST);
+            Game.get().fireWeapon(Direction.SOUTHWEST);
             break;
         case KEY_Y:
         case KEY_NUM_7:
-            Game.get().fireItem(Direction.NORTHWEST);
+            Game.get().fireWeapon(Direction.NORTHWEST);
             break;
         case KEY_N:
         case KEY_NUM_3:
-            Game.get().fireItem(Direction.SOUTHEAST);
+            Game.get().fireWeapon(Direction.SOUTHEAST);
             break;
         }
     }

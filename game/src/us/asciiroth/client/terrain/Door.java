@@ -92,16 +92,16 @@ public class Door extends AbstractTerrain implements ColorListener {
         }
     }
     @Override
-    public void onAgentEnter(Event event, Agent agent, Cell cell, Direction dir) {
-        if (agent instanceof Boulder) {
-            event.cancel(cell, "It's too big.");
-        } else if (dir.isDiagonal() || dir.isVertical() || state == State.OFF) {
+    public void onExit(Event event, Player player, Cell cell, Direction dir) {
+        if (dir.isDiagonal() || dir.isVertical()) {
             event.cancel();
         }
     }
     @Override
-    public void onExit(Event event, Player player, Cell cell, Direction dir) {
-        if (dir.isDiagonal() || dir.isVertical()) {
+    public void onAgentEnter(Event event, Agent agent, Cell cell, Direction dir) {
+        if (agent instanceof Boulder) {
+            event.cancel(cell, "It's too big.");
+        } else if (dir.isDiagonal() || dir.isVertical() || state == State.OFF) {
             event.cancel();
         }
     }

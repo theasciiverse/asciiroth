@@ -28,7 +28,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /** 
  * A gun that shoots bullets. (Well, yes, most guns do shoot bullets.)
  */
-public class Gun extends AbstractItem implements RangedWeapon {
+public class Gun extends AbstractItem {
 
     private Bullet bullet;
     
@@ -37,7 +37,8 @@ public class Gun extends AbstractItem implements RangedWeapon {
         super("Gun", RANGED_WEAPON, new Symbol("&not;", WHITE, null, BLACK, null));
         this.bullet = (Bullet)Registry.get().getPiece(Bullet.class);
     }
-    public Item getAmmunition() {
+    @Override
+    public Item onFire() {
         return bullet;
     }
     @Override

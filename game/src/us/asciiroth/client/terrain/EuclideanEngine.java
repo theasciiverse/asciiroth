@@ -17,11 +17,9 @@ package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
-import static us.asciiroth.client.core.Flags.EUCLIDEAN_ONE;
-import static us.asciiroth.client.core.Flags.EUCLIDEAN_THREE;
-import static us.asciiroth.client.core.Flags.EUCLIDEAN_TWO;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;
+import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
@@ -93,23 +91,17 @@ public class EuclideanEngine extends AbstractTerrain implements Animated {
     }
     
     private void powerEuclideanTransporter(Event event, Cell lastActivated) {
-        Player player = event.getPlayer();
-        // Flags flags = event.getPlayer().getFlags();
-        if (player.is(EUCLIDEAN_THREE)) {
+        EuclideanEngineVisitor visitor = new EuclideanEngineVisitor();
+        event.getBoard().visit(visitor);
+        if (visitor.count == 4) {
             Cell cell = event.getBoard().find(new CellFilter() {
-                public boolean matches(Cell cell, Direction dir) {
-                    return (cell.getTerrain() instanceof EuclideanTransporter);
+                public boolean matches(Cell cell, Direction from) {
+                    return (cell.getApparentTerrain() instanceof EuclideanTransporter);
                 }
             });
             Events.get().fireMessage(lastActivated, 
                 "As the last engine starts, the Euclidean Transporter also powers up.");
             TerrainUtils.toggleCellState(cell, State.OFF);
-        } else if (player.is(EUCLIDEAN_TWO)) {
-            player.add(EUCLIDEAN_THREE);
-        } else if (player.is(EUCLIDEAN_ONE)) {
-            player.add(EUCLIDEAN_TWO);
-        } else {
-            player.add(EUCLIDEAN_ONE);
         }
     }
     
@@ -131,4 +123,17 @@ public class EuclideanEngine extends AbstractTerrain implements Animated {
             return "Room Features";
         }
     };
+    
+    private class EuclideanEngineVisitor implements CellVisitor {
+        public int count;
+        public boolean visit(Cell cell, int range) {
+            if (cell.getApparentTerrain() instanceof EuclideanEngine) {
+                EuclideanEngine ee = (EuclideanEngine)cell.getApparentTerrain();
+                if (ee.state == State.ON) {
+                    count++;
+                }
+            }
+            return false;
+        }
+    }
 }

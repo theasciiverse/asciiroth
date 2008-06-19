@@ -61,11 +61,11 @@ public class Flags {
     public static final int POISON_RESISTANT               = 1 << 19; 
     public static final int PARALYSIS_RESISTANT            = 1 << 20;
     public static final int POISONED                       = 1 << 21; 
-    public static final int EUCLIDEAN_ONE                  = 1 << 22;
-    public static final int EUCLIDEAN_TWO                  = 1 << 23;
-    public static final int EUCLIDEAN_THREE                = 1 << 24;
-    public static final int TURNED_TO_STONE                = 1 << 25;
-    public static final int PARALYZED                      = 1 << 26;
+    public static final int TURNED_TO_STONE                = 1 << 22;
+    public static final int PARALYZED                      = 1 << 23;
+
+    // Not currently used.
+    public static final int BLOCKS_DIAGONALS               = 1 << 24;
     
     public static final String description(int flags) {
         List<String> list = new ArrayList<String>();

@@ -27,7 +27,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /** 
  * A bow that shoots arrows. 
  */
-public class Bow extends AbstractItem implements RangedWeapon {
+public class Bow extends AbstractItem {
 
     private final Arrow arrow;
     
@@ -36,7 +36,8 @@ public class Bow extends AbstractItem implements RangedWeapon {
         super("Bow", RANGED_WEAPON, new Symbol("&#41;", SADDLEBROWN));
         this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
     }
-    public Item getAmmunition() {
+    @Override
+    public Item onFire() {
         return arrow;
     }
     @Override

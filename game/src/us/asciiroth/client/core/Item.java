@@ -25,13 +25,20 @@ import us.asciiroth.client.board.Cell;
 public interface Item extends Piece {
     /**
      * Notification that the item is about to be thrown. If the event is 
-     * cancelled at this time, the item will not be thrown and it stays 
+     * canceled at this time, the item will not be thrown and it stays 
      * in the possession of the agent. 
      * 
      * @param event
      * @param cell
      */
     public void onThrow(Event event, Cell cell);
+
+    /**
+     * If this item can fire any kind of projectile, it should return it 
+     * when this method is executed.  
+     * @return  an item that is the ammunition for this item when fired.
+     */
+    public Item onFire();
     
     /**
      * Item has touched an agent either as a result of being thrown against the 
