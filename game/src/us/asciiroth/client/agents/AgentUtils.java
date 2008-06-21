@@ -38,7 +38,6 @@ import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.fish.Fish;
-import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
 
@@ -279,23 +278,20 @@ public class AgentUtils {
             return false;
         }
         
-        int r = Random.nextInt(1000);
-        
         // If avoiding LOF, and there's a target cell (Tumbleweed doesn't provide one), 
         // and the target cell's agent is the player... this is all pretty damn complicated.
-        if (targetCell != null && targetCell.getAgent().is(PLAYER) && 
+        if (targetCell != null && 
+            targetCell.getAgent() != null && 
+            targetCell.getAgent().is(PLAYER) && 
             Random.nextInt(100) < targeting.getDodgeBullets()) {
-            Log.get().debug(r+ " Dodging...");
+            
             // If the player is wielding a ranged weapon, don't move into the line of fire.
             Player player = (Player)targetCell.getAgent();
             Item selected = player.getBag().getSelected();
             // Could use selected.is(WEAPON)&& selected.not(MELEE_WEAPON) if we run out of bits
             if ((selected.is(RANGED_WEAPON) || selected instanceof Grenade) &&
                 isStraightPath(next, targetCell)) {
-                Log.get().debug(r + " Trying to dodge ranged weapon");
                 return false;
-            } else {
-                Log.get().debug(r + " Not dodging because not considered ranged weapon");
             }
         }
         // TODO: With the above test, this may be redundant but seems quick to examine

@@ -15,11 +15,12 @@
  */
 package us.asciiroth.client.effects;
 
-import static us.asciiroth.client.core.Flags.AQUATIC;
-import static us.asciiroth.client.core.Flags.PLAYER;
 import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.YELLOW;
+import static us.asciiroth.client.core.Flags.AQUATIC;
+import static us.asciiroth.client.core.Flags.FIRE_RESISTANT;
+import static us.asciiroth.client.core.Flags.PLAYER;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.trees.Stump;
 import us.asciiroth.client.agents.trees.Tree;
@@ -35,7 +36,9 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.items.Bomb;
 import us.asciiroth.client.terrain.Frozen;
+import us.asciiroth.client.util.Util;
 
 /**
  * Fire that usually comes as a side-effect of an exploding fireball.
@@ -68,7 +71,7 @@ public class Fire extends AbstractPiece implements Animated, Effect {
     public void onTick(Context ctx, Cell cell, int tick) {
         Agent agent = cell.getAgent();
         if (tick < 5) {
-            if (agent != null && agent.is(PLAYER)) {
+            if (agent != null && agent.not(FIRE_RESISTANT)) {
                 Game.get().damage(cell, agent, CombatStats.FIRE_DAMAGE);
             }
             Events.get().fireRerender(cell, this, SYMBOLS[tick%4]);
@@ -78,6 +81,11 @@ public class Fire extends AbstractPiece implements Animated, Effect {
             if (agent instanceof Tree) {
                 cell.removeAgent(agent);
                 cell.setAgent((Stump)Registry.get().getPiece(Stump.class));
+            }
+            Bomb bomb = (Bomb)Registry.get().getPiece(Bomb.class);
+            if (cell.getBag().contains(bomb)) {
+                cell.getBag().remove(bomb);
+                Util.explosion(ctx.getPlayer(), cell);
             }
             if (cell.getTerrain() instanceof Frozen) {
                 Frozen frozen = (Frozen)cell.getTerrain();

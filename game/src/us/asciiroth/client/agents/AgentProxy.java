@@ -27,7 +27,6 @@ public abstract class AgentProxy implements Agent, Animated {
     /**
      * Constructor.
      * @param agent
-     * @param flags
      */
     public AgentProxy(Agent agent) {
         this.agent = agent;

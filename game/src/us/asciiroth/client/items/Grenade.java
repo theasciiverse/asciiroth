@@ -11,6 +11,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.effects.Fire;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.util.Util;
 
 /**
  * A grenade that can be thrown and that explodes just like a fireball. 
@@ -39,16 +40,7 @@ public class Grenade extends AbstractItem {
     @Override
     public void onThrowEnd(final Event event, Cell cell) {
         event.cancel();
-        // A bit of a cheat...
-        cell.getAdjacentCells(new CellFilter() {
-            public boolean matches(Cell cell, Direction from) {
-                if (cell.getApparentTerrain().canEnter(event.getPlayer(), cell, from)) {
-                    cell.getEffects().add(fire);        
-                }
-                return false;
-            }
-        });
-        cell.getEffects().add(this.fire);
+        Util.explosion(event.getPlayer(), cell);
     }
     /** Type serializer. */
     public static final Serializer<Grenade> SERIALIZER = new TypeOnlySerializer<Grenade>() {

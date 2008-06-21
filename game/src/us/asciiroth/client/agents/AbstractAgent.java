@@ -27,6 +27,7 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
 
@@ -69,7 +70,11 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
     }
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         if (agent.is(PLAYER) && is(PUSHABLE)) {
-            Game.get().agentMove(event, agentLoc, this, dir);
+            Cell cell = agentLoc.getAdjacentCell(dir);
+            if (cell.getAgent() != null) {
+                Log.get().debug("AbstractAgent: " + cell.getAgent().getName());
+            }
+            Game.get().agentMove(event, cell, this, dir);
         } else {
             event.cancel();
         } 

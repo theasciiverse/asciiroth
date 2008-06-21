@@ -62,6 +62,7 @@ public class MessageManager extends Timer implements GameListener, MessageListen
         for (CellMessagePanel panel : panels) {
             if (panel.isInUse() && ((panel.getMessageLastAdded()+2000) < now)) {
                 panel.hide();
+                panels.remove(panel);
             }
         }
     }
@@ -188,12 +189,17 @@ public class MessageManager extends Timer implements GameListener, MessageListen
     }
     
     private void displayPanel(CellMessagePanel panel) {
+        // TODO: It turns out that some of the cell positions may *never* display, 
+        // possibly because they always consider themselves to overlap the player?
+        // No wonder this is slow... we're calculating positions over and over and over...
         for (int i=0; i < POSITIONS.length; i++) {
             POSITIONS[i].position(panel);
             if (positionDoesNotOverlap(panel)) {
+                // Log.get().debug(i + ": " + panel.label.getHTML().substring(0,10));
                 return;
             }
         }
+        // Log.get().debug("x: " + panel.label.getHTML().substring(0,10));
     }
     
     private interface Positioner {
@@ -202,15 +208,15 @@ public class MessageManager extends Timer implements GameListener, MessageListen
     
     private static final Positioner RightDownPositioner = new Positioner() {
         public void position(final CellMessagePanel panel) {
-            final int left = panel.getTd().getAbsoluteLeft() + panel.getTd().getOffsetWidth() + 6;
-            final int top = panel.getTd().getAbsoluteTop();
+            final int left = panel.getTdLeft() + panel.getTd().getOffsetWidth() + 6;
+            final int top = panel.getTdTop();
             panel.display(left, top);
         }
     };
     private static final Positioner RightUpPositioner = new Positioner() {
         public void position(final CellMessagePanel panel) {
-            final int left = panel.getTd().getAbsoluteLeft() + panel.getTd().getOffsetWidth() + 6;
-            final int top = panel.getTd().getAbsoluteTop() - panel.getOffsetHeight() + panel.getTd().getOffsetHeight() + 3;
+            final int left = panel.getTdLeft() + panel.getTdWidth() + 6;
+            final int top = panel.getTdTop() - panel.getOffsetHeight() + panel.getTdHeight() + 3;
             panel.display(left, top);
         }
     };
@@ -218,8 +224,8 @@ public class MessageManager extends Timer implements GameListener, MessageListen
         public void position(final CellMessagePanel panel) {
             // The constant offset is necessary or the panel thinks it overlaps with the td itself.
             // I'd actually like the panel to be a little closer to the td.
-            final int left = panel.getTd().getAbsoluteLeft() - panel.getOffsetWidth() - 1;
-            final int top = panel.getTd().getAbsoluteTop();
+            final int left = panel.getTdLeft() - panel.getOffsetWidth() - 1;
+            final int top = panel.getTdTop();
             panel.display(left, top);
         }
     };
@@ -227,28 +233,43 @@ public class MessageManager extends Timer implements GameListener, MessageListen
         public void position(final CellMessagePanel panel) {
             // The constant offset is necessary or the panel thinks it overlaps with the td itself.
             // I'd actually like the panel to be a little closer to the td.
-            final int left = panel.getTd().getAbsoluteLeft() - panel.getOffsetWidth() - 1;
-            final int top = panel.getTd().getAbsoluteTop() + panel.getTd().getOffsetHeight() - panel.getOffsetHeight() + 3;
+            final int left = panel.getTdLeft() - panel.getOffsetWidth() - 1;
+            final int top = panel.getTdTop() + panel.getTdHeight() - panel.getOffsetHeight() + 3;
             panel.display(left, top);
         }
     };
-    private static final Positioner BelowPositioner = new Positioner() {
+    private static final Positioner BelowRightPositioner = new Positioner() {
         public void position(final CellMessagePanel panel) {
-            final int left = panel.getTd().getAbsoluteLeft() + 3;
-            final int top = panel.getTd().getAbsoluteTop() + panel.getTd().getOffsetHeight() + 7;
+            final int left = panel.getTdLeft() + 3;
+            final int top = panel.getTdTop() + panel.getTdHeight() + 7;
             panel.display(left, top);
         }
     };
-    private static final Positioner AbovePositioner = new Positioner() {
+    private static final Positioner AboveRightPositioner = new Positioner() {
         public void position(final CellMessagePanel panel) {
-            final int left = panel.getTd().getAbsoluteLeft();
-            final int top = panel.getTd().getAbsoluteTop() - panel.getOffsetHeight();
+            final int left = panel.getTdLeft();
+            final int top = panel.getTdTop() - panel.getOffsetHeight() - 3;
+            panel.display(left, top);
+        }
+    };
+    private static final Positioner BelowLeftPositioner = new Positioner() {
+        public void position(final CellMessagePanel panel) {
+            final int left = panel.getTdLeft() - panel.getOffsetWidth() - 3;
+            final int top = panel.getTdTop() + panel.getTdHeight() + 7;
+            panel.display(left, top);
+        }
+    };
+    private static final Positioner AboveLeftPositioner = new Positioner() {
+        public void position(final CellMessagePanel panel) {
+            final int left = panel.getTdLeft() - panel.getOffsetWidth() - 3;
+            final int top = panel.getTdTop() - panel.getOffsetHeight() - 3;
             panel.display(left, top);
         }
     };
     // Can add more of these if necessary.
     private static final Positioner[] POSITIONS = {
         RightDownPositioner, RightUpPositioner, LeftDownPositioner, 
-        LeftUpPositioner, BelowPositioner, AbovePositioner
+        LeftUpPositioner, BelowRightPositioner, BelowLeftPositioner, 
+        AboveLeftPositioner, AboveRightPositioner
     };
 }

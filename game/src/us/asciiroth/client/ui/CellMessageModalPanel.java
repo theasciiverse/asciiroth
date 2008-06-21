@@ -63,8 +63,7 @@ public class CellMessageModalPanel extends CellPanel {
     public void display(final Element td) {
         setPopupPositionAndShow(new PositionCallback() {
             public void setPosition(int offsetWidth, int offsetHeight) {
-                int offset = (isLeft) ? offsetWidth : -(td.getOffsetWidth()+6);
-                int left = td.getAbsoluteLeft() - offset; 
+                int left = td.getAbsoluteLeft() + td.getOffsetWidth() + 6; 
                 int top = td.getAbsoluteTop();
                 
                 if (left < 5) { // It gets moved back, right on top of player.

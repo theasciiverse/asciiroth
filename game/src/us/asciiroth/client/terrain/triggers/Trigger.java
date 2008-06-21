@@ -75,9 +75,6 @@ public class Trigger extends Decorator {
         }
     }
     /** Type serializer. */
-    
-    // ICK...
-    
     public static final Serializer<Trigger> SERIALIZER = new BaseSerializer<Trigger>() {
         public Trigger create(String[] args) {
             if (args.length == 4) {

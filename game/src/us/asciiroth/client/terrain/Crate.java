@@ -53,30 +53,31 @@ public class Crate extends AbstractTerrain {
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         event.cancel();
-        Item item = event.getPlayer().getBag().getSelected();
+        Item item = player.getBag().getSelected();
         if (item instanceof Crowbar) {
             openCrate(cell);
         } else {
-            Events.get().fireMessage(cell, "A large crate. It cannot be moved but it could be pried open");
+            Events.get().fireMessage(cell, 
+                "A large crate. It cannot be moved but it could be pried open");
         }
     }
-    private void openCrate(final Cell to) {
+    private void openCrate(final Cell cell) {
         // Everything here is actually carefully orchestrated. First we show the 
         // opening effect, then under it we immediately change the terrain so the 
         // crate cannot be triggered multiple times. The rubble terrain keeps the 
         // player out until the animation is done. Then the item and a message are 
         // shown. 
-        to.getEffects().add(new Open(new Command() {
+        cell.getEffects().add(new Open(new Command() {
             public void execute() {
                 if (item != null) {
-                    to.getBag().add(item);
-                    Events.get().fireMessage(to, Util.indef("You find {0} inside", item));
+                    cell.getBag().add(item);
+                    Events.get().fireMessage(cell, Util.indef("You find {0} inside", item));
                 } else {
-                    Events.get().fireMessage(to, "You find nothing inside the crate"); 
+                    Events.get().fireMessage(cell, "The crate is empty"); 
                 }
             }
         }));
-        to.setTerrain((Terrain)Registry.get().getPiece(Boards.class));
+        cell.setTerrain((Terrain)Registry.get().getPiece(Boards.class));
     }
     
     /** Type serializer. */

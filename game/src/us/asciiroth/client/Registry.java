@@ -33,8 +33,10 @@ import us.asciiroth.client.agents.LightningLizard;
 import us.asciiroth.client.agents.Optilisk;
 import us.asciiroth.client.agents.Paralyzed;
 import us.asciiroth.client.agents.Pillar;
+import us.asciiroth.client.agents.Pusher;
 import us.asciiroth.client.agents.Rhindle;
 import us.asciiroth.client.agents.Sleestak;
+import us.asciiroth.client.agents.Slider;
 import us.asciiroth.client.agents.Statue;
 import us.asciiroth.client.agents.Tetrite;
 import us.asciiroth.client.agents.Thermadon;
@@ -62,6 +64,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.effects.Fire;
 import us.asciiroth.client.items.Arrow;
 import us.asciiroth.client.items.BlueRing;
+import us.asciiroth.client.items.Bomb;
 import us.asciiroth.client.items.Bone;
 import us.asciiroth.client.items.Bow;
 import us.asciiroth.client.items.Bullet;
@@ -183,6 +186,8 @@ import us.asciiroth.client.terrain.triggers.TriggerOnceOnDrop;
 import us.asciiroth.client.terrain.triggers.TriggerOnceUnless;
 import us.asciiroth.client.terrain.triggers.TriggerUnless;
 import us.asciiroth.client.terrain.triggers.WinGame;
+import us.asciiroth.client.util.Util;
+
 import us.asciiroth.client.util.Util;
 
 /**
@@ -343,6 +348,7 @@ public class Registry {
         /* --------------------------------------------------------------------- */
         add(Arrow.class, Arrow.SERIALIZER);
         add(BlueRing.class, BlueRing.SERIALIZER);
+        add(Bomb.class, Bomb.SERIALIZER);
         add(Bone.class, Bone.SERIALIZER);
         add(Bow.class, Bow.SERIALIZER);
         add(Bullet.class, Bullet.SERIALIZER);
@@ -468,8 +474,10 @@ public class Registry {
         add(Optilisk.class, Optilisk.SERIALIZER);
         add(Paralyzed.class, Paralyzed.SERIALIZER);
         add(Pillar.class, Pillar.SERIALIZER);
+        add(Pusher.class, Pusher.SERIALIZER);
         add(Sleestak.class, Sleestak.SERIALIZER);
         add(Rhindle.class, Rhindle.SERIALIZER);
+        add(Slider.class, Slider.SERIALIZER);
         add(Statue.class, Statue.SERIALIZER);
         add(Stump.class, Stump.SERIALIZER);
         add(Tetrite.class, Tetrite.SERIALIZER);

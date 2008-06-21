@@ -17,11 +17,15 @@ package us.asciiroth.client.util;
 
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.board.CellFilter;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Piece;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TerrainProxy;
+import us.asciiroth.client.effects.Fire;
 import us.asciiroth.client.ui.ErrorDialog;
 import us.asciiroth.client.ui.Log;
 
@@ -73,6 +77,19 @@ public class Util {
         return s.substring(0,1).toUpperCase() + s.substring(1).toLowerCase();
     }
 
+    public static void explosion(final Player player, Cell cell) {
+        final Fire fire = (Fire)Registry.get().getPiece(Fire.class);
+        cell.getAdjacentCells(new CellFilter() {
+            public boolean matches(Cell cell, Direction from) {
+                if (cell.getApparentTerrain().canEnter(player, cell, from)) {
+                    cell.getEffects().add(fire);        
+                }
+                return false;
+            }
+        });
+        cell.getEffects().add(fire);
+    }
+    
     /**
      * Given a base color and an alternate, oscillate between them. I'm sure there's
      * better ways to do this, but this works (== looks cool).

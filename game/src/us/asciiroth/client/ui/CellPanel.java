@@ -21,7 +21,6 @@ import com.google.gwt.user.client.ui.PopupPanel;
 public class CellPanel extends PopupPanel {
 
     protected HTML label;
-    protected boolean isLeft;
     
     public CellPanel(String className, boolean autoHide, boolean modal) {
         super(autoHide, modal);

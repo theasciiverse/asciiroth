@@ -21,6 +21,8 @@ import static us.asciiroth.client.core.Color.NEARBLACK;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.Boulder;
+import us.asciiroth.client.agents.Pusher;
+import us.asciiroth.client.agents.Slider;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
@@ -57,12 +59,15 @@ public class Pit extends AbstractTerrain {
     }
     @Override
     public void onAgentEnter(Event event, Agent agent, Cell cell, Direction dir) {
-        // TODO: Only boulders can enter in the first place... so this is redundant I believe
-        if (agent instanceof Boulder) {
+        if (agent instanceof Boulder || agent instanceof Slider || agent instanceof Pusher) {
+            // TODO: This is actually necessary, I think because the piece hasn't been moved yet.
+            // This is what makes it all so error prone.
             cell.getAdjacentCell(dir.getReverseDirection()).removeAgent(agent);
-            Terrain floor = (Terrain)Registry.get().getPiece(Floor.class);
-            cell.setTerrain(floor);
-            Events.get().fireMessage(cell, "The pit is filled by the boulder");
+            if (agent instanceof Boulder) {
+                Terrain floor = (Terrain)Registry.get().getPiece(Floor.class);
+                cell.setTerrain(floor);
+                Events.get().fireMessage(cell, "The pit is filled by the boulder");    
+            }
         } else {
             event.cancel();
         }

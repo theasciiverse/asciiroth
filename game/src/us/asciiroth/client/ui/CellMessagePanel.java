@@ -22,8 +22,13 @@ import com.google.gwt.user.client.Element;
 public class CellMessagePanel extends CellPanel {
     
     private long messageLastAdded;
-    private Element td;
     private MessageList messages;
+    private Element td;
+    
+    private int tdLeft;
+    private int tdTop;
+    private int tdHeight;
+    private int tdWidth;
     
     public CellMessagePanel() {
         super("n-message", false, false);
@@ -34,6 +39,22 @@ public class CellMessagePanel extends CellPanel {
     }
     public void setTd(Element element) {
         this.td = element;
+        tdLeft = element.getAbsoluteLeft();
+        tdTop = element.getAbsoluteTop();
+        tdHeight = element.getOffsetHeight();
+        tdWidth = element.getOffsetWidth();
+    }
+    public int getTdLeft() {
+        return tdLeft;
+    }
+    public int getTdTop() {
+        return tdTop;
+    }
+    public int getTdHeight() {
+        return tdHeight;
+    }
+    public int getTdWidth() {
+        return tdWidth;
     }
     public boolean isInUse() {
         return (td != null);

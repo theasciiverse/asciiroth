@@ -49,7 +49,7 @@ public interface Agent extends Piece {
      * @param to
      * @return  true if the agent can enter the terrain moving between the 
      *          two cells using the indicated direction
-     * @see us.asciiroth.client.core.Terrain#canEnter(Agent, Cell, Cell, Direction)
+     * @see us.asciiroth.client.core.Terrain#canEnter(Agent, Cell, Direction)
      */
     public boolean canEnter(Direction direction, Cell from, Cell to);
     /**

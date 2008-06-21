@@ -285,6 +285,7 @@ public class Color {
     public static final Color MUD                   = new Color("Mud", "#8C7E5E");
     public static final Color BUILDING_FLOOR        = new Color("Building Floor", "#EAEAEA");
     public static final Color BUILDING_WALL         = new Color("Building Color", "#7B7B7B");
+    public static final Color BARELY_BUILDING_WALL  = new Color("Light Building Color", "#A4A4A4");
     public static final Color LAVA                  = new Color("Lava", "#A50F15");
     public static final Color PIER                  = new Color("Pier", "#BF955F");
     public static final Color WOOD_PILING           = new Color("Pier", "#543C1C");

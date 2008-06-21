@@ -15,9 +15,9 @@
  */
 package us.asciiroth.client.items;
 
-import static us.asciiroth.client.core.Flags.RANGED_WEAPON;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.core.Flags.RANGED_WEAPON;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
@@ -39,7 +39,8 @@ public class Gun extends AbstractItem {
     }
     @Override
     public Item onFire() {
-        return bullet;
+        return (Fireball)Registry.get().getPiece(Fireball.class);
+        // return bullet;
     }
     @Override
     public void onUse(Event event) {

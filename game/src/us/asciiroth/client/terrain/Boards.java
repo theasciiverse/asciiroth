@@ -1,7 +1,7 @@
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.BARELY_BUILDING_WALL;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
-import static us.asciiroth.client.core.Color.BUILDING_WALL;
 import static us.asciiroth.client.core.Color.NEARBLACK;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.TRAVERSABLE;
@@ -24,7 +24,7 @@ public class Boards extends AbstractTerrain {
     /** Constructor. */
     public Boards() {
         super("Board-Strewn Floor", (PENETRABLE | TRAVERSABLE),
-            new Symbol("&ne;", NEARBLACK, null, BUILDING_WALL, BUILDING_FLOOR));
+            new Symbol("&ne;", NEARBLACK, null, BARELY_BUILDING_WALL, BUILDING_FLOOR));
     }
     @Override
     public boolean canEnter(Agent agent, Cell cell, Direction direction) {

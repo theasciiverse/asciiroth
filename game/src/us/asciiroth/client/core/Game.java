@@ -547,7 +547,10 @@ public class Game implements HasBoard {
         if (target.getAgent() != null) {
             Agent agent = target.getAgent();
             player.onHit(event, target, agent, direction);
-            agent.onHitBy(event, target, player, direction);
+            // WARN: This isn't right. The cell and the agent should always be 
+            // the same, and the player hasn't moved yet.
+            // agent.onHitBy(event, target, player, direction);
+            agent.onHitBy(event, origin, player, direction);
             if (event.isCancelled()) {
                 return;
             }
