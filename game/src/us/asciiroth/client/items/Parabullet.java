@@ -60,7 +60,6 @@ public class Parabullet extends AbstractItem {
                 return;
             }
             player.add(PARALYZED);
-            // player.getFlags().add(Flags.PARALYZED, true);
         }
         agentLoc.setAgent(new Paralyzed(agent));
     }

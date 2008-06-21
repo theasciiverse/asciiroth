@@ -1,9 +1,9 @@
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Flags.NOT_EDITABLE;
-import static us.asciiroth.client.core.Flags.PARALYZED;
 import static us.asciiroth.client.core.Color.DARKVIOLET;
 import static us.asciiroth.client.core.Color.NONE;
+import static us.asciiroth.client.core.Flags.PARALYZED;
+import static us.asciiroth.client.core.Flags.PLAYER;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -13,11 +13,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.util.Util;
 
 /**
- * A StandIn decorator that renders the decorated agent paralyzed. 
- * <p>
- * TODO: Why is this Effect and not Animated? Simply because we need
- * the timeline to start at zero. Revise Animated so this no longer
- * has to be the case.
+ * An AgentProxy decorator that renders the underlying agent paralyzed. 
  */
 public class Paralyzed extends AgentProxy {
 
@@ -28,7 +24,7 @@ public class Paralyzed extends AgentProxy {
      * @param agent
      */
     public Paralyzed(Agent agent) {
-        super(agent, NOT_EDITABLE);
+        super(agent);
         Symbol sym = agent.getSymbol();
         this.symbol = new Symbol(sym.getEntity(), sym.getColor(false), 
             DARKVIOLET, sym.getColor(true), DARKVIOLET);
@@ -46,16 +42,15 @@ public class Paralyzed extends AgentProxy {
     @Override
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick <= 40) {
-        	if (isPlayer()) {
+            if (is(PLAYER)) {
         		super.onTick(ctx, cell, tick);
         	}
             return;
         }
         // After 40 ticks where the agent gets no onTick method and thus
         // can't move or anything, replace Paralyzed with the original agent.
-        if (isPlayer()) {
+        if (is(PLAYER)) {
             ctx.getPlayer().remove(PARALYZED);
-        	// ctx.getPlayer().getFlags().remove(Flags.PARALYZED);
         }
         cell.setAgent(agent);
     }

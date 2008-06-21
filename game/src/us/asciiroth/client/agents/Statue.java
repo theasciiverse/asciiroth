@@ -18,6 +18,7 @@ package us.asciiroth.client.agents;
 import static us.asciiroth.client.core.Color.BUILDING_WALL;
 import static us.asciiroth.client.core.Color.LESSNEARBLACK;
 import static us.asciiroth.client.core.Color.NONE;
+import static us.asciiroth.client.core.Flags.PLAYER;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -49,7 +50,7 @@ public class Statue extends AgentProxy implements ColorListener {
      * @param color
      */
     public Statue(Agent agent, Color color) {
-        super(agent, 0);
+        super(agent);
         this.color = color;
         this.name = agent.getName() + " Statue";
         this.symbol = new Symbol(agent.getSymbol().getEntity(), LESSNEARBLACK, null, BUILDING_WALL, null);
@@ -79,7 +80,7 @@ public class Statue extends AgentProxy implements ColorListener {
     }
     @Override
     public void onTick(Context ctx, Cell cell, int tick) {
-    	if (isPlayer()) {
+    	if (is(PLAYER)) {
     		super.onTick(ctx, cell, tick);
     	}
     }

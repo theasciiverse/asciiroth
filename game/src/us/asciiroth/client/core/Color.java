@@ -280,7 +280,6 @@ public class Color {
     // OLD COLORS
     public static final Color WAVES                 = new Color("Waves", "#455DDD");
     public static final Color OCEAN                 = new Color("Ocean", "#455D8B");
-    // public static final Color NEARLY_OCEAN          = new Color("Nearly Ocean", "#455DFF");
     public static final Color SAND                  = new Color("Sand", "#FFE3BF");
     public static final Color SURF                  = new Color("Surf", "#8B9BBA");
     public static final Color MUD                   = new Color("Mud", "#8C7E5E");

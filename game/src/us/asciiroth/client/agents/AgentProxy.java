@@ -1,5 +1,6 @@
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Flags.NOT_EDITABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -8,7 +9,6 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 
 /**
@@ -29,15 +29,15 @@ public abstract class AgentProxy implements Agent, Animated {
      * @param agent
      * @param flags
      */
-    public AgentProxy(Agent agent, int flags) {
+    public AgentProxy(Agent agent) {
         this.agent = agent;
-        this.flags = flags;
+        this.flags = NOT_EDITABLE;
     }
     public boolean is(int flag) {
     	return (agent.is(flag) || ((flags & flag) == flag));
     }
     public boolean not(int flag) {
-    	return (agent.not(flag) || ((flags & flag) != flag));
+    	return (agent.not(flag) && ((flags & flag) != flag));
     }
     public String getName() {
         return agent.getName();
@@ -50,9 +50,6 @@ public abstract class AgentProxy implements Agent, Animated {
     }
     public Agent getAgent() {
         return agent;
-    }
-    public boolean isPlayer() {
-    	return (agent instanceof Player);
     }
     public boolean canEnter(Direction direction, Cell from, Cell to) {
         return agent.canEnter(direction, from, to);

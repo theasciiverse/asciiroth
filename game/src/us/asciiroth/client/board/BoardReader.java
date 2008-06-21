@@ -15,15 +15,19 @@
  */
 package us.asciiroth.client.board;
 
+import static us.asciiroth.client.core.Flags.PARALYZED;
+import static us.asciiroth.client.core.Flags.TURNED_TO_STONE;
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.agents.Paralyzed;
+import us.asciiroth.client.agents.Statue;
 import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.ui.BoardView;
-import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.json.client.JSONArray;
 import com.google.gwt.json.client.JSONBoolean;
@@ -287,17 +291,18 @@ public class BoardReader {
                 }
             }
         }
-        // Place the player. The player is now also serialized as "Player" somewhere
-        // on the board, and so may already be set at this point. Only if the player
-        // isn't already out there do we use startX/startY to position player. 
-        if (board.getCurrentCell() == null) {
-            Cell cell = board.getCellAt(startX, startY);
-            if (cell != null) {
-                Log.get().debug("Resetting player location");
-                cell.setAgent(player);
+        // Place the player. Take note of the player's condition: he or she might be
+        // paralyzed or turned to stone, and we want to represent that, recreating the 
+        // AgentProxy involved to do so.  
+        Cell cell = board.getCellAt(startX, startY);
+        if (cell != null) {
+            if (player.is(PARALYZED)) {
+                cell.setAgent(new Paralyzed(player));
+            } else if (player.is(TURNED_TO_STONE)) {
+                cell.setAgent(new Statue(player, Color.NONE));
+            } else {
+                cell.setAgent(player);    
             }
-        } else {
-            Log.get().debug("Not resetting player location");
         }
     }
     private void parseMusic(Board board, JSONObject object) {

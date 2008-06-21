@@ -58,7 +58,6 @@ import us.asciiroth.client.agents.trees.Stump;
 import us.asciiroth.client.agents.trees.Willow;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Piece;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.effects.Fire;
 import us.asciiroth.client.items.Arrow;
@@ -530,8 +529,6 @@ public class Registry {
         add(SecretPassage.class, SecretPassage.SERIALIZER);
 
         add(Fire.class, Fire.SERIALIZER);
-        
-        add(Player.class, Player.SERIALIZER);
     }
     private void add(Class<?> c, Serializer<?> serializer) {
         sers.put(Util.getType(c), serializer);

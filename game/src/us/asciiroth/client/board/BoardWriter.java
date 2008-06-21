@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.board;
 
+import static us.asciiroth.client.core.Flags.PLAYER;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -84,8 +86,9 @@ public class BoardWriter extends WriterBase {
                         pieceSet.add(obj);
                     }
                 }
-                // Agent
-                if (cell.getAgent() != null /* && !cell.containsPlayer() */) { 
+                // Agent. Player is not serialized to the board. This is recorded separately and
+                // player state is restored separately.
+                if (cell.getAgent() != null && cell.getAgent().not(PLAYER)) {
                     JSONObject obj = new JSONObject();
                     obj.put(BoardReader.X_KEY, new JSONNumber(cell.getX()));
                     obj.put(BoardReader.Y_KEY, new JSONNumber(cell.getY()));

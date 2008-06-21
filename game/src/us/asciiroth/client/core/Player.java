@@ -15,13 +15,13 @@
  */
 package us.asciiroth.client.core;
 
+import static us.asciiroth.client.core.Color.GREEN;
+import static us.asciiroth.client.core.Color.RED;
+import static us.asciiroth.client.core.Color.WHITE;
 import static us.asciiroth.client.core.Flags.NOT_EDITABLE;
 import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Flags.PLAYER;
 import static us.asciiroth.client.core.Flags.TERRESTRIAL;
-import static us.asciiroth.client.core.Color.GREEN;
-import static us.asciiroth.client.core.Color.RED;
-import static us.asciiroth.client.core.Color.WHITE;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -32,7 +32,6 @@ import us.asciiroth.client.items.MirrorShield;
 import us.asciiroth.client.items.Parabullet;
 import us.asciiroth.client.items.Stoneray;
 import us.asciiroth.client.ui.InputManager;
-import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
 /**
@@ -222,22 +221,4 @@ public class Player implements Agent, Animated {
             return null;
         }
     }
-    
-    /**
-     * Type serializer. We do not store player information as part of the board, but AgentProxies,
-     * if they wrap the player, can involve the player in the board serialization. 
-     *
-     */
-    public static Serializer<Player> SERIALIZER = new TypeOnlySerializer<Player>() {
-		public Player create(String[] args) {
-		    Log.get().debug("Player is being serialized");
-			return Game.get().getPlayer();
-		}
-		@Override
-		public Player example() {
-			return new Player(null, "", "", "", -1, -1);
-		}
-		public String getTag() {return "";}
-    };
-    
 }

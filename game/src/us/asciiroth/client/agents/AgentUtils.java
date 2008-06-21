@@ -282,8 +282,9 @@ public class AgentUtils {
         int r = Random.nextInt(1000);
         
         // If avoiding LOF, and there's a target cell (Tumbleweed doesn't provide one), 
-        // and the target cell's agent is the player...
-        if (targetCell != null && agent.is(PLAYER) && Random.nextInt(100) < targeting.getDodgeBullets()) {
+        // and the target cell's agent is the player... this is all pretty damn complicated.
+        if (targetCell != null && targetCell.getAgent().is(PLAYER) && 
+            Random.nextInt(100) < targeting.getDodgeBullets()) {
             Log.get().debug(r+ " Dodging...");
             // If the player is wielding a ranged weapon, don't move into the line of fire.
             Player player = (Player)targetCell.getAgent();
