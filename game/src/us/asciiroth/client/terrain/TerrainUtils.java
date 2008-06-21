@@ -69,25 +69,6 @@ public class TerrainUtils {
     }
     
     /**
-     * Get this terrain piece but with its state toggled.If a piece is supplied that
-     * does not have state, it will simply be returned by this method. The new terrain 
-     * piece is cached by the Registry, but this method does not change the board.
-     *
-     * @param terrain
-     * @param state
-     * @return      the new terrain piece with its state toggled on/off
-     */
-    public static Terrain getTerrainOtherState(Terrain terrain, State state) {
-        String key = Registry.get().getKey(terrain);
-        if (state.isOn()) {
-            key = key.replaceAll("\\bon\\b", "off");
-        } else {
-            key = key.replaceAll("\\boff\\b", "on");
-        }
-        return (Terrain)Registry.get().getPiece(key);
-    }
-    
-    /**
      * Given a cell with a terrain that has a direction, and the current 
      * direction of that terrain, this method creates and caches a terrain
      * piece with an opposite direction. It does not change the board. 
@@ -163,13 +144,38 @@ public class TerrainUtils {
     /**
      * Assuming the indicated cell has a terrain type with  state, this method
      * toggles the state on/off and then changes the terrain for that cell. 
-     * This method does change the board.
+     * This method does change the board. <em>This method will not toggle the
+     * state while an agent is in the cell.</em> That's almost never what you
+     * want and the source of much oddity in the game if it happens.
      * @param cell
      * @param state
      */
     public static void toggleCellState(Cell cell, State state) {
-        Terrain other = getTerrainOtherState(cell.getTerrain(), state);
-        cell.setTerrain(other);
+        if (cell.getAgent() == null) {
+            Terrain other = getTerrainOtherState(cell.getTerrain(), state);
+            cell.setTerrain(other);
+        }
     }
     
+    /**
+     * Get this terrain piece but with its state toggled.If a piece is supplied that
+     * does not have state, it will simply be returned by this method. The new terrain 
+     * piece is cached by the Registry, but this method does not change the board.
+     * Be careful with this method that you don't change a terrain's state while an 
+     * agent is on the terrain that would have a negative effect. The method <code>
+     * toggleCellState</code> prevents this.
+     *
+     * @param terrain
+     * @param state
+     * @return      the new terrain piece with its state toggled on/off
+     */
+    public static Terrain getTerrainOtherState(Terrain terrain, State state) {
+        String key = Registry.get().getKey(terrain);
+        if (state.isOn()) {
+            key = key.replaceAll("\\bon\\b", "off");
+        } else {
+            key = key.replaceAll("\\boff\\b", "on");
+        }
+        return (Terrain)Registry.get().getPiece(key);
+    }
 }

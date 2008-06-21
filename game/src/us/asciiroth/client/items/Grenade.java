@@ -3,8 +3,6 @@ package us.asciiroth.client.items;
 import static us.asciiroth.client.core.Color.OLIVE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.board.CellFilter;
-import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;

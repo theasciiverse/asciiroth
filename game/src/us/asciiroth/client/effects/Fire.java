@@ -20,7 +20,6 @@ import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.YELLOW;
 import static us.asciiroth.client.core.Flags.AQUATIC;
 import static us.asciiroth.client.core.Flags.FIRE_RESISTANT;
-import static us.asciiroth.client.core.Flags.PLAYER;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.trees.Stump;
 import us.asciiroth.client.agents.trees.Tree;

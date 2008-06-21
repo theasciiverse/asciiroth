@@ -36,7 +36,7 @@ public class Slider extends AbstractAgent {
             new Symbol(
             (dir == Direction.NORTH) ? "&#8597;" :
             (dir == Direction.EAST) ? "&#8596;" :
-            null, Color.MISTYROSE, null, Color.MAROON, null)
+            null, Color.VIOLET, null, Color.MAROON, null)
         );
         if (dir == null) {
             throw new RuntimeException("Pusher direction cannot be null");

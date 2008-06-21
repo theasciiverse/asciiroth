@@ -44,14 +44,14 @@ public class Pusher extends AbstractAgent implements Animated, ColorListener {
     
     // Smaller: Up &#9652;, Down, &#9662;, West, &#9664;, East &#9654;
     // Larger: Up 9650, Down, 9660, West, 9668, East 9658
-    public Pusher(Direction dir, State state, Color color) {
+    public Pusher(Direction dir, Color color, State state) {
         super("Pushable", 0, color, CombatStats.INDESTRUCTIBLE,
             new Symbol(
                 (dir == Direction.NORTH) ? "&#9650;" :
                 (dir == Direction.SOUTH) ? "&#9660;" :
                 (dir == Direction.EAST) ? "&#9658;" :
                 (dir == Direction.WEST) ? "&#9668;" :
-                null, Color.LAVENDER, null, Color.MIDNIGHTBLUE, null));
+                null, Color.LIGHTSTEELBLUE, null, Color.MIDNIGHTBLUE, null));
         if (state == null) {
             throw new RuntimeException("Pusher state cannot be null");
         }
@@ -81,22 +81,20 @@ public class Pusher extends AbstractAgent implements Animated, ColorListener {
     /** Type serializer. */
     public static final Serializer<Pusher> SERIALIZER = new BaseSerializer<Pusher>() {
         public Pusher create(String[] args) {
-            return new Pusher(Direction.byName(args[1]), State.byName(args[2]), Color.byName(args[3]));
+            return new Pusher(Direction.byName(args[1]), Color.byName(args[2]), State.byName(args[3]));
         }
         public Pusher example() {
-            return new Pusher(Direction.NORTH, State.ON, Color.NONE);
+            return new Pusher(Direction.NORTH, Color.NONE, State.ON);
         }
         public String getTag() {
             return "Room Features";
         }
         public String store(Pusher p) {
             return Util.format("Pusher|{0}|{1}|{2}", 
-                p.direction.getName(), p.state.getName(), p.color.getName());
+                p.direction.getName(), p.color.getName(), p.state.getName());
         }
         public String template(String type) {
-            return "Pusher|{direction}|{state}|{color}";
+            return "Pusher|{direction}|{color}|{state}";
         }
     };
-    
-
 }

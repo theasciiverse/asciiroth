@@ -33,7 +33,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Bullet extends AbstractItem {
 
     /** Constructor. */
-    Bullet() {
+    public Bullet() {
         super("Bullet", AMMUNITION, new Symbol("&bull;", WHITE, null, BLACK, null));
     }
     @Override

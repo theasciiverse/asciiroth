@@ -33,13 +33,14 @@ import us.asciiroth.client.util.Util;
 public class Bomb extends AbstractItem implements Animated {
     
     public Bomb() {
-        super("Bomb", 0, new Symbol("&delta;", Color.WHITE));
+        super("Bomb", 0, new Symbol("&delta;", Color.WHITE, null, Color.BLACK, null));
     }
     public boolean randomSeed() {
         return false;
     }
     public void onTick(Context ctx, Cell cell, int tick) {
-        Color nfg = Util.oscillate(Color.WHITE, Color.RED, 5, tick);
+        Color nfg = Util.oscillate(ctx.getBoard().isOutside() ? 
+            Color.BLACK : Color.WHITE, Color.RED, 5, tick);
         Symbol s = new Symbol(symbol.getEntity(), nfg, null);
         Events.get().fireRerender(cell, this, s);
     }

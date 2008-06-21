@@ -114,7 +114,6 @@ import us.asciiroth.client.terrain.Cliff;
 import us.asciiroth.client.terrain.Cloud;
 import us.asciiroth.client.terrain.ColorTransformer;
 import us.asciiroth.client.terrain.Crate;
-import us.asciiroth.client.terrain.Darter;
 import us.asciiroth.client.terrain.Dirt;
 import us.asciiroth.client.terrain.Door;
 import us.asciiroth.client.terrain.EuclideanEngine;
@@ -169,6 +168,7 @@ import us.asciiroth.client.terrain.compound.Messenger;
 import us.asciiroth.client.terrain.compound.Mimic;
 import us.asciiroth.client.terrain.compound.PlayerGate;
 import us.asciiroth.client.terrain.compound.SecretPassage;
+import us.asciiroth.client.terrain.compound.Timer;
 import us.asciiroth.client.terrain.compound.Unequipper;
 import us.asciiroth.client.terrain.grasses.BeachGrass;
 import us.asciiroth.client.terrain.grasses.BunchGrass;
@@ -186,8 +186,6 @@ import us.asciiroth.client.terrain.triggers.TriggerOnceOnDrop;
 import us.asciiroth.client.terrain.triggers.TriggerOnceUnless;
 import us.asciiroth.client.terrain.triggers.TriggerUnless;
 import us.asciiroth.client.terrain.triggers.WinGame;
-import us.asciiroth.client.util.Util;
-
 import us.asciiroth.client.util.Util;
 
 /**
@@ -406,7 +404,6 @@ public class Registry {
         add(ColorRelay.class, ColorRelay.SERIALIZER);
         add(ColorTransformer.class, ColorTransformer.SERIALIZER);
         add(Crate.class, Crate.SERIALIZER);
-        add(Darter.class, Darter.SERIALIZER);
         add(Dirt.class, Dirt.SERIALIZER);
         add(Door.class, Door.SERIALIZER);
         add(DualTerrain.class, DualTerrain.SERIALIZER);
@@ -527,6 +524,7 @@ public class Registry {
         
         add(AgentCreator.class, AgentCreator.SERIALIZER);
         add(ItemCreator.class, ItemCreator.SERIALIZER);
+        add(Timer.class, Timer.SERIALIZER);
         add(WinGame.class, WinGame.SERIALIZER);
         add(PlayerGate.class, PlayerGate.SERIALIZER);
         

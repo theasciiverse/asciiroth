@@ -19,15 +19,16 @@ import static us.asciiroth.client.core.Color.BUILDING_WALL;
 import static us.asciiroth.client.core.Color.NEARBLACK;
 import static us.asciiroth.client.core.Color.SALMON;
 import static us.asciiroth.client.core.Color.STEELBLUE;
-import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
+import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
+import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
@@ -36,31 +37,37 @@ import us.asciiroth.client.items.Bullet;
 import us.asciiroth.client.util.Util;
 
 /**
- * A terrain type that shoots rapidly in one direction, or randomly if no direction
- * is specified.
+ * A terrain type that shoots some form of ammunition (actually, it'll shoot 
+ * anything... for what that's worth), in a given direction, or in a random 
+ * direction if the direction <code>None</code> is specified. 
  *
  */
 public class Shooter extends AbstractTerrain implements Animated, ColorListener {
 
     private final Direction direction;
     private final State state;
-    private final Bullet bullet;
+    private final Item ammo;
     
     /**
      * Constructor.
+     * @param ammo  the item to shoot
      * @param direction
      * @param color
      * @param state
      */
-    private Shooter(Direction direction, Color color, State state) {
+    private Shooter(Item ammo, Direction direction, Color color, State state) {
+        // &alefsym;
         super("Shooter", 0, color, 
-            new Symbol("&alefsym;", SALMON, NEARBLACK, SALMON, BUILDING_WALL));
+            new Symbol("&#8903;", SALMON, NEARBLACK, SALMON, BUILDING_WALL));
         if (state == null) {
             throw new RuntimeException("Shooter created without a state");
         }
+        if (ammo == null) {
+            throw new RuntimeException("Shooter ammo cannot be null");
+        }
         this.direction = direction;
         this.state = state;
-        this.bullet = (Bullet)Registry.get().getPiece(Bullet.class);
+        this.ammo = ammo;
     }
     public void onColorEvent(Context ctx, Cell cell) {
         TerrainUtils.toggleCellState(cell, state);
@@ -68,7 +75,7 @@ public class Shooter extends AbstractTerrain implements Animated, ColorListener 
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
         // Allow this so bullets can leave.
-        if (flier.getItem() != bullet) {
+        if (flier.getItem() != ammo) {
             event.cancel();
         }
     }
@@ -79,22 +86,24 @@ public class Shooter extends AbstractTerrain implements Animated, ColorListener 
         if (tick % 5 == 0 && state.isOn()) {
             Direction dir = (direction == Direction.NONE) ? 
                 TerrainUtils.getRandomDirection(Direction.getAdjacentDirections()) : direction;
-            Game.get().shoot(Game.get().createEvent(), cell, null, this.bullet, dir);
+            Game.get().shoot(Game.get().createEvent(), cell, null, this.ammo, dir);
         }
     }
     /** Type serializer. */
-    public static final Serializer<Shooter> SERIALIZER = new Serializer <Shooter>() {
+    public static final Serializer<Shooter> SERIALIZER = new BaseSerializer<Shooter>() {
         public Shooter create(String[] args) {
-            return new Shooter(Direction.byName(args[1]), Color.byName(args[2]), State.byName(args[3]));
+            return new Shooter(unescItem(args[1]), Direction.byName(args[2]), 
+                Color.byName(args[3]), State.byName(args[4]));
         }
         public String store(Shooter s) {
-            return Util.format("Shooter|{0}|{1}|{2}", s.direction.getName(), s.color.getName(), s.state.getName());
+            return Util.format("Shooter|{0}|{1}|{2}|{3}", 
+                esc(s.ammo), s.direction.getName(), s.color.getName(), s.state.getName());
         }
         public Shooter example() {
-            return new Shooter(Direction.NONE, STEELBLUE, State.ON);
+            return new Shooter(new Bullet(), Direction.NONE, STEELBLUE, State.ON);
         }
         public String template(String key) {
-            return "Shooter|{direction}|{color}|{state}";
+            return "Shooter|{ammo}|{direction}|{color}|{state}";
         }
         public String getTag() {
             return "Room Features";
