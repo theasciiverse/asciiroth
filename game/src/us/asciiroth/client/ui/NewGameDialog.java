@@ -15,63 +15,76 @@
  */
 package us.asciiroth.client.ui;
 
-import java.util.Iterator;
-
+import static com.google.gwt.user.client.ui.HasVerticalAlignment.ALIGN_TOP;
 import us.asciiroth.client.core.Game;
+import us.asciiroth.client.scenario.JsArray;
+import us.asciiroth.client.scenario.Scenario;
 
-import com.google.gwt.i18n.client.Dictionary;
+import com.google.gwt.dom.client.DivElement;
+import com.google.gwt.dom.client.Document;
+import com.google.gwt.user.client.ui.ChangeListener;
 import com.google.gwt.user.client.ui.ClickListener;
+import com.google.gwt.user.client.ui.Grid;
 import com.google.gwt.user.client.ui.KeyboardListenerAdapter;
 import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.ListBox;
 import com.google.gwt.user.client.ui.TextBox;
 import com.google.gwt.user.client.ui.Widget;
 
-public class NewGameDialog extends CenteredPopupPanel {
+public class NewGameDialog extends CenteredPopupPanel implements ChangeListener {
     
     private final TextBox name;
-    private final Label noNameError;
-    private final Label nameTakenError;
-    private final ListBox list; 
+    private final Label error;
+    private final ListBox list;
+    private final DivElement details;
+    JsArray<Scenario> scenarios;
     
     public NewGameDialog() {
         super();
-        Dictionary dict = Dictionary.getDictionary("scenarios");
+        scenarios = Scenario.getScenarios();
         
-        addComponent(new Label("Your name, adventurer?"));
+        Grid grid = new Grid(4,2);
+        
+        grid.setText(0, 0, "Your name, adventurer?");
+        
         name = new TextBox();
         name.setWidth("200px");
         name.addKeyboardListener(new KeyboardListenerAdapter() {
             @Override
             public void onKeyUp(Widget sender, char keyCode, int modifiers) {
-                noNameError.setVisible(false);
-                nameTakenError.setVisible(false);
+                error.setVisible(false);
             }
         });
-        addComponent(name);
+        grid.setWidget(1, 0, name);
         
-        noNameError = new Label("Please enter a name.");
-        noNameError.setStyleName("n-error");
-        noNameError.setVisible(false);
-        addComponent(noNameError);
+        error = new Label("Please enter a name.");
+        error.setStyleName("n-error");
+        error.setVisible(false);
+        grid.setWidget(1, 1, error);
         
-        nameTakenError = new Label("That name is already being used.");
-        nameTakenError.setStyleName("n-error");
-        nameTakenError.setVisible(false);
-        addComponent(nameTakenError);
+        grid.setText(2, 0, "Select a scenario");
         
-        addComponent(new Label("Select a scenario"));
         list = new ListBox(false);
         list.setVisibleItemCount(5);
         list.setWidth("200px");
-        for (Iterator<String> i = dict.keySet().iterator(); i.hasNext();) {
-            String title = i.next();
-            String url = dict.get(title);
-            list.addItem(title, url);
+        list.setHeight("170px");
+        for (int i=0; i < scenarios.size(); i++) {
+            Scenario scenario = scenarios.get(i);
+            list.addItem(scenario.name(), scenario.url());
         }
+        list.addChangeListener(this);
         // There has to be at least one scenario...
         list.setItemSelected(0, true);
-        addComponent(list);
+        
+        grid.setWidget(3, 0, list);
+        
+        details = Document.get().createDivElement();
+        details.setClassName("n-details");
+        grid.getCellFormatter().setVerticalAlignment(0, 1, ALIGN_TOP);
+        grid.getCellFormatter().getElement(3,1).appendChild(details);
+        
+        addComponent(grid);
+        onChange(list);
         
         addButton(new MousyButton("5em", "Play", new ClickListener() {
             public void onClick(Widget sender) {
@@ -84,13 +97,36 @@ public class NewGameDialog extends CenteredPopupPanel {
             }
         }));
     }
+    public void onChange(Widget sender) {
+        ListBox list = (ListBox)sender;
+        Scenario scenario = scenarios.get( list.getSelectedIndex() );
+
+        details.setInnerHTML("");
+        
+        DivElement div = Document.get().createDivElement();
+        div.setInnerText(scenario.name());
+        div.setClassName("n-name");
+        details.appendChild(div);
+
+        div = Document.get().createDivElement();
+        div.setInnerText("by " + scenario.creator());
+        div.setClassName("n-creator");
+        details.appendChild(div);
+        
+        div = Document.get().createDivElement();
+        div.setInnerText(scenario.description());
+        div.setClassName("n-description");
+        details.appendChild(div);
+    }
     protected void play() {
         if (name.getText() == null || name.getText().length() == 0) {
-            noNameError.setVisible(true);
+            error.setText("Please enter a name.");
+            error.setVisible(true);
             return;
         }
         if (Game.get().getSavedGames().contains(name.getText())) {
-            nameTakenError.setVisible(true);
+            error.setText("That name is aleady taken.");
+            error.setVisible(true);
             return;
         }
         hide();
@@ -105,8 +141,7 @@ public class NewGameDialog extends CenteredPopupPanel {
     @Override
     public void display() {
         name.setText("");
-        noNameError.setVisible(false);
-        nameTakenError.setVisible(false);
+        error.setVisible(false);
         super.display();
         name.setFocus(true);
     }

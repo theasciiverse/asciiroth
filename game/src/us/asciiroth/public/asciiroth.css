@@ -105,7 +105,7 @@ button {
     -webkit-border-radius: 2px; border: 1px solid #222;
 }
 .n-arrow { font: 11pt/10pt "Liberation Mono", "Courier New", "Courier", monospace; opacity: .9; }
-.n-error { color: #B22222; }
+.n-error { color: #B22222; margin: 0em .5em; padding: 0em .25em; }
 .n-message {
     border: 1px solid #FFFFFF;
     padding: 2px 4px;
@@ -147,6 +147,10 @@ button {
     -webkit-border-radius: 4px;
     opacity: 1.0;
 }
+.n-details { width: 200px; margin: 0em .5em; padding: 0em .25em; height: 170px; }
+.n-details .n-name { font-weight: bold; border-bottom: 1px dotted black; }
+.n-details .n-creator { font-style: italic; margin: .25em 0em; }
+.n-details .n-description {}
 
 /* Used to mark (or not) the terrain as rendered on the grid. */
 .s { font: 11pt/10.5pt "Liberation Mono", "Courier New", "Courier", monospace; }
