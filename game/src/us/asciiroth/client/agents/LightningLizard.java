@@ -34,7 +34,7 @@ import us.asciiroth.client.core.Symbol;
 public class LightningLizard extends AbstractAnimatedAgent {
 
     private static final Targeting moving = new Targeting()
-        .attackPlayer(17)
+        .attackPlayer(12)
         .dodgeBullets(90)
         .trackPlayer();
     

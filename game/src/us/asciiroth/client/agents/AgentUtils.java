@@ -280,12 +280,16 @@ public class AgentUtils {
         
         // If avoiding LOF, and there's a target cell (Tumbleweed doesn't provide one), 
         // and the target cell's agent is the player... this is all pretty damn complicated.
+        // We do want instanceof Player here... partly because we downcast but also because
+        // if the player has been turned to stone or whatever (AgentProxy), he/she isn't
+        // going to attack.
         if (targetCell != null && 
             targetCell.getAgent() != null && 
-            targetCell.getAgent().is(PLAYER) && 
+            targetCell.getAgent() instanceof Player && 
             Random.nextInt(100) < targeting.getDodgeBullets()) {
             
             // If the player is wielding a ranged weapon, don't move into the line of fire.
+            // Not necessarily the player, however! Could be paralyzed
             Player player = (Player)targetCell.getAgent();
             Item selected = player.getBag().getSelected();
             // Could use selected.is(WEAPON)&& selected.not(MELEE_WEAPON) if we run out of bits

@@ -17,7 +17,6 @@ package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
-import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
@@ -27,7 +26,6 @@ import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Key;
 import us.asciiroth.client.util.Util;
@@ -47,17 +45,11 @@ public class Chest extends AbstractTerrain {
     }
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
+        event.cancel();
         Item item = player.getBag().getSelected();
         if (item instanceof Key) {
             if (item.getColor() == this.color) {
-                if (this.item == null) {
-                    Events.get().fireMessage(cell, "You unlock the chest, but it is empty");                    
-                    cell.setTerrain((Terrain)Registry.get().getPiece(Floor.class));
-                } else {
-                    Events.get().fireMessage(cell, "You unlock the chest, and find a "+this.item.getName()+" inside");
-                    cell.getBag().add(this.item);
-                    cell.setTerrain((Terrain)Registry.get().getPiece(Floor.class));
-                }
+                TerrainUtils.openBox(cell, "chest", this.item, Floor.class);
             } else {
                 Events.get().fireMessage(cell, "The key is not the right color");
             }

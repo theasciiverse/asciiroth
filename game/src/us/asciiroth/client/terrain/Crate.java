@@ -19,7 +19,6 @@ import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.WHITE;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
-import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Direction;
@@ -28,13 +27,8 @@ import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.core.Terrain;
-import us.asciiroth.client.effects.Open;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Crowbar;
-import us.asciiroth.client.util.Util;
-
-import com.google.gwt.user.client.Command;
 
 /**
  * A large box that can be broken open with a large hammer, to reveal an item. 
@@ -55,29 +49,11 @@ public class Crate extends AbstractTerrain {
         event.cancel();
         Item item = player.getBag().getSelected();
         if (item instanceof Crowbar) {
-            openCrate(cell);
+            TerrainUtils.openBox(cell, "crate", item, Boards.class);
         } else {
             Events.get().fireMessage(cell, 
                 "A large crate. It cannot be moved but it could be pried open");
         }
-    }
-    private void openCrate(final Cell cell) {
-        // Everything here is actually carefully orchestrated. First we show the 
-        // opening effect, then under it we immediately change the terrain so the 
-        // crate cannot be triggered multiple times. The rubble terrain keeps the 
-        // player out until the animation is done. Then the item and a message are 
-        // shown. 
-        cell.getEffects().add(new Open(new Command() {
-            public void execute() {
-                if (item != null) {
-                    cell.getBag().add(item);
-                    Events.get().fireMessage(cell, Util.indef("You find {0} inside", item));
-                } else {
-                    Events.get().fireMessage(cell, "The crate is empty"); 
-                }
-            }
-        }));
-        cell.setTerrain((Terrain)Registry.get().getPiece(Boards.class));
     }
     
     /** Type serializer. */

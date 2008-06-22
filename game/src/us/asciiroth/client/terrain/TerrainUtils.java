@@ -25,10 +25,15 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TerrainProxy;
+import us.asciiroth.client.effects.Open;
+import us.asciiroth.client.event.Events;
+import us.asciiroth.client.util.Util;
 
+import com.google.gwt.user.client.Command;
 import com.google.gwt.user.client.Random;
 
 /**
@@ -177,5 +182,24 @@ public class TerrainUtils {
             key = key.replaceAll("\\boff\\b", "on");
         }
         return (Terrain)Registry.get().getPiece(key);
+    }
+
+    public static void openBox(final Cell cell, final String string, final Item item, Class<?> c) {
+        // Everything here is actually carefully orchestrated. First we show the 
+        // opening effect, then under it we immediately change the terrain so the 
+        // crate cannot be triggered multiple times. The rubble terrain keeps the 
+        // player out until the animation is done. Then the item and a message are 
+        // shown. 
+        cell.getEffects().add(new Open(new Command() {
+            public void execute() {
+                if (item != null) {
+                    cell.getBag().add(item);
+                    Events.get().fireMessage(cell, Util.indef("You find {0} inside", item));
+                } else {
+                    Events.get().fireMessage(cell, "The "+string+" is empty"); 
+                }
+            }
+        }));
+        cell.setTerrain((Terrain)Registry.get().getPiece(c));
     }
 }
