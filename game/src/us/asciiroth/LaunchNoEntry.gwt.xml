@@ -1,14 +1,30 @@
 <module>
-	<inherits name='com.google.gwt.user.User'/>
+	<inherits name="com.google.gwt.user.User"/>
 	<inherits name="com.google.gwt.http.HTTP"/>
 	<inherits name="com.google.gwt.i18n.I18N"/>
 	<inherits name="com.google.gwt.json.JSON"/>	
-
-    <public path="public">
-        <include name="asciiroth.css"/>
-        <include name="AIRAliases.js"/>
-    </public>
-    <script src="AIRAliases.js"/>
-    <stylesheet src="asciiroth.css"/>
-    
+	
+	<define-property name="persistType" values="gears,air,memory"/>
+	
+	<property-provider name="persistType"><![CDATA[
+		if (typeof window.runtime != "undefined") {
+			return "air";
+		} else if (typeof window.google != "undefined" && typeof window.google.gears != "undefined") {
+            return "gears";
+		}
+		return "memory";
+	]]></property-provider>
+	
+	<replace-with class="us.asciiroth.client.store.AirStore">
+		<when-type-is class="us.asciiroth.client.store.Store"/>
+		<when-property-is name="persistType" value="air"/>
+	</replace-with>
+	<replace-with class="us.asciiroth.client.store.GearsStore">
+		<when-type-is class="us.asciiroth.client.store.Store"/>
+		<when-property-is name="persistType" value="gears"/>
+	</replace-with>
+	<replace-with class="us.asciiroth.client.store.MemoryStore">
+		<when-type-is class="us.asciiroth.client.store.Store"/>
+		<when-property-is name="persistType" value="memory"/>
+	</replace-with>
 </module>

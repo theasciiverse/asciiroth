@@ -33,9 +33,6 @@ import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.effects.Hit;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.store.AirStore;
-import us.asciiroth.client.store.GearsStore;
-import us.asciiroth.client.store.MemoryStore;
 import us.asciiroth.client.store.Store;
 import us.asciiroth.client.store.StoreLoadCallback;
 import us.asciiroth.client.ui.BoardView;
@@ -46,13 +43,13 @@ import us.asciiroth.client.ui.HTMLDialog;
 import us.asciiroth.client.ui.InputManager;
 import us.asciiroth.client.ui.InventoryPalette;
 import us.asciiroth.client.ui.LinkBar;
-import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.ui.MainMenu;
 import us.asciiroth.client.ui.MessageManager;
 import us.asciiroth.client.ui.PlayerPalette;
 import us.asciiroth.client.util.Profile;
 import us.asciiroth.client.util.Util;
 
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.user.client.Command;
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;
@@ -131,18 +128,7 @@ public class Game implements HasBoard {
     
     public void init() {
         profile = new Profile();
-        
-        if (profile.isAirProvided()) {
-            Log.get().debug("Using Adobe AIR store");
-            store = new AirStore();            
-        } else if (profile.isGearsProvided()) {
-            Log.get().debug("Using Google Gears store");
-            store = new GearsStore();
-        } else {
-            Log.get().debug("Using temporary in-memory store");
-            store = new MemoryStore();
-        }
-        
+        store = GWT.create(Store.class);
         new LinkBar();
 
         animator = new AnimationManager();

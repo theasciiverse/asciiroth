@@ -184,12 +184,18 @@ public class TerrainUtils {
         return (Terrain)Registry.get().getPiece(key);
     }
 
-    public static void openBox(final Cell cell, final String string, final Item item, Class<?> c) {
-        // Everything here is actually carefully orchestrated. First we show the 
-        // opening effect, then under it we immediately change the terrain so the 
-        // crate cannot be triggered multiple times. The rubble terrain keeps the 
-        // player out until the animation is done. Then the item and a message are 
-        // shown. 
+    /**
+     * Animation and related behavior for opening a crate or chest.
+     * @param cell      the location of the container
+     * @param string    the name of the container
+     * @param item      the item in the container (can be null)
+     * @param c         the class of terrain being opened (Chest or Crate)
+     */
+    public static void openContainer(final Cell cell, final String string, final Item item, Class<?> c) {
+        // First we show the opening effect, then under it we immediately change 
+        // the terrain so the crate cannot be triggered multiple times. The 
+        // rubble terrain keeps the player out until the animation is done. 
+        // Then the item and a message are shown. 
         cell.getEffects().add(new Open(new Command() {
             public void execute() {
                 if (item != null) {

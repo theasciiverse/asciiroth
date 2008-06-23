@@ -15,8 +15,6 @@
  */
 package us.asciiroth.client.ui;
 
-import us.asciiroth.client.util.Profile;
-
 import com.google.gwt.core.client.GWT;
 
 /** Simple logging class. */
@@ -26,32 +24,22 @@ public class Log {
     public static Log get() {
         return instance;
     }
-    
-    public Log() {
-        profile = new Profile();
-    }
-    
-    private Profile profile;
 	
 	public void debug(String message) {
-        if (profile.isHosted()) {
+        if (!GWT.isScript()) {
             GWT.log(message, null);
-        } else if (profile.isFireBug()) {
-            logToFirebug(message);
-        } else if (profile.isAirProvided()) {
-            logToAir(message);
-        } else if (profile.isOpera()) {
-            logToOpera(message);
+        } else {
+            jsDebug(message);
         }
 	}
 	
-	private native void logToFirebug(String message) /*-{
-        $wnd.console.debug(message);
+	private native void jsDebug(String message) /*-{
+	    if ($wnd.console && $wnd.console.firebug) {
+	        $wnd.console.debug(message);
+	    } else if ($wnd.runtime) {
+	        $wnd.air.trace(message);
+	    } else if ($wnd.opera) {
+	        $wnd.opera.postError(message);
+	    }
 	}-*/;
-    private native void logToAir(String message) /*-{
-        $wnd.air.trace(message);
-    }-*/;
-    private native void logToOpera(String message) /*-{
-        $wnd.opera.postError(message);
-    }-*/;
 }

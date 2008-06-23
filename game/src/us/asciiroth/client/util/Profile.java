@@ -15,39 +15,25 @@
  */
 package us.asciiroth.client.util;
 
-import com.google.gwt.core.client.GWT;
 
 public class Profile {
     
-    private boolean fireBugProvided;
     private boolean airProvided;
     private boolean gearsProvided;
-    private boolean operaProvided;
     private String testURL;
     private String testBoardID;
 
     public Profile() {
-        fireBugProvided = detectIsFireBug();
         airProvided = detectIsAir();
-        operaProvided = detectIsOpera();
         gearsProvided = detectGearsProvided();
         testURL = detectTestScenarioURL();
         testBoardID = detectTestBoardID();
-    }
-    public boolean isHosted() {
-        return !GWT.isScript();
-    }
-    public boolean isFireBug() {
-        return fireBugProvided;
     }
     public boolean isAirProvided() {
         return airProvided;
     }
     public boolean isGearsProvided() {
         return gearsProvided;
-    }
-    public boolean isOpera() {
-        return operaProvided;
     }
     public boolean isPersistenceProvided() {
         return (airProvided || gearsProvided);
@@ -83,14 +69,8 @@ public class Profile {
         }
         return null;
     }-*/;
-    private native boolean detectIsFireBug() /*-{
-        return (typeof $wnd.console != "undefined" && typeof $wnd.console.firebug != "undefined");
-    }-*/;
     private native boolean detectIsAir() /*-{
         return (typeof $wnd.runtime != "undefined");
-    }-*/;
-    private native boolean detectIsOpera() /*-{
-        return (typeof $wnd.opera != "undefined");
     }-*/;
     private native boolean detectGearsProvided() /*-{
         return (typeof $wnd.google != "undefined" && typeof $wnd.google.gears != "undefined");

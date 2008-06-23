@@ -32,6 +32,9 @@ import us.asciiroth.client.util.Util;
 
 /**
  * A box that can only be opened with a key of the appropriate color.
+ * However, I would not make the key white, or the chest will be 
+ * indistinguishable from a crate, which just has to be smashed 
+ * open.
  * 
  */
 public class Chest extends AbstractTerrain {
@@ -40,16 +43,16 @@ public class Chest extends AbstractTerrain {
     
     private Chest(Item item, Color color) {
         super(color.getName() + " Chest", PENETRABLE, color, 
-            new Symbol("x", color, null, color, BUILDING_FLOOR));
+            new Symbol("&#8864;", color, null, color, BUILDING_FLOOR));
         this.item = item;
     }
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         event.cancel();
-        Item item = player.getBag().getSelected();
-        if (item instanceof Key) {
-            if (item.getColor() == this.color) {
-                TerrainUtils.openBox(cell, "chest", this.item, Floor.class);
+        Item sel = player.getBag().getSelected();
+        if (sel instanceof Key) {
+            if (sel.getColor() == this.color) {
+                TerrainUtils.openContainer(cell, "chest", item, Floor.class);
             } else {
                 Events.get().fireMessage(cell, "The key is not the right color");
             }
