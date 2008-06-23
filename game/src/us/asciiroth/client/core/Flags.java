@@ -66,9 +66,11 @@ public class Flags {
 
     // Not currently used.
     public static final int BLOCKS_DIAGONALS               = 1 << 24;
+    public static final int DETECT_HIDDEN                  = 1 << 25;
     
     public static final String description(int flags) {
         List<String> list = new ArrayList<String>();
+        addIfPresent(list, flags, DETECT_HIDDEN, "Detect Hidden");
         addIfPresent(list, flags, FIRE_RESISTANT, "Fire Resistant");
         addIfPresent(list, flags, POISONED, "Poisoned");
         addIfPresent(list, flags, PARALYSIS_RESISTANT, "Paralysis Resistant");

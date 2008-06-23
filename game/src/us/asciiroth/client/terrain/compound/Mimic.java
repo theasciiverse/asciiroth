@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain.compound;
 
+import static us.asciiroth.client.core.Flags.DETECT_HIDDEN;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -83,9 +84,8 @@ public class Mimic extends Decorator implements TerrainProxy {
     }
     @Override
     public void onAdjacentTo(Context context, Cell cell) {
-        Item item = context.getPlayer().getBag().getSelected();
-        if (item instanceof GlassEye) {
-            Events.get().fireRerender(cell, this, terrain.getSymbol());    
+        if (context.getPlayer().is(DETECT_HIDDEN)) {
+            Events.get().fireRerender(cell, this, terrain.getSymbol());
         }
     }
     @Override

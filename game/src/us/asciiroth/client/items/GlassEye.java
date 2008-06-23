@@ -16,6 +16,7 @@
 package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.MEDIUMSPRINGGREEN;
+import static us.asciiroth.client.core.Flags.DETECT_HIDDEN;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Context;
@@ -34,10 +35,12 @@ public class GlassEye extends AbstractItem {
     }
     @Override
     public void onSelect(Context context, Cell cell) {
+        context.getPlayer().add(DETECT_HIDDEN);
         AgentUtils.updateAdjacent(context);
     }
     @Override
     public void onDeselect(Event event, Cell cell) {
+        event.getPlayer().remove(DETECT_HIDDEN);
         AgentUtils.updateAdjacent(event);
     }
     @Override
@@ -50,7 +53,7 @@ public class GlassEye extends AbstractItem {
     }
     @Override
     public void onUse(Event event) {
-        event.cancel("Just wield it (hold it up and look through it...)");
+        event.cancel("Just holding it brings power (look at your flags)");
     }
 
     /** Type serializer. */

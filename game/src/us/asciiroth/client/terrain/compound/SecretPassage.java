@@ -24,8 +24,8 @@ import us.asciiroth.client.terrain.Floor;
 import us.asciiroth.client.terrain.Wall;
 
 /**
- * A very commonly-requested kind of mimic, by my son, Corwin. ;-) It looks like 
- * wall but actually it's a corridor. 
+ * A very common kind of mimic, it looks like wall 
+ * but actually it's a corridor. 
  */
 public class SecretPassage extends Mimic {
 

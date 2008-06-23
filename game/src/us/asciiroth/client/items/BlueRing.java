@@ -44,7 +44,6 @@ public class BlueRing extends AbstractItem {
     @Override
     public void onSelect(Context context, Cell cell) {
         context.getPlayer().add(WATER_RESISTANT);
-        // context.getPlayer().getFlags().add(Flags.WATER_RESISTANT, true);
     }
     @Override
     public void onDeselect(Event event, Cell cell) {
@@ -52,7 +51,6 @@ public class BlueRing extends AbstractItem {
             event.cancel("You can't swim. You've got to keep the ring on.");
         } else {
             event.getPlayer().remove(WATER_RESISTANT);
-            // event.getPlayer().getFlags().remove(Flags.WATER_RESISTANT);event.getPlayer().getFlags().remove(Flags.WATER_RESISTANT);
         }
     }
     @Override
