@@ -33,7 +33,7 @@
             <jvmarg value="-Xms1024m"/>
             <classpath refid="classpath"/>
             <arg value="-style"/>
-            <arg value="OBF"/>
+            <arg value="DETAILED"/>
             <arg value="-out"/>
             <arg value="${app.dir}"/>
             <arg value="${app.entry.class}"/>

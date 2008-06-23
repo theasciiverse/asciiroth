@@ -7,6 +7,7 @@ import static us.asciiroth.client.core.Color.NEARBLACK;
 import static us.asciiroth.client.core.Color.WHITE;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.TRAVERSABLE;
+import us.asciiroth.client.agents.Boulder;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -73,7 +74,9 @@ public class Gate extends AbstractTerrain {
     }
     @Override
     public void onAgentEnter(Event event, Agent agent, Cell cell, Direction dir) {
-        if (state == State.OFF) {
+        if (agent instanceof Boulder) {
+            event.cancel(cell, "It's too big.");
+        } else if (state == State.OFF) {
             Terrain t = TerrainUtils.getTerrainOtherState(this, state);
             cell.setTerrain(t);
             event.cancel();

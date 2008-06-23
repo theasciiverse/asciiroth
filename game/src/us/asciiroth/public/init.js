@@ -33,13 +33,10 @@ if (window.runtime)
     air.trace = window.runtime.trace;
     air.navigateToURL = window.runtime.flash.net.navigateToURL;
     air.sendToURL = window.runtime.flash.net.sendToURL;
-
-    // file
     air.File = window.runtime.flash.filesystem.File;
     air.FileStream = window.runtime.flash.filesystem.FileStream;
     air.FileMode = window.runtime.flash.filesystem.FileMode;
-    
-    // net
+    air.Event = window.runtime.flash.events.Event;
     air.FileFilter = window.runtime.flash.net.FileFilter;
 
     // data
