@@ -25,11 +25,9 @@ import us.asciiroth.client.event.Events;
 import us.asciiroth.client.ui.ErrorDialog;
 import us.asciiroth.client.util.Profile;
 import us.asciiroth.client.util.Util;
-import us.asciiroth.editor.client.store.AirEditorStore;
 import us.asciiroth.editor.client.store.EditorStore;
 import us.asciiroth.editor.client.store.FilePathCallback;
 import us.asciiroth.editor.client.store.LoadCallback;
-import us.asciiroth.editor.client.store.MemoryEditorStore;
 import us.asciiroth.editor.client.ui.ApplicationBar;
 import us.asciiroth.editor.client.ui.BrushPalette;
 import us.asciiroth.editor.client.ui.InstancePalette;
@@ -37,6 +35,7 @@ import us.asciiroth.editor.client.ui.MetadataDialog;
 import us.asciiroth.editor.client.ui.SaveFirstDialog;
 import us.asciiroth.editor.client.ui.TypePalette;
 
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.http.client.URL;
 import com.google.gwt.user.client.Command;
 import com.google.gwt.user.client.DOM;
@@ -54,11 +53,7 @@ public class Editor implements HasBoard {
     }
     public void init() {
         profile = new Profile();
-        if (profile.isAirProvided()) {
-            store = new AirEditorStore();    
-        } else {
-            store = new MemoryEditorStore();
-        }
+        store = GWT.create(EditorStore.class);
         
         brushPalette = new BrushPalette();
         typePalette = new TypePalette();

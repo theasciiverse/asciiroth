@@ -5,10 +5,20 @@
 	<inherits name="com.google.gwt.json.JSON"/>
 	<inherits name="us.asciiroth.LaunchNoEntry"/>
 	
-	<entry-point class='us.asciiroth.editor.client.Launch'/>
-
-    <public path="public"/>
-
+	<define-property name="editorPersistType" values="air,memory"/>
 	
-	<stylesheet src="asciiroth-editor.css"/>
+	<property-provider name="editorPersistType"><![CDATA[
+		return (typeof window.runtime != "undefined") ? "air" : "memory";
+	]]></property-provider>
+	
+	<replace-with class="us.asciiroth.editor.client.store.AirEditorStore">
+		<when-type-is class="us.asciiroth.editor.client.store.EditorStore"/>
+		<when-property-is name="editorPersistType" value="air"/>
+	</replace-with>
+	<replace-with class="us.asciiroth.editor.client.store.MemoryEditorStore">
+		<when-type-is class="us.asciiroth.editor.client.store.EditorStore"/>
+		<when-property-is name="editorPersistType" value="memory"/>
+	</replace-with>
+	
+	<entry-point class='us.asciiroth.editor.client.Launch'/>
 </module>
