@@ -78,7 +78,7 @@ public class InstancePalette extends VerticalPanel {
                 String key = reg.getKey(cell.getTerrain());
                 createInstance(key);
                 
-                for (Bag<Item>.Entry<Item> entry : cell.getBag().asEntryList()) {
+                for (Bag.Entry<Item> entry : cell.getBag().asEntryList()) {
                     key = reg.getKey(entry.getPiece());
                     createInstance(key);
                 }

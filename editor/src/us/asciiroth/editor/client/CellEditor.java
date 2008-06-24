@@ -99,7 +99,7 @@ public class CellEditor extends CenteredPopupPanel {
             grid.removeRow(grid.getRowCount()-1);    
         }
         addRow(cell, cell.getTerrain(), 1);
-        for (Bag<Item>.Entry<Item> entry : cell.getBag().asEntryList()) {
+        for (Bag.Entry<Item> entry : cell.getBag().asEntryList()) {
             addRow(cell, entry.getPiece(), entry.getCount());
         }
         if (cell.getAgent() != null) {
