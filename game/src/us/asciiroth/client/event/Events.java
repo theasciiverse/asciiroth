@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.PlayerBag;
@@ -193,13 +194,13 @@ public class Events {
     }
     /**
      * Fire a flags changed event and notify listeners.
-     * @param flags
+     * @param agent
      */
-    public void fireFlagsChanged(int flags) {
+    public void fireFlagsChanged(Agent agent) {
         if (flagsListeners != null) {
             for (int i=0; i < flagsListeners.size(); i++) {
                 FlagsListener listener = (FlagsListener)flagsListeners.get(i);
-                listener.onFlagsChanged(flags);
+                listener.onFlagsChanged(agent);
             }
         }
     }

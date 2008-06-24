@@ -20,14 +20,15 @@ package us.asciiroth.client.core;
  * Items, Agents, and effects. The first three are immutable and declared in the 
  * JSON-based map files. The fourth time, effects, are an extension of the implementation 
  * of animation in the game and they implement certain game features like thrown or 
- * shot items. They have state, they are created in the code, and effect are not actually
- * saved. They are either allowed to play out before a save occurs, or they are just ignored, 
- * depending on what makes sense.
+ * shot items. Unlike the other three pieces, effects have state, they are created by 
+ * the game engine (not placed using the map editor), and they are not saved. Some, like 
+ * thrown items, will even delay a board save until they are played out. 
  * <p>
  * All pieces are immutable. Their state is passed in via their constructor, their member 
  * fields are final, and they transform the board by replacing themselves with other 
  * pieces with different state. So all floor instances are the same instance, for example. 
- * All pieces are cached in the Registry and retrieved via their key. 
+ * This allows pieces to be efficiently cached by the Registry, and retrieved by a key 
+ * that describes the entire state of the piece. 
  * <p>
  * All pieces should have a public member field named SERIALIZER that implements a Serializer
  * for the piece (a class that can convert it back and forth from a string that is 
@@ -60,9 +61,10 @@ public interface Piece {
      */
     public Color getColor();
     /**
-t     * Does this piece have the indicated flag?
+     * Does this piece have the indicated bit flag?
      * @param flag
      * @return  true if piece has the flag
+     * @see us.asciiroth.client.core.Flags
      */
     public boolean is(int flag);
     
@@ -70,6 +72,7 @@ t     * Does this piece have the indicated flag?
      * Does this piece not have the indicated flag?
      * @param flag
      * @return  true if piece does not have the flag
+     * @see us.asciiroth.client.core.Flags
      */
     public boolean not(int flag);
 }

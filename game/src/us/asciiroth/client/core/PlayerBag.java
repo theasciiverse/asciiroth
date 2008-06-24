@@ -125,7 +125,7 @@ public class PlayerBag extends Bag<Item> {
     public void moveSelectedUp() {
         if (selected.getPiece() != PlayerBag.EMPTY_HANDED) {
             int index = entries.indexOf(selected);
-            Bag<Item>.Entry<Item> entry = entries.remove(index);
+            Bag.Entry<Item> entry = entries.remove(index);
             index -= 1;
             if (index < 1) {
                 index = entries.size();
@@ -137,7 +137,7 @@ public class PlayerBag extends Bag<Item> {
     public void moveSelectedDown() {
         if (selected.getPiece() != PlayerBag.EMPTY_HANDED) {
             int index = entries.indexOf(selected);
-            Bag<Item>.Entry<Item> entry = entries.remove(index);
+            Bag.Entry<Item> entry = entries.remove(index);
             index += 1;
             if (index > entries.size()) {
                 index = 1;
@@ -148,7 +148,7 @@ public class PlayerBag extends Bag<Item> {
     }
     public void selectFirstWeapon() {
         for (int i = 1; i < entries.size(); i++) {
-            Bag<Item>.Entry<Item> entry = entries.get(i);
+            Bag.Entry<Item> entry = entries.get(i);
             if (entry.getPiece().is(WEAPON)) {
                 changeSelection(i);
                 break;

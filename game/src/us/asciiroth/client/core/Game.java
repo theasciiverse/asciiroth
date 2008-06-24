@@ -418,7 +418,11 @@ public class Game implements HasBoard {
     }
     
     public void setToThrowItem() {
-        Events.get().fireMessage(board.getCurrentCell(), "Throw in what direction?");
+        if (player.getBag().getSelected() != PlayerBag.EMPTY_HANDED) {
+            Events.get().fireMessage(board.getCurrentCell(), "Throw in what direction?");    
+        } else {
+            inputManager.processNextAction();
+        }
     }
     
     public void throwItem(Direction direction) {
@@ -675,7 +679,7 @@ public class Game implements HasBoard {
         Cell cell = board.getCurrentCell();
         Bag<Item> bag = cell.getBag();
         if (bag.size() > 1) {
-            List<Bag<Item>.Entry<Item>> entries = bag.asEntryList();
+            List<Bag.Entry<Item>> entries = bag.asEntryList();
             entries.add(entries.remove(0));
         }
     }

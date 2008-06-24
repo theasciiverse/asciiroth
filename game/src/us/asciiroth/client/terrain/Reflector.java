@@ -16,6 +16,7 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.SILVER;
+import static us.asciiroth.client.core.Flags.ETHEREAL;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -56,7 +57,7 @@ public class Reflector extends AbstractTerrain implements ColorListener {
     private final Direction direction;
     
     public Reflector(Direction direction, Color color) {
-        super("Reflector", 0, color, 
+        super("Reflector", ETHEREAL, color, 
             (direction == Direction.NORTH) ? new Symbol("|", color, SILVER) :
             (direction == Direction.NORTHEAST) ? new Symbol("/", color, SILVER) :
             (direction == Direction.EAST) ? new Symbol("&#151;", color, SILVER) :

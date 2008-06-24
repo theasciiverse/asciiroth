@@ -73,7 +73,7 @@ public class Player implements Agent, Animated {
         this.flags = (TERRESTRIAL | NOT_EDITABLE | ORGANIC | PLAYER);
         
         // For IM to update key status
-        Events.get().fireFlagsChanged(flags);
+        Events.get().fireFlagsChanged(this);
 	}
     // The player as game state store
     public boolean is(int flag) {
@@ -84,11 +84,11 @@ public class Player implements Agent, Animated {
     }
     public void add(int flag) { 
         flags |= flag;
-        Events.get().fireFlagsChanged(flags);
+        Events.get().fireFlagsChanged(this);
     }
     public void remove(int flag) { 
         flags &= ~flag; 
-        Events.get().fireFlagsChanged(flags);
+        Events.get().fireFlagsChanged(this);
     }
     public int getFlags() {
         return flags;

@@ -152,17 +152,17 @@ public class Bag<T extends Piece> {
      * An entry in the bag. An entry keeps track of the number of items in
      * the bag when there is more than one.
      *
-     * @param <P>
+     * @param <T>
      */
-    public class Entry<P extends Piece> {
-        private P piece;
+    public static class Entry<T extends Piece> {
+        private T piece;
         private int count;
         
         /** Constructor.
          * 
          * @param piece
          */
-        protected Entry(P piece) {
+        protected Entry(T piece) {
             if (piece == null) {
                 throw new RuntimeException("Bag.Entry created with null piece");
             }
@@ -173,8 +173,8 @@ public class Bag<T extends Piece> {
          * Get the item.
          * @return      the item.
          */
-        public P getPiece() { return piece; }
-        public void setPiece(P piece) { this.piece = piece; }
+        public T getPiece() { return piece; }
+        public void setPiece(T piece) { this.piece = piece; }
         /**
          * Get the number of items in the bag.
          * @return      the number of items in the bag

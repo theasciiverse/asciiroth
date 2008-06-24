@@ -31,20 +31,11 @@ public class PlayerWriter extends WriterBase {
         addNumber(b, PlayerReader.X_KEY, x);
         addNumber(b, PlayerReader.Y_KEY, y);
         
-        /*
-        JSONObject flags = new JSONObject();
-        for (Iterator<String> i = player.getFlags().iterator(); i.hasNext();) {
-            String flag = i.next();
-            boolean visible = player.getFlags().isVisible(flag);
-            addBoolean(flags, flag, visible);
-        }
-        b.put(PlayerReader.FLAGS_KEY, flags);
-        */
         String flags = Long.toString(player.getFlags());
         addString(b, PlayerReader.FLAGS_KEY, flags);
         
         JSONObject bag = new JSONObject();
-        for (Bag<Item>.Entry<Item> entry : player.getBag().asEntryList()) {
+        for (Bag.Entry<Item> entry : player.getBag().asEntryList()) {
             if (!(entry.getPiece() instanceof EmptyHanded)) {
                 String key = Registry.get().getKey(entry.getPiece());
                 addNumber(bag, key, entry.getCount());    

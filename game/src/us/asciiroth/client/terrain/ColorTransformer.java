@@ -49,7 +49,7 @@ public class ColorTransformer extends AbstractTerrain {
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         StringBuffer sb = new StringBuffer();
-        for (Bag<Item>.Entry<Item> entry : player.getBag().asEntryList()) {
+        for (Bag.Entry<Item> entry : player.getBag().asEntryList()) {
             Item item = entry.getPiece();
             if (item.getColor() == color) {
                 sb.append(item.getName() + " changes to the color " + toColor.getName()+ "<br/>");

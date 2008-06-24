@@ -17,8 +17,8 @@ package us.asciiroth.client.ui;
 
 import static us.asciiroth.client.core.Flags.PARALYZED;
 import static us.asciiroth.client.core.Flags.TURNED_TO_STONE;
+import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
-import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.event.FlagsListener;
@@ -126,10 +126,9 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     public void onGameResumed() {
         timer.scheduleRepeating(1000);
     }
-	public void onFlagsChanged(int flags) {
+	public void onFlagsChanged(Agent agent) {
 		// The only issue is that when you start a new game, this isn't reset.
-		limitedToGameCommands = 
-		    (Flags.is(flags, PARALYZED) || Flags.is(flags, TURNED_TO_STONE));
+		limitedToGameCommands = (agent.is(PARALYZED) || agent.is(TURNED_TO_STONE));
 	}
 
     @Override

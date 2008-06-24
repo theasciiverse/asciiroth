@@ -177,7 +177,7 @@ public class Cell {
     
     public void onSteppedOn(Event event, Cell agentLoc, Agent agent) {
         ItemBag bag = getBag();
-        for (Bag<Item>.Entry<Item> entry : bag.asEntryList()) {
+        for (Bag.Entry<Item> entry : bag.asEntryList()) {
             entry.getPiece().onSteppedOn(event, agentLoc, agent);
         }
     }

@@ -77,7 +77,7 @@ public class BoardWriter extends WriterBase {
                 }
                 
                 // Items
-                for (Bag<Item>.Entry<Item> entry : cell.getBag().asEntryList()) {
+                for (Bag.Entry<Item> entry : cell.getBag().asEntryList()) {
                     for (int j=0; j < entry.getCount(); j++) {
                         JSONObject obj = new JSONObject();
                         obj.put(BoardReader.X_KEY, new JSONNumber(cell.getX()));

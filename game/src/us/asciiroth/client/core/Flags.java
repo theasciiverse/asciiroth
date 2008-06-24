@@ -23,51 +23,69 @@ import java.util.List;
  * In order to make effective use of proxies, limited use can be made of the
  * instanceof operator. Instead, flags are assigned to pieces to flag basic
  * characteristics of the piece.
- * <p>
- * A bitmask wrapper for managing the flags of a piece. I'm hoping the GWT
- * compiler just compiles this away.
- * <p>
- * This may be incorporated into the Piece/AbstractPiece classes. It's a lot of
- * rework, and overlaps with flags.
  * 
  */
 public class Flags {
+    /** This piece is the player (or a proxy for the player). */
     public static final int PLAYER                         = 1 << 0;
+    /** This piece represents ground or it is an agent that can only move on the ground. */
     public static final int TERRESTRIAL                    = 1 << 1;
     
+    /** This terrain is traversable by agents. */
     public static final int TRAVERSABLE                    = 1 << 2; /* Allows travel through */
+    /** Thrown items can fly over this terrain. */ 
     public static final int PENETRABLE                     = 1 << 3; /* Allows throwing through/over. */
-    public static final int ETHEREAL                       = 1 << 4; /* Stuff that falls on it disappears. */
-    
+    /** Items dropped on this terrain will disappear, rather than falling to the ground. */
+    public static final int ETHEREAL                       = 1 << 4;
+    /** This piece represents water, or an agent that can only move in water. */
     public static final int AQUATIC                        = (1 << 5) | PENETRABLE | ETHEREAL;
+    /** This piece represents lava, or an agent that can only move in lava. */
     public static final int LAVITIC                        = (1 << 6) | PENETRABLE | ETHEREAL;
+    /** This agent can fly. */
     public static final int FLIER                          = 1 << 7;
-    
+    /** This piece should not be available in the map editor. */
     public static final int NOT_EDITABLE                   = 1 << 8;
-    
+    /** This item is a form of ammunition (it is shot from another item marked as a RANGED_WEAPON. */
     public static final int AMMUNITION                     = 1 << 9;
+    /** This item is a weapon. */
     public static final int WEAPON                         = 1 << 10;
+    /** This item is a melee weapon. */
     public static final int MELEE_WEAPON                   = (1 << 11) | WEAPON;
+    /** This item is a ranged weapon. It should return an item of type ammunition from the 
+     * event <code>onFire</code>
+     */
     public static final int RANGED_WEAPON                  = (1 << 12) | WEAPON;
+    /** This agent likes bones. It'll be distracted from chasing the player to chase a bone instead. */
     public static final int BONE_EATER						= 1 << 13;
-    
+    /** This agent is organic, and can be effected by fire. */
     public static final int ORGANIC                        = 1 << 14;
-    
+    /** This agent is pushable. */
     public static final int PUSHABLE                       = 1 << 15;
-    
+    /** This is a quality imparted to the player that makes him or her resistant to lava and fire. */
     public static final int FIRE_RESISTANT                 = 1 << 16;
+    /** This is a quality imparted to the player that makes him or her able to travel in water. */
     public static final int WATER_RESISTANT                = 1 << 17;
+    /** This is a quality imparted to the player that makes him or her resistant to theft attacks. */
     public static final int THEFT_RESISTANT                = 1 << 18;
+    /** This is a quality imparted to the player that makes him or her resistant to poisoning. */
     public static final int POISON_RESISTANT               = 1 << 19; 
+    /** This is a quality imparted to the player that makes him or her resistant to paralysis. */
     public static final int PARALYSIS_RESISTANT            = 1 << 20;
-    public static final int POISONED                       = 1 << 21; 
+    /** The player is poisoned (cannot heal until the poisoning is removed). */
+    public static final int POISONED                       = 1 << 21;
+    /** The agent has been turned to stone. */
     public static final int TURNED_TO_STONE                = 1 << 22;
+    /** The agent has been paralyzed. */
     public static final int PARALYZED                      = 1 << 23;
-
-    // Not currently used.
-    public static final int BLOCKS_DIAGONALS               = 1 << 24;
-    public static final int DETECT_HIDDEN                  = 1 << 25;
+    /** This is a quality imparted to the player that makes him or her able to see hidden things. */
+    public static final int DETECT_HIDDEN                  = 1 << 24;
     
+    /**
+     * Generates the description of those flags that are visible to the player, that are
+     * displayed in the "Flags" section of the game interface.  
+     * @param flags
+     * @return  a string representation of those flags visible to the player
+     */
     public static final String description(int flags) {
         List<String> list = new ArrayList<String>();
         addIfPresent(list, flags, DETECT_HIDDEN, "Detect Hidden");
@@ -91,16 +109,9 @@ public class Flags {
         }
         return sb.toString();
     }
-    
     private static void addIfPresent(List<String> list, int flags, int flag, String label) {
         if ((flags & flag) == flag) {
             list.add(label);
         }
-    }
-    public static boolean is(int flags, int flag) {
-        return ((flags & flag) == flag);
-    }
-    public static boolean not(int flags, int flag) {
-        return ((flags & flag) != flag);
     }
 }

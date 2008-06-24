@@ -91,10 +91,10 @@ public class InventoryPalette extends Palette implements InventoryListener {
         }
         end = (end > total) ? total : end;
         
-        List<Bag<Item>.Entry<Item>> entries = bag.asEntryList();
+        List<Bag.Entry<Item>> entries = bag.asEntryList();
         for (int i=start; i < end; i++) {
             final int j = i;
-            Bag<Item>.Entry<Item> entry = entries.get(i);
+            Bag.Entry<Item> entry = entries.get(i);
             HTML html = new HTML(Util.renderSymbolAndLabel(false, entry.getPiece(), entry.getCount()));
             html.setStyleName(bag.isSelected(entry) ? "selectedItem" : "notSelectedItem");
             html.addClickListener(new ClickListener() {

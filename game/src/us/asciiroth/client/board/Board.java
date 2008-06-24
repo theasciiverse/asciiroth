@@ -214,7 +214,7 @@ public class Board {
             for (int x=0; x < Board.COLUMNS; ++x) {
                 Cell cell = cells[x][y];
                 if (!cell.hasNoEffects()) {
-                    for (Bag<Effect>.Entry<Effect> entry : cell.getEffects().asEntryList()) {
+                    for (Bag.Entry<Effect> entry : cell.getEffects().asEntryList()) {
                         Effect effect = entry.getPiece();
                         if (!effect.isTransient()) {
                             return true;

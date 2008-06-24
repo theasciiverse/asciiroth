@@ -36,9 +36,10 @@ public class Gate extends AbstractTerrain {
      * @param state
      */
     public Gate(State state) {
-        super("Gate", (TRAVERSABLE | PENETRABLE), state.isOff() ?
-            new Symbol("#", WHITE, null, BLACK, BUILDING_FLOOR) : 
-            new Symbol("#", NEARBLACK, null, BUILDING_WALL, BUILDING_FLOOR)
+        super("Gate", (TRAVERSABLE | PENETRABLE), 
+            state.isOff() ? new Symbol("#", WHITE, null, BLACK, BUILDING_FLOOR) : 
+            state.isOn() ? new Symbol("#", NEARBLACK, null, BUILDING_WALL, BUILDING_FLOOR) :
+            null
         );
         this.state = state;
     }

@@ -53,18 +53,18 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
     
     public boolean canEnter(Agent agent, Cell cell, Direction direction) {
         return (
-             cell.getTerrain().is(TRAVERSABLE) ||
-            (cell.getTerrain().is(PENETRABLE) && agent.is(FLIER)) ||     
-            (cell.getTerrain().is(LAVITIC) && agent.is(LAVITIC)) ||
-            (cell.getTerrain().is(AQUATIC) && agent.is(AQUATIC))
+             is(TRAVERSABLE) ||
+            (is(PENETRABLE) && agent.is(FLIER)) ||     
+            (is(LAVITIC) && agent.is(LAVITIC)) ||
+            (is(AQUATIC) && agent.is(AQUATIC))
         );
     }
     public boolean canExit(Agent agent, Cell cell, Direction direction) {
         return (
-             cell.getTerrain().is(TRAVERSABLE) ||
-            (cell.getTerrain().is(PENETRABLE) && agent.is(FLIER)) ||     
-            (cell.getTerrain().is(LAVITIC) && agent.is(LAVITIC)) ||
-            (cell.getTerrain().is(AQUATIC) && agent.is(AQUATIC))
+             is(TRAVERSABLE) ||
+            (is(PENETRABLE) && agent.is(FLIER)) ||     
+            (is(LAVITIC) && agent.is(LAVITIC)) ||
+            (is(AQUATIC) && agent.is(AQUATIC))
         );
     }
     public void onDrop(Event event, Cell itemLoc, Item item) {
@@ -74,21 +74,21 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
     }
     
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
-        if (cell.getTerrain().is(LAVITIC) && player.is(FIRE_RESISTANT) || 
-            cell.getTerrain().is(AQUATIC) && player.is(WATER_RESISTANT)) {
+        if (is(LAVITIC) && player.is(FIRE_RESISTANT) || 
+            is(AQUATIC) && player.is(WATER_RESISTANT)) {
             return;
         }
-        if (cell.getTerrain().not(TRAVERSABLE)) {
+        if (not(TRAVERSABLE)) {
             event.cancel();
         }
     }
     public void onExit(Event event, Player player, Cell cell, Direction dir) {
-        if (cell.getTerrain().is(LAVITIC) && player.is(FIRE_RESISTANT) || 
-            cell.getTerrain().is(AQUATIC) && player.is(WATER_RESISTANT)) {
+        if (is(LAVITIC) && player.is(FIRE_RESISTANT) || 
+            is(AQUATIC) && player.is(WATER_RESISTANT)) {
             return;
         }
         // Certain classes like cave entrance and stairs override this very general behavior
-        if (cell.getTerrain().not(TRAVERSABLE) || dir.isVertical()) {
+        if (not(TRAVERSABLE) || dir.isVertical()) {
             event.cancel();
         }
     }
@@ -103,7 +103,7 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
         }
     }
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
-        if (cell.getTerrain().not(PENETRABLE)) {
+        if (not(PENETRABLE)) {
             event.cancel();
         }
     }
