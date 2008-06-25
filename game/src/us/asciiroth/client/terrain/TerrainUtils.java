@@ -24,6 +24,7 @@ import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Direction;
+import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.State;
@@ -207,5 +208,14 @@ public class TerrainUtils {
             }
         }));
         cell.setTerrain((Terrain)Registry.get().getPiece(c));
+    }
+    public static boolean isOpening(Cell cell) {
+        for (int i=0; i < cell.getEffects().size(); i++) {
+            Effect e = cell.getEffects().get(i);
+            if (e instanceof Open) {
+                return true;
+            }
+        }
+        return false;
     }
 }

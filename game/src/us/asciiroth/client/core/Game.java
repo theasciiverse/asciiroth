@@ -400,12 +400,14 @@ public class Game implements HasBoard {
     }
     
     public void shoot(Cell agentLoc, Agent agent, Item ammo, Targeting targeting) {
+        // Duration d = new Duration();
         Direction dir = AgentUtils.getDirectionToCellRangeLimited(
             agentLoc, board.getCurrentCell(), targeting);
         if (dir != null) {
             Event event = createEvent();
             shoot(event, agentLoc, agent, ammo, dir);
         }
+        // Log.get().debug(agent.getName(), "shoot time", Integer.toString(d.elapsedMillis()));
     }
 
     public void shoot(Event event, Cell agentLoc, Agent agent, Item ammo, Direction dir) {
@@ -446,11 +448,13 @@ public class Game implements HasBoard {
     }
     
     public void agentMove(Cell agentLoc, Agent agent, Targeting targeting) {
+        // Duration d = new Duration();
         Direction direction = AgentUtils.findPathToTarget(agentLoc, agent, targeting);
         if (direction != null) {
             Event event = createEvent();
             agentMove(event, agentLoc, agent, direction);
         }
+        // Log.get().debug(agent.getName(), "move time", Integer.toString(d.elapsedMillis()));
     }
     
     public void agentMove(Event event, Cell agentLoc, Agent agent, Direction direction) {

@@ -15,10 +15,6 @@
  */
 package us.asciiroth.client.ui;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Player;

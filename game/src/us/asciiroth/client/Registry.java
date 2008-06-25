@@ -116,6 +116,7 @@ import us.asciiroth.client.terrain.ColorTransformer;
 import us.asciiroth.client.terrain.Crate;
 import us.asciiroth.client.terrain.Dirt;
 import us.asciiroth.client.terrain.Door;
+import us.asciiroth.client.terrain.EmptyChest;
 import us.asciiroth.client.terrain.EuclideanEngine;
 import us.asciiroth.client.terrain.EuclideanTransporter;
 import us.asciiroth.client.terrain.Exchanger;
@@ -406,6 +407,7 @@ public class Registry {
         add(Dirt.class, Dirt.SERIALIZER);
         add(Door.class, Door.SERIALIZER);
         add(DualTerrain.class, DualTerrain.SERIALIZER);
+        add(EmptyChest.class, EmptyChest.SERIALIZER);
         add(Equipper.class, Equipper.SERIALIZER);
         add(EuclideanEngine.class, EuclideanEngine.SERIALIZER);
         add(EuclideanTransporter.class, EuclideanTransporter.SERIALIZER);

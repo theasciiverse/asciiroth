@@ -70,6 +70,7 @@ public class KeySwitch extends AbstractTerrain {
             if (item.getColor() == color) {
                 TerrainUtils.toggleCellState(cell, state);
                 event.getBoard().fireColorEvent(event, color);
+                player.getBag().remove(item);
             } else {
                 Events.get().fireMessage(cell, "That key is the wrong color");
             }

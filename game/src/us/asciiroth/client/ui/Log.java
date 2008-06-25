@@ -25,11 +25,16 @@ public class Log {
         return instance;
     }
 	
-	public void debug(String message) {
+	public void debug(String... message) {
+	    // dispensing with StringBuilder, I don't think it really matters
+	    String msg = "";
+	    for (int i=0, len = message.length; i < len; i++) {
+	        msg += ((i > 0) ? " " : "") + message[i];
+	    }
         if (!GWT.isScript()) {
-            GWT.log(message, null);
+            GWT.log(msg, null);
         } else {
-            jsDebug(message);
+            jsDebug(msg);
         }
 	}
 	

@@ -52,7 +52,8 @@ public class Chest extends AbstractTerrain {
         Item sel = player.getBag().getSelected();
         if (sel instanceof Key) {
             if (sel.getColor() == this.color) {
-                TerrainUtils.openContainer(cell, "chest", item, Floor.class);
+                TerrainUtils.openContainer(cell, "chest", item, EmptyChest.class);
+                player.getBag().remove(sel);
             } else {
                 Events.get().fireMessage(cell, "The key is not the right color");
             }
