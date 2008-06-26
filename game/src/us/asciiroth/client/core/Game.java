@@ -221,6 +221,7 @@ public class Game implements HasBoard {
         if (mainMenu == null) {
             mainMenu = new MainMenu();    
         }
+        loading.getStyle().setProperty("visibility", "hidden");
         mainMenu.display();
     }
     public void testGame() {
