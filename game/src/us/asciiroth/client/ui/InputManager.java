@@ -103,6 +103,7 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     
 	public InputManager() {
         super();
+        setStyleName("n-inputManager");
         final InputManager that = this;
         timer = new Timer() {
             @Override
@@ -110,7 +111,7 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
                 that.setFocus(true);
             }
         };
-        sinkEvents( Event.ONBLUR & Event.ONKEYDOWN ); 
+        sinkEvents( Event.ONKEYDOWN ); 
         RootPanel.get().add(this);
 	}
 	
@@ -124,6 +125,7 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
         timer.cancel();
     }
     public void onGameResumed() {
+        setFocus(true);
         timer.scheduleRepeating(1000);
     }
 	public void onFlagsChanged(Agent agent) {
@@ -146,14 +148,21 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
         }
 	}
     
+    public void clearActionBuffer() {
+        charCode = -1;
+        isThrowCommand = false;
+        // isSpecialCommand = false;
+    }
+    
     public void processNextAction() {
         // Need to prevent timers from trying to execute the same action twice, 
         // and need to clear the action so it isn't executed over and over.
         if (charCode == -1) {
             return;
         }
+        
         int tempCharCode = charCode;
-        charCode = -1;
+        charCode = -1; // not a clear action buffer as we still need throw state
         
         Events.get().fireClearCurrentCell();
         if (isThrowCommand && !limitedToGameCommands) {

@@ -8,6 +8,7 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
 /**
@@ -31,23 +32,17 @@ public class Cliff extends Decorator {
     }
     @Override
     public boolean canEnter(Agent agent, Cell cell, Direction direction) {
-        boolean b = super.canEnter(agent, cell, direction);
-        if (b) {
-            b = (cell.getAdjacentCell(direction.getReverseDirection())
-                    .getApparentTerrain() != this.terrain);
-        }
-        return b;
+        return (super.canEnter(agent, cell, direction) && 
+                cell.getApparentTerrain() != this.terrain);
     }
     @Override
     public boolean canExit(Agent agent, Cell cell, Direction direction) {
-        boolean b = super.canExit(agent, cell, direction);
-        if (b) {
-            b = (cell.getApparentTerrain() != this.terrain);
-        }
-        return b;
+        return (super.canExit(agent, cell, direction) && 
+               cell.getApparentTerrain() != this.terrain);
     }
     @Override
     public void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
+        Log.get().debug("Test");
         if (cell.getApparentTerrain() != this.terrain) {
             event.cancel("It's too steep to climb up here.");
         }

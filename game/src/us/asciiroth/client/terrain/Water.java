@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.OCEAN;
 import static us.asciiroth.client.core.Flags.AQUATIC;
 import us.asciiroth.client.core.Serializer;
@@ -26,7 +27,7 @@ public class Water extends AbstractTerrain {
     
     /** Constructor. Public so it can be used in examples. */
     public Water() {
-        super("Water", AQUATIC, new Symbol("&#160;", null, OCEAN));
+        super("Water", AQUATIC, new Symbol("&#160;", NONE, OCEAN));
     }
     
     /** Type serializer. */

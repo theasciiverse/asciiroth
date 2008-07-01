@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.OCEAN;
 import static us.asciiroth.client.core.Flags.AQUATIC;
 import static us.asciiroth.client.core.Flags.WATER_RESISTANT;
@@ -34,7 +35,7 @@ public class Ocean extends AbstractTerrain {
     
     /** Constructor. */
     protected Ocean() {
-        super("Ocean", AQUATIC, new Symbol("&#160;", null, OCEAN));
+        super("Ocean", AQUATIC, new Symbol("&#160;", NONE, OCEAN));
     }
     
     protected Ocean(Symbol symbol) {

@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.SKYBLUE;
 import static us.asciiroth.client.core.Flags.ETHEREAL;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
@@ -30,7 +31,7 @@ public class Sky extends AbstractTerrain {
 
     private Sky() {
         super("Sky", (ETHEREAL | PENETRABLE), 
-            new Symbol("&#160", null, SKYBLUE));
+            new Symbol("&#160", NONE, SKYBLUE));
     }
     /** Type serializer. */
     public static final Serializer<Sky> SERIALIZER = new TypeOnlySerializer<Sky>() {

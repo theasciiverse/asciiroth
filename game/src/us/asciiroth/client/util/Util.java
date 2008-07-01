@@ -59,9 +59,10 @@ public class Util {
     private static final String S9 = "'>";
     private static final String S10 = "</span>";
     
-    
     public static String indef(String phrase, Item item) {
-        if (item.getName().startsWith("The ")) {
+        // It's just not worth building out mechanics for Terminus Est, the only 
+        // item in the game that's got a proper name that doesn't start with The
+        if (item.getName().startsWith("The ") || item.getName() == "Terminus Est") {
             return format(phrase, item.getName());
         }
         String article = (item.getName().substring(0,1).matches("[aeiou]")) ? "an" : "a";

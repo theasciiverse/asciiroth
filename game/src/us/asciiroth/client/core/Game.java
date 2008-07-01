@@ -424,7 +424,7 @@ public class Game implements HasBoard {
         if (player.getBag().getSelected() != PlayerBag.EMPTY_HANDED) {
             Events.get().fireMessage(board.getCurrentCell(), "Throw in what direction?");    
         } else {
-            inputManager.processNextAction();
+            inputManager.clearActionBuffer();
         }
     }
     

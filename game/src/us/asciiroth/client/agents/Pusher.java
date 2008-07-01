@@ -16,6 +16,7 @@
 package us.asciiroth.client.agents;
 
 import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
@@ -70,6 +71,10 @@ public class Pusher extends AbstractAgent implements Animated, ColorListener {
             Event event = Game.get().createEvent();
             Game.get().agentMove(event, cell, this, direction);
         }
+    }
+    @Override
+    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+        Game.get().damage(agentLoc, agent, CombatStats.PUSHER_DAMAGE);
     }
     public void onColorEvent(Context ctx, Cell cell) {
         if (state.isOff()) {

@@ -1,6 +1,7 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.MUD;
+import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Flags.ETHEREAL;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.TRAVERSABLE;
@@ -20,7 +21,7 @@ import com.google.gwt.user.client.Random;
 public class Mud extends AbstractTerrain {
 
     private Mud() {
-        super("Mud", (TRAVERSABLE | PENETRABLE | ETHEREAL), new Symbol("&#160", null, MUD));
+        super("Mud", (TRAVERSABLE | PENETRABLE | ETHEREAL), new Symbol("&#160", NONE, MUD));
     }
 
     @Override

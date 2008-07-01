@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.PIER;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.TRAVERSABLE;
@@ -30,7 +31,7 @@ public class Pier extends AbstractTerrain {
     
     /** Constructor. */
     private Pier() {
-        super("Pier", (TRAVERSABLE | PENETRABLE), new Symbol("&#160", null, PIER));
+        super("Pier", (TRAVERSABLE | PENETRABLE), new Symbol("&#160", NONE, PIER));
     }
     /** Type serializer. */
     public static final Serializer<Pier> SERIALIZER = new TypeOnlySerializer<Pier>() {

@@ -43,7 +43,6 @@ public class Slider extends AbstractAgent {
         }
         this.direction = dir;
     }
-    
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         // TODO: Is this not pushable, with rules?

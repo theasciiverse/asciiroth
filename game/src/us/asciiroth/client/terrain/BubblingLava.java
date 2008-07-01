@@ -17,6 +17,7 @@ package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.LAVA;
 import static us.asciiroth.client.core.Color.LIGHTPINK;
+import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Flags.LAVITIC;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
@@ -52,7 +53,7 @@ public class BubblingLava extends AbstractTerrain implements Animated {
         new Symbol("&#8756;", LIGHTPINK, LAVA),
         new Symbol("&#8901;", LIGHTPINK, LAVA),
         new Symbol(".", LIGHTPINK, LAVA),
-        new Symbol("&#160;", null, LAVA)
+        new Symbol("&#160;", NONE, LAVA)
     };
     
     /** Constructor. */

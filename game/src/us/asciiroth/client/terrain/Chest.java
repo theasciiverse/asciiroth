@@ -16,6 +16,7 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
+import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
@@ -45,6 +46,9 @@ public class Chest extends AbstractTerrain {
         super(color.getName() + " Chest", PENETRABLE, color, 
             new Symbol("&#8864;", color, null, color, BUILDING_FLOOR));
         this.item = item;
+        if (color == NONE || color == null) {
+            throw new RuntimeException("Chest must have a color");
+        }
     }
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {

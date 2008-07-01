@@ -16,6 +16,7 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.LAVA;
+import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Flags.LAVITIC;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -26,7 +27,7 @@ public class Lava extends AbstractTerrain {
     
     /** Constructor. */
     private Lava() {
-        super("Lava", LAVITIC, new Symbol("&#160;", null, LAVA));
+        super("Lava", LAVITIC, new Symbol("&#160;", NONE, LAVA));
     }
     
     /** Type serializer. */

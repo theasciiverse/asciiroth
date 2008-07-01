@@ -63,8 +63,9 @@ public class CombatStats {
     public static final int GREAT_OLD_ONE_DAMAGE =      130;
     public static final int KILLER_BEE_DAMAGE =         10;
     public static final int LAVA_WORM_DAMAGE =          20;
-    public static final int LIGHTNING_LIZARD_DAMAGE =   2;
+    public static final int LIGHTNING_LIZARD_DAMAGE =   3;
     public static final int OPTILISK_DAMAGE =           40;
+    public static final int PUSHER_DAMAGE =             3;
     public static final int SLEESTAK_DAMAGE =           30;
     public static final int SQUEAKY_DAMAGE =            30;
     public static final int TETRITE_DAMAGE =            10;
@@ -75,8 +76,8 @@ public class CombatStats {
     public static final int ARROW_DAMAGE =          10;
     public static final int BIG_HAMMER_DAMAGE =     0;
     public static final int CROWBAR_DAMAGE =        0;
-    public static final int BULLET_DAMAGE =         10;
-    public static final int DART_DAMAGE =           5;
+    public static final int BULLET_DAMAGE =         15;
+    public static final int DART_DAMAGE =           10;
     public static final int FIRE_DAMAGE =           30;
     public static final int FIREBALL_DAMAGE =       20;
     public static final int FISH_DAMAGE =           0;

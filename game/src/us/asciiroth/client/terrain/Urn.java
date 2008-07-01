@@ -89,7 +89,7 @@ public class Urn extends AbstractTerrain {
             return (c.item == null) ? "Urn" : ("Urn|"+esc(c.item)); 
         }
         public String template(String type) {
-            return "Urn|{item}";
+            return "Urn|{item?}";
         }
         public String getTag() {
             return "Room Features";

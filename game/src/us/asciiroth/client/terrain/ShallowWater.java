@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.SURF;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.TRAVERSABLE;
@@ -30,7 +31,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class ShallowWater extends AbstractTerrain {
     
     ShallowWater(String name) {
-        super(name, (TRAVERSABLE | PENETRABLE), new Symbol("&#160;", null, SURF));
+        super(name, (TRAVERSABLE | PENETRABLE), new Symbol("&#160;", NONE, SURF));
     }
     /** Constructor. */
     public ShallowWater() {

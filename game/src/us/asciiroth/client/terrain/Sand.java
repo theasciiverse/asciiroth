@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain;
 
+import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.SAND;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.TRAVERSABLE;
@@ -29,7 +30,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Sand extends AbstractTerrain {
     /** Constructor. */
     private Sand() {
-        super("Sand", (TRAVERSABLE | PENETRABLE), new Symbol("&#160;", null, SAND));
+        super("Sand", (TRAVERSABLE | PENETRABLE), new Symbol("&#160;", NONE, SAND));
     }
     /** Type serializer. */
     public static final Serializer<Sand> SERIALIZER = new TypeOnlySerializer<Sand>() {

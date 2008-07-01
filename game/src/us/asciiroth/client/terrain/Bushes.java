@@ -16,6 +16,7 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.BUSHES;
+import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.core.Serializer;
@@ -29,7 +30,7 @@ public class Bushes extends AbstractTerrain {
     
     /** Constructor. */
     private Bushes() {
-        super("Bushes", (PENETRABLE | TRAVERSABLE), new Symbol("&#160", null, BUSHES));
+        super("Bushes", (PENETRABLE | TRAVERSABLE), new Symbol("&#160", NONE, BUSHES));
     }
     /** Type serializer. */
     public static final Serializer<Bushes> SERIALIZER = new TypeOnlySerializer<Bushes>() {
