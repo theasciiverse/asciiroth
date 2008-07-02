@@ -38,7 +38,6 @@ public class CopperPill extends AbstractItem {
     public void onUse(Event event) {
         Events.get().fireMessage(event.getBoard().getCurrentCell(),
             "Blech... a metal pill. (You're resistant to paralysis, although it can wear off as it's used.");
-        // event.getPlayer().getFlags().add(Flags.PARALYSIS_RESISTANT, true);
         event.getPlayer().add(PARALYSIS_RESISTANT);
         event.getPlayer().getBag().remove(this);
     }

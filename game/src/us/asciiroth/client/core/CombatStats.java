@@ -33,18 +33,18 @@ public class CombatStats {
     public static final int INDESTRUCTIBLE =        -500;
 
     public static final int CEPHALID_CTBH =         0;
-    public static final int CORVID_CTBH =           30;
-    public static final int FARTHAPOD_CTBH =        20;
-    public static final int HOOLOOVOO_CTBH =        -10;
-    public static final int KILLER_BEE_CTBH =       10;
-    public static final int LAVA_WORM_CTBH =        30;
-    public static final int LIGHTNING_LIZARD_CTBH = 30;
-    public static final int OPTILISK_CTBH =         30;
-    public static final int SLEESTAK_CTBH =         20;
-    public static final int SQUEAKY_CTBH =          20;
-    public static final int TETRITE_CTBH =          30;
-    public static final int THERMADON_CTBH =        30;
-    public static final int TRIFFID_CTBH =          20;
+    public static final int CORVID_CTBH =           25;
+    public static final int FARTHAPOD_CTBH =        15;
+    public static final int HOOLOOVOO_CTBH =        -15;
+    public static final int KILLER_BEE_CTBH =       5;
+    public static final int LAVA_WORM_CTBH =        25;
+    public static final int LIGHTNING_LIZARD_CTBH = 25;
+    public static final int OPTILISK_CTBH =         25;
+    public static final int SLEESTAK_CTBH =         15;
+    public static final int SQUEAKY_CTBH =          15;
+    public static final int TETRITE_CTBH =          25;
+    public static final int THERMADON_CTBH =        25;
+    public static final int TRIFFID_CTBH =          15;
     
 
     public static final int ARCHER_CTBH =           30;
@@ -73,16 +73,16 @@ public class CombatStats {
     public static final int TRIFFID_DAMAGE =            20;
 
     // I think a big hammer ought to do more than this...
-    public static final int ARROW_DAMAGE =          10;
+    public static final int ARROW_DAMAGE =          15;
     public static final int BIG_HAMMER_DAMAGE =     0;
     public static final int CROWBAR_DAMAGE =        0;
-    public static final int BULLET_DAMAGE =         15;
+    public static final int BULLET_DAMAGE =         20;
     public static final int DART_DAMAGE =           10;
     public static final int FIRE_DAMAGE =           30;
     public static final int FIREBALL_DAMAGE =       20;
     public static final int FISH_DAMAGE =           0;
     public static final int HOOLOOVOO_DAMAGE =      20;
     public static final int ROCK_DAMAGE =           5;
-    public static final int SWORD_DAMAGE =          10;
+    public static final int SWORD_DAMAGE =          15;
     public static final int TERMINUS_EST_DAMAGE =   50;
 }
