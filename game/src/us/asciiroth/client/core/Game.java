@@ -246,11 +246,18 @@ public class Game implements HasBoard {
     }
     
     public void saveGame() {
-        saveGame(LAND_WITHOUT_EVENTS);
+        // Prevents "Q" from working while previewing map from editor.
+        if (!Game.get().isTestGame()) {
+            saveGame(LAND_WITHOUT_EVENTS);
+        }
     }
     
     public void saveGameAndQuit() {
-        saveGame(QUIT);
+        if (!Game.get().isTestGame()) {
+            saveGame(QUIT);    
+        } else {
+            QUIT.execute();
+        }
     }
     
     private void saveGame(final Command callback) {
