@@ -20,10 +20,10 @@
 		<when-property-is name="editorPersistType" value="memory"/>
 	</replace-with>
 	
-	<!-- For daily work, this much improves compile time. 
+	<!-- For daily work, this much improves compile time.--> 
 	<set-property name="user.agent" value="safari"/>
 	<set-property name="editorPersistType" value="air"/>
-	-->
+	
 	
 	<entry-point class='us.asciiroth.editor.client.Launch'/>
 </module>
