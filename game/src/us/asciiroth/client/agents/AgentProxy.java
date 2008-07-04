@@ -1,6 +1,5 @@
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Flags.NOT_EDITABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -28,9 +27,9 @@ public abstract class AgentProxy implements Agent, Animated {
      * Constructor.
      * @param agent
      */
-    public AgentProxy(Agent agent) {
+    public AgentProxy(Agent agent, int flags) {
         this.agent = agent;
-        this.flags = NOT_EDITABLE;
+        this.flags = flags;
     }
     public boolean is(int flag) {
     	return (agent.is(flag) || ((flags & flag) == flag));

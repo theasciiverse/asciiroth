@@ -27,6 +27,7 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
+import us.asciiroth.client.event.Events;
 
 /** Stairs up. */
 public class StairsUp extends AbstractTerrain {
@@ -34,6 +35,10 @@ public class StairsUp extends AbstractTerrain {
     /** Constructor. */
     private StairsUp() {
         super("Stairs Up", (TRAVERSABLE | PENETRABLE), new Symbol("&lt;", WHITE, null, BLACK, BUILDING_FLOOR));
+    }
+    @Override
+    public void onEnter(Event event, Player player, Cell cell, Direction dir) {
+        Events.get().fireMessage(cell, "Use '<' to go up");
     }
     @Override
     public void onExit(Event event, Player player, Cell cell, Direction dir) {

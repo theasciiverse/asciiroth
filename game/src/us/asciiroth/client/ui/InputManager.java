@@ -30,76 +30,95 @@ import com.google.gwt.user.client.ui.FocusPanel;
 import com.google.gwt.user.client.ui.RootPanel;
 
 /**
- * The key manager is a widget that listens to keyboard events at the document
- * level for the entire application. The goal is to make the application 
- * "modeless".
+ * The key manager is a focus widget that processes keyboard events 
+ * This works, although it would be better simply to capture events 
+ * at the document level (this widget constantly has to grab the focus
+ * in order to work). But I don't see any way to do that from within
+ * GWT.
+ * <p>
+ * TODO: I wonder if I can just make a widget that sets the document
+ * as its element, and captures keyboard events? I wonder what GWT
+ * would make of that?
  *
  */
 public class InputManager extends FocusPanel implements GameListener, FlagsListener {
 
 	// Movement keys
-    public static final int KEY_UP =           38;
-	public static final int KEY_DOWN =         40;
-	public static final int KEY_LEFT =         37;
-	public static final int KEY_RIGHT = 	    39;
+    private static final int KEY_UP =           38;
+    private static final int KEY_DOWN =         40;
+	private static final int KEY_LEFT =         37;
+	private static final int KEY_RIGHT = 	    39;
 
-	public static final int KEY_RETURN = 	    13;
-	public static final int KEY_ESC = 		    27;
-	public static final int KEY_COMMA = 	    188;
-	public static final int KEY_PERIOD = 	    190;
+	private static final int KEY_RETURN = 	    13;
+	private static final int KEY_ESC = 		    27;
+	private static final int KEY_COMMA = 	    188;
+	private static final int KEY_PERIOD = 	    190;
 
-    public static final int KEY_A =            65;
-    public static final int KEY_B =            66;
-    public static final int KEY_C =            67;
-    public static final int KEY_D =            68;
-    public static final int KEY_E =            69;
+	private static final int KEY_A =            65;
+	private static final int KEY_B =            66;
+    private static final int KEY_C =            67;
+    private static final int KEY_D =            68;
+    private static final int KEY_E =            69;
     // private static final int KEY_F =            70;
     // private static final int KEY_G =            71;
-    public static final int KEY_H =            72;
-    public static final int KEY_I =            73;
-    public static final int KEY_J =            74;
-    public static final int KEY_K =            75;
-    public static final int KEY_L =            76;
-    public static final int KEY_M =            77;
-    public static final int KEY_N =            78;
-    public static final int KEY_O =            79;
+    private static final int KEY_H =            72;
+    private static final int KEY_I =            73;
+    private static final int KEY_J =            74;
+    private static final int KEY_K =            75;
+    private static final int KEY_L =            76;
+    private static final int KEY_M =            77;
+    private static final int KEY_N =            78;
+    private static final int KEY_O =            79;
     // private static final int KEY_P =            80;
-    private static final int KEY_Q =            81;
-    public static final int KEY_R =            82;
-    public static final int KEY_S =            83;
-    public static final int KEY_T =            84;
-    public static final int KEY_U =            85;
+    // private static final int KEY_Q =            81;
+    private static final int KEY_R =            82;
+    private static final int KEY_S =            83;
+    private static final int KEY_T =            84;
+    private static final int KEY_U =            85;
     private static final int KEY_V =            86;
     private static final int KEY_W =            87;
     // private static final int KEY_X =            88;
-    public static final int KEY_Y =            89;
+    private static final int KEY_Y =            89;
     // private static final int KEY_Z =            90;
 
-    public static final int KEY_0 =            48;
-    public static final int KEY_1 =            49;
-    public static final int KEY_2 =            50;
-    public static final int KEY_3 =            51;
-    public static final int KEY_4 =            52;
-    public static final int KEY_5 =            53;
-    public static final int KEY_6 =            54;
-    public static final int KEY_7 =            55;
-    public static final int KEY_8 =            56;
-    public static final int KEY_9 =            57;
+    private static final int KEY_0 =            48;
+    private static final int KEY_1 =            49;
+    private static final int KEY_2 =            50;
+    private static final int KEY_3 =            51;
+    private static final int KEY_4 =            52;
+    private static final int KEY_5 =            53;
+    private static final int KEY_6 =            54;
+    private static final int KEY_7 =            55;
+    private static final int KEY_8 =            56;
+    private static final int KEY_9 =            57;
     
-    public static final int KEY_NUM_0 =         96;
-    public static final int KEY_NUM_1 =         97;
-    public static final int KEY_NUM_2 =         98;
-    public static final int KEY_NUM_3 =         99;
-    public static final int KEY_NUM_4 =         100;
-    public static final int KEY_NUM_5 =         101;
-    public static final int KEY_NUM_6 =         102;
-    public static final int KEY_NUM_7 =         103;
-    public static final int KEY_NUM_8 =         104;
-    public static final int KEY_NUM_9 =         105;
+    // private static final int KEY_NUM_0 =         96;
+    private static final int KEY_NUM_1 =         97;
+    private static final int KEY_NUM_2 =         98;
+    private static final int KEY_NUM_3 =         99;
+    private static final int KEY_NUM_4 =         100;
+    private static final int KEY_NUM_5 =         101;
+    private static final int KEY_NUM_6 =         102;
+    private static final int KEY_NUM_7 =         103;
+    private static final int KEY_NUM_8 =         104;
+    private static final int KEY_NUM_9 =         105;
+    
+    private static final int KEY_F1              = 112; // help
+    // private static final int KEY_F2              = 113;
+    private static final int KEY_F3              = 114; // save
+    /// private static final int KEY_F4              = 115;
+    private static final int KEY_F5              = 116; // main menu
+    // private static final int KEY_F6              = 117;
+    // private static final int KEY_F7              = 118;
+    // private static final int KEY_F8              = 119;
+    // private static final int KEY_F9              = 120;
+    private static final int KEY_F10             = 121; // save & quit
+    // private static final int KEY_F11             = 122;
+    // private static final int KEY_F12             = 123;
 
     // And then there's Opera. Not sure what's going on here.
-    public static final int KEY_COMMA_OPERA =   44;
-    public static final int KEY_PERIOD_OPERA =  46;
+    private static final int KEY_COMMA_OPERA =   44;
+    private static final int KEY_PERIOD_OPERA =  46;
     
 	public InputManager() {
         super();
@@ -145,6 +164,9 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
             // any different at all, so numpad support for Opera (but that's just one of a number
             // of issues on Opera... it just likes to be different).
             this.isSpecialCommand = event.getShiftKey() || event.getCtrlKey();
+            
+            // Log.get().debug("Special:",isSpecialCommand?"true":"false",
+            // "KeyCode:",Integer.toString(charCode));
         }
 	}
     
@@ -269,8 +291,17 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     }
 	private void handleCommand(int charCode) {
         switch(charCode) {
-        case KEY_Q:
+        case KEY_F1:
+            Game.get().displaySystemDialog("25em", "help.html");
+            return;
+        case KEY_F3:
             Game.get().saveGame();
+            return;
+        case KEY_F5:
+            Game.get().mainMenu();
+            return;
+        case KEY_F10:
+            Game.get().saveGameAndQuit();
             return;
         case KEY_ESC:
             Game.get().mainMenu();

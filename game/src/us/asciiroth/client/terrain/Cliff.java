@@ -8,14 +8,11 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
-import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
 /**
  * Creates a cliff-like version of the terrain where the only way to enter or 
- * exist, is via another cell that contains the same apparent terrain (the same 
- * terrain or if the other cell contains a terrain proxy, the apparent terrain 
- * of that proxy). 
+ * exit is via another cell that contains the same apparent terrain.
  *
  */
 public class Cliff extends Decorator {
@@ -31,25 +28,24 @@ public class Cliff extends Decorator {
         return new Cliff(terrain);
     }
     @Override
-    public boolean canEnter(Agent agent, Cell cell, Direction direction) {
-        return (super.canEnter(agent, cell, direction) && 
-                cell.getApparentTerrain() != this.terrain);
+    public boolean canEnter(Agent agent, Cell cell, Direction dir) {
+        return (super.canEnter(agent, cell, dir) && 
+            cell.getAdjacentCell(dir.getReverseDirection()).getApparentTerrain() != terrain);
     }
     @Override
-    public boolean canExit(Agent agent, Cell cell, Direction direction) {
-        return (super.canExit(agent, cell, direction) && 
-               cell.getApparentTerrain() != this.terrain);
+    public boolean canExit(Agent agent, Cell cell, Direction dir) {
+        return (super.canExit(agent, cell, dir) && 
+            cell.getAdjacentCell(dir).getApparentTerrain() != terrain);
     }
     @Override
     public void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
-        Log.get().debug("Test");
-        if (cell.getApparentTerrain() != this.terrain) {
+        if (cell.getAdjacentCell(dir.getReverseDirection()).getApparentTerrain() != terrain) {
             event.cancel("It's too steep to climb up here.");
         }
     }
     @Override
     public void onExitInternal(Event event, Player player, Cell cell, Direction dir) {
-        if (cell.getApparentTerrain() != this.terrain) {
+        if (cell.getAdjacentCell(dir).getApparentTerrain() != terrain) {
             event.cancel("It's too steep to climb down here.");
         }
     }

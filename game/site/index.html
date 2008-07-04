@@ -109,10 +109,9 @@ have some fun with it. </p>
         (Web Version)</a> </div>
 
         <div class="playFor">
-        Play Asciiroth in your web browser. There's no registration or server
-        account needed. After you try it, install Google Gears so you can
-        save your game. Firefox/Safari/WebKit/Opera, any OS. Opera has
-        keyboard issues I'm currently working through.</div>
+        Play Asciiroth using <span style="color:white">Firefox.</span> There's no 
+        registration or server account needed. After you try it, install 
+        Google Gears so you can save your game. </div>
       </td>
       <td class="playDep"><script type="text/javascript">
                 if (typeof window.google != "undefined" && typeof window.google.gears != "undefined") {
@@ -131,8 +130,8 @@ have some fun with it. </p>
         Version)</a> </div>
 
         <div class="playFor">
-        Install Asciiroth using Adobe AIR. Win/Mac users (Linux support is in
-        alpha if you're feeling brave)</div>
+        Install Asciiroth using Adobe AIR. Windows, Mac or Linux. This is the 
+        "works everywhere" way to play. </div>
       </td>
       <td class="playDep"><a href="http://get.adobe.com/air/"
         target="_blank">Install Adobe Air</a> </td>
@@ -140,9 +139,10 @@ have some fun with it. </p>
   </tbody>
 </table>
 
-<p>It does not look like this game will ever work in Internet Explorer. For
-some reason, that browser doesn't render math symbols correctly in any
-version. But if it ever does, I'll let you know. </p>
+<p>Support for other browsers: Safari works great but has no save game support. Should be fixable for 1.0. Internet Explorer has poor Unicode support and runs JavaScript slowly. No plans to support. Opera works, with some idiosyncracies, but you can't save games. Google Gears might be ported to Opera at some point which would make the game fully functional in that browser. </p>
+
+<p>At some point Safari, Firefox and Opera will all implement WHAT 5 database support, and the save game stuff will just work without any extra fuss... and that's likely to coincide with the 1.0 release of the game. </p>
+
 </div>
 
 <div class="section" id="create">
@@ -178,8 +178,8 @@ style="border: 1px solid #333; width: 351px; height: 326px">
         Version)</a> </div>
 
         <div class="playFor">
-        Recommended. You can load and save maps, making it much easier to
-        develop a scenario. But it's not available to Linux users yet.</div>
+        Only available as an AIR application, because it needs to load and 
+        save JSON map files. </div>
       </td>
     </tr>
   </tbody>
@@ -227,6 +227,24 @@ that's more helpful than working on the code. </p>
 
 <h3>Release Notes</h3>
 
+<h4>0.5 (Planned)</h4>
+
+<ul>
+    <li>Finish the main TOA scenario. </li>
+    <li>Implement WHAT 5 storage provider, so you can save games as this becomes available in browsers. </li>
+    <li>More pieces if any interesting ideas come up... some more creatures would also be nice. </li>
+</ul>
+
+<h4>0.4</h4>
+
+<p>Working more on quality and content in this release, although the piece library grew. Maps are not backwards compatible with this release... that's my problem so far. </p>
+<ul>
+    <li>New game pieces (pushers, sliders), new critters, now organized in groups in the map editor</li>
+    <li>Refinements to both the game and map editor UIs</li>
+    <li>Performance work (bit flags, compile-time class swapping, etc.). </li>
+    <li>Bug fixes, of course. </li>
+</ul>
+
 <h4>0.3</h4>
 
 <p>The goal of this release is to fill out the piece library as much as
@@ -249,6 +267,14 @@ on should be stable (they should load in later releases): </p>
 <h4>0.2</h4>
 
 <p>Initial release on icculus.org. </p>
+
+<h4>What's Out</h4>
+
+<ul>
+    <li>Sound or music</li>
+    <li>NPCs</li>
+    <li>Quests, at least, in any way supported beyond what you can currently do with triggers.</li>
+</ul>
 
 <h3>References</h3>
 
@@ -293,7 +319,6 @@ damn it. Fix yer machine. You could try: </p>
   <li><a href="https://bugzilla.redhat.com/attachment.cgi?id=295106">Download
     the Liberation Mono font</a> which is similar and GNU GPL. Yee hah!</li>
 </ul>
-</div>
 
 <p><em>Making the game larger using font size screws up the display in
 Firefox 3</em><br>
@@ -305,6 +330,8 @@ Firefox 2, text zooming works but only some sizes look correct. </p>
 It appears if it can't find a glyph in the specified font, it falls back to
 another font, and that font does not resize. This works using FF3 on
 Windows.</p>
+
+</div>
 
 <div class="footer">
 © 2008 <a href="http://purl.org/net/alxdark">Alx Dark</a>. All Rights

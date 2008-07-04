@@ -57,9 +57,9 @@ public class CaveEntrance extends AbstractTerrain {
     @Override
     public void onEnter(final Event event, Player player, final Cell cell, final Direction dir) {
         if (event.getBoard().isOutside()) {
-            Events.get().fireMessage(cell, "Use the '>' key to enter the cave");    
+            Events.get().fireMessage(cell, "Use '>' to enter the cave");    
         } else {
-            Events.get().fireMessage(cell, "Use the '<' key to exit the cave");
+            Events.get().fireMessage(cell, "Use '<' to exit the cave");
         }
     }
     /** Type serializer. */

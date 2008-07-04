@@ -328,35 +328,26 @@ public class Game implements HasBoard {
         return store.getSavedGames();
     }
     
-    public void gameOver(final String url, boolean hasWon) {
-        pauseGame();
+    public void gameOver(final String url, final boolean hasWon) {
         gameInProgress = false;
-        if (hasWon) {
-            Timer timer = new Timer() {
-                private Element body = RootPanel.getBodyElement();
-                private int i=0;
-                @Override
-                public void run() {
-                    body.getStyle().setProperty("background-color", Color.random().toString());
-                    if (i++ >= 20) {
-                        cancel();
-                        body.getStyle().setProperty("background-color", Color.BLACK.toString());
-                        if (gameOverDialog == null) {
-                            gameOverDialog = new GameOverDialog();
-                            gameOverDialog.setWidth("19em");
-                        }
-                        gameOverDialog.displayHTML(url);        
+        Timer timer = new Timer() {
+            private Element body = RootPanel.getBodyElement();
+            private int i=0;
+            @Override
+            public void run() {
+                body.getStyle().setProperty("background-color", Color.random().toString());
+                if (!hasWon || i++ >= 20) {
+                    cancel();
+                    body.getStyle().setProperty("background-color", Color.BLACK.toString());
+                    if (gameOverDialog == null) {
+                        gameOverDialog = new GameOverDialog();
+                        gameOverDialog.setWidth("19em");
                     }
+                    gameOverDialog.displayHTML(url);        
                 }
-            };
-            timer.scheduleRepeating(100);
-        } else {
-            if (gameOverDialog == null) {
-                gameOverDialog = new GameOverDialog();
-                gameOverDialog.setWidth("19em");
             }
-            gameOverDialog.displayHTML(url);        
-        }
+        };
+        timer.scheduleRepeating(100);
     }
     
     public void confirmQuit() {
@@ -408,14 +399,14 @@ public class Game implements HasBoard {
     }
     
     public void shoot(Cell agentLoc, Agent agent, Item ammo, Targeting targeting) {
-        // Duration d = new Duration();
+        // TODO: One thing about this is that even when an agent is eating a 
+        // bone (or a fish) it'll still shoot at the agent. Dirty pool.
         Direction dir = AgentUtils.getDirectionToCellRangeLimited(
             agentLoc, board.getCurrentCell(), targeting);
         if (dir != null) {
             Event event = createEvent();
             shoot(event, agentLoc, agent, ammo, dir);
         }
-        // Log.get().debug(agent.getName(), "shoot time", Integer.toString(d.elapsedMillis()));
     }
 
     public void shoot(Event event, Cell agentLoc, Agent agent, Item ammo, Direction dir) {

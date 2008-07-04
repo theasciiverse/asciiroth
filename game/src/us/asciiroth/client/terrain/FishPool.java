@@ -76,8 +76,8 @@ public class FishPool extends AbstractTerrain implements Animated {
                 terrain.getName(),
             AQUATIC,
             state.isOn() ? 
-                new Symbol("&prop;", "^", SURF, terrain.getSymbol().getBackground(false)) :
-                new Symbol("&#160;", "^", SURF, terrain.getSymbol().getBackground(false))
+                new Symbol("&prop;", SURF, terrain.getSymbol().getBackground(false)) :
+                new Symbol("&#160;", SURF, terrain.getSymbol().getBackground(false))
         );
         this.terrain = terrain;
         this.state = state;
