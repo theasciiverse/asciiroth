@@ -49,8 +49,8 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
 	private static final int KEY_LEFT =         37;
 	private static final int KEY_RIGHT = 	    39;
 
-	private static final int KEY_RETURN = 	    13;
-	private static final int KEY_ESC = 		    27;
+	public static final int KEY_RETURN = 	    13;
+	public static final int KEY_ESC = 		    27;
 	private static final int KEY_COMMA = 	    188;
 	private static final int KEY_PERIOD = 	    190;
 
