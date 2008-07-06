@@ -15,6 +15,7 @@
  */
 package us.asciiroth.editor.client.ui;
 
+import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.ui.HTMLDialog;
 import us.asciiroth.editor.client.Editor;
 
@@ -131,7 +132,8 @@ public class ApplicationBar extends HorizontalPanel {
                     help = new HTMLDialog();
                     help.setWidth("400px");
                 }
-                help.displayHTML("help.html");
+                help.setHTML("help.html");
+                DialogManager.get().push(help);
             }
         });
         add(button);

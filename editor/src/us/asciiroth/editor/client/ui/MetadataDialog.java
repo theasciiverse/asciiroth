@@ -18,6 +18,7 @@ package us.asciiroth.editor.client.ui;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.ui.CenteredPopupPanel;
+import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.ui.MousyButton;
 import us.asciiroth.editor.client.Editor;
@@ -111,14 +112,10 @@ public class MetadataDialog extends CenteredPopupPanel {
                 board.setAdjacentBoard(Direction.DOWN.getName(), down.getText());
                 board.setStartInventory(startInventory.getText());
                 board.setMusic(music.getText());
-                hide();
+                DialogManager.get().pop();
             }
         }));
-        addButton(new MousyButton("5em", "Cancel", new ClickListener() {
-            public void onClick(Widget sender) {
-                hide();
-            }
-        }));
+        addButton(new MousyButton("5em", "Cancel", DialogManager.POP_LISTENER));
     }
     private int parseInt(String value) {
         Log.get().debug("Value to parse: " + value);
@@ -129,7 +126,7 @@ public class MetadataDialog extends CenteredPopupPanel {
         }
     }
     @Override
-    public void display() {
+    public void center() {
         Board board = Editor.get().getBoard();
         if (board.isOutside()) {
             outside.setChecked(true);
@@ -146,6 +143,6 @@ public class MetadataDialog extends CenteredPopupPanel {
         down.setText(board.getAdjacentBoard(Direction.DOWN));
         startInventory.setText(board.getStartInventory());
         music.setText(board.getMusic());
-        super.display();
+        super.center();
     }
 }

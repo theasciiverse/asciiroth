@@ -16,6 +16,7 @@
 package us.asciiroth.editor.client.ui;
 
 import us.asciiroth.client.ui.CenteredPopupPanel;
+import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.ui.MousyButton;
 import us.asciiroth.editor.client.Editor;
 
@@ -36,7 +37,7 @@ public class SaveFirstDialog extends CenteredPopupPanel {
         saveButton.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
                 Editor.get().saveBoard(command);
-                hide();
+                DialogManager.get().pop();
             }
         });
         addButton(saveButton);
@@ -45,15 +46,15 @@ public class SaveFirstDialog extends CenteredPopupPanel {
         cancelButton.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
                 command.execute();
-                hide();
+                DialogManager.get().pop();
             }
         });
         addButton(cancelButton);
     }
     
     @Override
-    public void display() {
-        super.display();
+    public void center() {
+        super.center();
         saveButton.setFocus(true);
     }
 }

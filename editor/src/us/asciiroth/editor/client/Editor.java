@@ -22,7 +22,7 @@ import us.asciiroth.client.board.BoardWriter;
 import us.asciiroth.client.core.HasBoard;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.ui.ErrorDialog;
+import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.util.Profile;
 import us.asciiroth.client.util.Util;
 import us.asciiroth.editor.client.store.EditorStore;
@@ -189,7 +189,7 @@ public class Editor implements HasBoard {
                     }
                 });
             }
-            saveBeforeNewBoard.display();
+            DialogManager.get().push(saveBeforeNewBoard);
         } else {
             doNewBoard();
         }
@@ -204,7 +204,7 @@ public class Editor implements HasBoard {
                     }
                 });
             }
-            saveBeforeLoadBoard.display();
+            DialogManager.get().push(saveBeforeLoadBoard);
         } else {
             doLoadBoard(path);
         }
@@ -235,8 +235,7 @@ public class Editor implements HasBoard {
                 board = new Board();
                 store.loadBoard(path, new Loader());    
             } else {
-                ErrorDialog dialog = new ErrorDialog("The board links to a map but the file doesn't exist:\n"+path);
-                dialog.display();
+                Util.showError("The board links to a map but the file doesn't exist:\n"+path);
             }
         } else {
             store.selectFile(new FilePathCallback() {
@@ -265,7 +264,7 @@ public class Editor implements HasBoard {
         if (metadataDialog == null) {
             metadataDialog = new MetadataDialog();
         }
-        metadataDialog.display();
+        DialogManager.get().push(metadataDialog);
     }
     
     public void makeUpName() {

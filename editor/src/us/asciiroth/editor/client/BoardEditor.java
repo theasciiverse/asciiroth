@@ -15,7 +15,6 @@
  */
 package us.asciiroth.editor.client;
 
-import com.google.gwt.user.client.Element;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.Cell;
@@ -31,9 +30,12 @@ import us.asciiroth.client.event.Events;
 import us.asciiroth.client.terrain.Floor;
 import us.asciiroth.client.terrain.Ocean;
 import us.asciiroth.client.ui.BoardView;
+import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.ui.MouseCellListener;
 import us.asciiroth.client.util.Util;
 import us.asciiroth.editor.client.ui.BrushPalette;
+
+import com.google.gwt.user.client.Element;
 
 public class BoardEditor extends BoardView implements MouseCellListener {
     
@@ -117,7 +119,7 @@ public class BoardEditor extends BoardView implements MouseCellListener {
     
     private void showCellEditor(Element td, Cell cell) {
         cellEditor = new CellEditor(cell);
-        cellEditor.display();
+        DialogManager.get().push(cellEditor);
     }
     /**
      * 

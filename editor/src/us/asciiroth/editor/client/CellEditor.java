@@ -25,6 +25,7 @@ import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.terrain.Frozen;
 import us.asciiroth.client.ui.CenteredPopupPanel;
+import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.ui.MousyButton;
 import us.asciiroth.client.util.Util;
 
@@ -38,8 +39,6 @@ public class CellEditor extends CenteredPopupPanel {
 
     private FlexTable grid;
     private int currentRow;
-    
-    // Util.renderCellInfo(cell)
     
     public CellEditor(Cell cell) {
         super();
@@ -62,22 +61,17 @@ public class CellEditor extends CenteredPopupPanel {
         addCellCommands(panel, cell);
         addComponent(panel);
         
-        addButton(new MousyButton("5em", "Close", new ClickListener() {
-            public void onClick(Widget sender) {
-                hide();  
-              }
-        }));
+        addButton(new MousyButton("5em", "Close", DialogManager.POP_LISTENER));
     }
     
     private void addCellCommands(final FlowPanel panel, final Cell cell) {
-        final CellEditor that = this;
         Hyperlink startHere = new Hyperlink("Start Player Here", "starthere");
         startHere.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
                 Editor.get().setDirty(true);
                 Board board = Editor.get().getBoard();
                 board.setStartXY(cell.getX(), cell.getY());
-                that.hide();
+                DialogManager.get().pop();
             }
         });
         panel.add(startHere);
@@ -88,7 +82,7 @@ public class CellEditor extends CenteredPopupPanel {
                 if (!(cell.getTerrain() instanceof Frozen)) {
                     cell.setTerrain(new Frozen(cell.getTerrain()), true);
                 }
-                that.hide();
+                DialogManager.get().pop();
             }
         });
         panel.add(frozen);

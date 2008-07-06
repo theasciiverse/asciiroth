@@ -17,7 +17,7 @@ package us.asciiroth.editor.client.ui;
 
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.core.Direction;
-import us.asciiroth.client.ui.ErrorDialog;
+import us.asciiroth.client.util.Util;
 import us.asciiroth.editor.client.Editor;
 
 import com.google.gwt.user.client.ui.ClickListener;
@@ -54,8 +54,7 @@ public class AdjacentMapDialog extends PopupPanel {
                 Board board = Editor.get().getBoard();
                 final String boardID = board.getAdjacentBoard(dir);
                 if (boardID == null || boardID.length() == 0) {
-                    ErrorDialog error = new ErrorDialog("There is no " + dir.getName() + " map");
-                    error.display();
+                    Util.showError("There is no " + dir.getName() + " map");
                 } else {
                     // Figure out the base URL... all boards for a scenario are in the 
                     // same directory to make this simpler.
