@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.ui;
 
-import us.asciiroth.client.core.Game;
 import us.asciiroth.client.util.Util;
 
 import com.google.gwt.http.client.Request;
@@ -23,10 +22,10 @@ import com.google.gwt.http.client.RequestBuilder;
 import com.google.gwt.http.client.RequestCallback;
 import com.google.gwt.http.client.RequestException;
 import com.google.gwt.http.client.Response;
-import com.google.gwt.user.client.ui.ClickListener;
+import com.google.gwt.user.client.Window;
 import com.google.gwt.user.client.ui.HTML;
+import com.google.gwt.user.client.ui.PopupPanel;
 import com.google.gwt.user.client.ui.ScrollPanel;
-import com.google.gwt.user.client.ui.Widget;
 
 /**
  * A reusable dialog that loads an HTML URL into a scroll panel. Used at 
@@ -37,7 +36,10 @@ import com.google.gwt.user.client.ui.Widget;
  */
 public class HTMLDialog extends CenteredPopupPanel {
     
+    public static final String DEFAULT_WIDTH = "22em";
+    
     private ScrollPanel spanel;
+    private String url;
     
     public HTMLDialog() {
         super();
@@ -45,22 +47,31 @@ public class HTMLDialog extends CenteredPopupPanel {
         spanel = new ScrollPanel();
         spanel.setStyleName("scroller");
         spanel.setHeight("19em");
+        spanel.setWidth(DEFAULT_WIDTH);
         addComponent(spanel);
         
-        addButton(new MousyButton("5em", "Close", new ClickListener() {
-            public void onClick(Widget sender) {
-                cancel();
-            }
-        }));
+        addButton(new MousyButton("5em", "Close", DialogManager.POP_LISTENER));
     }
-    public void displayHTML(String url) {
-        Game.get().pauseGame();
+    public void setHTML(String url) {
+        this.url = url;
+    }
+    @Override
+    public void center() {
         try {
             RequestBuilder builder = new RequestBuilder(RequestBuilder.GET, url);
             builder.sendRequest(null, new DialogRequestCallback(this));
         } catch(RequestException e) {
             Util.showError(e.getMessage());
         }       
+    }
+    private void displayInternal() {
+        setPopupPositionAndShow(new PopupPanel.PositionCallback() {
+            public void setPosition(int offsetWidth, int offsetHeight) {
+                int left = (Window.getClientWidth() - offsetWidth) / 2;
+                int top = (Window.getClientHeight() - offsetHeight) / 2;
+                setPopupPosition(left, top);
+            }
+        });
     }
     private class DialogRequestCallback implements RequestCallback {
         private HTMLDialog dialog;

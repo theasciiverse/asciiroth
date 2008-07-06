@@ -15,8 +15,6 @@
  */
 package us.asciiroth.client.ui;
 
-import us.asciiroth.client.core.Game;
-
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.Event;
@@ -31,16 +29,18 @@ import com.google.gwt.user.client.Window;
  */
 public class CellMessageModalPanel extends CellPanel {
     
+    private Element td;
+    
     public CellMessageModalPanel() {
         super("n-messageModal", true, true);
         setAnimationEnabled(true);
     }
-    public void setMessage(String message) {
-        label.setHTML(message);
+    public void setMessage(Element td, String message) {
+        this.td = td;
+        this.label.setHTML(message);
     }
     @Override
     public void show() {
-        Game.get().pauseGame();
         DOM.addEventPreview(this);
         super.show();
     }
@@ -48,19 +48,19 @@ public class CellMessageModalPanel extends CellPanel {
     public void hide() {
         DOM.removeEventPreview(this);
         super.hide();
-        Game.get().continueGame();
     }
     @Override
     public boolean onEventPreview(Event event) {
         if (event.getTypeInt() == Event.ONKEYDOWN) {
             int charCode = event.getKeyCode();
             if (charCode == InputManager.KEY_ESC || charCode == InputManager.KEY_RETURN) {
-                hide();
+                DialogManager.get().pop();
             }
         }
         return false;
     }
-    public void display(final Element td) {
+    @Override
+    public void center() {
         setPopupPositionAndShow(new PositionCallback() {
             public void setPosition(int offsetWidth, int offsetHeight) {
                 int left = td.getAbsoluteLeft() + td.getOffsetWidth() + 6; 

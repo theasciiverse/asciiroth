@@ -19,8 +19,8 @@ import us.asciiroth.client.core.Game;
 
 public class GameOverDialog extends HTMLDialog {
     @Override
-    protected void cancel() {
-        hide();  
+    public void hide() {
+        super.hide();  
         Game.get().mainMenu();
    }
 }

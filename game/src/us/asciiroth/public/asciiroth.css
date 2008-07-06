@@ -8,9 +8,9 @@ small { color: steelblue; }
 
 #linkBar { text-align: center; margin-top: .5em; }
 #linkBar div.gwt-Hyperlink, #linkBar div.gwt-Label, #linkBar div.gwt-HTML { display: inline; }
-#loading { display: block; position: absolute; top: 40%; left: 40%; width: 20%;
+#loading { 
 	background-color: #333; color: white; visibility: visible; font-weight: bold; 
-	padding: 1em 0em; border: 2px groove rgb(246,227,188); border-radius: 6px; 
+	padding: 1em 2em; border: 2px groove rgb(246,227,188); border-radius: 6px; 
 	-moz-border-radius: 6px; -webkit-border-radius: 6px; opacity: .8;
 	text-align: center; }
 

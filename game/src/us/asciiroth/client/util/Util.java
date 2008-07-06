@@ -26,6 +26,7 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.effects.Fire;
+import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.ui.ErrorDialog;
 import us.asciiroth.client.ui.Log;
 
@@ -300,7 +301,7 @@ public class Util {
      */
     public static void showError(String error) {
         ErrorDialog errorDialog = new ErrorDialog(error);
-        errorDialog.display();        
+        DialogManager.get().push(errorDialog);
     }
     
     /**

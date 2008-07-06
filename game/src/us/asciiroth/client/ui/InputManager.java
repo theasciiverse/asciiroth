@@ -292,7 +292,7 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
 	private void handleCommand(int charCode) {
         switch(charCode) {
         case KEY_F1:
-            Game.get().displaySystemDialog("25em", "help.html");
+            DialogManager.get().push("25em", "help.html");
             return;
         case KEY_F3:
             Game.get().saveGame();

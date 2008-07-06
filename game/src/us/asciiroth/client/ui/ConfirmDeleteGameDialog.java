@@ -36,7 +36,7 @@ public class ConfirmDeleteGameDialog extends CenteredPopupPanel {
                 Game.get().deleteGame(gameName, new Command() {
                     public void execute() {
                         dialog.updateSavedGamesList();
-                        hide();
+                        DialogManager.get().pop();
                     }
                 });
             }
@@ -44,17 +44,13 @@ public class ConfirmDeleteGameDialog extends CenteredPopupPanel {
         addButton(deleteButton);
         
         MousyButton cancelButton = new MousyButton("5em", "Cancel");
-        cancelButton.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
-                cancel();
-            }
-        });
+        cancelButton.addClickListener(DialogManager.POP_LISTENER);
         addButton(cancelButton);
     }
     
     @Override
-    public void display() {
-        super.display();
+    public void center() {
+        super.center();
         deleteButton.setFocus(true);
     }
 }

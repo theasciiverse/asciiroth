@@ -52,32 +52,24 @@ public class LoadGameDialog extends CenteredPopupPanel {
                 if (index != -1) {
                     ConfirmDeleteGameDialog confirmDelete = 
                         new ConfirmDeleteGameDialog(that, list.getItemText(index));
-                    confirmDelete.display();
+                    DialogManager.get().push(confirmDelete);
                 }
             }
         }));
-        addButton(new MousyButton("5em", "Cancel", new ClickListener() {
-            public void onClick(Widget sender) {
-                cancel();
-            }
-        }));
+        // TODO: This is a cancel click listener, it can be reused.
+        addButton(new MousyButton("5em", "Cancel", DialogManager.POP_LISTENER));
     }
     protected void play() {
         int index = list.getSelectedIndex();
         if (index != -1) {
-            hide();
+            DialogManager.get().popAll();
             Game.get().loadGame(list.getItemText(index));
         }
     }
     @Override
-    protected void cancel() {
-        hide();
-        Game.get().mainMenu();
-    }
-    @Override
-    public void display() {
+    public void center() {
         updateSavedGamesList();
-        super.display();
+        super.center();
         list.setFocus(true);
     }
     

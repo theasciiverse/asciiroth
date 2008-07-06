@@ -38,16 +38,16 @@ import us.asciiroth.client.store.StoreLoadCallback;
 import us.asciiroth.client.ui.BoardView;
 import us.asciiroth.client.ui.CellInfoPanel;
 import us.asciiroth.client.ui.ConfirmQuitDialog;
+import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.ui.GameOverDialog;
-import us.asciiroth.client.ui.HTMLDialog;
 import us.asciiroth.client.ui.InputManager;
 import us.asciiroth.client.ui.InventoryPalette;
 import us.asciiroth.client.ui.LinkBar;
+import us.asciiroth.client.ui.LoadingDialog;
 import us.asciiroth.client.ui.MainMenu;
 import us.asciiroth.client.ui.MessageManager;
 import us.asciiroth.client.ui.PlayerPalette;
 import us.asciiroth.client.util.Profile;
-import us.asciiroth.client.util.Util;
 
 import com.google.gwt.core.client.GWT;
 import com.google.gwt.user.client.Command;
@@ -77,14 +77,7 @@ public class Game implements HasBoard {
 
     // Views
     private boolean gameInProgress;
-    private int pauseCalls = 0;
     private BoardView boardView;
-    private GameOverDialog gameOverDialog;
-    private HTMLDialog messageDialog;
-    private ConfirmQuitDialog confirmQuitDialog;
-    private MainMenu mainMenu;
-    private Element layout;
-    private Element loading;
     
     // IO
     // Yeow. That's a lot of readers/writers. Encapsulate? Combine?
@@ -122,8 +115,6 @@ public class Game implements HasBoard {
      *
      */
     private Game() {
-        layout = DOM.getElementById("layout");
-        loading = DOM.getElementById("loading");
     }
     
     public void init() {
@@ -163,9 +154,11 @@ public class Game implements HasBoard {
     public boolean isTestGame() {
         return (profile.getTestScenarioURL() != null || profile.getTestBoardID() != null);
     }
+    /*
     public boolean isGamePaused() {
         return (pauseCalls >0);
     }
+    */
     public boolean isGameInProgress() {
         return gameInProgress;
     }
@@ -199,44 +192,23 @@ public class Game implements HasBoard {
     /* Game start/stop/save. If feels pretty darn messy.
     /* --------------------------------------------------------------------- */
     
-    public void continueGame() {
-        pauseCalls--;
-        if (pauseCalls < 0) {
-            pauseCalls = 0;
-        }
-        if (pauseCalls == 0) {
-            Util.setOpacity(layout, 1.0);
-            Events.get().fireGameResumed();
-        }
-    }
-    public void pauseGame() {
-        if (pauseCalls == 0) {
-            Util.setOpacity(layout, 0.6);
-            Events.get().fireGamePaused();
-        }
-        pauseCalls++;
-    }
-    
     public void mainMenu() {
-        if (mainMenu == null) {
-            mainMenu = new MainMenu();    
-        }
-        loading.getStyle().setProperty("visibility", "hidden");
-        mainMenu.display();
+        DialogManager.get().push(MainMenu.class);
     }
     public void testGame() {
         // Because the game has not yet been paused, continueGame() will not fire this
         // event. We need to fire it directly.
         // Events.get().fireGameResumed();
-        continueGame();
+        DialogManager.get().popAll();
         gameInProgress = true;
-        player = new Player(inputManager, "Test Player", "file:///"+profile.getTestScenarioURL(), profile.getTestBoardID(), -1, -1);
+        player = new Player(inputManager, "Test Player", 
+            "file:///"+profile.getTestScenarioURL(), profile.getTestBoardID(), -1, -1);
         Events.get().firePlayerChanged(player);
         Events.get().fireInventoryChanged(player.getBag());
         loadBoard(player, LAND_PLAYER);
     }
     public void newGame(String name, String scenarioUrl) {
-        continueGame();
+        DialogManager.get().popAll();
         gameInProgress = true;
         player = new Player(inputManager, name, scenarioUrl, "start", -1, -1);
         Events.get().firePlayerChanged(player);
@@ -264,7 +236,7 @@ public class Game implements HasBoard {
         if (loadingTimer != null) {
             return;
         }
-        loading.getStyle().setProperty("visibility", "visible");
+        DialogManager.get().push(LoadingDialog.class);
         loadingTimer = new Timer() {
             @Override
             public void run() {
@@ -288,7 +260,7 @@ public class Game implements HasBoard {
         loadingTimer.scheduleRepeating(100);
     }
     public void loadGame(String name) {
-        loading.getStyle().setProperty("visibility", "visible");
+        DialogManager.get().push(LoadingDialog.class);
         store.loadGame(name, new StoreLoadCallback() {
             public void load(String json) {
                 gameInProgress = true;
@@ -301,7 +273,7 @@ public class Game implements HasBoard {
         });
     }
     public void loadBoard(final Player player, final Command command) {
-        loading.getStyle().setProperty("visibility", "visible");
+        DialogManager.get().push(LoadingDialog.class);
         board = new Board();
         String unsavedMap = (String)player.getUnsavedMaps().get(player.getBoardID());
         if (unsavedMap != null) {
@@ -339,11 +311,9 @@ public class Game implements HasBoard {
                 if (!hasWon || i++ >= 20) {
                     cancel();
                     body.getStyle().setProperty("background-color", Color.BLACK.toString());
-                    if (gameOverDialog == null) {
-                        gameOverDialog = new GameOverDialog();
-                        gameOverDialog.setWidth("19em");
-                    }
-                    gameOverDialog.displayHTML(url);        
+                    GameOverDialog dialog = new GameOverDialog();
+                    dialog.setHTML(url);
+                    DialogManager.get().push(dialog);
                 }
             }
         };
@@ -352,36 +322,10 @@ public class Game implements HasBoard {
     
     public void confirmQuit() {
         if (gameInProgress && !isTestGame()) {
-            if (confirmQuitDialog == null) {
-                confirmQuitDialog = new ConfirmQuitDialog();
-            }
-            confirmQuitDialog.display();
+            DialogManager.get().push(ConfirmQuitDialog.class);
         } else {
             quitApplication();
         }            
-    }
-    /**
-     * Display an HTML file in the modal dialog. Does not adjust for the
-     * URL of the scenario; used for help, about and similar dialogs.
-     * 
-     * @param width
-     * @param url
-     */
-    public void displaySystemDialog(String width, String url) {
-        if (messageDialog == null) {
-            messageDialog = new HTMLDialog();
-        }
-        messageDialog.setWidth(width);
-        messageDialog.displayHTML(url);
-    }
-    /**
-     * Used to display HTML in a modal dialog that comes from a specific
-     * scenario, and so is adjusted to the scenario base URL. 
-     * 
-     * @param url
-     */
-    public void displayDialog(String url) {
-        displaySystemDialog("19em", player.getScenarioURL()+url);
     }
     
     /* --------------------------------------------------------------------- */
@@ -511,8 +455,8 @@ public class Game implements HasBoard {
      */
     public void landWithoutEvents() {
         Events.get().fireHideAllMessages();
-        layout.getStyle().setProperty("visibility", "visible");
-        loading.getStyle().setProperty("visibility", "hidden");
+        DialogManager.get().popAll();
+        DOM.getElementById("layout").getStyle().setProperty("visibility", "visible");
         loadingTimer = null;
     }
     
@@ -728,7 +672,7 @@ public class Game implements HasBoard {
         } else if (url == null){
             event.cancel("Currently this leads nowhere");
         } else {
-            loading.getStyle().setProperty("visibility", "visible");
+            DialogManager.get().push(LoadingDialog.class);
             loadingTimer = new Timer() {
                 @Override
                 public void run() {

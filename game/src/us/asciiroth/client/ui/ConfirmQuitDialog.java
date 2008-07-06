@@ -27,8 +27,6 @@ public class ConfirmQuitDialog extends CenteredPopupPanel {
     
     public ConfirmQuitDialog() {
         super();
-        final ConfirmQuitDialog that = this;
-        
         addComponent(new Label("Save before quitting?"));
         
         saveButton = new MousyButton("5em", "Save");
@@ -48,16 +46,12 @@ public class ConfirmQuitDialog extends CenteredPopupPanel {
         addButton(quitButton);
         
         MousyButton cancelButton = new MousyButton("5em", "Cancel");
-        cancelButton.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
-                that.cancel();
-            }
-        });
+        cancelButton.addClickListener(DialogManager.POP_LISTENER);
         addButton(cancelButton);
     }
     @Override
-    public void display() {
-        super.display();
+    public void center() {
+        super.center();
         saveButton.setFocus(true);
     }
 }

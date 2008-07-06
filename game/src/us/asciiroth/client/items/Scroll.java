@@ -19,9 +19,9 @@ import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.util.Util;
 
 /**
@@ -48,7 +48,7 @@ public class Scroll extends AbstractItem {
     }
     @Override
     public void onUse(Event event) {
-        Game.get().displayDialog(url);
+        DialogManager.get().push(url);
     }
     /** Type serializer. */
     public static final Serializer<Scroll> SERIALIZER = new BaseSerializer<Scroll>() {

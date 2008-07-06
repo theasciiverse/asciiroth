@@ -15,9 +15,7 @@
  */
 package us.asciiroth.client.ui;
 
-import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.HTML;
-import com.google.gwt.user.client.ui.Widget;
 
 public class ErrorDialog extends CenteredPopupPanel {
 
@@ -29,20 +27,13 @@ public class ErrorDialog extends CenteredPopupPanel {
         addComponent(new HTML(message));
         
         okButton = new MousyButton("5em", "Close");
-        okButton.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
-                cancel();  
-              }
-        });
+        okButton.addClickListener(DialogManager.POP_LISTENER);
         addButton(okButton);
     }
     @Override
-    protected void cancel() {
-        hide();  
-    }
-    @Override
-    public void display() {
-        super.display();
+    public void center() {
+        // TODO: Not sure this works at all
+        super.center();
         okButton.setFocus(true);
     }
 }

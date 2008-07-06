@@ -15,11 +15,8 @@
  */
 package us.asciiroth.client.ui;
 
-import us.asciiroth.client.core.Game;
-
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Event;
-import com.google.gwt.user.client.Window;
 import com.google.gwt.user.client.ui.HorizontalPanel;
 import com.google.gwt.user.client.ui.PopupPanel;
 import com.google.gwt.user.client.ui.VerticalPanel;
@@ -62,37 +59,22 @@ public abstract class CenteredPopupPanel extends PopupPanel {
         hpanel.add(w);
     }
     public void display() {
-        Game.get().pauseGame();
         DOM.addEventPreview(this);
-        displayInternal();
     }
     @Override
     public void hide() {
         super.hide();
         DOM.removeEventPreview(this);
-        Game.get().continueGame();
     }
     @Override
     public boolean onEventPreview(Event event) {
         if (event.getTypeInt() == Event.ONKEYDOWN) {
             int charCode = event.getKeyCode();
             if (charCode == InputManager.KEY_ESC) {
-                cancel();
+                DialogManager.get().pop();
                 return false;
             }
         }
         return true;
-    }
-    protected void cancel() {
-        hide();
-    }
-    protected void displayInternal() {
-        setPopupPositionAndShow(new PopupPanel.PositionCallback() {
-            public void setPosition(int offsetWidth, int offsetHeight) {
-                int left = (Window.getClientWidth() - offsetWidth) / 2;
-                int top = (Window.getClientHeight() - offsetHeight) / 2;
-                setPopupPosition(left, top);
-            }
-        });
     }
 }

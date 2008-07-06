@@ -16,7 +16,6 @@
 package us.asciiroth.client.ui;
 
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Game;
 import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Element;
@@ -73,7 +72,7 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
     public void onMouseDown(Element td, Cell cell, boolean shifted) {
     }
     public void onMouseOver(Element td, Cell cell, boolean shifted) {
-        if (!Game.get().isGamePaused() && td != lastTd) {
+        if (!DialogManager.get().isPaused() && td != lastTd) {
             // This lastTd thing prevents the panel from flickering in 
             // Firefox 2 when you hover over cell with animation.
             lastTd = td;

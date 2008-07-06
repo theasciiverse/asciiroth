@@ -78,8 +78,8 @@ public class MessageManager extends Timer implements GameListener, MessageListen
     public void handleModalMessage() {
         if (!modalMessages.isEmpty()) {
             Cell current = hasBoard.getBoard().getCurrentCell();
-            modalPanel.setMessage(modalMessages.toBreakListWithEnterPrompt());
-            modalPanel.display( current.getTd() );
+            modalPanel.setMessage(current.getTd(), modalMessages.toBreakListWithEnterPrompt());
+            DialogManager.get().push(modalPanel);
             modalMessages.clear();
         }
     }

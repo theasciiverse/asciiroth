@@ -37,8 +37,6 @@ public class MainMenu extends CenteredPopupPanel {
     private MousyButton loadGame;
     private MousyButton saveGame;
     private MousyButton newGame;
-    private NewGameDialog newGameDialog;
-    private LoadGameDialog loadGameDialog;
     
     private boolean isTestGame;
     private boolean isDesktopApp;
@@ -52,28 +50,19 @@ public class MainMenu extends CenteredPopupPanel {
         isDesktopApp = Game.get().getProfile().isAirProvided();
         hasPersistence = Game.get().getProfile().isPersistenceProvided();
         
-        playGame = new MousyButton("10em", "Play", new ClickListener() {
-            public void onClick(Widget sender) {
-                hide();
-            }
-        });
+        playGame = new MousyButton("10em", "Play", DialogManager.POP_LISTENER);
         addComponent(playGame);
         
         if (hasPersistence && !isTestGame) {
             saveGame = new MousyButton("10em", "Save Game", new ClickListener() {
                 public void onClick(Widget sender) {
-                    hide();
                     Game.get().saveGame();
                 }
             });
             addComponent(saveGame);
             loadGame = new MousyButton("10em", "Load Game", new ClickListener() {
                 public void onClick(Widget sender) {
-                    hide();
-                    if (loadGameDialog == null) {
-                        loadGameDialog = new LoadGameDialog();
-                    }
-                    loadGameDialog.display();
+                    DialogManager.get().push(LoadGameDialog.class);
                 }
             });
             addComponent(loadGame);
@@ -81,18 +70,14 @@ public class MainMenu extends CenteredPopupPanel {
         if (!isTestGame) {
             MousyButton newGame = new MousyButton("10em", "New Game", new ClickListener() {
                 public void onClick(Widget sender) {
-                    hide();
-                    if (newGameDialog == null) {
-                        newGameDialog = new NewGameDialog();
-                    }
-                    newGameDialog.display();
+                    DialogManager.get().push(NewGameDialog.class);
                 }
             });
             addComponent(newGame);
         }
         addComponent(new MousyButton("10em", "About", new ClickListener() {
             public void onClick(Widget sender) {
-                Game.get().displaySystemDialog("25em", "about.html");
+                DialogManager.get().push("25em", "about.html");
             }
         }));
         if (isDesktopApp) {
@@ -111,7 +96,7 @@ public class MainMenu extends CenteredPopupPanel {
         return (inProgress) ? super.onEventPreview(event) : true;
     }
     @Override
-    public void display() {
+    public void center() {
         boolean inProgress = Game.get().isGameInProgress();
         if (playGame != null) {
             playGame.setVisible(inProgress);
@@ -119,7 +104,7 @@ public class MainMenu extends CenteredPopupPanel {
         if (saveGame != null) {
             saveGame.setVisible(inProgress);    
         }
-        super.display();
+        super.center();
         if (hasPersistence && !isTestGame) {
             if (loadGame == null) {
                 throw new RuntimeException("loadGame is null");

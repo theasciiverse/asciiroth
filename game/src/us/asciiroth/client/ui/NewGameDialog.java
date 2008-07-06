@@ -91,11 +91,7 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener 
                 play();
             }
         }));
-        addButton(new MousyButton("5em", "Cancel", new ClickListener() {
-            public void onClick(Widget sender) {
-                cancel();
-            }
-        }));
+        addButton(new MousyButton("5em", "Cancel", DialogManager.POP_LISTENER));
     }
     public void onChange(Widget sender) {
         ListBox list = (ListBox)sender;
@@ -129,20 +125,15 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener 
             error.setVisible(true);
             return;
         }
-        hide();
+        DialogManager.get().pop();
         Game.get().newGame(
             name.getText(), list.getValue(list.getSelectedIndex()));
     }
     @Override
-    protected void cancel() {
-        hide();
-        Game.get().mainMenu();
-    }
-    @Override
-    public void display() {
+    public void center() {
         name.setText("");
         error.setVisible(false);
-        super.display();
+        super.center();
         name.setFocus(true);
     }
 }
