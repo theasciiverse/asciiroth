@@ -62,13 +62,13 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     // private static final int KEY_F =            70;
     // private static final int KEY_G =            71;
     private static final int KEY_H =            72;
-    private static final int KEY_I =            73;
+    // private static final int KEY_I =            73;
     private static final int KEY_J =            74;
     private static final int KEY_K =            75;
     private static final int KEY_L =            76;
-    private static final int KEY_M =            77;
+    // private static final int KEY_M =            77;
     private static final int KEY_N =            78;
-    private static final int KEY_O =            79;
+    // private static final int KEY_O =            79;
     // private static final int KEY_P =            80;
     // private static final int KEY_Q =            81;
     private static final int KEY_R =            82;
