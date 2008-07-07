@@ -15,9 +15,9 @@
  */
 package us.asciiroth.client.items;
 
-import static us.asciiroth.client.core.Flags.AMMUNITION;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.core.Flags.AMMUNITION;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.CombatStats;
@@ -26,6 +26,7 @@ import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
+import us.asciiroth.client.ui.Log;
 
 /**
  * A bullet.
@@ -38,6 +39,9 @@ public class Bullet extends AbstractItem {
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
+        if ("Optilisk".equals(agent.getName())) {
+            Log.get().debug("--> bullet hits Optilisk");
+        }
         Game.get().damage(agentLoc, agent, CombatStats.BULLET_DAMAGE);
     }
     /** Type serializer. */

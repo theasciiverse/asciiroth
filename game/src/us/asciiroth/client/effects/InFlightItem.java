@@ -29,6 +29,7 @@ import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.ui.Log;
 
 /**
  *  
@@ -107,11 +108,13 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
                 // This is done first so the agent can basically determine if this is a 
                 // hit or not (if it is, the event should be cancelled... although this)
                 // will not stop the item's event, it will stop the flier.
+                Log.get().debug("--");
                 agent.onHitBy(e, next, item, direction);
                 // Agent cannot hit self, and non-player agents cannot hit other non-players.
                 if (originator != agent && (player == originator || player == agent)) {
+                    Log.get().debug("...");
                     // The item then typically determines what it means to be hit
-                    item.onHit(e, next, agent);    
+                    item.onHit(e, next, agent);
                 }
             } else {
                 next.getTerrain().onFlyOver(e, next, this);

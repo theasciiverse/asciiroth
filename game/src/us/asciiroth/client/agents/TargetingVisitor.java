@@ -22,6 +22,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.items.Bone;
+import us.asciiroth.client.ui.Log;
 
 /**
  * For more intensive searches for targets, this visitor identifies the
@@ -66,7 +67,7 @@ class TargetingVisitor implements CellVisitor {
         if (targeted != null) {
             return false;
         }
-        // That second empty check has a big impact on the performance of the visitor.
+        
         if (targeter.is(BONE_EATER) && !cell.isBagEmpty() && cell.getBag().contains(this.bone)) {
             targeted = cell;
             distance = range;

@@ -19,6 +19,7 @@ import us.asciiroth.client.core.Game;
 
 import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.ui.ClickListener;
+import com.google.gwt.user.client.ui.FocusListener;
 import com.google.gwt.user.client.ui.Widget;
 
 /**
@@ -112,13 +113,21 @@ public class MainMenu extends CenteredPopupPanel {
             loadGame.setFocus(true);
         } else if (inProgress || isTestGame) {
             if (playGame == null) {
-                throw new RuntimeException("loadGame is null");
+                throw new RuntimeException("playGame is null");
             }
             playGame.setFocus(true);
         } else {
             if (newGame == null) {
-                throw new RuntimeException("loadGame is null");
+                throw new RuntimeException("newGame is null");
             }
+            newGame.addFocusListener(new FocusListener() {
+                public void onFocus(Widget sender) {
+                    Log.get().debug("-->onFocus");
+                }
+                public void onLostFocus(Widget sender) {
+                    Log.get().debug("-->onLostFocus");
+                }
+            });
             newGame.setFocus(true);
         }
     }
