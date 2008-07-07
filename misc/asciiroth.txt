@@ -1,0 +1,32 @@
+Asciiroth
+---------
+
+Player is an archaeologist who attempted to begin a dig at the Tombs of Asciiroth, but was dumped by his crew on the island and left to die. To salvage his career, he needs to bring something back that is incontrovertibly of the Asciirothean Empire, and somehow get off the island.
+
+
+
+Some Notes on Order:
+-------------------
+
+To Solve:                       Need
+
+Door/Chest                      Key of same color
+Fishing Pond                    Fishing Pole
+Lava                            Red Ring
+Water                           Blue Ring
+Crate                           Hammer
+
+Maze                            Chalk
+Poisoning                       Purple Mushroom
+
+
+Triffid                         Melee Weapon
+Squeaky                         Melee Weapon
+Corvid                          Ranged Weapon
+Hooloovoo                       Grenade, Paralyzer
+GOO                             Paralyzer
+LavaWorm                        -- (some kind of resistance?)
+Killer Bee                      Paralyzer(?)
+Optilisk                        Ranged Weapon
+Thermadon                       Ranged Weapon
+
