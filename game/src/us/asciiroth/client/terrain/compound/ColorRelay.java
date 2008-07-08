@@ -27,12 +27,12 @@ import us.asciiroth.client.util.Util;
 
 /**
  * A terrain that looks like the terrain it decorates, and is for all 
- * purposes a wall to the player, but when it receives a color event, 
+ * purposes the terrain it looks like, but when it receives a color event, 
  * it triggers an event of a different color. 
  * <p>
  * Why is this useful? Let's say you want to have six doors that all 
- * open with one key using a key switch. The problem is that you could 
- * also use the key to open all six doors individually. With a color relay, 
+ * open with one key using a key switch. The problem is that the key can 
+ * only open one door, which will consume it. With a color relay, 
  * an orange key switch can trigger an orange color event, and the relay
  * can convert this to another color, let's say a blue color event. Now 
  * an orange key can open six blue doors via the orange key switch.

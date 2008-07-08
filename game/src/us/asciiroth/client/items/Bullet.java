@@ -39,9 +39,6 @@ public class Bullet extends AbstractItem {
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
-        if ("Optilisk".equals(agent.getName())) {
-            Log.get().debug("--> bullet hits Optilisk");
-        }
         Game.get().damage(agentLoc, agent, CombatStats.BULLET_DAMAGE);
     }
     /** Type serializer. */

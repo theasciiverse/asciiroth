@@ -28,8 +28,6 @@
     
     <target name="compile" depends="prepare"
         description="Produces JavaScript web site. Java only compiled for jar file">
-    	<echo>${app.dir}</echo>
-    	<echo>${app.entry.class}</echo>
         <java className="com.google.gwt.dev.GWTCompiler" fork="true">
 	    <jvmarg value="-Xmx1024m"/>
             <jvmarg value="-Xms1024m"/>
@@ -161,5 +159,4 @@
 
     <!-- Stamp the files before bundling them into AIR app. -->    
     <target name="dist" depends="compile, docs, stamp, air"/>
-
 </project>

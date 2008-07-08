@@ -120,14 +120,6 @@ public class MainMenu extends CenteredPopupPanel {
             if (newGame == null) {
                 throw new RuntimeException("newGame is null");
             }
-            newGame.addFocusListener(new FocusListener() {
-                public void onFocus(Widget sender) {
-                    Log.get().debug("-->onFocus");
-                }
-                public void onLostFocus(Widget sender) {
-                    Log.get().debug("-->onLostFocus");
-                }
-            });
             newGame.setFocus(true);
         }
     }
