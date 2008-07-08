@@ -8,7 +8,7 @@
 	<copyright>Copyright 2008, Alx Dark</copyright>
     <initialWindow>
         <!-- Works but won't be correct in final .air file. -->
-        <content>Launch.html</content>
+        <content>Game.html</content>
         <visible>true</visible>
         <width>800</width>
         <height>470</height>
