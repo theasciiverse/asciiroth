@@ -7,7 +7,7 @@
 	<description>The Tombs of Asciiroth Map Editor.</description>
 	<copyright>Copyright 2008, Alx Dark</copyright>
     <initialWindow>
-        <content>Launch.html</content>
+        <content>Editor.html</content>
         <visible>true</visible>
         <width>800</width>
         <height>688</height>

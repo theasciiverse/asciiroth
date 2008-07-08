@@ -7,7 +7,7 @@
 	<description>The Tombs of Asciiroth Editor</description>
 	<copyright>Copyright 2008, Alx Dark</copyright>
     <initialWindow>
-        <content>dist/app/us.asciiroth.editor.Launch/Launch.html</content>
+        <content>dist/app/us.asciiroth.editor.Launch/Editor.html</content>
         <visible>true</visible>
         <width>800</width>
         <height>683</height>

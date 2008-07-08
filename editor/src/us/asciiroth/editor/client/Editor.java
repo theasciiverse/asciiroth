@@ -159,7 +159,7 @@ public class Editor implements HasBoard {
                 Util.showError("Player's starting X/Y not specified for board.");
             } else {
                 // Yeah, copy it in there.
-                String s = "us.asciiroth.Launch/Launch.html?"+URL.encode(boardFilePath);
+                String s = "us.asciiroth.Launch/Game.html?"+URL.encode(boardFilePath);
                 instancePalette.resetToBoard(board);
                 setDirty(false);
                 Window.open(s, "test", "width=800,height=465");
