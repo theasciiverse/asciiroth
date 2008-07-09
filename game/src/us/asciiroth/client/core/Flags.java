@@ -79,6 +79,8 @@ public class Flags {
     public static final int PARALYZED                      = 1 << 23;
     /** This is a quality imparted to the player that makes him or her able to see hidden things. */
     public static final int DETECT_HIDDEN                  = 1 << 24;
+    /** This is a quality imparted to the player that makes him or her resistant to stoning. */
+    public static final int STONING_RESISTANT              = 1 << 25;
     
     /**
      * Generates the description of those flags that are visible to the player, that are
@@ -94,6 +96,7 @@ public class Flags {
         addIfPresent(list, flags, PARALYSIS_RESISTANT, "Paralysis Resistant");
         addIfPresent(list, flags, PARALYZED, "Paralyzed");
         addIfPresent(list, flags, POISON_RESISTANT, "Poison Resistant");
+        addIfPresent(list, flags, STONING_RESISTANT, "Resistant to Stoning");
         addIfPresent(list, flags, THEFT_RESISTANT, "Theft Resistant");
         addIfPresent(list, flags, TURNED_TO_STONE, "Turned to Stone");
         addIfPresent(list, flags, WATER_RESISTANT, "Water Resistant");

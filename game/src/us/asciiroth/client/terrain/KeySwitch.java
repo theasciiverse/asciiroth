@@ -44,7 +44,7 @@ public class KeySwitch extends AbstractTerrain {
      * @param state
      */
     private KeySwitch(Color color, State state) {
-        super("Switch", 0, color, (state.isOn()) ?
+        super(color.getName() + " Key Switch", 0, color, (state.isOn()) ?
             new Symbol("?", BLACK, color) :
             new Symbol("&#191;", BLACK, color)    
         );

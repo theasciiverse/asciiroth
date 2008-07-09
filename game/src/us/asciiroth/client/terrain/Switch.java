@@ -44,7 +44,7 @@ public class Switch extends AbstractTerrain {
      * @param state
      */
     private Switch(Color color, State state) {
-        super("Switch", 0, color, (state.isOn()) ?
+        super(color.getName() + " Switch", 0, color, (state.isOn()) ?
             new Symbol("!", BLACK, color) :
             (state.isOff()) ? new Symbol("&#161;", BLACK, color) : null
         );

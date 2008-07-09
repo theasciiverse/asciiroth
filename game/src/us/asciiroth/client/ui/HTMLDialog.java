@@ -44,10 +44,10 @@ public class HTMLDialog extends CenteredPopupPanel {
     public HTMLDialog() {
         super();
         setStyleName("n-dialog n-scrollDialog");
+        setWidth(DEFAULT_WIDTH);
         spanel = new ScrollPanel();
         spanel.setStyleName("scroller");
         spanel.setHeight("19em");
-        spanel.setWidth(DEFAULT_WIDTH);
         addComponent(spanel);
         
         addButton(new MousyButton("5em", "Close", DialogManager.POP_LISTENER));

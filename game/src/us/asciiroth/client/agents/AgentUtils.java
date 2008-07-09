@@ -20,6 +20,7 @@ import static us.asciiroth.client.core.Flags.PARALYSIS_RESISTANT;
 import static us.asciiroth.client.core.Flags.PLAYER;
 import static us.asciiroth.client.core.Flags.POISONED;
 import static us.asciiroth.client.core.Flags.RANGED_WEAPON;
+import static us.asciiroth.client.core.Flags.STONING_RESISTANT;
 import static us.asciiroth.client.core.Flags.TURNED_TO_STONE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
@@ -87,7 +88,8 @@ public class AgentUtils {
         if (agent.is(ORGANIC) && !(agent instanceof AgentProxy)) {
             if (agent.is(PLAYER)) {
                 Player player = (Player)agent;
-                if (testResistance(player, PARALYSIS_RESISTANT)) {
+                if (testResistance(player, PARALYSIS_RESISTANT) || 
+                    testResistance(player, STONING_RESISTANT)) {
                     return;
                 }
                 // Wonder what this is used for...
