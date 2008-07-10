@@ -35,7 +35,7 @@ public class ImpassableCliffs extends AbstractTerrain {
 
     /** Constructor. */
     private ImpassableCliffs() {
-        super("Impassable Cliffs", 0, new Symbol("&and;", BLACK, HIGH_ROCKS));
+        super("Impassable Cliffs", 0, new Symbol("&and;", "^", BLACK, HIGH_ROCKS));
     }
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {

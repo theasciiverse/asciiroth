@@ -1,0 +1,10 @@
+application: asciiroth
+version: 1
+runtime: python
+api_version: 1
+
+# The whole thing is GWT static files... how to serve them?
+handlers:
+- url: /
+  static_dir: app
+
