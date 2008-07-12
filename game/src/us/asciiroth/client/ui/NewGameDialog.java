@@ -17,8 +17,8 @@ package us.asciiroth.client.ui;
 
 import static com.google.gwt.user.client.ui.HasVerticalAlignment.ALIGN_TOP;
 import us.asciiroth.client.core.Game;
-import us.asciiroth.client.scenario.JsArray;
-import us.asciiroth.client.scenario.Scenario;
+import us.asciiroth.client.json.JsArray;
+import us.asciiroth.client.json.Scenario;
 
 import com.google.gwt.dom.client.DivElement;
 import com.google.gwt.dom.client.Document;

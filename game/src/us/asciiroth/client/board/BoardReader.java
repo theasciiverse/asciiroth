@@ -42,6 +42,9 @@ import com.google.gwt.user.client.Command;
  * The board reader is used by the editor which does not need the player
  * information, so this is stored in the PlayerData object and only read
  * as part of loading a game.
+ * 
+ * Replaced by BoardReader2 which uses overlay types and is a lot shorter
+ * and easier to read and use.  
  *
  */
 public class BoardReader {

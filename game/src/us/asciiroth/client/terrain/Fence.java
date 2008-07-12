@@ -37,7 +37,7 @@ public class Fence extends ImmobileAgent {
         super("Fence", PENETRABLE, new Symbol(
             (direction == Direction.EAST) ? "=" :
             (direction == Direction.NORTH) ? "I" :
-            "&Dagger;", BURLYWOOD, NONE, BURNTWOOD, NONE));
+            "&Dagger;", BURLYWOOD, null, BURNTWOOD, null));
         this.direction = direction;
         if (direction != Direction.NORTH && direction != Direction.EAST && direction != Direction.NONE) {
             throw new RuntimeException("Fence direction must be north, east or none.");

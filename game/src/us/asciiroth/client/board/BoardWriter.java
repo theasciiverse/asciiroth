@@ -28,9 +28,9 @@ import us.asciiroth.client.Registry;
 import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Terrain;
 
-import com.google.gwt.core.client.GWT;
 import com.google.gwt.json.client.JSONArray;
 import com.google.gwt.json.client.JSONNumber;
 import com.google.gwt.json.client.JSONObject;
@@ -42,20 +42,82 @@ import com.google.gwt.json.client.JSONValue;
  *
  */
 public class BoardWriter extends WriterBase {
+    
+    /**
+     * The property specifying whether the map represents an 
+     * outside or inside area (the player and other pieces may be drawn
+     * differently as a result). 
+     */
+    public static final String OUTSIDE_MAP = "outside";
+    /**
+     * If provided, and the player does not enter from another map, this is
+     * the starting X position of the player on the board.
+     */
+    public static final String START_X_KEY = "startX";
+    /**
+     * If provided, and the player does not enter from another map, this is
+     * the starting Y position of the player on the board.
+     */
+    public static final String START_Y_KEY = "startY";
+    /**
+     * For testing purposes, if the player starts on this map rather than 
+     * entering from another map, the player can be assigned a starting 
+     * inventory. Comma-separated list of items.
+     */
+    public static final String START_INVENTORY = "startInv";
+    /**
+     * Not currently implemented, but there is a property to specify an mp3
+     * file in case music is added later.
+     */
+    public static final String MUSIC = "music";
+    /**
+     * The property specifying a diagram described using arbitrarily chosen symbols
+     * for each cell of the board. Their meaning is described by the <code>DIAGRAM_KEY</code>
+     * portion of the map.
+     */
+    public static final String DIAGRAM_KEY = "diagram";
+    /**
+     * A property specifying a mapping between the symbols in the diagram and 
+     * the terrain they represent. The value of each element in this JSON object
+     * are either String keys representing an individual <code>Terrain</code> piece,
+     * or an array of pieces, starting with a terrain piece but capable of including
+     * items and an agent as well. The latter is useful because it allows the diagram
+     * to indicate where items and agents should be placed, rather than having to 
+     * specify their x/y coordinates separately. 
+     */
+    public static final String TERRAIN_KEY = "terrain";
+    /**
+     * An array of JSON objects that describe the pieces and their location on the 
+     * board.  
+     */
+    public static final String PIECES_KEY  = "pieces";
+    /**
+     * For a given piece, the String key that describes the piece (essentially its 
+     * serialization for the board JSON).
+     */
+    public static final String KEY_KEY     = "key";
+    /**
+     * For a given piece, its X coordinate on the board.
+     */
+    public static final String X_KEY       = "x";
+    /**
+     * For a given piece, its Y coordinate on the board.
+     */
+    public static final String Y_KEY       = "y";
+    
     public String write(Board board, boolean preserveMetadata) {
         JSONObject b = new JSONObject();
         
         // Metadata
-        int len = Direction.getMapDirections().size();
-        for (int i=0; i < len; i++) {
+        for (int i=0, len = Direction.getMapDirections().size(); i < len; i++) {
             Direction dir = (Direction)Direction.getMapDirections().get(i);
             addString(b, dir.getName(), (preserveMetadata) ? board.getAdjacentBoard(dir) : "");
         }
-        addBoolean(b, BoardReader.OUTSIDE_MAP, board.outside);
-        addNumber(b, BoardReader.START_X_KEY, board.startX);
-        addNumber(b, BoardReader.START_Y_KEY, board.startY);
-        addString(b, BoardReader.START_INVENTORY, board.startInventory);
-        addString(b, BoardReader.MUSIC, board.music);
+        addBoolean(b, OUTSIDE_MAP, board.outside);
+        addNumber(b, START_X_KEY, board.startX);
+        addNumber(b, START_Y_KEY, board.startY);
+        addString(b, START_INVENTORY, board.startInventory);
+        addString(b, MUSIC, board.music);
         
         Set<JSONObject> pieceSet = new HashSet<JSONObject>();
         Map<Terrain, String> terrain = new HashMap<Terrain, String>();
@@ -79,42 +141,39 @@ public class BoardWriter extends WriterBase {
                 // Items
                 for (Bag.Entry<Item> entry : cell.getBag().asEntryList()) {
                     for (int j=0; j < entry.getCount(); j++) {
-                        JSONObject obj = new JSONObject();
-                        obj.put(BoardReader.X_KEY, new JSONNumber(cell.getX()));
-                        obj.put(BoardReader.Y_KEY, new JSONNumber(cell.getY()));
-                        obj.put(BoardReader.KEY_KEY, new JSONString(Registry.get().getKey(entry.getPiece())));
-                        pieceSet.add(obj);
+                        addPiece(pieceSet, cell.getX(), cell.getY(), entry.getPiece());
                     }
                 }
-                // Agent. Player is not serialized to the board. This is recorded separately and
-                // player state is restored separately.
+                // Agent. Player position is recorded and stored separately. 
                 if (cell.getAgent() != null && cell.getAgent().not(PLAYER)) {
-                    JSONObject obj = new JSONObject();
-                    obj.put(BoardReader.X_KEY, new JSONNumber(cell.getX()));
-                    obj.put(BoardReader.Y_KEY, new JSONNumber(cell.getY()));
-                    obj.put(BoardReader.KEY_KEY, new JSONString(Registry.get().getKey(cell.getAgent())));
-                    pieceSet.add(obj);
+                    addPiece(pieceSet, cell.getX(), cell.getY(), cell.getAgent());
                 }
             }
             array.set(mapY, new JSONString(sb.toString()));
         }
-        b.put(BoardReader.DIAGRAM_KEY, array);
+        b.put(DIAGRAM_KEY, array);
         
         // Terrain legend
         JSONObject legend = new JSONObject();
         for (Map.Entry<Terrain, String> entry: terrain.entrySet()) {
             legend.put(entry.getValue(), new JSONString(Registry.get().getKey(entry.getKey())));
         }
-        b.put(BoardReader.TERRAIN_KEY, legend);
+        b.put(TERRAIN_KEY, legend);
         
         array = new JSONArray();
         List<JSONObject> pieceList = new ArrayList<JSONObject>(pieceSet);
         for (int i=0; i < pieceList.size(); i++) {
             array.set(i, (JSONValue)pieceList.get(i));
         }
-        b.put(BoardReader.PIECES_KEY, array);
-        
-        GWT.log(b.toString(), null);
+        b.put(PIECES_KEY, array);
         return b.toString();
+    }
+
+    private void addPiece(Set<JSONObject> pieceSet, int x, int y, Piece piece) {
+        JSONObject obj = new JSONObject();
+        obj.put(X_KEY, new JSONNumber(x));
+        obj.put(Y_KEY, new JSONNumber(y));
+        obj.put(KEY_KEY, new JSONString(Registry.get().getKey(piece)));
+        pieceSet.add(obj);
     }
 }

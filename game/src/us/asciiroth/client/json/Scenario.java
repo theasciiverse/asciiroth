@@ -1,0 +1,47 @@
+/**
+ * Copyright 2008 Alx Dark
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *     
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.    
+ */
+package us.asciiroth.client.json;
+
+import com.google.gwt.core.client.JavaScriptObject;
+
+/**
+ * Scenario metadata, retrieved either from the scenarios array (a listing
+ * of games loaded at the start of the game), or from an individual scenario
+ * file in a scenario folder, when the game is loaded via the AIR version of
+ * the application. It's just the information necessary to describe the 
+ * scenario to the user and to load it.
+ */
+public class Scenario extends JavaScriptObject {
+
+    public static final native JsArray<Scenario> getScenarios() /*-{
+        return $wnd.scenarios;
+    }-*/;
+    
+    protected Scenario() {}
+    
+    public final native String name() /*-{
+        return this.name;
+    }-*/;
+    public final native String url() /*-{
+        return this.url;
+    }-*/;
+    public final native String creator() /*-{
+        return this.creator;
+    }-*/;
+    public final native String description() /*-{
+        return this.description;
+    }-*/;
+}

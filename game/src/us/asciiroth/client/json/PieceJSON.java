@@ -13,18 +13,25 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.    
  */
-package us.asciiroth.client.scenario;
+package us.asciiroth.client.json;
 
 import com.google.gwt.core.client.JavaScriptObject;
 
-public class JsArray<T> extends JavaScriptObject {
+public class PieceJSON extends JavaScriptObject {
 
-    protected JsArray() {}
+    public static final native PieceJSON parseJSON(String json) /*-{
+        return eval('('+json+')');
+    }-*/;
     
-    public final native T get(int i) /*-{
-        return this[i];
-    }-*/; 
-    public final native int size() /*-{
-        return this.length;
+    protected PieceJSON() {}
+    
+    public final native int x() /*-{
+        return this.x;
+    }-*/;
+    public final native int y() /*-{
+        return this.y;
+    }-*/;
+    public final native String key() /*-{
+        return this.key;
     }-*/;
 }

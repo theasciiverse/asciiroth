@@ -13,28 +13,40 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.    
  */
-package us.asciiroth.client.scenario;
+package us.asciiroth.client.json;
 
 import com.google.gwt.core.client.JavaScriptObject;
 
-public class Scenario extends JavaScriptObject {
-
-    public static final native JsArray<Scenario> getScenarios() /*-{
-        return $wnd.scenarios;
+public class PlayerJSON extends JavaScriptObject {
+    
+    public static final native PlayerJSON parseJSON(String json) /*-{
+        return eval('('+json+')');
     }-*/;
     
-    protected Scenario() {}
+    protected PlayerJSON() {}
     
     public final native String name() /*-{
         return this.name;
     }-*/;
+    public final native int x() /*-{
+        return this.x;
+    }-*/;
+    public final native int y() /*-{
+        return this.y;
+    }-*/;
+    public final native String base() /*-{
+        return this.base;
+    }-*/;
     public final native String url() /*-{
         return this.url;
     }-*/;
-    public final native String creator() /*-{
-        return this.creator;
+    public final native int health() /*-{
+        return this.health;
     }-*/;
-    public final native String description() /*-{
-        return this.description;
+    public final native String flags() /*-{
+        return this.flags;
+    }-*/;
+    public final native JsArray<BagEntryJSON> bag() /*-{
+        return this.bag;
     }-*/;
 }
