@@ -16,7 +16,9 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Flags.PENETRABLE;
+import static us.asciiroth.client.core.Color.BURLYWOOD;
 import static us.asciiroth.client.core.Color.BURNTWOOD;
+import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.agents.ImmobileAgent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Direction;
@@ -35,7 +37,7 @@ public class Fence extends ImmobileAgent {
         super("Fence", PENETRABLE, new Symbol(
             (direction == Direction.EAST) ? "=" :
             (direction == Direction.NORTH) ? "I" :
-            "&Dagger;", BURNTWOOD));
+            "&Dagger;", BURLYWOOD, NONE, BURNTWOOD, NONE));
         this.direction = direction;
         if (direction != Direction.NORTH && direction != Direction.EAST && direction != Direction.NONE) {
             throw new RuntimeException("Fence direction must be north, east or none.");

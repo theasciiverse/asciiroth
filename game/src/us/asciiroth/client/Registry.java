@@ -161,6 +161,7 @@ import us.asciiroth.client.terrain.Water;
 import us.asciiroth.client.terrain.Weeds;
 import us.asciiroth.client.terrain.WoodPiling;
 import us.asciiroth.client.terrain.compound.AgentCreator;
+import us.asciiroth.client.terrain.compound.AgentDestroyer;
 import us.asciiroth.client.terrain.compound.AgentGate;
 import us.asciiroth.client.terrain.compound.ColorRelay;
 import us.asciiroth.client.terrain.compound.DualTerrain;
@@ -527,6 +528,7 @@ public class Registry {
         add(TriggerOnceOnDrop.class, TriggerOnceOnDrop.SERIALIZER);
         
         add(AgentCreator.class, AgentCreator.SERIALIZER);
+        add(AgentDestroyer.class, AgentDestroyer.SERIALIZER);
         add(ItemCreator.class, ItemCreator.SERIALIZER);
         add(Timer.class, Timer.SERIALIZER);
         add(WinGame.class, WinGame.SERIALIZER);

@@ -35,8 +35,7 @@ public class LightningLizard extends AbstractAnimatedAgent {
 
     private static final Targeting moving = new Targeting()
         .attackPlayer(12)
-        .dodgeBullets(90)
-        .trackPlayer();
+        .dodgeBullets(90);
     
     public LightningLizard(Color color) {
         super("Lightning Lizard", (BONE_EATER | ORGANIC), color, CombatStats.LIGHTNING_LIZARD_CTBH, 
