@@ -17,7 +17,6 @@ package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Flags.BONE_EATER;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.ui.Log;
 
 /**
  * A parameter object that describes how an agent wants to find a target. 

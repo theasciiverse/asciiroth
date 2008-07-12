@@ -54,9 +54,9 @@ public class Sleestak extends AbstractAnimatedAgent {
         Game.get().damage(agentLoc, agent, CombatStats.SLEESTAK_DAMAGE);
     }
     public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick % 12 == 0) {
+        if (tick % 8 == 0) {
             Game.get().agentMove(cell, this, moving);
-        } else if (tick % 10 == 0) {
+        } else if (tick % 6 == 0) {
             Game.get().shoot(cell, this, arrow, firing);
         }
     }

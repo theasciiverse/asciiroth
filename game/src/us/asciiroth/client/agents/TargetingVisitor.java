@@ -22,7 +22,6 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.items.Bone;
-import us.asciiroth.client.ui.Log;
 
 /**
  * For more intensive searches for targets, this visitor identifies the

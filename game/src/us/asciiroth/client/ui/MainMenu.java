@@ -19,7 +19,6 @@ import us.asciiroth.client.core.Game;
 
 import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.ui.ClickListener;
-import com.google.gwt.user.client.ui.FocusListener;
 import com.google.gwt.user.client.ui.Widget;
 
 /**

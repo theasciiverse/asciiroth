@@ -26,7 +26,6 @@ import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
-import us.asciiroth.client.ui.Log;
 
 /**
  * A bullet.

@@ -60,7 +60,7 @@ public class Triffid extends AbstractAnimatedAgent {
         Game.get().damage(agentLoc, agent, CombatStats.TRIFFID_DAMAGE);
     }
     public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick % 40 == 0) {
+        if (tick % 30 == 0) {
             Game.get().agentMove(cell, this, moveTargeting);
         } else if (tick % 10 == 0) {
             Game.get().shoot(cell, this, dart, dartTargeting);

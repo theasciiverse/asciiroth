@@ -29,7 +29,6 @@ import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.ui.Log;
 
 /**
  *  
