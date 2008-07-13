@@ -42,9 +42,7 @@ public class PlayerWriter extends WriterBase {
         addNumber(b, HEALTH_KEY, player.changeHealth(0));
         addNumber(b, X_KEY, x);
         addNumber(b, Y_KEY, y);
-        
-        String flags = Integer.toString(player.getFlags());
-        addString(b, FLAGS_KEY, flags);
+        addNumber(b, FLAGS_KEY, player.getFlags());
         
         JSONArray array = new JSONArray();
         int i= 0;

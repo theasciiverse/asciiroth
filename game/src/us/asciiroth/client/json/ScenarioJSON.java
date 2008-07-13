@@ -18,19 +18,19 @@ package us.asciiroth.client.json;
 import com.google.gwt.core.client.JavaScriptObject;
 
 /**
- * Scenario metadata, retrieved either from the scenarios array (a listing
+ * ScenarioJSON metadata, retrieved either from the scenarios array (a listing
  * of games loaded at the start of the game), or from an individual scenario
  * file in a scenario folder, when the game is loaded via the AIR version of
  * the application. It's just the information necessary to describe the 
  * scenario to the user and to load it.
  */
-public class Scenario extends JavaScriptObject {
+public class ScenarioJSON extends JavaScriptObject {
 
-    public static final native JsArray<Scenario> getScenarios() /*-{
+    public static final native JsArray<ScenarioJSON> getScenarios() /*-{
         return $wnd.scenarios;
     }-*/;
     
-    protected Scenario() {}
+    protected ScenarioJSON() {}
     
     public final native String name() /*-{
         return this.name;

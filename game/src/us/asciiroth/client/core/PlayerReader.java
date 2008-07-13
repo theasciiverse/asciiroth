@@ -24,12 +24,11 @@ import us.asciiroth.client.ui.InputManager;
 public class PlayerReader {
     
     public Player read(InputManager im, String json) {
-    	Player player = null;
         PlayerJSON pjson = PlayerJSON.parseJSON(json);
-        player = new Player(
-            im, pjson.name(), pjson.base(), pjson.url(), pjson.x(), pjson.y());
+        
+        Player player = new Player(im, pjson.name(), pjson.base(), pjson.url(), pjson.x(), pjson.y());
         player.setHealth(pjson.health());
-        player.add(Integer.parseInt(pjson.flags()));
+        player.add(pjson.flags());
         addBagItems(player, pjson);
         return player;
     }

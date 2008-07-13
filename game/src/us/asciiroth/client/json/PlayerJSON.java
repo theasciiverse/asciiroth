@@ -43,7 +43,7 @@ public class PlayerJSON extends JavaScriptObject {
     public final native int health() /*-{
         return this.health;
     }-*/;
-    public final native String flags() /*-{
+    public final native int flags() /*-{
         return this.flags;
     }-*/;
     public final native JsArray<BagEntryJSON> bag() /*-{

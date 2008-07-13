@@ -18,7 +18,7 @@ package us.asciiroth.client.ui;
 import static com.google.gwt.user.client.ui.HasVerticalAlignment.ALIGN_TOP;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.json.JsArray;
-import us.asciiroth.client.json.Scenario;
+import us.asciiroth.client.json.ScenarioJSON;
 
 import com.google.gwt.dom.client.DivElement;
 import com.google.gwt.dom.client.Document;
@@ -37,11 +37,11 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener 
     private final Label error;
     private final ListBox list;
     private final DivElement details;
-    JsArray<Scenario> scenarios;
+    JsArray<ScenarioJSON> scenarios;
     
     public NewGameDialog() {
         super();
-        scenarios = Scenario.getScenarios();
+        scenarios = ScenarioJSON.getScenarios();
         
         Grid grid = new Grid(4,2);
         
@@ -69,7 +69,7 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener 
         list.setWidth("200px");
         list.setHeight("170px");
         for (int i=0; i < scenarios.size(); i++) {
-            Scenario scenario = scenarios.get(i);
+            ScenarioJSON scenario = scenarios.get(i);
             list.addItem(scenario.name(), scenario.url());
         }
         list.addChangeListener(this);
@@ -95,7 +95,7 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener 
     }
     public void onChange(Widget sender) {
         ListBox list = (ListBox)sender;
-        Scenario scenario = scenarios.get( list.getSelectedIndex() );
+        ScenarioJSON scenario = scenarios.get( list.getSelectedIndex() );
 
         details.setInnerHTML("");
         
