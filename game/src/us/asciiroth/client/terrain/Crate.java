@@ -52,7 +52,7 @@ public class Crate extends AbstractTerrain {
             TerrainUtils.openContainer(cell, "crate", item, Boards.class);
         } else {
             Events.get().fireMessage(cell, 
-                "A large crate. It cannot be moved but it could be pried open");
+                "A large crate. It can't be moved, but try prying it open");
         }
     }
     

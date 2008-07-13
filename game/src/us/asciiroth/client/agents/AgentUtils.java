@@ -39,6 +39,7 @@ import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.fish.Fish;
+import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
 
@@ -329,15 +330,13 @@ public class AgentUtils {
     public static Direction getDirectionToCellRangeLimited(Cell agentLoc, Cell target, Targeting targeting) {
         int distance = targeting.getRange();
         double d = getDistance(agentLoc, target);
-        /*
-        Log.get().debug(
-                Util.format(
-                "Distance between ({0},{1}) and ({2},{3}): " + d, x1, y1, x2, y2));
-        */
         return (d <= distance) ? getDirectionToCell(agentLoc, target) : null;
     }
     
     private static double getDistance(Cell cell1, Cell cell2) {
+        if (cell1 == null || cell2 == null) {
+            Log.get().debug("getDistance has a null cell");
+        }
         int diffX = (cell2.getX() - cell1.getX());
         int diffY = (cell2.getY() - cell1.getY());
         return (Math.sqrt( Math.pow(diffX, 2) + Math.pow(diffY, 2)));
