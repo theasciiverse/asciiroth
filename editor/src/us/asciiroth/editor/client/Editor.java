@@ -17,7 +17,7 @@ package us.asciiroth.editor.client;
 
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.BoardLoader;
-import us.asciiroth.client.board.BoardReader;
+import us.asciiroth.client.board.BoardReader2;
 import us.asciiroth.client.board.BoardWriter;
 import us.asciiroth.client.core.HasBoard;
 import us.asciiroth.client.core.Player;
@@ -61,7 +61,7 @@ public class Editor implements HasBoard {
         
         // TOOD: Need to be able to attach mouse listeners to the grid or the BoardView 
         boardEditor = new BoardEditor(this);
-        boardReader = new BoardReader();
+        boardReader = new BoardReader2();
         boardLoader = new BoardLoader(boardReader);
         boardWriter = new BoardWriter();
         Events.get().addCellListener(boardEditor);
@@ -88,7 +88,7 @@ public class Editor implements HasBoard {
     private Board board;
     
     private BoardEditor boardEditor;
-    private BoardReader boardReader;
+    private BoardReader2 boardReader;
     private BoardLoader boardLoader;
     private BoardWriter boardWriter;
     
