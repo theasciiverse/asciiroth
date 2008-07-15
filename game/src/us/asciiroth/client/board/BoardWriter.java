@@ -30,6 +30,7 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.util.Util;
 
 import com.google.gwt.json.client.JSONArray;
 import com.google.gwt.json.client.JSONNumber;
@@ -166,7 +167,10 @@ public class BoardWriter extends WriterBase {
             array.set(i, (JSONValue)pieceList.get(i));
         }
         b.put(PIECES_KEY, array);
-        return b.toString();
+        
+        String ser = b.toString();
+        verifySerialization(board, ser);
+        return ser;
     }
 
     private void addPiece(Set<JSONObject> pieceSet, int x, int y, Piece piece) {
@@ -175,5 +179,32 @@ public class BoardWriter extends WriterBase {
         obj.put(Y_KEY, new JSONNumber(y));
         obj.put(KEY_KEY, new JSONString(Registry.get().getKey(piece)));
         pieceSet.add(obj);
+    }
+    
+    private void verifySerialization(Board board, String ser) {
+        BoardReader2 reader = new BoardReader2();
+        Board newBoard = new Board();
+        reader.read(null, null, newBoard, ser, null);
+        
+        // Now, compare the two.
+        for (int x=0; x < Board.COLUMNS; x++) {
+            for (int y=0; y < Board.ROWS; y++) {
+                Cell newCell = newBoard.getCellAt(x, y);
+                Cell oldCell = board.getCellAt(x, y);
+                if (newCell.getTerrain() != oldCell.getTerrain()) {
+                    Util.showError("Terrain is not the same: {0}/{1}",
+                        newCell.getTerrain().getName(), oldCell.getTerrain().getName());
+                }
+                for (int i=0; i < newCell.getBag().size(); i++) {
+                    Item newItem = newCell.getBag().get(i);
+                    Item oldItem = oldCell.getBag().get(i);
+                    if (newItem != oldItem || 
+                        newCell.getBag().getCount(newItem) != oldCell.getBag().getCount(oldItem)) {
+                        Util.showError("Items are not the same or different count: {0}/{1}",
+                            newItem.getName(), oldItem.getName());
+                    }
+                }
+            }
+        }
     }
 }

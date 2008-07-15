@@ -19,7 +19,12 @@ var scenarios = [
 		url: "scenarios/test/",
 		creator: "Alx Dark",
 		description: "Maps for testing various kinds of pieces. Kind of a spoiler!!!"
-	}
+	}/*,{
+		name: "Temp",
+		url: "scenarios/temp/",
+		creator: "Alx Dark",
+		description: "Testing an odd bug with this scenario."
+	}*/
 ];
 
 // Copyright 2007-2008 Adobe Systems Incorporated.

@@ -121,7 +121,6 @@ public class Door extends AbstractTerrain implements ColorListener {
         if (item instanceof Key && item.getColor() == color && to.getAgent() == null) {
             onColorEvent(event, to);
             bag.remove(item);
-            // bag.selectEmptyHanded();
             event.cancel(to, "You lock the door.");
         }
     }
@@ -129,7 +128,6 @@ public class Door extends AbstractTerrain implements ColorListener {
         if (item instanceof Key && item.getColor() == color && to.getAgent() == null) {
             onColorEvent(event, to);
             bag.remove(item);
-            // bag.selectEmptyHanded();
             event.cancel(to, "Door unlocks.");
         } else {
             event.cancel(to, "The door is locked.");

@@ -25,7 +25,6 @@ public class PlayerReader {
     
     public Player read(InputManager im, String json) {
         PlayerJSON pjson = PlayerJSON.parseJSON(json);
-        
         Player player = new Player(im, pjson.name(), pjson.base(), pjson.url(), pjson.x(), pjson.y());
         player.setHealth(pjson.health());
         player.add(pjson.flags());
@@ -42,7 +41,7 @@ public class PlayerReader {
                 player.getBag().add(item);
             }
             if (entry.selected()) {
-                player.getBag().select(i+1); // accounting for EmptyHanded
+                player.getBag().setInitialSelection(i+1);
             }
         }
     }

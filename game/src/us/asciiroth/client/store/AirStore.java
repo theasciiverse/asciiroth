@@ -92,7 +92,6 @@ public class AirStore implements Store {
             }
             $wnd.loadGame.parameters[0] = name;
             $wnd.loadGame.execute();
-                
             var result = $wnd.loadGame.getResult();
             var json = null;
             if (result.data != null) {

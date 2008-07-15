@@ -32,6 +32,8 @@ import us.asciiroth.client.json.PieceJSON;
 import us.asciiroth.client.ui.BoardView;
 
 import com.google.gwt.user.client.Command;
+import com.google.gwt.user.client.DOM;
+import com.google.gwt.user.client.Element;
 
 /**
  * The board reader is used by the editor which does not need the player
@@ -73,8 +75,10 @@ public class BoardReader2 {
     private void parseDiagram(BoardView view, Board board, BoardJSON bjson) {
         String token, key = null;
         Cell cell = null;
-        // We don't recreate cells, after the first go, we just reinit them
-        boolean exists = (board.cells[0][0] != null); 
+        // Exists: we're loading a board on top of an existing board, and thus
+        // can use the TD elements already cached, or there's no view so we 
+        // just can't do that (as is the case when we use the reader in tests)
+        boolean exists = (board.cells[0][0] != null);
         
         for (int mapY=0; mapY < Board.ROWS; mapY++) {
             String row = bjson.diagram().get(mapY);
@@ -86,8 +90,21 @@ public class BoardReader2 {
                     throw new RuntimeException("Token " + token + " not mapped to a piece");
                 }
                 // This is the only place that a cell should ever be created.
+                /*
                 cell = board.cells[mapX][mapY] = (exists) ? 
                     cell.init(board) : new Cell(board, view.getElementAt(mapX, mapY), mapX, mapY);
+                */
+                // Testing serialization, the last "else" is necessary; when that's removed
+                // this can be simplified back to the above.
+                if (exists) {
+                    cell = board.cells[mapX][mapY] = cell.init(board);
+                } else if (view != null) {
+                    cell = board.cells[mapX][mapY] = 
+                        new Cell(board, view.getElementAt(mapX, mapY), mapX, mapY);
+                } else {
+                    Element td = DOM.createElement("td");
+                    cell = board.cells[mapX][mapY] = new Cell(board, td, mapX, mapY);
+                }
                 addTerrainToBoard(board, cell, key);
             }
         }
@@ -129,6 +146,10 @@ public class BoardReader2 {
         }
     }
     private void parseStartData(Player player, Board board, BoardJSON bjson) {
+        // This happens when testing deserialization of the board
+        if (player == null) {
+            return;
+        }
         board.setStartXY(bjson.startX(), bjson.startY());
         board.startInventory = bjson.startInventory();
         

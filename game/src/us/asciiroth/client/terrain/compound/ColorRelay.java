@@ -56,15 +56,15 @@ public class ColorRelay extends Decorator {
     /** Type serializer. */
     public static final Serializer<ColorRelay> SERIALIZER = new BaseSerializer<ColorRelay>() {
         public ColorRelay create(String[] args) {
-            Terrain terrain = unescTerrain(args[1]);
-            return new ColorRelay(terrain, Color.byName(args[2]), Color.byName(args[3]));
+            return new ColorRelay(unescTerrain(args[1]), 
+                Color.byName(args[2]), Color.byName(args[3]));
         }
         public ColorRelay example() {
             return new ColorRelay(new Wall(), Color.STEELBLUE, Color.RED);
         }
         public String store(ColorRelay cr) {
-            String terrain = esc(cr.terrain);
-            return Util.format("ColorRelay|{0}|{1}|{2}", terrain, cr.color.getName(), cr.relayTo.getName());
+            return Util.format("ColorRelay|{0}|{1}|{2}", esc(cr.terrain), 
+                cr.color.getName(), cr.relayTo.getName());
         }
         public String template(String type) {
             return "ColorRelay|{terrain}|{fromColor}|{toColor}";

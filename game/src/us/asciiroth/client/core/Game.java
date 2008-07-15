@@ -26,7 +26,6 @@ import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.BoardLoader;
-import us.asciiroth.client.board.BoardReader;
 import us.asciiroth.client.board.BoardReader2;
 import us.asciiroth.client.board.BoardWriter;
 import us.asciiroth.client.board.Cell;
@@ -45,6 +44,7 @@ import us.asciiroth.client.ui.InputManager;
 import us.asciiroth.client.ui.InventoryPalette;
 import us.asciiroth.client.ui.LinkBar;
 import us.asciiroth.client.ui.LoadingDialog;
+import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.ui.MainMenu;
 import us.asciiroth.client.ui.MessageManager;
 import us.asciiroth.client.ui.PlayerPalette;
@@ -246,8 +246,9 @@ public class Game implements HasBoard {
                     
                     // Save current board, all unsaved boards, and the player's state.
                     Map<String, String> boards = new HashMap<String, String>();
-                    boards.put(player.getBoardID(), boardWriter.write(board, true));
                     boards.putAll(player.getUnsavedMaps());
+                    // Then overwrite with the current board...
+                    boards.put(player.getBoardID(), boardWriter.write(board, true));
                     
                     Cell current = board.getCurrentCell();
                     String playerJSON = playerWriter.write(player, current.getX(), current.getY());
@@ -266,7 +267,6 @@ public class Game implements HasBoard {
             public void load(String json) {
                 gameInProgress = true;
                 player = playerReader.read(inputManager, json);
-                
                 Events.get().firePlayerChanged(player);
                 Events.get().fireInventoryChanged(player.getBag());
                 loadBoard(player, LAND_PLAYER);

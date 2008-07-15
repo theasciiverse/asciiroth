@@ -167,14 +167,26 @@ public class PlayerBag extends Bag<Item> {
     }
     
     /**
+     * When initializing the player, this quietly sets the item
+     * that is selected.
+     * 
+     * @param newIndex
+     */
+    public void setInitialSelection(int newIndex) {
+        Entry<Item> newItem = entries.get(newIndex);
+        selected = newItem;
+    }
+    
+    /**
      * Handles events surrounding the change selection of items
-     * in inventory. 
+     * in inventory.  
      * @param newIndex
      */
     private void changeSelection(int newIndex) {
         Event event = Game.get().createEvent();
         Item old = selected.getPiece();
         old.onDeselect(event, event.getBoard().getCurrentCell());
+        
         if (!event.isCancelled()) {
             Entry<Item> newItem = entries.get(newIndex);
             newItem.getPiece().onSelect(event, event.getBoard().getCurrentCell());

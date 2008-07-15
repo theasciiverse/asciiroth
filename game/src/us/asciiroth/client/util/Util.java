@@ -304,6 +304,12 @@ public class Util {
         DialogManager.get().push(errorDialog);
     }
     
+    public static void showError(String error, String... args) {
+        String e = Util.format(error, args);
+        ErrorDialog errorDialog = new ErrorDialog(e);
+        DialogManager.get().push(errorDialog);
+    }
+    
     /**
      * Set the opacity on this element. Does not account for opacity in Internet
      * Explorer. I feel this is likely to be fixed by IE8, least I hope.
