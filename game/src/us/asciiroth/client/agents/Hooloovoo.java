@@ -15,10 +15,10 @@
  */
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Flags.AMMUNITION;
-import static us.asciiroth.client.core.Flags.THEFT_RESISTANT;
 import static us.asciiroth.client.core.Color.DARKSLATEBLUE;
 import static us.asciiroth.client.core.Color.SLATEBLUE;
+import static us.asciiroth.client.core.Flags.AMMUNITION;
+import static us.asciiroth.client.core.Flags.THEFT_RESISTANT;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -68,6 +68,11 @@ public class Hooloovoo extends AbstractAnimatedAgent {
             }
             while (player.getBag().size() > 1) {
                 Item item = player.getBag().last();
+                Event e = Game.get().createEvent();
+                item.onDeselect(e, e.getBoard().getCurrentCell());
+                if (e.isCancelled()) { // Blue Ring, Red Ring, etc.
+                    continue;
+                }
                 player.getBag().remove(item);
                 Cell cell = TerrainUtils.findRandomCell(event.getBoard());
                 cell.getBag().add(item);

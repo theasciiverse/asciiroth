@@ -15,11 +15,11 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Color.MIDNIGHTBLUE;
+import static us.asciiroth.client.core.Color.POWDERBLUE;
 import static us.asciiroth.client.core.Flags.FLIER;
 import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Flags.THEFT_RESISTANT;
-import static us.asciiroth.client.core.Color.MIDNIGHTBLUE;
-import static us.asciiroth.client.core.Color.POWDERBLUE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -85,6 +85,11 @@ public class Corvid extends AbstractAnimatedAgent {
         Item item = player.getBag().getSelected();
         if (item != PlayerBag.EMPTY_HANDED) {
             if (AgentUtils.testResistance(player, THEFT_RESISTANT)) {
+                return;
+            }
+            Event e = Game.get().createEvent();
+            item.onDeselect(e, e.getBoard().getCurrentCell());
+            if (e.isCancelled()) { // Blue Ring, Red Ring, etc.
                 return;
             }
             player.getBag().remove(item);
