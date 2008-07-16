@@ -128,11 +128,8 @@ public class MetadataDialog extends CenteredPopupPanel {
     @Override
     public void center() {
         Board board = Editor.get().getBoard();
-        if (board.isOutside()) {
-            outside.setChecked(true);
-        } else {
-            notOutside.setChecked(true);
-        }
+        outside.setChecked(board.isOutside());
+        notOutside.setChecked(!board.isOutside());
         startX.setText(Integer.toString(board.getStartX()));
         startY.setText(Integer.toString(board.getStartY()));
         north.setText(board.getAdjacentBoard(Direction.NORTH));
