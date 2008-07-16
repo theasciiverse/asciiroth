@@ -295,7 +295,7 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
             DialogManager.get().push("25em", "help.html");
             return;
         case KEY_F3:
-            Game.get().saveGame();
+            Game.get().confirmSaveGame();
             return;
         case KEY_F5:
             Game.get().mainMenu();

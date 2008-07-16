@@ -168,9 +168,12 @@ public class BoardWriter extends WriterBase {
         }
         b.put(PIECES_KEY, array);
         
+        /*
         String ser = b.toString();
         verifySerialization(board, ser);
         return ser;
+        */
+        return b.toString();
     }
 
     private void addPiece(Set<JSONObject> pieceSet, int x, int y, Piece piece) {

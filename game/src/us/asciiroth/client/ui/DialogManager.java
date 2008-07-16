@@ -53,6 +53,7 @@ public class DialogManager {
     private LoadGameDialog loadGameDialog;
     private NewGameDialog newGameDialog;
     private ConfirmQuitDialog confirmQuitDialog;
+    private ConfirmSaveDialog confirmSaveDialog;
     private HTMLDialog messageDialog;
     
     public void push(Class<?> c) {
@@ -81,6 +82,11 @@ public class DialogManager {
                 confirmQuitDialog = new ConfirmQuitDialog();
             }
             push(confirmQuitDialog);
+        } else if (ConfirmSaveDialog.class == c) {
+            if (confirmSaveDialog == null) {
+                confirmSaveDialog = new ConfirmSaveDialog();
+            }
+            push(confirmSaveDialog);
         }
     }
     public void push(PopupPanel dialog) {

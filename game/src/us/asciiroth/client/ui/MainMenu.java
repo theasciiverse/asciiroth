@@ -56,7 +56,7 @@ public class MainMenu extends CenteredPopupPanel {
         if (hasPersistence && !isTestGame) {
             saveGame = new MousyButton("10em", "Save Game", new ClickListener() {
                 public void onClick(Widget sender) {
-                    Game.get().saveGame();
+                    Game.get().confirmSaveGame();
                 }
             });
             addComponent(saveGame);

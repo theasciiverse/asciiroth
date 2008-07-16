@@ -37,7 +37,7 @@ public class LinkBar {
         Hyperlink saveGame = new Hyperlink("Save", "save");
         saveGame.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
-                Game.get().saveGame();
+                Game.get().confirmSaveGame();
             }
         });
         Hyperlink installGears = new Hyperlink("Install Google Gears to save game", "gears");
