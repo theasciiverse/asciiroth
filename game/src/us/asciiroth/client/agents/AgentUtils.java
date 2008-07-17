@@ -31,6 +31,7 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.State;
@@ -64,8 +65,8 @@ public class AgentUtils {
      * @return          true if the player has the flag or item
      */
     public static boolean matchesPlayer(Player player, String token) {
-        // return (player.getFlags().is(token) || player.getBag().getByName(token) != null);
-        return (player.getBag().getByName(token) != null);
+        return (player.getBag().getByName(token) != null) || 
+                Flags.matches(token, player.getFlags());
     }
     
     /**

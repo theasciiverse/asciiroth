@@ -15,9 +15,8 @@
  */
 package us.asciiroth.client.core;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * In order to make effective use of proxies, limited use can be made of the
@@ -83,6 +82,30 @@ public class Flags {
     public static final int STONING_RESISTANT              = 1 << 25;
     /** The player is too weak to hold or pick up anything. */
     public static final int WEAK                           = 1 << 26;
+
+    private static final Map<Integer, String> labels = new LinkedHashMap<Integer, String>();
+    static {
+        labels.put(DETECT_HIDDEN, "Detect Hidden");
+        labels.put(FIRE_RESISTANT, "Fire Resistant");
+        labels.put(POISONED, "Poisoned");
+        labels.put(PARALYSIS_RESISTANT, "Paralysis Resistant");
+        labels.put(PARALYZED, "Paralyzed");
+        labels.put(POISON_RESISTANT, "Poison Resistant");
+        labels.put(STONING_RESISTANT, "Resistant to Stoning");
+        labels.put(THEFT_RESISTANT, "Theft Resistant");
+        labels.put(TURNED_TO_STONE, "Turned to Stone");
+        labels.put(WATER_RESISTANT, "Water Resistant");
+        labels.put(WEAK, "Weak");
+    }
+    
+    public static boolean matches(String label, int flags) {
+        for (Map.Entry<Integer, String> entry : labels.entrySet()) {
+            if (is(entry.getKey(), flags) && entry.getValue().equals(label)) {
+                return true;
+            }
+        }
+        return false;
+    }
     
     /**
      * Generates the description of those flags that are visible to the player, that are
@@ -91,23 +114,13 @@ public class Flags {
      * @return  a string representation of those flags visible to the player
      */
     public static final String description(int flags) {
-        List<String> list = new ArrayList<String>();
-        addIfPresent(list, flags, DETECT_HIDDEN, "Detect Hidden");
-        addIfPresent(list, flags, FIRE_RESISTANT, "Fire Resistant");
-        addIfPresent(list, flags, POISONED, "Poisoned");
-        addIfPresent(list, flags, PARALYSIS_RESISTANT, "Paralysis Resistant");
-        addIfPresent(list, flags, PARALYZED, "Paralyzed");
-        addIfPresent(list, flags, POISON_RESISTANT, "Poison Resistant");
-        addIfPresent(list, flags, STONING_RESISTANT, "Resistant to Stoning");
-        addIfPresent(list, flags, THEFT_RESISTANT, "Theft Resistant");
-        addIfPresent(list, flags, TURNED_TO_STONE, "Turned to Stone");
-        addIfPresent(list, flags, WATER_RESISTANT, "Water Resistant");
-        addIfPresent(list, flags, WEAK, "Weak");
         StringBuilder sb = new StringBuilder();
-        for (Iterator<String> i = list.iterator(); i.hasNext();) {
-            sb.append(i.next());
-            if (i.hasNext()) {
-                sb.append(", ");
+        for (int flag : labels.keySet()) {
+            if (is(flag, flags)) {
+                if (sb.length() > 0) {
+                    sb.append(", ");
+                }
+                sb.append(labels.get(flag));
             }
         }
         if (sb.length() == 0) {
@@ -115,9 +128,8 @@ public class Flags {
         }
         return sb.toString();
     }
-    private static void addIfPresent(List<String> list, int flags, int flag, String label) {
-        if ((flags & flag) == flag) {
-            list.add(label);
-        }
+    private static boolean is(int flag, int flags) {
+        return (flags & flag) == flag;
     }
+
 }

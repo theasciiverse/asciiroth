@@ -140,6 +140,7 @@ import us.asciiroth.client.terrain.RustyGate;
 import us.asciiroth.client.terrain.Sand;
 import us.asciiroth.client.terrain.ShallowWater;
 import us.asciiroth.client.terrain.Shooter;
+import us.asciiroth.client.terrain.Sign;
 import us.asciiroth.client.terrain.Sky;
 import us.asciiroth.client.terrain.StairsDown;
 import us.asciiroth.client.terrain.StairsUp;
@@ -432,6 +433,7 @@ public class Registry {
         add(Scrub.class, Scrub.SERIALIZER);
         add(ShallowWater.class, ShallowWater.SERIALIZER);
         add(Shooter.class, Shooter.SERIALIZER);
+        add(Sign.class, Sign.SERIALIZER);
         add(Sky.class, Sky.SERIALIZER);
         add(StairsDown.class, StairsDown.SERIALIZER);
         add(StairsUp.class, StairsUp.SERIALIZER);
