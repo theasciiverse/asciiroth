@@ -113,6 +113,10 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
         terrain.onDrop(event, cell, item);
         onDropInternal(event, cell, item);
     }
+    public void onPickup(Event event, Cell loc, Agent agent, Item item) {
+        terrain.onPickup(event, loc, agent, item);
+        onPickupInternal(event, loc, agent, item);
+    }
     public void onAdjacentTo(Context context, Cell cell) {
         terrain.onAdjacentTo(context, cell);
         onAdjacentToInternal(context, cell);
@@ -129,7 +133,7 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      * @param cell
      * @param dir
      */
-    public void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
+    protected void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
     }
     /**
      * Override this method in subclasses in order to augment the onExit 
@@ -139,7 +143,7 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      * @param cell
      * @param dir
      */
-    public void onExitInternal(Event event, Player player, Cell cell, Direction dir) {
+    protected void onExitInternal(Event event, Player player, Cell cell, Direction dir) {
     }
     /**
      * Override this method in subclasses in order to augment the onAgentEnter 
@@ -149,7 +153,7 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      * @param cell
      * @param dir
      */
-    public void onAgentEnterInternal(Event event, Agent agent, Cell cell, Direction dir) {
+    protected void onAgentEnterInternal(Event event, Agent agent, Cell cell, Direction dir) {
     }
     /**
      * Override this method in subclasses in order to augment the onExit 
@@ -159,7 +163,7 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      * @param cell
      * @param dir
      */
-    public void onAgentExitInternal(Event event, Agent agent, Cell cell, Direction dir) {
+    protected void onAgentExitInternal(Event event, Agent agent, Cell cell, Direction dir) {
     }
     /**
      * Override this method in subclasses in order to augment the onFlyOver 
@@ -168,7 +172,7 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      * @param cell
      * @param flier
      */
-    public void onFlyOverInternal(Event event, Cell cell, InFlightItem flier) {
+    protected void onFlyOverInternal(Event event, Cell cell, InFlightItem flier) {
     }
     /**
      * Override this method in subclasses in order to augment the onDrop
@@ -177,7 +181,17 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      * @param cell
      * @param item
      */
-    public void onDropInternal(Event event, Cell cell, Item item) {
+    protected void onDropInternal(Event event, Cell cell, Item item) {
+    }
+    /**
+     * Override this method in subclasses in order to augment the onPickup
+     * behavior of the decorated terrain.
+     * @param event
+     * @param loc
+     * @param agent
+     * @param item
+     */
+    protected void onPickupInternal(Event event, Cell loc, Agent agent, Item item) {
     }
     /**
      * Override this method in subclasses in order to augment the onTrigger
@@ -185,7 +199,7 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      * @param ctx
      * @param cell
      */
-    public void onColorEventInternal(Context ctx, Cell cell) {
+    protected void onColorEventInternal(Context ctx, Cell cell) {
     }
     /**
      * Override this method in subclasses in order to augment the onAdjacentTo

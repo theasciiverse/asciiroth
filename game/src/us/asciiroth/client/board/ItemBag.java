@@ -19,6 +19,8 @@ import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.items.Bone;
+import us.asciiroth.client.items.Fish;
 
 /**
  * A bag representing the items in a cell. Following the simple 
@@ -27,6 +29,7 @@ import us.asciiroth.client.event.Events;
  */
 public class ItemBag extends Bag<Item> {
     
+    private int boneOrFishCount;
     private Cell cell;
     
     /**
@@ -40,10 +43,21 @@ public class ItemBag extends Bag<Item> {
         }
         this.cell = cell;
     }
+    /**
+     * Does this bag contain a bone or a fish? Lots of critters will chase
+     * after these rather than the player.
+     * 
+     * @return  true if there's at least one bone or fish on the cell
+     */
+    public boolean containsBoneOrFish() {
+        return (boneOrFishCount > 0);
+    }
     @Override
     public void add(int index, Item item) {
         super.add(index, item);
-        if (item instanceof Animated) {
+        if (item instanceof Bone || item instanceof Fish) {
+            boneOrFishCount++;
+        } else if (item instanceof Animated) {
             cell.getBoard().addAnimated(cell.getX(), cell.getY(), (Animated)item);
         }
         Events.get().fireCellChanged(cell);
@@ -51,7 +65,9 @@ public class ItemBag extends Bag<Item> {
     @Override
     public void add(Item item) {
         super.add(item);
-        if (item instanceof Animated) {
+        if (item instanceof Bone || item instanceof Fish) {
+            boneOrFishCount++;
+        } else if (item instanceof Animated) {
             cell.getBoard().addAnimated(cell.getX(), cell.getY(), (Animated)item);
         }
         Events.get().fireCellChanged(cell);
@@ -59,12 +75,15 @@ public class ItemBag extends Bag<Item> {
     @Override
     public void remove(Item item) {
         super.remove(item);
-        if (item instanceof Animated) {
+        if (item instanceof Bone || item instanceof Fish) {
+            boneOrFishCount--;
+        } else if (item instanceof Animated) {
             cell.getBoard().removeAnimated(cell.getX(), cell.getY(), (Animated)item);
         }
         Events.get().fireCellChanged(cell);
     }
-    /** An optimization to avoid creating animation proxies for items, and to keep
+    /** 
+     * An optimization to avoid creating animation proxies for items, and to keep
      * their timelines intact while moving
      * 
      * @param next

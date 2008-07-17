@@ -53,7 +53,9 @@ public class CellMessageModalPanel extends CellPanel {
     public boolean onEventPreview(Event event) {
         if (event.getTypeInt() == Event.ONKEYDOWN) {
             int charCode = event.getKeyCode();
-            if (charCode == InputManager.KEY_ESC || charCode == InputManager.KEY_RETURN) {
+            if (charCode == InputManager.KEY_ESC || 
+                charCode == InputManager.KEY_RETURN ||
+                charCode == InputManager.KEY_NUM_5) {
                 DialogManager.get().pop();
             }
         }

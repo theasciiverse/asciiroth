@@ -74,6 +74,7 @@ import us.asciiroth.client.items.CopperPill;
 import us.asciiroth.client.items.Crowbar;
 import us.asciiroth.client.items.EuclideanShard;
 import us.asciiroth.client.items.Fireball;
+import us.asciiroth.client.items.Fish;
 import us.asciiroth.client.items.FishingPole;
 import us.asciiroth.client.items.GlassEye;
 import us.asciiroth.client.items.GoldCoin;
@@ -95,14 +96,6 @@ import us.asciiroth.client.items.Scroll;
 import us.asciiroth.client.items.Stoneray;
 import us.asciiroth.client.items.Sword;
 import us.asciiroth.client.items.TerminusEst;
-import us.asciiroth.client.items.fish.Bass;
-import us.asciiroth.client.items.fish.Carp;
-import us.asciiroth.client.items.fish.Mackerel;
-import us.asciiroth.client.items.fish.Perch;
-import us.asciiroth.client.items.fish.Pike;
-import us.asciiroth.client.items.fish.Salmon;
-import us.asciiroth.client.items.fish.Sturgeon;
-import us.asciiroth.client.items.fish.Trout;
 import us.asciiroth.client.terrain.Altar;
 import us.asciiroth.client.terrain.BeeHive;
 import us.asciiroth.client.terrain.Boards;
@@ -186,6 +179,7 @@ import us.asciiroth.client.terrain.triggers.TriggerOnce;
 import us.asciiroth.client.terrain.triggers.TriggerOnceIf;
 import us.asciiroth.client.terrain.triggers.TriggerOnceIfNot;
 import us.asciiroth.client.terrain.triggers.TriggerOnceOnDrop;
+import us.asciiroth.client.terrain.triggers.TriggerOnceOnPickup;
 import us.asciiroth.client.terrain.triggers.TriggerOnceUnless;
 import us.asciiroth.client.terrain.triggers.TriggerUnless;
 import us.asciiroth.client.terrain.triggers.WinGame;
@@ -359,6 +353,7 @@ public class Registry {
         add(Crowbar.class, Crowbar.SERIALIZER);
         add(EuclideanShard.class, EuclideanShard.SERIALIZER);
         add(Fireball.class, Fireball.SERIALIZER);
+        add(Fish.class, Fish.SERIALIZER);
         add(FishingPole.class, FishingPole.SERIALIZER);
         add(GoldCoin.class, GoldCoin.SERIALIZER);
         add(Grenade.class, Grenade.SERIALIZER);
@@ -382,14 +377,6 @@ public class Registry {
         add(TerminusEst.class, TerminusEst.SERIALIZER);
         
         // Fish
-        add(Bass.class, Bass.SERIALIZER);
-        add(Carp.class, Carp.SERIALIZER);
-        add(Mackerel.class, Mackerel.SERIALIZER);
-        add(Perch.class, Perch.SERIALIZER);
-        add(Pike.class, Pike.SERIALIZER);
-        add(Salmon.class, Salmon.SERIALIZER);
-        add(Sturgeon.class, Sturgeon.SERIALIZER);
-        add(Trout.class, Trout.SERIALIZER);
         
         /* --------------------------------------------------------------------- */
         /* TERRAIN */
@@ -526,6 +513,7 @@ public class Registry {
         add(TriggerOnceUnless.class, TriggerOnceUnless.SERIALIZER);
         add(TriggerOnceIfNot.class, TriggerOnceIfNot.SERIALIZER);
         add(TriggerOnceOnDrop.class, TriggerOnceOnDrop.SERIALIZER);
+        add(TriggerOnceOnPickup.class, TriggerOnceOnPickup.SERIALIZER);
         
         add(AgentCreator.class, AgentCreator.SERIALIZER);
         add(AgentDestroyer.class, AgentDestroyer.SERIALIZER);

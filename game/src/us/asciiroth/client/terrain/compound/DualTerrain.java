@@ -135,6 +135,13 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
             terrain2.onDrop(event, cell, item);
         }
     }
+    public void onPickup(Event event, Cell loc, Agent agent, Item item) {
+        if (state.isOn()) {
+            terrain1.onPickup(event, loc, agent, item);
+        } else {
+            terrain2.onPickup(event, loc, agent, item);
+        }
+    }
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         if (state.isOn()) {
             terrain1.onEnter(event, player, cell, dir);

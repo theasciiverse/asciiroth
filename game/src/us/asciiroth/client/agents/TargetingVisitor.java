@@ -22,6 +22,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.items.Bone;
+import us.asciiroth.client.items.Fish;
 
 /**
  * For more intensive searches for targets, this visitor identifies the
@@ -39,9 +40,11 @@ class TargetingVisitor implements CellVisitor {
     private Targeting targeting;
     private Agent targeter;
     private Bone bone;
+    private Fish fish;
     
     public TargetingVisitor() {
         this.bone = (Bone)Registry.get().getPiece(Bone.class);
+        this.fish = (Fish)Registry.get().getPiece(Fish.class);
     }
     
     void init(Targeting targeting, Agent targeter) {
@@ -67,7 +70,7 @@ class TargetingVisitor implements CellVisitor {
             return false;
         }
         
-        if (targeter.is(BONE_EATER) && !cell.isBagEmpty() && cell.getBag().contains(this.bone)) {
+        if (targeter.is(BONE_EATER) && cell.getBag().containsBoneOrFish()) {
             targeted = cell;
             distance = range;
             return false;

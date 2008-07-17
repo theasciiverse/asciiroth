@@ -97,7 +97,7 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     private static final int KEY_NUM_2 =         98;
     private static final int KEY_NUM_3 =         99;
     private static final int KEY_NUM_4 =         100;
-    private static final int KEY_NUM_5 =         101;
+    public static final int KEY_NUM_5 =         101;
     private static final int KEY_NUM_6 =         102;
     private static final int KEY_NUM_7 =         103;
     private static final int KEY_NUM_8 =         104;
@@ -329,7 +329,6 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
         case KEY_W:
             Game.get().selectFirstWeapon();
             break;
-        case KEY_NUM_5:
         case KEY_PERIOD:
         case KEY_PERIOD_OPERA:
             Game.get().pickupItem(0);
@@ -346,6 +345,9 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
             break;
         case KEY_RETURN:
             Game.get().useSelectedItem();
+            break;
+        case KEY_NUM_5:
+            Game.get().pickupOrUseDepending();
             break;
         case KEY_1:
         case KEY_2:

@@ -42,6 +42,7 @@ public class TriggerOnceOnDrop extends Decorator {
      * Constructor.
      * @param terrain
      * @param color
+     * @param flag
      */
     public TriggerOnceOnDrop(Terrain terrain, Color color, String flag) {
         super(terrain, 0, color);

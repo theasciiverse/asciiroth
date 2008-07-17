@@ -49,6 +49,7 @@ import us.asciiroth.client.ui.MainMenu;
 import us.asciiroth.client.ui.MessageManager;
 import us.asciiroth.client.ui.PlayerPalette;
 import us.asciiroth.client.util.Profile;
+import us.asciiroth.client.util.Util;
 
 import com.google.gwt.core.client.GWT;
 import com.google.gwt.user.client.Command;
@@ -219,21 +220,22 @@ public class Game implements HasBoard {
     }
     
     public void confirmSaveGame() {
-        DialogManager.get().push(ConfirmSaveDialog.class);
+        if (!Game.get().isTestGame()) {
+            DialogManager.get().push(ConfirmSaveDialog.class);    
+        } else {
+            Util.showError("There is no save game support.");
+        }
     }
     
     public void saveGame() {
-        // Prevents "Q" from working while previewing map from editor.
-        if (!Game.get().isTestGame()) {
-            saveGame(LAND_WITHOUT_EVENTS);
-        }
+        saveGame(LAND_WITHOUT_EVENTS);
     }
     
     public void saveGameAndQuit() {
         if (!Game.get().isTestGame()) {
             saveGame(QUIT);    
         } else {
-            QUIT.execute();
+            Util.showError("There is no save game support.");
         }
     }
     
@@ -587,8 +589,12 @@ public class Game implements HasBoard {
         Cell cell = board.getCurrentCell();
         Item item = (Item)cell.getBag().get(index);
         if (item != null) {
-            cell.getBag().remove(item);
-            player.getBag().add(item);
+            Event event = createEvent();
+            cell.getTerrain().onPickup(event, cell, player, item);
+            if (!event.isCancelled()) {
+                cell.getBag().remove(item);
+                player.getBag().add(item);
+            }
         }
     }
     public void dropSelectedItem() {
@@ -633,6 +639,19 @@ public class Game implements HasBoard {
         if (bag.size() > 1) {
             List<Bag.Entry<Item>> entries = bag.asEntryList();
             entries.add(entries.remove(0));
+        }
+    }
+    /**
+     * For those using the number pad, it's helpful to use "5" for default 
+     * actions. Sometimes though, the action to take is ambiguous. Here, 
+     * we will pick up an item if it is underfoot, otherwise we'll use
+     * the currently selected item.
+     */
+    public void pickupOrUseDepending() {
+        if (board.getCurrentCell().getBag().isEmpty()) {
+            useSelectedItem();
+        } else {
+            pickupItem(0);
         }
     }
     

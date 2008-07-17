@@ -17,10 +17,20 @@ package us.asciiroth.client.ui;
 
 import us.asciiroth.client.core.Game;
 
+/**
+ * Shows a dialog and ends the game. The URL that is provided in 
+ * pieces that trigger the game over dialog should be relative
+ * to the root directory of the scenario. 
+ *
+ */
 public class GameOverDialog extends HTMLDialog {
     @Override
     public void hide() {
         super.hide();  
         Game.get().mainMenu();
-   }
+    }
+    @Override
+    public void setHTML(String url) {
+        super.setHTML(Game.get().getPlayer().getScenarioURL()+url);
+    }
 }

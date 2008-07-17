@@ -23,7 +23,7 @@ import com.google.gwt.user.client.ui.Widget;
 
 public class ConfirmQuitDialog extends CenteredPopupPanel {
 
-    private final MousyButton saveButton;
+    private MousyButton saveButton;
     
     public ConfirmQuitDialog() {
         super();

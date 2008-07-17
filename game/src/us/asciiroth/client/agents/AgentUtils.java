@@ -38,7 +38,6 @@ import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.PurpleMushroom;
-import us.asciiroth.client.items.fish.Fish;
 import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
@@ -108,11 +107,7 @@ public class AgentUtils {
         if (player.is(POISONED)) {
             event.cancel("You can't heal, you're poisoned.");
         } else if (currentValue == Player.MAX_HEALTH) {
-            if (healer instanceof Fish) {
-                event.cancel("However, it did nothing for your health");
-            } else {
-                event.cancel("You're at full health already; let's skip it.");    
-            }
+            event.cancel("You're at full health already; let's skip it.");
         } else {
             int newValue = player.changeHealth(-amount);
             Events.get().fireMessage(event.getBoard().getCurrentCell(),

@@ -67,11 +67,6 @@ $(document).ready(function() {
 
 <h2>A real-time roguelike adventure game</h2>
 
-<div id="status">
-<b>Status:</b> You can play this game... but none of the scenarios are done,
-so you can never finish it. Work on the main scenario is the whole focus
-right now. Check back later! </div>
-
 <div class="navcontainer">
 <ul class="navlist">
   <li><a class="secLink selected" href="#play">Play</a></li>
@@ -83,11 +78,11 @@ right now. Check back later! </div>
 </div>
 </div>
 
-<p class="version">Latest released version: @app.version@ &mdash;  @app.date@.</p>
+<p class="version">Version @app.version@ released @app.date@.</p>
 
 <div class="section" id="play">
-<img alt="[Screenshot]" src="screenshot.gif"
-style="border: 1px solid #333; width: 350px; height: 233px"> 
+<img alt="[Screenshot]" src="screenshot.png"
+style="border: 1px solid #333; padding: 3px; width: 393px; height: 213px"> 
 
 <p>The Tombs of Asciiroth is a free, open source game you can play right now
 in your browser. It has arcade, puzzle and exploration-style game play in an
@@ -139,20 +134,26 @@ have some fun with it. </p>
   </tbody>
 </table>
 
-<p>Support for other browsers: Safari works great but has no save game support. Should be fixable for 1.0. Internet Explorer has poor Unicode support and runs JavaScript slowly. No plans to support. Opera works, with some idiosyncracies, but you can't save games. Google Gears might be ported to Opera at some point which would make the game fully functional in that browser. </p>
+<p><b>Other browsers:</b></p>
 
-<p>At some point Safari, Firefox and Opera will all implement WHAT 5 database support, and the save game stuff will just work without any extra fuss... and that's likely to coincide with the 1.0 release of the game. </p>
+<p>Safari works great but has no save game support. </p>
+
+<p>Internet Explorer works but it's the slowest of the bunch and it often has to fall back to less impressive fonts symbols. </p>
+
+<p>Opera sort of works, with some idiosyncracies (or if you prefer, bugs), and you can't save games. I have better things to do than cater to Opera's interpretation of standards compliance. </p>
+
+<p>At some point Safari and Firefox will implement WHAT 5 database support, and the save game stuff will just work without any extra fuss... hopefully that will coincide with the 1.0 release of the game. </p>
 
 </div>
 
 <div class="section" id="create">
-<p>Asciiroth has an OK map editor that can be used to create maps. Read the
+<p>Asciiroth has a map editor that can be used to create maps. Read the
 <a href="map-guide.html">Guide to Creating Asciiroth Maps</a> for details.
 </p>
-<img alt="[Editor Screenshot]" src="screenshot-editor.gif"
-style="border: 1px solid #333; width: 351px; height: 326px"> 
+<img alt="[Editor Screenshot]" src="screenshot-editor.png"
+style="border: 1px solid #333; padding: 3px; width: 396px; height: 323px"> 
 
-<p>The editor currently only comes in one flavor: <!-- There are two editor flavors: -->
+<p>Because the editor has to open and save files from disk, it is only distributed as an Adobe AIR application at this time: <!-- There are two editor flavors: -->
 </p>
 
 <table border="0">
@@ -179,7 +180,7 @@ style="border: 1px solid #333; width: 351px; height: 326px">
 
         <div class="playFor">
         Only available as an AIR application, because it needs to load and 
-        save JSON map files. </div>
+        save map files. </div>
       </td>
     </tr>
   </tbody>
@@ -189,9 +190,6 @@ style="border: 1px solid #333; width: 351px; height: 326px">
 the maps without encountering spoilers. You might want to play the game
 first. </p>
 
-<p>By 1.0 there will be a way to publish game scenarios so that players can
-view and play content over the Internet. Right now they have to ship with the
-game. </p>
 </div>
 
 <div class="section" id="dev">
@@ -230,15 +228,17 @@ that's more helpful than working on the code. </p>
 <h4>0.5 (Planned)</h4>
 
 <ul>
-    <li>Finish the main TOA scenario. </li>
     <li>Implement WHAT 5 storage provider, so you can save games as this becomes available in browsers. </li>
+    <li>Some way to load a scenario from disk so that they can be distributed independently of the game</li>
     <li>More pieces if any interesting ideas come up... some more creatures would also be nice. </li>
+    <li>Maybe, just maybe, some music.</li>
 </ul>
 
 <h4>0.4</h4>
 
 <p>Working more on quality and content in this release, although the piece library grew. Maps are not backwards compatible with this release... that's my problem so far. </p>
 <ul>
+    <li>The main TOA scenario and a tutorial are done (probably will be tweaked further). </li>
     <li>New game pieces (pushers, sliders), new critters, now organized in groups in the map editor</li>
     <li>Refinements to both the game and map editor UIs</li>
     <li>Performance work (bit flags, compile-time class swapping, etc.). </li>
@@ -247,10 +247,6 @@ that's more helpful than working on the code. </p>
 
 <h4>0.3</h4>
 
-<p>The goal of this release is to fill out the piece library as much as
-possible to prove the design works, and to allow time for bug fixing in
-parallel with development of the main scenario. The maps made from this point
-on should be stable (they should load in later releases): </p>
 <ul>
   <li>A large number of new pieces have been added, including many more
     agents and some pretty entertaining puzzle pieces like the reflector and
@@ -278,7 +274,7 @@ on should be stable (they should load in later releases): </p>
 
 <h3>References</h3>
 
-<p>Two helpful sites for designing the visual appearance of pieces: </p>
+<p>Some helpful sites for designing the visual appearance of pieces: </p>
 <ul>
   <li><a href="http://halflife.ukrpack.net/csfiles/help/colors.shtml"
     target="_blank">Web Colors</a></li>

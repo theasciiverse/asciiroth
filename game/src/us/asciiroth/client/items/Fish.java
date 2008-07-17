@@ -13,44 +13,52 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.    
  */
-package us.asciiroth.client.items.fish;
+package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.DARKKHAKI;
+import static us.asciiroth.client.core.Flags.BONE_EATER;
+import us.asciiroth.client.Registry;
+import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
-/**
- * Mackerels... everyone knows a mackerel makes a great weapon when wielded, 
- * as good as a sword.
- *
- */
-public class Mackerel extends Fish {
+import com.google.gwt.user.client.Random;
 
-    /** Constructor. */
-    private Mackerel() {
-        super("Mackerel", new Symbol("&prop;", DARKKHAKI));
+/**
+ * A fish. You can eat it and it will heal you, or throw it and 
+ * it will attract monsters, who will eat it until it turns into a 
+ * bone, then eat the bone, etc.  
+ */
+public class Fish extends AbstractItem {
+
+    Fish() {
+        super("Fish", 0, new Symbol("&prop;", DARKKHAKI));
     }
     @Override
     public void onUse(Event event) {
-        super.onUse(event);
+        AgentUtils.heal(event, this, 20);
+        event.getPlayer().getBag().remove(this);
     }
     @Override
-    public void onHit(Event event, Cell cell, Agent agent) {
-        Game.get().damage(cell, agent, CombatStats.SWORD_DAMAGE);
+    public void onSteppedOn(Event event, Cell agentLoc, Agent agent) {
+        if (agent.is(BONE_EATER)) {
+            if (Random.nextInt(100) < 15) {
+                agentLoc.getBag().remove(this);
+                agentLoc.getBag().add((Bone)Registry.get().getPiece(Bone.class));
+            }
+        }
     }
     /** Type serializer. */
-    public static final Serializer<Mackerel> SERIALIZER = new TypeOnlySerializer<Mackerel>() {
-        public Mackerel create(String[] args) {
-            return new Mackerel();
+    public static final Serializer<Fish> SERIALIZER = new TypeOnlySerializer<Fish>() {
+        public Fish create(String[] args) {
+            return new Fish();
         }
         public String getTag() {
-            return "Fish";
+            return "Mundane Items";
         }
     };
 }

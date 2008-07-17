@@ -35,15 +35,8 @@ import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.items.Fish;
 import us.asciiroth.client.items.FishingPole;
-import us.asciiroth.client.items.fish.Bass;
-import us.asciiroth.client.items.fish.Carp;
-import us.asciiroth.client.items.fish.Mackerel;
-import us.asciiroth.client.items.fish.Perch;
-import us.asciiroth.client.items.fish.Pike;
-import us.asciiroth.client.items.fish.Salmon;
-import us.asciiroth.client.items.fish.Sturgeon;
-import us.asciiroth.client.items.fish.Trout;
 import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Random;
@@ -95,7 +88,8 @@ public class FishPool extends AbstractTerrain implements Animated {
     private void catchFish(Event event, Player player, Cell to) {
         Item fish = selectFish();
         player.getBag().add(fish);
-        Events.get().fireMessage(to, "You caught a "+fish.getName().toLowerCase()+"!");
+        Events.get().fireMessage(to, "You caught a fish!");
+        // Events.get().fireMessage(to, "You caught a "+fish.getName().toLowerCase()+"!");
         if ((Random.nextInt(100) < chanceToReplenish)) {
             turnOff(to);
         } else {
@@ -104,6 +98,8 @@ public class FishPool extends AbstractTerrain implements Animated {
     }
     
     private Item selectFish() {
+        return (Fish)Registry.get().getPiece(Fish.class);
+        
         /*
             Carp        heal little             20
             Perch       heal a lot              20
@@ -113,7 +109,6 @@ public class FishPool extends AbstractTerrain implements Animated {
             Bass        poison resistance       5
             Sturgeon    paralysis resistance    5
             Trout       theft resistance        5
-         */
         int roll = Random.nextInt(100); // really should be R100+1
         if (roll < 20) {
             return (Item)Registry.get().getPiece(Carp.class);
@@ -131,6 +126,7 @@ public class FishPool extends AbstractTerrain implements Animated {
             return (Item)Registry.get().getPiece(Sturgeon.class);
         }
         return (Item)Registry.get().getPiece(Trout.class);
+         */
     }
     public boolean randomSeed() {
     	return true;

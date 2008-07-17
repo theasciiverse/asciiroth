@@ -103,7 +103,15 @@ public interface Terrain extends Piece {
      * @param item
      */
     public void onDrop(Event event, Cell itemLoc, Item item);
-    
+    /**
+     * Item is going to be picked up. If the event is cancelled at this
+     * point, the item will not be picked up and will remain on the cell. 
+     * @param event
+     * @param loc
+     * @param agent
+     * @param item
+     */
+    public void onPickup(Event event, Cell loc, Agent agent, Item item);
     /**
      * This terrain is adjacent to the player. It may render differently
      * under these circumstances.
