@@ -142,4 +142,7 @@ public class MetadataDialog extends CenteredPopupPanel {
         music.setText(board.getMusic());
         super.center();
     }
+    @Override
+    public void focus() {
+    }
 }

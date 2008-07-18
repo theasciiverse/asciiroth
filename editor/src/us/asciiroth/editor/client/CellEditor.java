@@ -151,5 +151,7 @@ public class CellEditor extends CenteredPopupPanel {
             grid.setWidget(currentRow++, 2, def);
         }
     }
-    
+    @Override
+    public void focus() {
+    }
 }

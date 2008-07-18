@@ -55,6 +55,10 @@ public class SaveFirstDialog extends CenteredPopupPanel {
     @Override
     public void center() {
         super.center();
+        focus();
+    }
+    @Override
+    public void focus() {
         saveButton.setFocus(true);
     }
 }

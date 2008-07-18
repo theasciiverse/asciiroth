@@ -188,39 +188,11 @@ terrain types tend to be for one or the other setting, and don't mix well
 (e.g. outside terrain tends to be light, and expects the player's symbol will
 be black).</p>
 
-<h3>Help when hand-editing maps</h3>
-
-<p>If you create a map by hand it can be tedious to figure out the X/Y
-coordinates of the pieces. There is an optional notation for authoring maps
-where a symbol on the diagram can be mapped to a combination of terrain,
-agent and items. Let's assume maps are only five rows tall, this would be a
-complete map file:</p>
-<pre>{
-    outside: false,
-    diagram:[
-        "########################################",
-        "########..............##################",
-        "########.+............##################",
-        "########..............##################",
-        "########################################"
-    ], 
-    terrain: {
-        "#":"Wall",
-        ".":"Floor",
-        <strong>"+":["Wall", "Squeaky", "Sword"]</strong>
-    }
-}</pre>
-
-<p>Instead of a single terrain, an array of pieces are described by the
-symbol "+". This array must start with a terrain piece, it should only have
-one agent, and then it can have any number of item pieces. Be careful: the
-map editor will trash this format when it saves. </p>
-
 <h3>The Map Editor</h3>
 
 <p>The map file format and the piece keys are designed to be editable by
-hand. However, it's tedious. It is easier to use the map editor, warts and
-all. You will see that the editor still requires you to edit the piece "keys"
+hand. However, it's tedious. It is easier to use the map editor. You will 
+see that the editor still requires you to edit the piece "keys"
 described in this document, but it is easier to open, draw, and save the
 maps. It also has the ability to open your map in game mode to preview it.
 See the help document available from within the map editor.</p>
