@@ -26,6 +26,7 @@ import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
@@ -37,7 +38,7 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
 
     private Item item;
     private Direction direction;
-    private Agent originator;
+    private Piece originator;
     private int squares;
     
     /**
@@ -46,7 +47,7 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
      * @param direction
      * @param squares
      */
-    public InFlightItem(Item item, Direction direction, Agent originator, int squares) {
+    public InFlightItem(Item item, Direction direction, Piece originator, int squares) {
         super(item.getName(), 0, item.getSymbol());
         this.item = item;
         this.direction = direction;
@@ -65,8 +66,19 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
     public void setDirection(Direction direction) {
         this.direction = direction;
     }
-    public Agent getOriginator() {
+    /**
+     * The last piece that touches a flying item is essentially the originator: a 
+     * piece that can't be hurt by the flying thing because it is its own 
+     * ammunition.  
+     * 
+     * @return  the piece that last fired or touched the flying item, for pieces
+     *          that change the flight path of the item.
+     */
+    public Piece getOriginator() {
         return originator;
+    }
+    public void setOriginator(Piece originator) {
+        this.originator = originator;
     }
     public int getSquares() {
         return squares;
