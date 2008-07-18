@@ -33,7 +33,6 @@ import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.terrain.TerrainUtils;
 import us.asciiroth.client.terrain.Wall;
-import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
 /**

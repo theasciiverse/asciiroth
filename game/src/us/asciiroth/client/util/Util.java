@@ -83,7 +83,7 @@ public class Util {
         final Fire fire = (Fire)Registry.get().getPiece(Fire.class);
         cell.getAdjacentCells(new CellFilter() {
             public boolean matches(Cell cell, Direction from) {
-                if (cell.getApparentTerrain().canEnter(player, cell, from)) {
+                if (cell.getTerrain().canEnter(player, cell, from)) {
                     cell.getEffects().add(fire);        
                 }
                 return false;

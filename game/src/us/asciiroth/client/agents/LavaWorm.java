@@ -54,7 +54,7 @@ public class LavaWorm extends AbstractAnimatedAgent implements Animated {
     }
     @Override
     public boolean canEnter(Direction direction, Cell from, Cell to) {
-        return (to.getApparentTerrain().is(LAVITIC));
+        return (to.getTerrain().is(LAVITIC));
     }
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {

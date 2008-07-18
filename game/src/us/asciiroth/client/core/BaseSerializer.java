@@ -16,7 +16,6 @@
 package us.asciiroth.client.core;
 
 import us.asciiroth.client.Registry;
-import us.asciiroth.client.ui.Log;
 
 /**
  * Base support for serializers that escape/unescape pieces as part of their

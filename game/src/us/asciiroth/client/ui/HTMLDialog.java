@@ -86,5 +86,8 @@ public class HTMLDialog extends CenteredPopupPanel {
             dialog.spanel.add(new HTML(response.getText()));
             displayInternal();
         }
-    }    
+    }
+    @Override
+    public void focus() {
+    }
 }

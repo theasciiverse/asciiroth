@@ -401,7 +401,10 @@ public class Cell {
         if (piece instanceof Terrain) {
             sym.addSymbol(symbol, outside);
         } else {
-            sym.addSymbol(getApparentTerrain().getSymbol(), outside);    
+            // This used to be terrain.getApparentSymbol().getSymbol()...
+            // but it should never be necessary to do that on the appearance side.
+            // It's the instanceof tests that won't work without getApparentTerrain().
+            sym.addSymbol(getTerrain().getSymbol(), outside);
         }
         if (piece instanceof Item) {
             sym.addSymbol(symbol, outside);

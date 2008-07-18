@@ -15,8 +15,7 @@
  */
 package us.asciiroth.client.ui;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Stack;
 
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.event.Events;
@@ -25,10 +24,11 @@ import us.asciiroth.client.util.Util;
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.ui.ClickListener;
+import com.google.gwt.user.client.ui.PopupListener;
 import com.google.gwt.user.client.ui.PopupPanel;
 import com.google.gwt.user.client.ui.Widget;
 
-public class DialogManager {
+public class DialogManager implements PopupListener {
 
     public static final ClickListener POP_LISTENER = new ClickListener() {
         public void onClick(Widget sender) {
@@ -42,12 +42,12 @@ public class DialogManager {
     }
     
     private DialogManager() {
-        stack = new ArrayList<PopupPanel>();
+        stack = new Stack<PopupPanel>();
         layout = DOM.getElementById("layout"); 
     }
     
     private Element layout;    
-    private List<PopupPanel> stack;
+    private Stack<PopupPanel> stack;
     private LoadingDialog loading;
     private MainMenu mainMenu;
     private LoadGameDialog loadGameDialog;
@@ -90,7 +90,7 @@ public class DialogManager {
         }
     }
     public void push(PopupPanel dialog) {
-        stack.add(dialog);
+        stack.push(dialog);
         dialog.center();
         if (stack.size() == 1) {
             Util.setOpacity(layout, 0.6);
@@ -125,8 +125,7 @@ public class DialogManager {
     
     public void pop() {
         if (!stack.isEmpty()) {
-            PopupPanel dialog = stack.get( stack.size()-1 );
-            stack.remove(dialog);
+            PopupPanel dialog = stack.pop();
             dialog.hide();
         }
         if (stack.isEmpty()) {
@@ -141,5 +140,14 @@ public class DialogManager {
     }
     public boolean isPaused() {
         return !stack.isEmpty();
+    }
+
+    // Only CenteredPopupPanels register the dialog manager as a 
+    // popup listener, so this is safe.
+    public void onPopupClosed(PopupPanel sender, boolean autoClosed) {
+        if (!stack.isEmpty()) {
+            PopupPanel panel = stack.peek();
+            ((CenteredPopupPanel)panel).focus();
+        }
     }
 }

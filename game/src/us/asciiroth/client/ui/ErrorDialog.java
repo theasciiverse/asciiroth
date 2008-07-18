@@ -32,8 +32,11 @@ public class ErrorDialog extends CenteredPopupPanel {
     }
     @Override
     public void center() {
-        // TODO: Not sure this works at all
         super.center();
+        focus();
+    }
+    @Override
+    public void focus() {
         okButton.setFocus(true);
     }
 }

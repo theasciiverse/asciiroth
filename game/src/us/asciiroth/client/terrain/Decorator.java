@@ -46,13 +46,10 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
     /** The terrain that is decorated. */
     protected final Terrain terrain;
     
-    /**
-     * Constructor.
-     * @param terrain
-     * @param flags
-     * @param color
-     * @param symbol
-     */
+    public Decorator(Terrain terrain, String name, int flags, Color color, Symbol symbol) {
+        super(name, flags, color, symbol);
+        this.terrain = terrain;
+    }
     public Decorator(Terrain terrain, int flags, Color color, Symbol symbol) {
         super(terrain.getName(), flags, color, symbol);
         this.terrain = terrain;

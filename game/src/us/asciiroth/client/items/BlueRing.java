@@ -37,7 +37,7 @@ public class BlueRing extends AbstractItem {
     }
     @Override
     public void onThrow(Event event, Cell cell) {
-        if (cell.getApparentTerrain().is(AQUATIC)) {
+        if (cell.getTerrain().is(AQUATIC)) {
             event.cancel("That would be suicide");
         }
     }
@@ -47,7 +47,7 @@ public class BlueRing extends AbstractItem {
     }
     @Override
     public void onDeselect(Event event, Cell cell) {
-        if (cell.getApparentTerrain().is(AQUATIC)) {
+        if (cell.getTerrain().is(AQUATIC)) {
             event.cancel("You can't swim. You've got to keep the ring on.");
         } else {
             event.getPlayer().remove(WATER_RESISTANT);
@@ -55,7 +55,7 @@ public class BlueRing extends AbstractItem {
     }
     @Override
     public void onDrop(Event event, Cell cell) {
-        if (cell.getApparentTerrain().is(AQUATIC)) {
+        if (cell.getTerrain().is(AQUATIC)) {
             event.cancel("You'd drown. Really.");
         }
     }

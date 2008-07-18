@@ -134,6 +134,10 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener 
         name.setText("");
         error.setVisible(false);
         super.center();
+        focus();
+    }
+    @Override
+    public void focus() {
         name.setFocus(true);
     }
 }

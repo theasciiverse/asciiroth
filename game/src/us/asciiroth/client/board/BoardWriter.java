@@ -30,7 +30,6 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Terrain;
-import us.asciiroth.client.util.Util;
 
 import com.google.gwt.json.client.JSONArray;
 import com.google.gwt.json.client.JSONNumber;
@@ -183,7 +182,7 @@ public class BoardWriter extends WriterBase {
         obj.put(KEY_KEY, new JSONString(Registry.get().getKey(piece)));
         pieceSet.add(obj);
     }
-    
+    /*
     private void verifySerialization(Board board, String ser) {
         BoardReader2 reader = new BoardReader2();
         Board newBoard = new Board();
@@ -210,4 +209,5 @@ public class BoardWriter extends WriterBase {
             }
         }
     }
+    */
 }

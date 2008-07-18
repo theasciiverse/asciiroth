@@ -34,10 +34,8 @@ import com.google.gwt.user.client.ui.SimplePanel;
  * reliably. FishPool is still a square.  
  * <p>
  * Now I just have to say: what the fuck is up with Opera. That browser just
- * drips self-righteousness in everything it does. It's like a fundamentalist, 
- * assured of its own correctness, and fuck all if it's actually broken relative
- * to the behavior of every other browser. I'm being reminded why I never spend
- * time trying to get stuff working in that browser.
+ * drips self-righteousness in everything it does. I'm being reminded why 
+ * I never spend time trying to get stuff working in that browser.
  */
 public class EntityTester extends SimplePanel {
 
@@ -49,11 +47,11 @@ public class EntityTester extends SimplePanel {
     private int unknownWidth;
     
     private EntityTester() {
-        setElement(DOM.createSpan());
-        RootPanel.get().add(this);
+        super(DOM.createSpan());
         getElement().setId("entityTester");
         getElement().setInnerHTML("&#9085;");
         unknownWidth = this.getOffsetWidth();
+        RootPanel.get().add(this);
     }
     
     public String getRenderableEntity(String entity, String fallback) {

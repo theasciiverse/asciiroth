@@ -122,12 +122,12 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     
 	public InputManager() {
         super();
+        this.charCode = -1;
         setStyleName("n-inputManager");
-        final InputManager that = this;
         timer = new Timer() {
             @Override
             public void run() {
-                that.setFocus(true);
+                setFocus(true);
             }
         };
         sinkEvents( Event.ONKEYDOWN ); 

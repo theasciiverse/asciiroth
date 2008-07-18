@@ -22,4 +22,7 @@ public class LoadingDialog extends CenteredPopupPanel {
         getElement().setId("loading");
         getElement().setInnerHTML("Please wait&hellip;");
     }
+    @Override
+    public void focus() {
+    }
 }

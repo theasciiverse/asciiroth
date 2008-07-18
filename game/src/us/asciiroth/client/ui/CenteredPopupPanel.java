@@ -41,6 +41,7 @@ public abstract class CenteredPopupPanel extends PopupPanel {
         panel = new VerticalPanel();
         panel.setSpacing(0);
         add(panel);
+        addPopupListener(DialogManager.get());
     }
     protected void addComponent(Widget w) {
         panel.add(w);
@@ -77,4 +78,5 @@ public abstract class CenteredPopupPanel extends PopupPanel {
         }
         return true;
     }
+    public abstract void focus();
 }

@@ -70,6 +70,10 @@ public class LoadGameDialog extends CenteredPopupPanel {
     public void center() {
         updateSavedGamesList();
         super.center();
+        focus();
+    }
+    @Override
+    public void focus() {
         list.setFocus(true);
     }
     

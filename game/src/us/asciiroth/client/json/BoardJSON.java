@@ -29,10 +29,10 @@ public class BoardJSON extends JavaScriptObject {
         return this.outside;
     }-*/;
     public final native int startX() /*-{
-        return this.startX || -1;
+        return this.startX;
     }-*/;
     public final native int startY() /*-{
-        return this.startY || -1;
+        return this.startY;
     }-*/;
     public final native String adjacentBoard(String dir) /*-{
         return this[dir];

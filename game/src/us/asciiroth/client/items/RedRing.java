@@ -42,7 +42,7 @@ public class RedRing extends AbstractItem {
     }
     @Override
     public void onDeselect(Event event, Cell cell) {
-        if (cell.getApparentTerrain().is(LAVITIC)) {
+        if (cell.getTerrain().is(LAVITIC)) {
             event.cancel("Are you kidding? You'd fry!");
         } else {
             event.getPlayer().remove(FIRE_RESISTANT);
@@ -51,13 +51,13 @@ public class RedRing extends AbstractItem {
     }
     @Override
     public void onThrow(Event event, Cell cell) {
-        if (cell.getApparentTerrain().is(LAVITIC)) {
+        if (cell.getTerrain().is(LAVITIC)) {
             event.cancel("That would be suicide");
         }
     }
     @Override
     public void onDrop(Event event, Cell cell) {
-        if (cell.getApparentTerrain().is(LAVITIC)) {
+        if (cell.getTerrain().is(LAVITIC)) {
             event.cancel("That would be suicide");
         }
     }

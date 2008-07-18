@@ -105,6 +105,11 @@ public class MainMenu extends CenteredPopupPanel {
             saveGame.setVisible(inProgress);    
         }
         super.center();
+        focus();
+    }
+    @Override
+    public void focus() {
+        boolean inProgress = Game.get().isGameInProgress();
         if (hasPersistence && !isTestGame) {
             if (loadGame == null) {
                 throw new RuntimeException("loadGame is null");

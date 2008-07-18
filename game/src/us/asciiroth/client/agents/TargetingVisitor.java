@@ -17,12 +17,9 @@ package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Flags.BONE_EATER;
 import static us.asciiroth.client.core.Flags.PLAYER;
-import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.items.Bone;
-import us.asciiroth.client.items.Fish;
 
 /**
  * For more intensive searches for targets, this visitor identifies the
@@ -39,12 +36,8 @@ class TargetingVisitor implements CellVisitor {
     private int distance;
     private Targeting targeting;
     private Agent targeter;
-    private Bone bone;
-    private Fish fish;
     
     public TargetingVisitor() {
-        this.bone = (Bone)Registry.get().getPiece(Bone.class);
-        this.fish = (Fish)Registry.get().getPiece(Fish.class);
     }
     
     void init(Targeting targeting, Agent targeter) {

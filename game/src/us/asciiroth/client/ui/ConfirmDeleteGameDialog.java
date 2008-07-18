@@ -51,6 +51,10 @@ public class ConfirmDeleteGameDialog extends CenteredPopupPanel {
     @Override
     public void center() {
         super.center();
+        focus();
+    }
+    @Override
+    public void focus() {
         deleteButton.setFocus(true);
     }
 }
