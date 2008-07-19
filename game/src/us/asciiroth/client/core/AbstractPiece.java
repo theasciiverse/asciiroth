@@ -44,6 +44,7 @@ public abstract class AbstractPiece implements Piece {
      * Constructor.
      * @param name
      * @param flags
+     * @param color
      * @param symbol
      */
     public AbstractPiece(String name, int flags, Color color, Symbol symbol) {
@@ -61,6 +62,12 @@ public abstract class AbstractPiece implements Piece {
         this.color = color;
         this.flags = flags;
     }
+    /**
+     * Constructor.
+     * @param name
+     * @param flags
+     * @param symbol
+     */
     public AbstractPiece(String name, int flags, Symbol symbol) {
         this(name, flags, Color.NONE, symbol);
     }

@@ -30,6 +30,9 @@ import us.asciiroth.client.event.Events;
  */
 public class CopperPill extends AbstractItem {
 
+    /**
+     * Constructor.
+     */
     public CopperPill() {
         super("Copper Pill", 0, new Symbol("&theta", PERU));
     }
@@ -41,7 +44,7 @@ public class CopperPill extends AbstractItem {
         event.getPlayer().add(PARALYSIS_RESISTANT);
         event.getPlayer().getBag().remove(this);
     }
-
+    /** Type serializer. */
     public static final Serializer<CopperPill> SERIALIZER = new TypeOnlySerializer<CopperPill>() {
         public CopperPill create(String[] args) {
             return new CopperPill();

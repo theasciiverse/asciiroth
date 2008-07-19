@@ -16,6 +16,8 @@
 package us.asciiroth.client.effects;
 
 import static us.asciiroth.client.core.Flags.AMMUNITION;
+import static us.asciiroth.client.core.Flags.AMMO_ENLIVENER;
+import static us.asciiroth.client.core.Flags.PLAYER;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
@@ -27,7 +29,6 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Piece;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
 
@@ -39,30 +40,44 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
     private Item item;
     private Direction direction;
     private Piece originator;
-    private int squares;
     
     /**
      * Constructor.
      * @param item
      * @param direction
-     * @param squares
+     * @param originator
      */
-    public InFlightItem(Item item, Direction direction, Piece originator, int squares) {
+    public InFlightItem(Item item, Direction direction, Piece originator) {
         super(item.getName(), 0, item.getSymbol());
         this.item = item;
         this.direction = direction;
         this.originator = originator;
-        this.squares = squares;
     }
+    /**
+     * Get the item that is currently in flight.
+     * @return  item
+     */
     public Item getItem() {
         return item;
     }
+    /**
+     * Set the item that is currently in flight.
+     * @param item
+     */
     public void setItem(Item item) {
         this.item = item;
     }
+    /**
+     * Get the direction this item is currently flying.
+     * @return  direction
+     */
     public Direction getDirection() {
         return direction;
     }
+    /**
+     * Set the direction this item should continue to fly.
+     * @param direction
+     */
     public void setDirection(Direction direction) {
         this.direction = direction;
     }
@@ -77,14 +92,12 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
     public Piece getOriginator() {
         return originator;
     }
+    /**
+     * Set the piece that originally threw or shot this item.
+     * @param originator
+     */
     public void setOriginator(Piece originator) {
         this.originator = originator;
-    }
-    public int getSquares() {
-        return squares;
-    }
-    public void setSquares(int squares) {
-        this.squares = squares;
     }
     public boolean isTransient() {
         return (item.is(AMMUNITION));
@@ -100,14 +113,7 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
     	return false;
     }
     public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick <= squares) {
-            inFlight(Game.get().createEvent(), cell);
-        } else {
-            endFlight(Game.get().createEvent(), cell);
-        }
-    }
-    private void inFlight(Event e, Cell cell) {
-        // Try to move to the next square, and then deal with the consequences.
+        Event e = Game.get().createEvent();
         Cell next = cell.getAdjacentCell(direction);
         if (next != null) {
             // Some agents it makes sense for an item to fall next to them,
@@ -115,14 +121,14 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
             // It's okay for now though.
             Agent agent = next.getAgent();
             if (agent != null) {
-                Player player = e.getPlayer();
                 // This is done first so the agent can basically determine if this is a 
                 // hit or not (if it is, the event should be cancelled... although this)
                 // will not stop the item's event, it will stop the flier.
                 agent.onHitBy(e, next, item, direction);
-                // Agent cannot hit self, and non-player agents cannot hit other non-players.
-                if (originator != agent && (player == originator || player == agent)) {
-                    // The item then typically determines what it means to be hit
+                // Ammo that bounces off of a reflector becomes deadly to everyone. 
+                // Agent cannot hit self, and two non-player agents cannot hit one another.
+                if (originator.is(AMMO_ENLIVENER) || 
+                   (agent != originator && (agent.is(PLAYER) || originator.is(PLAYER)))) {
                     item.onHit(e, next, agent);
                 }
             } else {
@@ -132,17 +138,13 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
             e.cancel();
         }
         if (e.isCancelled()) {
-            endFlight(e, cell);
+            cell.getEffects().remove(this);
+            Game.get().drop(e, cell, item);
         } else {
             cell.getEffects().moveEffectTo(next, this);
             if (originator == e.getPlayer()) {
                 Events.get().fireClearCell(next);
             }
         }
-    }
-    
-    protected void endFlight(Event e, Cell cell) {
-        cell.getEffects().remove(this);
-        Game.get().drop(e, cell, item);
     }
 }

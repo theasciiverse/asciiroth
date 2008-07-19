@@ -35,7 +35,7 @@ public class CombatStats {
     public static final int CEPHALID_CTBH =         0;
     public static final int CORVID_CTBH =           25;
     public static final int FARTHAPOD_CTBH =        15;
-    public static final int HOOLOOVOO_CTBH =        -15;
+    public static final int HOOLOOVOO_CTBH =        -20;
     public static final int KILLER_BEE_CTBH =       5;
     public static final int LAVA_WORM_CTBH =        25;
     public static final int LIGHTNING_LIZARD_CTBH = 25;

@@ -362,7 +362,7 @@ public class Game implements HasBoard {
     }
 
     public void shoot(Event event, Cell agentLoc, Agent agent, Item ammo, Direction dir) {
-        InFlightItem flier = new InFlightItem(ammo, dir, agent, 100);
+        InFlightItem flier = new InFlightItem(ammo, dir, agent);
         agentLoc.getTerrain().onFlyOver(event, agentLoc, flier);
         if (!event.isCancelled()) {
             agentLoc.getEffects().addInFlightItem(flier);
@@ -385,7 +385,7 @@ public class Game implements HasBoard {
             return;
         }
         Cell current = board.getCurrentCell();
-        InFlightItem flier = new InFlightItem(item, direction, player, Player.THROW_DISTANCE);
+        InFlightItem flier = new InFlightItem(item, direction, player);
         current.getTerrain().onFlyOver(event, current, flier);
         if (event.isCancelled()) {
             return;

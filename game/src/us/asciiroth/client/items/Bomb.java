@@ -30,8 +30,18 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.util.Util;
 
+/**
+ * An item that can be left on the ground that all agents will obligingly 
+ * walk right into, causing an explosion that will wipe many of them out.
+ * This piece is about the only safe way to get rid of certain agents, 
+ * like the Cephalid. It will not explode when the player walks over it.
+ *
+ */
 public class Bomb extends AbstractItem implements Animated {
     
+    /**
+     * Constructor.
+     */
     public Bomb() {
         super("Bomb", 0, new Symbol("&delta;", Color.WHITE, null, Color.BLACK, null));
     }
@@ -54,6 +64,7 @@ public class Bomb extends AbstractItem implements Animated {
         agentLoc.getBag().remove(this);
         Util.explosion(event.getPlayer(), agentLoc);
     }
+    /** Type serializer. */
     public static final Serializer<Bomb> SERIALIZER = new TypeOnlySerializer<Bomb>() {
         public Bomb create(String[] args) {
             return new Bomb();

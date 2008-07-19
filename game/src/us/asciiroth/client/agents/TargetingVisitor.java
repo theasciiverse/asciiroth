@@ -37,9 +37,6 @@ class TargetingVisitor implements CellVisitor {
     private Targeting targeting;
     private Agent targeter;
     
-    public TargetingVisitor() {
-    }
-    
     void init(Targeting targeting, Agent targeter) {
         this.targeted = null;
         this.mostRecentlyVisited = null;

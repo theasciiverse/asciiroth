@@ -19,7 +19,6 @@ import us.asciiroth.client.core.Game;
 
 import com.google.gwt.user.client.Command;
 import com.google.gwt.user.client.ui.ClickListener;
-import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.Widget;
 
 public class ConfirmDeleteGameDialog extends CenteredPopupPanel {
@@ -28,10 +27,8 @@ public class ConfirmDeleteGameDialog extends CenteredPopupPanel {
     
     public ConfirmDeleteGameDialog(final LoadGameDialog dialog, final String gameName) {
         super();
-        addComponent(new Label("Really delete this game?"));
-        
-        deleteButton = new MousyButton("5em", "Delete");
-        deleteButton.addClickListener(new ClickListener() {
+        addLabel("Really delete this game?");
+        deleteButton = addButton("Delete", new ClickListener() {
             public void onClick(Widget sender) {
                 Game.get().deleteGame(gameName, new Command() {
                     public void execute() {
@@ -41,17 +38,7 @@ public class ConfirmDeleteGameDialog extends CenteredPopupPanel {
                 });
             }
         });
-        addButton(deleteButton);
-        
-        MousyButton cancelButton = new MousyButton("5em", "Cancel");
-        cancelButton.addClickListener(DialogManager.POP_LISTENER);
-        addButton(cancelButton);
-    }
-    
-    @Override
-    public void center() {
-        super.center();
-        focus();
+        addCancelButton();
     }
     @Override
     public void focus() {

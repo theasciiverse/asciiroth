@@ -85,6 +85,16 @@ public class AgentUtils {
         });
     }
     
+    /**
+     * Turn the agent to stone. Player resistances may prevent this from 
+     * occurring (currently both paralysis and stoning resistance apply). 
+     * The statue generated will use the provided color, which indicates 
+     * the color event that would cause the statue to revert to a living
+     * agent.
+     * @param agentLoc
+     * @param agent
+     * @param color
+     */
     public static void turnToStone(Cell agentLoc, Agent agent, Color color) {
         if (agent.is(ORGANIC) && !(agent instanceof AgentProxy)) {
             if (agent.is(PLAYER)) {
@@ -101,7 +111,13 @@ public class AgentUtils {
             agentLoc.setAgent(s);
         }
     }
-    
+    /**
+     * Heal the player. If healing occurs, the item doing the healing
+     * is consumed.
+     * @param event
+     * @param healer
+     * @param amount
+     */
     public static void heal(Event event, Item healer, int amount) {
         Player player = event.getPlayer();
         int currentValue = player.changeHealth(0);
@@ -116,7 +132,12 @@ public class AgentUtils {
             player.getBag().remove(healer);
         }
     }
-    
+    /**
+     * Cure the player of poisoning. If the player is cured of poisoning, 
+     * the item is consumed.
+     * @param event
+     * @param healer
+     */
     public static void curePoison(Event event, Item healer) {
         Player player = event.getPlayer();
         if (player.not(POISONED)) {
@@ -131,7 +152,15 @@ public class AgentUtils {
             player.getBag().remove(healer);
         }
     }
-
+    /**
+     * Test the player against a flag that indicates resistance to an effect. 
+     * This test has a side effect that 5% of the time, the resistance itself
+     * is removed in the process of providing protection to the player.
+     * 
+     * @param player
+     * @param resistance
+     * @return  true if the player resists the effect, false otherwise.
+     */
     public static boolean testResistance(Player player, int resistance) {
         if (player.is(resistance)) {
             if (Random.nextInt(100) < 5) {
@@ -141,7 +170,13 @@ public class AgentUtils {
         }
         return false;
     }
-    
+    /**
+     * Convert the agent to the opposite state of the state that is provided
+     * to this method.
+     * @param agent
+     * @param state 
+     * @return      the new agent instance (cached)
+     */
     public static Agent getAgentOtherState(Agent agent, State state) {
         String key = Registry.get().getKey(agent);
         if (state.isOn()) {
@@ -215,13 +250,16 @@ public class AgentUtils {
     }
     
     /**
-     * Given targeting information and a desired direction to move in, return a direction that is the 
-     * closes the agent can get to moving in the desired direction. 
+     * Given targeting information and a desired direction to move in, return a 
+     * direction that is the closest the agent can get to moving in the 
+     * desired direction. 
      * @param agentLoc
      * @param agent
+     * @param targetCell
      * @param direction
      * @param targeting
-     * @return          the closest direction to the indicated direction that the agent is able to move 
+     * @return          the closest direction to the indicated direction that the agent 
+     *                  is able to move 
      */
     public static Direction findPathInDirection(Cell agentLoc, Agent agent, Cell targetCell,
         Direction direction, Targeting targeting) {
@@ -322,11 +360,20 @@ public class AgentUtils {
         }
         return Direction.getAdjacentDirections().get(side);
     }
-    
-    public static Direction getDirectionToCellRangeLimited(Cell agentLoc, Cell target, Targeting targeting) {
+    /**
+     * Determine a direction toward the provided target cell from the origin cell, 
+     * accounting for the range specified in the targeting parameter. This method 
+     * does adjust direction if there is an obstacle in the way. 
+     * @param origin
+     * @param target
+     * @param targeting
+     * @return  the direction toward the target cell, or null if the target cell 
+     *          is too far away to target
+     */
+    public static Direction getDirectionToCellRangeLimited(Cell origin, Cell target, Targeting targeting) {
         int distance = targeting.getRange();
-        double d = getDistance(agentLoc, target);
-        return (d <= distance) ? getDirectionToCell(agentLoc, target) : null;
+        double d = getDistance(origin, target);
+        return (d <= distance) ? getDirectionToCell(origin, target) : null;
     }
     
     private static double getDistance(Cell cell1, Cell cell2) {
@@ -357,13 +404,19 @@ public class AgentUtils {
         return false;
     }
     
-    // The fastest version of this I can come up with.
-    public static Direction getDirectionToCell(Cell agentLoc, Cell target) {
+    /**
+     * Given two cells, determine the direction that will take you from the 
+     * origin closer to the target cell.
+     * @param origin
+     * @param target
+     * @return      direction from origin to target cell
+     */
+    public static Direction getDirectionToCell(Cell origin, Cell target) {
         if (target == null) {
             return null;
         }
-        int x1 = agentLoc.getX();
-        int y1 = agentLoc.getY();
+        int x1 = origin.getX();
+        int y1 = origin.getY();
         
         int x2 = target.getX();
         int y2 = target.getY();

@@ -21,7 +21,6 @@ import static us.asciiroth.client.core.Color.WHITE;
 import static us.asciiroth.client.core.Flags.NOT_EDITABLE;
 import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Flags.PLAYER;
-import static us.asciiroth.client.core.Flags.TERRESTRIAL;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -42,7 +41,6 @@ import us.asciiroth.client.util.Util;
  */
 public class Player implements Agent, Animated {
     public static final int MAX_HEALTH = 255;
-    public static final int THROW_DISTANCE = 100;
 
     private String name;
     private InputManager inputManager;
@@ -70,7 +68,7 @@ public class Player implements Agent, Animated {
         this.boardID = boardID;
         this.startX = x;
         this.startY = y;
-        this.flags = (TERRESTRIAL | NOT_EDITABLE | ORGANIC | PLAYER);
+        this.flags = (NOT_EDITABLE | ORGANIC | PLAYER);
         
         // For IM to update key status
         Events.get().fireFlagsChanged(this);

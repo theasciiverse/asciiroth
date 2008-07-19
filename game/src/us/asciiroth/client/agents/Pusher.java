@@ -40,11 +40,17 @@ import us.asciiroth.client.util.Util;
  */
 public class Pusher extends AbstractAgent implements Animated, ColorListener {
 
+    // Smaller: Up &#9652;, Down, &#9662;, West, &#9664;, East &#9654;
+    // Larger: Up 9650, Down, 9660, West, 9668, East 9658
     private final Direction direction;
     private final State state;
     
-    // Smaller: Up &#9652;, Down, &#9662;, West, &#9664;, East &#9654;
-    // Larger: Up 9650, Down, 9660, West, 9668, East 9658
+    /**
+     * Constructor.
+     * @param dir   the direction the pusher will move
+     * @param color the color event that will turn pusher on/off
+     * @param state the current state of this pusher instance
+     */
     public Pusher(Direction dir, Color color, State state) {
         super("Pushable", 0, color, CombatStats.INDESTRUCTIBLE,
             new Symbol(

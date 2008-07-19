@@ -50,7 +50,7 @@ public class HTMLDialog extends CenteredPopupPanel {
         spanel.setHeight("19em");
         addComponent(spanel);
         
-        addButton(new MousyButton("5em", "Close", DialogManager.POP_LISTENER));
+        addCloseButton();
     }
     public void setHTML(String url) {
         this.url = url;

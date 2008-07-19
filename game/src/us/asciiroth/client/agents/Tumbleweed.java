@@ -41,6 +41,10 @@ public class Tumbleweed extends AbstractAnimatedAgent {
     
     private final Direction direction;
     
+    /**
+     * Constructor.
+     * @param direction the direction the tumbleweed will tumble
+     */
     public Tumbleweed(Direction direction) {
         super("Tumbleweed", ORGANIC, NONE, CombatStats.INDESTRUCTIBLE, new Symbol("*", SADDLEBROWN));
         this.direction = direction;
@@ -103,7 +107,7 @@ public class Tumbleweed extends AbstractAnimatedAgent {
             }
         }
     }
-    
+    /** Type serializer. */
     public static final Serializer<Tumbleweed> SERIALIZER = new BaseSerializer<Tumbleweed>() {
         public Tumbleweed create(String[] args) {
             return new Tumbleweed(Direction.byName(args[1]));

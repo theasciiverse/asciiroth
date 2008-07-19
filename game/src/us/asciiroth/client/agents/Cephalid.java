@@ -50,6 +50,10 @@ public class Cephalid extends AbstractAnimatedAgent {
 
     private final Stoneray stoneray;
     
+    /**
+     * Constructor.
+     * @param color
+     */
     public Cephalid(Color color) {
         super("Cephalid", ORGANIC, color, CombatStats.CEPHALID_CTBH, 
             new Symbol("&euro;", ORCHID, null, DARKORCHID, null));

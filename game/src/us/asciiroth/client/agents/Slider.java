@@ -26,11 +26,21 @@ import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 
+/**
+ * A puzzle piece that can slide up-down or left-right when pushed. 
+ * It can be pushed behind a boulder, but will not push a boulder. 
+ * It will fall into a pit.  
+ *
+ */
 public class Slider extends AbstractAgent {
 
-    private final Direction direction;
-    
     // 8661, 8660, but the easterly one looks like crap for me
+    private final Direction direction;
+
+    /**
+     * Constructor.
+     * @param dir   either "north" or "east"
+     */
     public Slider(Direction dir) {
         super("Slider", 0, Color.NONE, CombatStats.INDESTRUCTIBLE,
             new Symbol(
@@ -58,6 +68,7 @@ public class Slider extends AbstractAgent {
         }
     }
 
+    /** Type serializer. */
     public static final Serializer<Slider> SERIALIZER = new BaseSerializer<Slider>() {
         public Slider create(String[] args) {
             return new Slider(Direction.byName(args[1]));

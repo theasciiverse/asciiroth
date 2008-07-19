@@ -31,12 +31,23 @@ import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 
+/**
+ * These are fun. They do not roam but sit still until the player 
+ * approaches, then attack as fast as a bullet. Their damage is low,
+ * however. In numbers they can be a real nuisance if you have no 
+ * corner to retreat to. Fires a color event when killed.
+ *
+ */
 public class LightningLizard extends AbstractAnimatedAgent {
 
     private static final Targeting moving = new Targeting()
         .attackPlayer(12)
         .dodgeBullets(90);
     
+    /**
+     * Constructor.
+     * @param color
+     */
     public LightningLizard(Color color) {
         super("Lightning Lizard", (BONE_EATER | ORGANIC), color, CombatStats.LIGHTNING_LIZARD_CTBH, 
             new Symbol("&weierp;", ORANGE, null, DARKORANGE, null));

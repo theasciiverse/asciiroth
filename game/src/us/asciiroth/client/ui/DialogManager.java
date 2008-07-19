@@ -92,6 +92,9 @@ public class DialogManager implements PopupListener {
     public void push(PopupPanel dialog) {
         stack.push(dialog);
         dialog.center();
+        if (dialog instanceof CenteredPopupPanel) {
+            ((CenteredPopupPanel)dialog).focus();
+        }
         if (stack.size() == 1) {
             Util.setOpacity(layout, 0.6);
             Events.get().fireGamePaused();

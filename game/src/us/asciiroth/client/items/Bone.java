@@ -28,15 +28,14 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 import com.google.gwt.user.client.Random;
 
 /**
- * A bone. The only thing interesting about bones is that many creatures
- * would rather eat a bone than eat the player. And indeed, they eventually
- * will, and then they'll resume their normal targeting.
+ * A bone. Many agents (bone eaters) would rather chase after bones than 
+ * chase after the player, so they can be used to distract agents, until 
+ * they are eaten up, that is. 
  *
  */
 public class Bone extends AbstractItem {
     /**
      * Constructor.
-     *
      */
     public Bone() {
         super("Bone", 0, new Symbol("&iota;", WHITE, null, BLACK, null));
@@ -49,6 +48,7 @@ public class Bone extends AbstractItem {
             }
         }
     }
+    /** Type serializer. */
     public static Serializer<Bone> SERIALIZER = new TypeOnlySerializer<Bone>() {
         public Bone create(String[] args) {
             return new Bone();

@@ -23,8 +23,14 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
 
+/**
+ * Peach elixir makes the player resistant to stoning attacks. 
+ * If you're turned to stone, it's Game Over.
+ *
+ */
 public class PeachElixir extends AbstractItem {
     
+    /** Constructor. */
     public PeachElixir() {
         super("Peach Elixir", 0, new Symbol("&#9793;", Color.PEACHPUFF, null, Color.LIGHTSALMON, null));
     }
@@ -34,6 +40,7 @@ public class PeachElixir extends AbstractItem {
         event.getPlayer().add(STONING_RESISTANT);
         event.getPlayer().getBag().remove(this);
     }
+    /** Type serializer. */
     public static final Serializer<PeachElixir> SERIALIZER = new TypeOnlySerializer<PeachElixir>() {
         public PeachElixir create(String[] args) {
             return new PeachElixir();

@@ -28,11 +28,12 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class MirrorShield extends AbstractItem {
 
+    /** Constructor. */
     public MirrorShield() {
         super("The Mirror Shield", 0, 
             new Symbol("&oslash;", WHITE, null, BLACK, null));
     }
-
+    /** Type serializer. */
     public static final Serializer<MirrorShield> SERIALIZER = new TypeOnlySerializer<MirrorShield>() {
         public MirrorShield create(String[] args) {
             return new MirrorShield();

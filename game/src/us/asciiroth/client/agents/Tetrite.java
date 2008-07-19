@@ -56,6 +56,7 @@ public class Tetrite extends AbstractAnimatedAgent {
     
     /**
      * Constructor.
+     * @param generation    what generation is this Tetrite? (0-2)
      */
     public Tetrite(int generation) {
         super("Tetrite", (BONE_EATER | ORGANIC), NONE, CombatStats.TETRITE_CTBH,

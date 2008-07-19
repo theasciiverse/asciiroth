@@ -35,6 +35,12 @@ public class Scroll extends AbstractItem {
 
     private final String url;
     
+    /**
+     * Constructor.
+     * @param name  the name to show as part of the scroll's label
+     * @param url   the url to load when the scroll is read, which should be
+     *              relative to the base folder of the scenario. 
+     */
     public Scroll(String name, String url) {
         super(name, 0, new Symbol("&sect;", WHITE, null, BLACK, null));
         this.url = url;

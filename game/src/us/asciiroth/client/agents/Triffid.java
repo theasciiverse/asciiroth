@@ -37,7 +37,8 @@ import us.asciiroth.client.items.PoisonDart;
  * drama, it fuels the production of this game. So, homage.)
  * <p>
  * Triffids move relatively slowly but shoot poison darts that prevent the player
- * from being able to heal with Healers. So they're a drag.
+ * from being able to heal with Healers. So they're a drag. Fires a color event 
+ * when killed.
  *
  */
 public class Triffid extends AbstractAnimatedAgent {
@@ -51,6 +52,10 @@ public class Triffid extends AbstractAnimatedAgent {
     
     private final PoisonDart dart;
     
+    /**
+     * Constructor.
+     * @param color
+     */
     public Triffid(Color color) {
         super("A Triffid", ORGANIC, color, CombatStats.TRIFFID_CTBH, new Symbol("&#165;", DARKGREEN));
         this.dart = (PoisonDart)Registry.get().getPiece(PoisonDart.class);

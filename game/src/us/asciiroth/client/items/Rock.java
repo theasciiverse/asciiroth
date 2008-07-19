@@ -32,6 +32,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class Rock extends AbstractItem {
 
+    /** Constructor. */
     public Rock() {
         super("Rock", 0, new Symbol("&bull;", SILVER, null, NEARBLACK, null));
     }

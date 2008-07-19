@@ -30,6 +30,9 @@ import us.asciiroth.client.event.Events;
  */
 public class KelpSmoothie extends AbstractItem {
 
+    /**
+     * Constructor.
+     */
     public KelpSmoothie() {
         super("Kelp Smoothie", 0, new Symbol("i", CHARTREUSE));
     }
@@ -41,7 +44,7 @@ public class KelpSmoothie extends AbstractItem {
         event.getPlayer().add(POISON_RESISTANT);
         event.getPlayer().getBag().remove(this);
     }
-
+    /** Type serializer. */
     public static final Serializer<KelpSmoothie> SERIALIZER = new TypeOnlySerializer<KelpSmoothie>() {
         public KelpSmoothie create(String[] args) {
             return new KelpSmoothie();

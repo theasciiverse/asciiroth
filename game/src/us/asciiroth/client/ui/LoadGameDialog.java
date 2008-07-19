@@ -22,7 +22,6 @@ import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Player;
 
 import com.google.gwt.user.client.ui.ClickListener;
-import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.ListBox;
 import com.google.gwt.user.client.ui.Widget;
 
@@ -34,19 +33,19 @@ public class LoadGameDialog extends CenteredPopupPanel {
         super();
         final LoadGameDialog that = this;
         
-        addComponent(new Label("Select a game to load"));
+        addLabel("Select a game to load");
         
         list = new ListBox(false);
         list.setVisibleItemCount(5);
         list.setWidth("200px");
         addComponent(list);
         
-        addButton(new MousyButton("5em", "Play", new ClickListener() {
+        addButton("Play", new ClickListener() {
             public void onClick(Widget sender) {
                 play();
             }
-        }));
-        addButton(new MousyButton("5em", "Delete", new ClickListener() {
+        });
+        addButton("Delete", new ClickListener() {
             public void onClick(Widget sender) {
                 int index = list.getSelectedIndex();
                 if (index != -1) {
@@ -55,9 +54,8 @@ public class LoadGameDialog extends CenteredPopupPanel {
                     DialogManager.get().push(confirmDelete);
                 }
             }
-        }));
-        // TODO: This is a cancel click listener, it can be reused.
-        addButton(new MousyButton("5em", "Cancel", DialogManager.POP_LISTENER));
+        });
+        addCancelButton();
     }
     protected void play() {
         int index = list.getSelectedIndex();
@@ -70,14 +68,13 @@ public class LoadGameDialog extends CenteredPopupPanel {
     public void center() {
         updateSavedGamesList();
         super.center();
-        focus();
     }
     @Override
     public void focus() {
         list.setFocus(true);
     }
     
-    public void updateSavedGamesList() {
+    void updateSavedGamesList() {
         // Hack!
         Event event = Game.get().createEvent();
         Player player = event.getPlayer();

@@ -27,24 +27,15 @@ public class ConfirmSaveDialog extends CenteredPopupPanel {
     
     public ConfirmSaveDialog() {
         super();
-        addComponent(new Label("Are you sure you want to save?"));
-        addComponent(new Label("You're not trapped or anything?"));
+        addLabel("Are you sure you want to save?");
+        addLabel("You're not trapped or anything?");
         
-        saveButton = new MousyButton("5em", "Save");
-        saveButton.addClickListener(new ClickListener() {
+        saveButton = addButton("Save", new ClickListener() {
             public void onClick(Widget sender) {
                 Game.get().saveGame();
             }
         });
-        addButton(saveButton);
-        MousyButton cancelButton = new MousyButton("5em", "Cancel");
-        cancelButton.addClickListener(DialogManager.POP_LISTENER);
-        addButton(cancelButton);
-    }
-    @Override
-    public void center() {
-        super.center();
-        focus();
+        addCancelButton();
     }
     @Override
     public void focus() {

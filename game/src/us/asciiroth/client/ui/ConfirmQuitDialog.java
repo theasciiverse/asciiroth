@@ -18,7 +18,6 @@ package us.asciiroth.client.ui;
 import us.asciiroth.client.core.Game;
 
 import com.google.gwt.user.client.ui.ClickListener;
-import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.Widget;
 
 public class ConfirmQuitDialog extends CenteredPopupPanel {
@@ -27,32 +26,19 @@ public class ConfirmQuitDialog extends CenteredPopupPanel {
     
     public ConfirmQuitDialog() {
         super();
-        addComponent(new Label("Save before quitting?"));
-        
-        saveButton = new MousyButton("5em", "Save");
-        saveButton.addClickListener(new ClickListener() {
+        addLabel("Save before quitting?");
+        saveButton = addButton("Save", new ClickListener() {
             public void onClick(Widget sender) {
                 Game.get().saveGameAndQuit();
             }
         });
-        addButton(saveButton);
-        
-        MousyButton quitButton = new MousyButton("5em", "Quit");
-        quitButton.addClickListener(new ClickListener() {
+        addButton("Quit", new ClickListener() {
             public void onClick(Widget sender) {
                 Game.get().quitApplication();
             }
         });
-        addButton(quitButton);
         
-        MousyButton cancelButton = new MousyButton("5em", "Cancel");
-        cancelButton.addClickListener(DialogManager.POP_LISTENER);
-        addButton(cancelButton);
-    }
-    @Override
-    public void center() {
-        super.center();
-        focus();
+        addCancelButton();
     }
     @Override
     public void focus() {

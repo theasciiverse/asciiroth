@@ -123,6 +123,10 @@ public class Events {
         }
         cellListeners = listener;                
     }
+    /**
+     * Add a message listener.
+     * @param listener
+     */
     public void addMessageListener(MessageListener listener) {
         /*
         if (messageListeners == null) {
@@ -240,36 +244,65 @@ public class Events {
         }
         */
     }
+    /**
+     * Fire a message event to be positioned relative to the indicated cell.
+     * @param cell
+     * @param message
+     */
     public void fireMessage(Cell cell, String message) {
         if (messageListeners != null) {
             messageListeners.message(cell, message);
         }
     }
+    /**
+     * Fire a modal message, which is always positioned next to the player's
+     * location. Such messages must be explicitly dismissed by the player.
+     * @param message
+     */
     public void fireModalMessage(String message) {
         if (messageListeners != null) {
             messageListeners.modalMessage(message);
         }
     }
+    /**
+     * Display information about the items at the player's current location.  
+     */
     public void fireHandleInventoryMessaging() {
         if (messageListeners != null) {
             messageListeners.handleInventoryMessaging();
         }
     }
+    /**
+     * Cause any messages that are positioned around the current cell to be
+     * removed from the board.
+     */
     public void fireClearCurrentCell() {
         if (messageListeners != null) {
             messageListeners.clearCurrentCell();
         }
     }
+    /**
+     * Cause any messages that are positioned around the indicated cell to be
+     * removed from the board.
+     * @param cell
+     */
     public void fireClearCell(Cell cell) {
         if (messageListeners != null) {
             messageListeners.clearCell(cell);
         }
     }
+    /**
+     * Hide all messages, regardless of where they are.
+     */
     public void fireHideAllMessages() {
         if (messageListeners != null) {
             messageListeners.clearAllCells();
         }
     }
+    /**
+     * Cause a modal message, which was sent out by the <code>fireModalMessage</code>
+     * method, to be displayed on the board.
+     */
     public void fireHandleModalMessage() {
         if (messageListeners != null) {
             messageListeners.handleModalMessage();

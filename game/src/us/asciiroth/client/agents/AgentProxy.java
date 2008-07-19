@@ -21,11 +21,13 @@ public abstract class AgentProxy implements Agent, Animated {
 
     /** The agent being wrapped. */
     protected final Agent agent;
+    /** Flags added to the underlying agent's flags by this proxy. */
     protected final int flags;
 
     /**
      * Constructor.
      * @param agent
+     * @param flags
      */
     public AgentProxy(Agent agent, int flags) {
         this.agent = agent;
@@ -46,6 +48,10 @@ public abstract class AgentProxy implements Agent, Animated {
     public Symbol getSymbol() {
         return agent.getSymbol();
     }
+    /**
+     * Get the agent being proxied.
+     * @return  the agent being proxied.
+     */
     public Agent getAgent() {
         return agent;
     }

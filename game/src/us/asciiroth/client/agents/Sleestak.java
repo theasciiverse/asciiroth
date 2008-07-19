@@ -32,6 +32,13 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.items.Arrow;
 
+/**
+ * A Sleestak from <cite>The Land of the Lost</cite>. Slow (but 
+ * not as slow as in the TV series, because then they would be 
+ * utterly harmless), shoots arrows (but again, better than they 
+ * did in the TV show), and that's about it. Fires a color event 
+ * when killed.  
+ */
 public class Sleestak extends AbstractAnimatedAgent {
     
     private static final Targeting firing = new Targeting()
@@ -45,6 +52,10 @@ public class Sleestak extends AbstractAnimatedAgent {
 
     private final Arrow arrow;
 
+    /**
+     * Constructor.
+     * @param color
+     */
     public Sleestak(Color color) {
         super("Sleestak", (BONE_EATER | ORGANIC), color, CombatStats.SLEESTAK_CTBH, new Symbol("S", LIMEGREEN));
         this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);

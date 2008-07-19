@@ -37,6 +37,9 @@ public class Chalk extends AbstractItem {
     private final ChalkedFloor chalkedFloor;
     private final Floor floor;
     
+    /**
+     * Constructor.
+     */
     public Chalk() {
         super("Chalk", 0, new Symbol("-", WHITE, null, BLACK, null));
         this.chalkedFloor = (ChalkedFloor)Registry.get().getPiece(ChalkedFloor.class);
@@ -54,7 +57,7 @@ public class Chalk extends AbstractItem {
             Events.get().fireMessage(current, "You wipe the chalk off the floor");
         }
     }
-    
+    /** Type serializer. */
     public static final Serializer<Chalk> SERIALIZER = new TypeOnlySerializer<Chalk>() {
         public Chalk create(String[] args) {
             return new Chalk();

@@ -41,6 +41,10 @@ public class Open implements Animated, Effect {
 
     private final Command command;
     
+    /**
+     * Constructor.
+     * @param command   the behavior to execute after the piece has opened
+     */
     public Open(Command command) {
         this.command = command;
     }

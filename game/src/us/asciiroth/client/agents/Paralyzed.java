@@ -34,9 +34,6 @@ public class Paralyzed extends AgentProxy {
     public Symbol getSymbol() {
         return symbol;
     }
-    public boolean isAboveAgent() {
-        return false;
-    }
     public boolean randomSeed() {
     	return false;
     }

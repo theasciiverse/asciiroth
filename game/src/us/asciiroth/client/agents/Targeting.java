@@ -34,13 +34,17 @@ public class Targeting {
     private boolean moveRandomly;
     private boolean trackPlayer;
     
+    /**
+     * Constructor.
+     */
     public Targeting() {
         range = 1;
         distance = -1; // doesn't care
     }
     /** 
      * Does this targeting specification only includes moving toward the player?
-     * If so, we can use a faster algorythm for targeting. 
+     * If so, we can use a faster algorithm for targeting. 
+     * @param agent
      * @return  true if this targeting specification only includes directly 
      *          moving toward the player and no other targeting strategy
      */
@@ -49,6 +53,7 @@ public class Targeting {
     }
     /**
      * Run away from the player.
+     * @param range
      * @return      Targeting
      */
     public Targeting fleePlayer(int range) {
@@ -91,10 +96,19 @@ public class Targeting {
         this.trackPlayer = true;
         return this;
     }
+    /**
+     * Set the distance (in cells) that an agent should keep from the player.
+     * @param distance  the distance in cells to stay away from player
+     * @return          Targeting
+     */
     public Targeting keepDistance(int distance) {
         this.distance = distance;
         return this;
     }
+    /**
+     * Set the agent to move randomly if a target cannot be acquired.
+     * @return          Targeting.
+     */
     public Targeting moveRandomly() {
         this.moveRandomly = true;
         return this;

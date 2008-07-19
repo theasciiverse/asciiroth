@@ -50,42 +50,38 @@ public class MainMenu extends CenteredPopupPanel {
         isDesktopApp = Game.get().getProfile().isAirProvided();
         hasPersistence = Game.get().getProfile().isPersistenceProvided();
         
-        playGame = new MousyButton("10em", "Play", DialogManager.POP_LISTENER);
-        addComponent(playGame);
+        playGame = addMainButton("Play", DialogManager.POP_LISTENER);
         
         if (hasPersistence && !isTestGame) {
-            saveGame = new MousyButton("10em", "Save Game", new ClickListener() {
+            saveGame = addMainButton("Save Game", new ClickListener() {
                 public void onClick(Widget sender) {
                     Game.get().confirmSaveGame();
                 }
             });
-            addComponent(saveGame);
-            loadGame = new MousyButton("10em", "Load Game", new ClickListener() {
+            loadGame = addMainButton("Load Game", new ClickListener() {
                 public void onClick(Widget sender) {
                     DialogManager.get().push(LoadGameDialog.class);
                 }
             });
-            addComponent(loadGame);
         }
         if (!isTestGame) {
-            MousyButton newGame = new MousyButton("10em", "New Game", new ClickListener() {
+            MousyButton newGame = addMainButton("New Game", new ClickListener() {
                 public void onClick(Widget sender) {
                     DialogManager.get().push(NewGameDialog.class);
                 }
             });
-            addComponent(newGame);
         }
-        addComponent(new MousyButton("10em", "About", new ClickListener() {
+        addMainButton("About", new ClickListener() {
             public void onClick(Widget sender) {
                 DialogManager.get().push("25em", "about.html");
             }
-        }));
+        });
         if (isDesktopApp) {
-            addComponent(new MousyButton("10em", "Quit", new ClickListener() {
+            addMainButton("Quit", new ClickListener() {
                 public void onClick(Widget sender) {
                     Game.get().confirmQuit();
                 }
-            }));
+            });
         }
     }
     @Override
@@ -105,7 +101,6 @@ public class MainMenu extends CenteredPopupPanel {
             saveGame.setVisible(inProgress);    
         }
         super.center();
-        focus();
     }
     @Override
     public void focus() {

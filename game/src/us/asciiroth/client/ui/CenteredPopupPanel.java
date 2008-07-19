@@ -15,26 +15,28 @@
  */
 package us.asciiroth.client.ui;
 
-import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Event;
+import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.HorizontalPanel;
+import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.PopupPanel;
 import com.google.gwt.user.client.ui.VerticalPanel;
 import com.google.gwt.user.client.ui.Widget;
 
 /**
- * Support for centering dialogs (they are all centered in this game).
- * The subclasses and the dialog design generally is rather complicated, 
- * hideous, and delicate. You change something over there, something breaks
- * over here. But it's not like I want to extend what I've got so I'm 
- * just going to leave it alone for the moment.
- *
+ * Base class for consistent layout and visual appearance of dialogs, 
+ * as well as some behavior for closing. Subclasses should implement 
+ * the focus method and focus the field or button that should be selected
+ * when the dialog is opened or when it is returned to the top of the stack.
  */
 public abstract class CenteredPopupPanel extends PopupPanel {
 
     private HorizontalPanel hpanel;
     private VerticalPanel panel;
     
+    /**
+     * Constructor.
+     */
     protected CenteredPopupPanel() {
         super(false, true);
         setStyleName("n-dialog");
@@ -43,30 +45,72 @@ public abstract class CenteredPopupPanel extends PopupPanel {
         add(panel);
         addPopupListener(DialogManager.get());
     }
-    protected void addComponent(Widget w) {
-        panel.add(w);
+    /**
+     * Add a component to the dialog.
+     * @param component
+     */
+    protected void addComponent(Widget component) {
+        panel.add(component);
+    }
+    /**
+     * Add a label component to the dialog.
+     * @param text
+     */
+    protected void addLabel(String text) {
+        panel.add(new Label(text));
     }
     /**
      * Add a button to the dialog. You should add these last, after
      * you add them, adding other components will put them after the
      * buttons, which isn't what you want.
-     * @param w
+     * @param button
      */
-    protected void addButton(Widget w) {
+    protected void addButton(Widget button) {
         if (hpanel == null) {
             hpanel = new HorizontalPanel();
             panel.add(hpanel);
         }
-        hpanel.add(w);
+        hpanel.add(button);
     }
-    public void display() {
-        DOM.addEventPreview(this);
+    
+    protected MousyButton addButton(String label, ClickListener listener) {
+        MousyButton btn = new MousyButton("5em", label);
+        btn.addClickListener(listener);
+        addButton(btn);
+        return btn;
     }
-    @Override
-    public void hide() {
-        super.hide();
-        DOM.removeEventPreview(this);
+
+    protected MousyButton addMainButton(String label, ClickListener listener) {
+        MousyButton btn = new MousyButton("10em", label);
+        btn.addClickListener(listener);
+        addComponent(btn);
+        return btn;
     }
+    
+    
+    /**
+     * Add a cancel button. Most (all?) dialogs have one.
+     */
+    protected void addCancelButton() {
+        addCancelButton("Cancel");
+    }
+    /**
+     * Add a cancel button. Most (all?) dialogs have one.
+     */
+    protected MousyButton addCloseButton() {
+        return addCancelButton("Close");
+    }
+    /**
+     * Add a cancel button with the indicated label
+     * @param label
+     */
+    protected MousyButton addCancelButton(String label) {
+        MousyButton cancelButton = new MousyButton("5em", label);
+        cancelButton.addClickListener(DialogManager.POP_LISTENER);
+        addButton(cancelButton);
+        return cancelButton;
+    }
+    
     @Override
     public boolean onEventPreview(Event event) {
         if (event.getTypeInt() == Event.ONKEYDOWN) {

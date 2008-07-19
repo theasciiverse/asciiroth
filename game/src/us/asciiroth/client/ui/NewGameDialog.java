@@ -31,7 +31,7 @@ import com.google.gwt.user.client.ui.ListBox;
 import com.google.gwt.user.client.ui.TextBox;
 import com.google.gwt.user.client.ui.Widget;
 
-public class NewGameDialog extends CenteredPopupPanel implements ChangeListener {
+public class NewGameDialog extends CenteredPopupPanel implements ChangeListener, ClickListener {
     
     private final TextBox name;
     private final Label error;
@@ -86,12 +86,8 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener 
         addComponent(grid);
         onChange(list);
         
-        addButton(new MousyButton("5em", "Play", new ClickListener() {
-            public void onClick(Widget sender) {
-                play();
-            }
-        }));
-        addButton(new MousyButton("5em", "Cancel", DialogManager.POP_LISTENER));
+        addButton("Play", this);
+        addCancelButton();
     }
     public void onChange(Widget sender) {
         ListBox list = (ListBox)sender;
@@ -114,7 +110,7 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener 
         div.setClassName("n-description");
         details.appendChild(div);
     }
-    protected void play() {
+    public void onClick(Widget sender) {
         if (name.getText() == null || name.getText().length() == 0) {
             error.setText("Please enter a name.");
             error.setVisible(true);
@@ -134,7 +130,6 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener 
         name.setText("");
         error.setVisible(false);
         super.center();
-        focus();
     }
     @Override
     public void focus() {

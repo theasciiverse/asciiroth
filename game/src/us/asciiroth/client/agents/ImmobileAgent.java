@@ -28,6 +28,7 @@ public abstract class ImmobileAgent extends AbstractAgent {
     /**
      * Constructor.
      * @param name
+     * @param flags
      * @param symbol
      */
     public ImmobileAgent(String name, int flags, Symbol symbol) {

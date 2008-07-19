@@ -58,7 +58,12 @@ public abstract class BaseSerializer<T extends Piece> implements Serializer<T> {
         key = key.replaceAll("\\^","|");
         return (Item)Registry.get().getPiece(key);
     }
-    
+    /**
+     * Does this string represent the value true or false?
+     * @param str
+     * @return  true if the string is "true", false if it is "false", or else a 
+     *          runtime exception.
+     */
     protected boolean isTrue(String str) {
         if (str != null) {
             if ("true".equals(str.toLowerCase())) {

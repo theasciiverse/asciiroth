@@ -19,24 +19,15 @@ import com.google.gwt.user.client.ui.HTML;
 
 public class ErrorDialog extends CenteredPopupPanel {
 
-    private final MousyButton okButton;
+    private final MousyButton cancelButton;
     
     public ErrorDialog(String message) {
         super();
-        
         addComponent(new HTML(message));
-        
-        okButton = new MousyButton("5em", "Close");
-        okButton.addClickListener(DialogManager.POP_LISTENER);
-        addButton(okButton);
-    }
-    @Override
-    public void center() {
-        super.center();
-        focus();
+        cancelButton = addCloseButton();
     }
     @Override
     public void focus() {
-        okButton.setFocus(true);
+        cancelButton.setFocus(true);
     }
 }

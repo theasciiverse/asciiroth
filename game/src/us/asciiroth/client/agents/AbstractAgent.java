@@ -27,6 +27,8 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.ui.Log;
+import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Random;
 
@@ -43,6 +45,7 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
      * Constructor.
      * @param name
      * @param flags
+     * @param color
      * @param chanceToHit
      * @param symbol
      */
@@ -60,6 +63,7 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
         // The actual test number can be anything, even 0 or less, and all we 
         // need in the case of agents is an indication of dead or not dead. 0 
         // is dead, 1 is not.
+        Log.get().debug(Util.format("Chance to hit {0}: {1}",name,Integer.toString(test)));
         return (Random.nextInt(100) <= test) ? 0 : 1;
     }
     public boolean canEnter(Direction direction, Cell from, Cell to) {

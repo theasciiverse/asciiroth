@@ -44,4 +44,7 @@ public class ScenarioJSON extends JavaScriptObject {
     public final native String description() /*-{
         return this.description;
     }-*/;
+    public final native int version() /*-{
+        return this.version || 1;
+    }-*/;
 }

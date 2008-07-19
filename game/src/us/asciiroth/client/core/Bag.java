@@ -174,6 +174,10 @@ public class Bag<T extends Piece> {
          * @return      the item.
          */
         public T getPiece() { return piece; }
+        /**
+         * Set the item.
+         * @param piece
+         */
         public void setPiece(T piece) { this.piece = piece; }
         /**
          * Get the number of items in the bag.
