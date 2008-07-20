@@ -8,7 +8,6 @@ import static us.asciiroth.client.core.Flags.LAVITIC;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import static us.asciiroth.client.core.Flags.WATER_RESISTANT;
-import static us.asciiroth.client.core.Flags.WEAK;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
@@ -74,9 +73,6 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
         }
     }
     public void onPickup(Event event, Cell loc, Agent agent, Item item) {
-        if (agent.is(WEAK)) {
-            event.cancel("You're too weak to pick up anything.");
-        }
     }
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         if (is(LAVITIC) && player.is(FIRE_RESISTANT) || 

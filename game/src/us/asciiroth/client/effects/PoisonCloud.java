@@ -36,10 +36,8 @@ import us.asciiroth.client.event.Events;
 import us.asciiroth.client.util.Util;
 
 /**
- * Fire that usually comes as a side-effect of an exploding fireball.
- * As well as doing a lot of damage to most agents, including the player
- * (exceptions include LavaWorms and Thermadons), fire will also melt snow
- * and ice, and burn up trees into tree stumps. 
+ * A cloud of poison, if the player is within it, it's very, very
+ * likely he or she will become poisoned. 
  *
  */
 public class PoisonCloud extends AbstractPiece implements Animated, Effect {

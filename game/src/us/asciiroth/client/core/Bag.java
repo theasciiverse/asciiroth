@@ -118,7 +118,7 @@ public class Bag<T extends Piece> {
         return (findEntry(piece) != null);
     }
     /**
-     * Is the bag emtpy?
+     * Is the bag empty?
      * @return      true if empty, false otherwise
      */
     public boolean isEmpty() {

@@ -28,6 +28,7 @@ import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TerrainProxy;
+import us.asciiroth.client.effects.EnergyCloud;
 import us.asciiroth.client.effects.Fire;
 import us.asciiroth.client.effects.PoisonCloud;
 import us.asciiroth.client.ui.DialogManager;
@@ -107,7 +108,20 @@ public class Util {
                 return true;
             }
         });
-    }     
+    }
+    
+    public static void energyCloud(final Player player, final Cell origin) {
+        final EnergyCloud cloud = (EnergyCloud)Registry.get().getPiece(EnergyCloud.class);
+        origin.getBoard().visitRange(origin, 4, true, new CellVisitor() {
+            public boolean visit(Cell cell, int range) {
+                if (cell.getTerrain().is(PENETRABLE) && 
+                    AgentUtils.getDistance(origin,cell) <= 2.5) {
+                    cell.getEffects().add(cloud);
+                }
+                return true;
+            }
+        });
+    }
     
     /**
      * Given a base color and an alternate, oscillate between them. I'm sure there's

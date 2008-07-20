@@ -15,17 +15,18 @@
  */
 package us.asciiroth.client.terrain.compound;
 
+import static us.asciiroth.client.core.Color.RED;
+import static us.asciiroth.client.core.Flags.DETECT_HIDDEN;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.BaseSerializer;
+import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Player;
-import us.asciiroth.client.core.Serializer;
+import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.effects.Open;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.terrain.Crate;
 import us.asciiroth.client.terrain.Decorator;
 import us.asciiroth.client.util.Util;
 
@@ -37,18 +38,20 @@ import com.google.gwt.user.client.Command;
  * easy to avoid, if you try to avoid it, so I wonder if detect hidden 
  * is even necessary here. 
  */
-public class TrappedContainer extends Decorator {
+public abstract class TrapContainerBase extends Decorator {
 
-    /**
-     * Container
-     * @param terrain   a chest or crate
-     */
-    public TrappedContainer(Terrain terrain) {
+    protected final int POISON = 1;
+    protected final int ENERGY = 2;
+    
+    protected int trapType;
+    protected final Symbol detected;
+    
+    public TrapContainerBase(Terrain terrain) {
         super(terrain, 0);
+        Symbol s = terrain.getSymbol();
+        this.detected = new Symbol(s.getEntity(),s.getColor(false), RED,s.getColor(true), RED);
     }
-    public Terrain proxy(Terrain terrain) {
-        return new TrappedContainer(terrain);
-    }
+    
     @Override
     protected void onEnterInternal(Event event, final Player player, final Cell cell, Direction dir) {
         for (int i=0, len = cell.getEffects().size(); i < len; i++) {
@@ -65,7 +68,16 @@ public class TrappedContainer extends Decorator {
             }
         }
     }
-    
+    @Override
+    public void onAdjacentToInternal(Context context, Cell cell) {
+        if (context.getPlayer().is(DETECT_HIDDEN)) {
+            Events.get().fireRerender(cell, this, detected);    
+        }
+    }
+    @Override
+    protected void onNotAdjacentToInternal(Context context, Cell cell) {
+        Events.get().fireRerender(cell, this, terrain.getSymbol());
+    }
     private class TrappedOpenCommand implements Command{
         private Player player;
         private Cell cell;
@@ -76,27 +88,14 @@ public class TrappedContainer extends Decorator {
             this.command = command;
         }
         public void execute() {
-            Events.get().fireMessage(cell, "A poison trap!");
-            Util.poisonCloud(player, cell);
+            if (trapType == POISON) {
+                Events.get().fireMessage(cell, "A poison trap!");
+                Util.poisonCloud(player, cell);
+            } else {
+                Events.get().fireMessage(cell, "An energy trap!");
+                Util.energyCloud(player, cell);
+            }
             command.execute();
         }
     }
-    /** Type serializer. */
-    public static final Serializer<TrappedContainer> SERIALIZER = new BaseSerializer<TrappedContainer>() {
-        public TrappedContainer create(String[] args) {
-            return new TrappedContainer(unescTerrain(args[1]));
-        }
-        public TrappedContainer example() {
-            return new TrappedContainer(new Crate(null));
-        }
-        public String getTag() {
-            return "Room Features";
-        }
-        public String store(TrappedContainer tc) {
-            return "TrappedContainer|"+esc(tc.terrain);
-        }
-        public String template(String type) {
-            return "TrappedContainer|{terrain}";
-        }
-    };
 }

@@ -22,10 +22,12 @@ import static us.asciiroth.client.core.Flags.POISONED;
 import static us.asciiroth.client.core.Flags.RANGED_WEAPON;
 import static us.asciiroth.client.core.Flags.STONING_RESISTANT;
 import static us.asciiroth.client.core.Flags.TURNED_TO_STONE;
+import static us.asciiroth.client.core.Flags.WEAK;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
@@ -34,6 +36,7 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
+import us.asciiroth.client.core.PlayerBag;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
@@ -112,6 +115,60 @@ public class AgentUtils {
         }
     }
     /**
+     * Weaken the player, which will also have the consequence that
+     * the player will drop everything except the currently equipped
+     * item.
+     * @param player
+     */
+    public static void weaken(Cell cell, Player player) {
+        if (player.not(WEAK)) {
+            player.add(WEAK);
+            PlayerBag bag = player.getBag();
+            for(int i=bag.size()-1; i >= 0; i--) {
+                Bag.Entry<Item> entry = bag.asEntryList().get(i);
+                if (!bag.isSelected(entry) && entry.getPiece() != PlayerBag.EMPTY_HANDED) {
+                    for (int j=0, len = entry.getCount(); j < len; j++) {
+                        bag.remove(entry.getPiece());
+                        cell.getBag().add(entry.getPiece());
+                    }
+                }
+            }
+            Events.get().fireMessage(cell, 
+                "You are weak; you can only hold one item at a time");
+        }
+    }
+    
+    /**
+     * 
+     * @param event
+     * @param loc
+     * @param item
+     * @return  true if one item inventory was enforced, false if nothing special happend
+     */
+    public static boolean enforceWeakness(Event event, Cell loc, Item item) {
+        if (event.getPlayer().is(WEAK)) { // only players get weakened
+            PlayerBag bag = event.getPlayer().getBag();
+            if (bag.size() > 1) {
+                // What a mess.
+                event.cancel("You're weak, you can only hold one thing at a time");
+                boolean emptyHanded = false;
+                if (bag.getSelected() == PlayerBag.EMPTY_HANDED) {
+                    emptyHanded = true;
+                    bag.select(1);
+                }
+                Item oldItem  = bag.exchange(item);
+                loc.getBag().remove(item);
+                loc.getBag().add(oldItem);
+                if (emptyHanded) {
+                    bag.selectEmptyHanded();
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    /**
      * Heal the player. If healing occurs, the item doing the healing
      * is consumed.
      * @param event
@@ -149,6 +206,22 @@ public class AgentUtils {
         } else {
             player.remove(POISONED);
             Events.get().fireModalMessage("The sick feeling goes away. ");
+            player.getBag().remove(healer);
+        }
+    }
+    /**
+     * Cure the player of weakness. If the player is cured of weakness, 
+     * the item is consumed.
+     * @param event
+     * @param healer
+     */
+    public static void cureWeakness(Event event, Item healer) {
+        Player player = event.getPlayer();
+        if (player.not(WEAK)) {
+            event.cancel("You feel pretty good right now, let's save it");
+        } else {
+            player.remove(WEAK);
+            Events.get().fireModalMessage("Your energy is restored.");
             player.getBag().remove(healer);
         }
     }

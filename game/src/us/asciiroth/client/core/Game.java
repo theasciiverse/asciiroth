@@ -587,14 +587,16 @@ public class Game implements HasBoard {
         player.getBag().getSelected().onUse(createEvent());
     }
     public void pickupItem(int index) {
+        Event event = createEvent();
         Cell cell = board.getCurrentCell();
         Item item = (Item)cell.getBag().get(index);
         if (item != null) {
-            Event event = createEvent();
-            cell.getTerrain().onPickup(event, cell, player, item);
-            if (!event.isCancelled()) {
-                cell.getBag().remove(item);
-                player.getBag().add(item);
+            if (!AgentUtils.enforceWeakness(event, cell, item)) {
+                cell.getTerrain().onPickup(event, cell, player, item);
+                if (!event.isCancelled()) {
+                    cell.getBag().remove(item);
+                    player.getBag().add(item);
+                }
             }
         }
     }
