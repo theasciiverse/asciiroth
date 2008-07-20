@@ -145,12 +145,12 @@ public class DialogManager implements PopupListener {
         return !stack.isEmpty();
     }
 
-    // Only CenteredPopupPanels register the dialog manager as a 
-    // popup listener, so this is safe.
     public void onPopupClosed(PopupPanel sender, boolean autoClosed) {
         if (!stack.isEmpty()) {
             PopupPanel panel = stack.peek();
-            ((CenteredPopupPanel)panel).focus();
+            if (panel instanceof CenteredPopupPanel) {
+                ((CenteredPopupPanel)panel).focus();    
+            }
         }
     }
 }

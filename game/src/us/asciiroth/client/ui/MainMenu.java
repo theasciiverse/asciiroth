@@ -65,7 +65,7 @@ public class MainMenu extends CenteredPopupPanel {
             });
         }
         if (!isTestGame) {
-            MousyButton newGame = addMainButton("New Game", new ClickListener() {
+            newGame = addMainButton("New Game", new ClickListener() {
                 public void onClick(Widget sender) {
                     DialogManager.get().push(NewGameDialog.class);
                 }

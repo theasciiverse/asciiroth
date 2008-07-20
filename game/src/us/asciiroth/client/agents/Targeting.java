@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Flags.BONE_EATER;
+import static us.asciiroth.client.core.Flags.CARNIVORE;
 import us.asciiroth.client.core.Agent;
 
 /**
@@ -49,7 +49,7 @@ public class Targeting {
      *          moving toward the player and no other targeting strategy
      */
     public boolean targetsPlayerDirectly(Agent agent) {
-        return (attackPlayer && agent.not(BONE_EATER) && !trackPlayer);
+        return (attackPlayer && agent.not(CARNIVORE) && !trackPlayer);
     }
     /**
      * Run away from the player.

@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Flags.BONE_EATER;
+import static us.asciiroth.client.core.Flags.CARNIVORE;
 import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Color.DARKSEAGREEN;
 import static us.asciiroth.client.core.Color.MEDIUMSEAGREEN;
@@ -59,7 +59,7 @@ public class Tetrite extends AbstractAnimatedAgent {
      * @param generation    what generation is this Tetrite? (0-2)
      */
     public Tetrite(int generation) {
-        super("Tetrite", (BONE_EATER | ORGANIC), NONE, CombatStats.TETRITE_CTBH,
+        super("Tetrite", (CARNIVORE | ORGANIC), NONE, CombatStats.TETRITE_CTBH,
             (generation == 0) ? new Symbol("&part;", SEAGREEN) :
             (generation == 1) ? new Symbol("&part;", MEDIUMSEAGREEN) :
             new Symbol("&part;", DARKSEAGREEN));

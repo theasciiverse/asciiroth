@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Flags.BONE_EATER;
+import static us.asciiroth.client.core.Flags.CARNIVORE;
 import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.WHITE;
@@ -50,7 +50,7 @@ public class Rhindle extends AbstractAnimatedAgent {
      * @param color
      */
     public Rhindle(Color color) {
-        super("Rhindle", (BONE_EATER | ORGANIC), color, CombatStats.SQUEAKY_CTBH, new Symbol("&amp;", WHITE, null, BLACK, null));
+        super("Rhindle", (CARNIVORE | ORGANIC), color, CombatStats.SQUEAKY_CTBH, new Symbol("&amp;", WHITE, null, BLACK, null));
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {

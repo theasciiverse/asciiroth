@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Flags.BONE_EATER;
+import static us.asciiroth.client.core.Flags.CARNIVORE;
 import static us.asciiroth.client.core.Flags.PLAYER;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
@@ -54,13 +54,13 @@ class TargetingVisitor implements CellVisitor {
         return this.mostRecentlyVisited;
     }
     public boolean visit(Cell cell, int range) {
-        // Target has been found, but we have no way to bail out of the visitor, 
-        // which isn't really desirable.
+        // Are we using the boolean to bail out of visiting entire range once we've 
+        // found a target? That should be the goal.
         if (targeted != null) {
             return false;
         }
-        
-        if (targeter.is(BONE_EATER) && cell.getBag().containsBoneOrFish()) {
+        // isBagEmpty() check is important to prevent making item bags until needed
+        if (targeter.is(CARNIVORE) && !cell.isBagEmpty() && cell.getBag().containsMeat()) {
             targeted = cell;
             distance = range;
             return false;

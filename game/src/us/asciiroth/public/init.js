@@ -14,17 +14,17 @@ var scenarios = [
 		url: "scenarios/chalicequest/",
 		creator: "Corwin Dark, Alx Dark",
 		description: "A small quest written by myself and my son, very much in progress."
-	}/*,{
-		name: "Test Maps",
-		url: "scenarios/test/",
-		creator: "Alx Dark",
-		description: "Maps for testing various kinds of pieces. Kind of a spoiler!!!"
 	},{
 		name: "Temp",
 		url: "scenarios/temp/",
 		creator: "Alx Dark",
 		description: "Testing an odd bug with this scenario."
-	}*/
+	},{
+		name: "Test Maps",
+		url: "scenarios/test/",
+		creator: "Alx Dark",
+		description: "Maps for testing various kinds of pieces. Kind of a spoiler!!!"
+	}
 ];
 
 // Copyright 2007-2008 Adobe Systems Incorporated.

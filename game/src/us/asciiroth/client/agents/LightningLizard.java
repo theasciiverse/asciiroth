@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Flags.BONE_EATER;
+import static us.asciiroth.client.core.Flags.CARNIVORE;
 import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Color.DARKORANGE;
 import static us.asciiroth.client.core.Color.ORANGE;
@@ -49,7 +49,7 @@ public class LightningLizard extends AbstractAnimatedAgent {
      * @param color
      */
     public LightningLizard(Color color) {
-        super("Lightning Lizard", (BONE_EATER | ORGANIC), color, CombatStats.LIGHTNING_LIZARD_CTBH, 
+        super("Lightning Lizard", (CARNIVORE | ORGANIC), color, CombatStats.LIGHTNING_LIZARD_CTBH, 
             new Symbol("&weierp;", ORANGE, null, DARKORANGE, null));
     }
     @Override

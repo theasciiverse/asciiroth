@@ -16,7 +16,8 @@
 package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.DARKKHAKI;
-import static us.asciiroth.client.core.Flags.BONE_EATER;
+import static us.asciiroth.client.core.Flags.CARNIVORE;
+import static us.asciiroth.client.core.Flags.MEAT;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
@@ -36,16 +37,15 @@ import com.google.gwt.user.client.Random;
 public class Fish extends AbstractItem {
 
     Fish() {
-        super("Fish", 0, new Symbol("&prop;", DARKKHAKI));
+        super("Fish", MEAT, new Symbol("&prop;", DARKKHAKI));
     }
     @Override
     public void onUse(Event event) {
         AgentUtils.heal(event, this, 20);
-        event.getPlayer().getBag().remove(this);
     }
     @Override
     public void onSteppedOn(Event event, Cell agentLoc, Agent agent) {
-        if (agent.is(BONE_EATER)) {
+        if (agent.is(CARNIVORE)) {
             if (Random.nextInt(100) < 15) {
                 agentLoc.getBag().remove(this);
                 agentLoc.getBag().add((Bone)Registry.get().getPiece(Bone.class));

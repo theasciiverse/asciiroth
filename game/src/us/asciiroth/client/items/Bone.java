@@ -17,7 +17,8 @@ package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.WHITE;
-import static us.asciiroth.client.core.Flags.BONE_EATER;
+import static us.asciiroth.client.core.Flags.CARNIVORE;
+import static us.asciiroth.client.core.Flags.MEAT;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Event;
@@ -38,11 +39,11 @@ public class Bone extends AbstractItem {
      * Constructor.
      */
     public Bone() {
-        super("Bone", 0, new Symbol("&iota;", WHITE, null, BLACK, null));
+        super("Bone", MEAT, new Symbol("&iota;", WHITE, null, BLACK, null));
     }
     @Override
     public void onSteppedOn(Event event, Cell agentLoc, Agent agent) {
-        if (agent.is(BONE_EATER)) {
+        if (agent.is(CARNIVORE)) {
             if (Random.nextInt(100) < 5) {
                 agentLoc.getBag().remove(this);
             }

@@ -1,6 +1,6 @@
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Flags.BONE_EATER;
+import static us.asciiroth.client.core.Flags.CARNIVORE;
 import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Color.DARKSLATEBLUE;
 import static us.asciiroth.client.core.Color.SILVER;
@@ -34,7 +34,7 @@ public class Farthapod extends AbstractAnimatedAgent {
         .trackPlayer();
 
     private Farthapod(Color color) {
-        super("Farthapod", (BONE_EATER | ORGANIC), color, CombatStats.FARTHAPOD_CTBH, 
+        super("Farthapod", (CARNIVORE | ORGANIC), color, CombatStats.FARTHAPOD_CTBH, 
             new Symbol("&curren;", SILVER, null, DARKSLATEBLUE, null));
     }
     public void onTick(Context ctx, Cell cell, int tick) {

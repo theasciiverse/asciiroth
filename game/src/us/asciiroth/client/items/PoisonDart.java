@@ -48,7 +48,6 @@ public class PoisonDart extends AbstractItem {
             Player player = event.getPlayer();
             if (!AgentUtils.testResistance(player, POISON_RESISTANT)) {
                 player.add(POISONED);
-                // player.getFlags().add(Flags.POISONED, true);
             }
         }
     }

@@ -31,6 +31,8 @@ public class GameOverDialog extends HTMLDialog {
     }
     @Override
     public void setHTML(String url) {
-        super.setHTML(Game.get().getPlayer().getScenarioURL()+url);
+        String s = Game.get().getPlayer().getScenarioURL()+url;
+        Log.get().debug("Loading: " + s);
+        super.setHTML(s);
     }
 }

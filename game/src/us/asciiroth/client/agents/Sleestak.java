@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Flags.BONE_EATER;
+import static us.asciiroth.client.core.Flags.CARNIVORE;
 import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Color.LIMEGREEN;
 import us.asciiroth.client.Registry;
@@ -57,7 +57,7 @@ public class Sleestak extends AbstractAnimatedAgent {
      * @param color
      */
     public Sleestak(Color color) {
-        super("Sleestak", (BONE_EATER | ORGANIC), color, CombatStats.SLEESTAK_CTBH, new Symbol("S", LIMEGREEN));
+        super("Sleestak", (CARNIVORE | ORGANIC), color, CombatStats.SLEESTAK_CTBH, new Symbol("S", LIMEGREEN));
         this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
     }
     @Override

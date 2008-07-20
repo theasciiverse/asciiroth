@@ -81,4 +81,7 @@ public class Open implements Animated, Effect {
     public Symbol getSymbol() {
         return SYMBOLS[0];
     }
+    public Command getCommand() {
+        return command;
+    }
 }

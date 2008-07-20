@@ -55,19 +55,21 @@ public class Pit extends AbstractTerrain {
     }
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
-        event.cancel(cell, "This pit is too big to cross");
+        event.cancel(cell, "You'd fall into the pit");
     }
     @Override
     public void onAgentEnter(Event event, Agent agent, Cell cell, Direction dir) {
-        if (agent instanceof Boulder || agent instanceof Slider || agent instanceof Pusher) {
+        if (agent instanceof Boulder) {
             // TODO: This is actually necessary, I think because the piece hasn't been moved yet.
             // This is what makes it all so error prone.
             cell.getAdjacentCell(dir.getReverseDirection()).removeAgent(agent);
-            if (agent instanceof Boulder) {
-                Terrain floor = (Terrain)Registry.get().getPiece(Floor.class);
-                cell.setTerrain(floor);
-                Events.get().fireMessage(cell, "The pit is filled by the boulder");    
-            }
+            Terrain floor = (Terrain)Registry.get().getPiece(Floor.class);
+            cell.setTerrain(floor);
+            Events.get().fireMessage(cell, "The pit is filled by the boulder");    
+        } else if (agent instanceof Slider || agent instanceof Pusher) {
+            cell.getAdjacentCell(dir.getReverseDirection()).removeAgent(agent);
+            String s = Util.format("The {0} falls through the pit", agent.getName().toLowerCase());
+            Events.get().fireMessage(cell,s); 
         } else {
             event.cancel();
         }

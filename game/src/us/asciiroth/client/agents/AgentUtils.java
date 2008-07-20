@@ -376,7 +376,7 @@ public class AgentUtils {
         return (d <= distance) ? getDirectionToCell(origin, target) : null;
     }
     
-    private static double getDistance(Cell cell1, Cell cell2) {
+    public static double getDistance(Cell cell1, Cell cell2) {
         if (cell1 == null || cell2 == null) {
             Log.get().debug("getDistance has a null cell");
         }

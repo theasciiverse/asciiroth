@@ -26,66 +26,69 @@ import java.util.Map;
  */
 public class Flags {
     /** This piece is the player (or a proxy for the player). */
-    public static final int PLAYER                         = 1 << 0;
-    
+    public static final int PLAYER                          = 1 << 0;
     /** This terrain is traversable by agents. */
-    public static final int TRAVERSABLE                    = 1 << 1; /* Allows travel through */
+    public static final int TRAVERSABLE                     = 1 << 1; /* Allows travel through */
     /** Thrown items can fly over this terrain. */ 
-    public static final int PENETRABLE                     = 1 << 2; /* Allows throwing through/over. */
+    public static final int PENETRABLE                      = 1 << 2; /* Allows throwing through/over. */
     /** Items dropped on this terrain will disappear, rather than falling to the ground. */
-    public static final int ETHEREAL                       = 1 << 3;
+    public static final int ETHEREAL                        = 1 << 3;
     /** This piece represents water, or an agent that can only move in water. */
-    public static final int AQUATIC                        = (1 << 4) | PENETRABLE | ETHEREAL;
+    public static final int AQUATIC                         = (1 << 4) | PENETRABLE | ETHEREAL;
     /** This piece represents lava, or an agent that can only move in lava. */
-    public static final int LAVITIC                        = (1 << 5) | PENETRABLE | ETHEREAL;
+    public static final int LAVITIC                         = (1 << 5) | PENETRABLE | ETHEREAL;
     /** This agent can fly. */
-    public static final int FLIER                          = 1 << 6;
+    public static final int FLIER                           = 1 << 6;
     /** This piece should not be available in the map editor. */
-    public static final int NOT_EDITABLE                   = 1 << 7;
+    public static final int NOT_EDITABLE                    = 1 << 7;
     /** This item is a form of ammunition (it is shot from another item marked as a RANGED_WEAPON. */
-    public static final int AMMUNITION                     = 1 << 8;
+    public static final int AMMUNITION                      = 1 << 8;
     /** This item is a weapon. */
-    public static final int WEAPON                         = 1 << 9;
+    public static final int WEAPON                          = 1 << 9;
     /** This item is a melee weapon. */
-    public static final int MELEE_WEAPON                   = (1 << 10) | WEAPON;
+    public static final int MELEE_WEAPON                    = (1 << 10) | WEAPON;
     /** This item is a ranged weapon. It should return an item of type ammunition from the 
-     * event <code>onFire</code>
+     * event <code>onFire</code> 
      */
-    public static final int RANGED_WEAPON                  = (1 << 11) | WEAPON;
-    /** This agent likes bones. It'll be distracted from chasing the player to chase a bone instead. */
-    public static final int BONE_EATER						= 1 << 12;
+    public static final int RANGED_WEAPON                   = (1 << 11) | WEAPON;
+    /** This agent likes meat. It'll be distracted from chasing the player to chase a bone, 
+     * a head, etc.
+     */
+    public static final int CARNIVORE						= 1 << 12;
     /** This agent is organic, and can be effected by fire. */
-    public static final int ORGANIC                        = 1 << 13;
+    public static final int ORGANIC                         = 1 << 13;
     /** This agent is pushable. */
-    public static final int PUSHABLE                       = 1 << 14;
+    public static final int PUSHABLE                        = 1 << 14;
     /** This is a quality imparted to the player that makes him or her resistant to lava and fire. */
-    public static final int FIRE_RESISTANT                 = 1 << 15;
+    public static final int FIRE_RESISTANT                  = 1 << 15;
     /** This is a quality imparted to the player that makes him or her able to travel in water. */
-    public static final int WATER_RESISTANT                = 1 << 16;
+    public static final int WATER_RESISTANT                 = 1 << 16;
     /** This is a quality imparted to the player that makes him or her resistant to theft attacks. */
-    public static final int THEFT_RESISTANT                = 1 << 17;
+    public static final int THEFT_RESISTANT                 = 1 << 17;
     /** This is a quality imparted to the player that makes him or her resistant to poisoning. */
-    public static final int POISON_RESISTANT               = 1 << 18; 
+    public static final int POISON_RESISTANT                = 1 << 18; 
     /** This is a quality imparted to the player that makes him or her resistant to paralysis. */
-    public static final int PARALYSIS_RESISTANT            = 1 << 19;
+    public static final int PARALYSIS_RESISTANT             = 1 << 19;
     /** The player is poisoned (cannot heal until the poisoning is removed). */
-    public static final int POISONED                       = 1 << 20;
+    public static final int POISONED                        = 1 << 20;
     /** The agent has been turned to stone. */
-    public static final int TURNED_TO_STONE                = 1 << 21;
+    public static final int TURNED_TO_STONE                 = 1 << 21;
     /** The agent has been paralyzed. */
-    public static final int PARALYZED                      = 1 << 22;
+    public static final int PARALYZED                       = 1 << 22;
     /** This is a quality imparted to the player that makes him or her able to see hidden things. */
-    public static final int DETECT_HIDDEN                  = 1 << 23;
+    public static final int DETECT_HIDDEN                   = 1 << 23;
     /** This is a quality imparted to the player that makes him or her resistant to stoning. */
-    public static final int STONING_RESISTANT              = 1 << 24;
+    public static final int STONING_RESISTANT               = 1 << 24;
     /** The player is too weak to hold or pick up anything. */
-    public static final int WEAK                           = 1 << 25;
+    public static final int WEAK                            = 1 << 25;
     /** 
      * A piece that enlivens ammo when it hits it, making the ammo dangerous to everyone, player
      * and agents alike. Typically ammo is not dangerous to the agent that shoots it, and non-player
      * agents can't hit each other because that would be too easy.
      */
-    public static final int AMMO_ENLIVENER                 = 1 << 26;
+    public static final int AMMO_ENLIVENER                  = 1 << 26;
+    /** This item is meat, and CARNIVORES will chase after it rather than the player. */
+    public static final int MEAT                            = 1 << 27;
 
     private static final Map<Integer, String> labels = new LinkedHashMap<Integer, String>();
     static {
