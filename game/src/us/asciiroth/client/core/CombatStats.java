@@ -32,6 +32,7 @@ package us.asciiroth.client.core;
 public class CombatStats {
     public static final int INDESTRUCTIBLE =        -500;
 
+    public static final int ASCIIROTH_CTBH =        -20;
     public static final int CEPHALID_CTBH =         0;
     public static final int CORVID_CTBH =           25;
     public static final int FARTHAPOD_CTBH =        15;
@@ -45,7 +46,6 @@ public class CombatStats {
     public static final int TETRITE_CTBH =          25;
     public static final int THERMADON_CTBH =        25;
     public static final int TRIFFID_CTBH =          15;
-    
 
     public static final int ARCHER_CTBH =           30;
     public static final int ARCHER_DAMAGE =         20;
@@ -58,6 +58,7 @@ public class CombatStats {
     public static final int NOBLE_CTBH =            20;
     public static final int NOBLE_DAMAGE =          20;
     
+    public static final int ASCIIROTH_DAMAGE =          50;
     public static final int CORVID_DAMAGE =             5;
     public static final int FARTHAPOD_DAMAGE =          5;
     public static final int GREAT_OLD_ONE_DAMAGE =      130;
@@ -75,6 +76,7 @@ public class CombatStats {
     // I think a big hammer ought to do more than this...
     public static final int ARROW_DAMAGE =          15;
     public static final int BIG_HAMMER_DAMAGE =     0;
+    public static final int BOULDER_DAMAGE =        30;
     public static final int CROWBAR_DAMAGE =        0;
     public static final int BULLET_DAMAGE =         20;
     public static final int DART_DAMAGE =           10;

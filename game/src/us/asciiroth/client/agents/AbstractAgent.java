@@ -75,6 +75,16 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
         if (agent.is(PLAYER) && is(PUSHABLE)) {
             Cell cell = agentLoc.getAdjacentCell(dir);
             Game.get().agentMove(event, cell, this, dir);
+        } else if (agent instanceof RollingBoulder) {
+            Cell next = agentLoc.getAdjacentCell(dir);
+            if (next.canEnter(next, agent, dir, false)) {
+                Game.get().agentMove(event, agentLoc, agent, dir);
+                // event.cancel();
+            } else {
+                Cell loc = agentLoc.getAdjacentCell(dir.getReverseDirection());
+                Game.get().damage(loc, this, 500);
+                event.cancel();
+            }
         } else {
             event.cancel();
         } 

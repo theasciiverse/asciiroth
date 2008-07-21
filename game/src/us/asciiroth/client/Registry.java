@@ -21,6 +21,7 @@ import static us.asciiroth.client.core.Flags.NOT_EDITABLE;
 import java.util.HashMap;
 import java.util.Map;
 
+import us.asciiroth.client.agents.Asciiroth;
 import us.asciiroth.client.agents.Boulder;
 import us.asciiroth.client.agents.Cephalid;
 import us.asciiroth.client.agents.Corvid;
@@ -35,6 +36,7 @@ import us.asciiroth.client.agents.Paralyzed;
 import us.asciiroth.client.agents.Pillar;
 import us.asciiroth.client.agents.Pusher;
 import us.asciiroth.client.agents.Rhindle;
+import us.asciiroth.client.agents.RollingBoulder;
 import us.asciiroth.client.agents.Sleestak;
 import us.asciiroth.client.agents.Slider;
 import us.asciiroth.client.agents.Statue;
@@ -466,6 +468,7 @@ public class Registry {
         /* --------------------------------------------------------------------- */
         /* AGENTS */
         /* --------------------------------------------------------------------- */
+        add(Asciiroth.class, Asciiroth.SERIALIZER);
         add(Boulder.class, Boulder.SERIALIZER);
         add(Cephalid.class, Cephalid.SERIALIZER);
         add(Corvid.class, Corvid.SERIALIZER);
@@ -481,6 +484,7 @@ public class Registry {
         add(Pusher.class, Pusher.SERIALIZER);
         add(Sleestak.class, Sleestak.SERIALIZER);
         add(Rhindle.class, Rhindle.SERIALIZER);
+        add(RollingBoulder.class, RollingBoulder.SERIALIZER);
         add(Slider.class, Slider.SERIALIZER);
         add(Statue.class, Statue.SERIALIZER);
         add(Stump.class, Stump.SERIALIZER);
