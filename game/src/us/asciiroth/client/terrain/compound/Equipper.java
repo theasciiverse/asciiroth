@@ -29,7 +29,7 @@ import us.asciiroth.client.util.Util;
 
 /**
  * A utility terrain. When it receives a color event, it adds the indicated item 
- * to the players inventory. (It doesn't matter if the player already has an 
+ * to the player's inventory. (It doesn't matter if the player already has an 
  * item of this type). You do not have to use this piece to equip a player at the
  * beginning of a scenario; boards allow you to set starting items for a player if
  * he/she starts the game at that board. 

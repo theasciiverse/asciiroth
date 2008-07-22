@@ -15,8 +15,6 @@
  */
 package us.asciiroth.client.agents.npc;
 
-import static us.asciiroth.client.core.Flags.MELEE_WEAPON;
-import static us.asciiroth.client.core.Flags.PLAYER;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Cell;
@@ -28,10 +26,8 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
-import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
-import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Bullet;
 import us.asciiroth.client.util.Util;
 
@@ -49,27 +45,13 @@ public class Rifleman extends NPC {
     
     private final Bullet bullet;
     
-    public Rifleman(State state, Color color) {
-        super("Rifleman", color, CombatStats.RIFLEMAN_CTBH, "&Aring;", state);
+    public Rifleman(State state, Color color, String message) {
+        super("Rifleman", state, color, message, CombatStats.RIFLEMAN_CTBH, "&Aring;");
         this.bullet = (Bullet)Registry.get().getPiece(Bullet.class);
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.RIFLEMAN_DAMAGE);
-    }
-    @Override
-    public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        super.onHitBy(event, agentLoc, agent, dir);
-        // Assuming NPC is not hostile... which means player isn't wielding
-        // a weapon at this NPC. The problem is that this code executes
-        // even if you just removed this archer...
-        if (state.isOff() && agent.is(PLAYER)) {
-            // The problem 
-            Item item = event.getPlayer().getBag().getSelected();
-            if (item.not(MELEE_WEAPON)) {
-                Events.get().fireModalMessage("Not now, I'm on patrol!");    
-            }
-        }
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (state.isOff()) {
@@ -88,16 +70,16 @@ public class Rifleman extends NPC {
     /** Type serializer. */
     public static final Serializer<Rifleman> SERIALIZER = new BaseSerializer<Rifleman>() {
         public Rifleman create(String[] args) {
-            return new Rifleman(State.byName(args[1]), Color.byName(args[2]));
+            return new Rifleman(State.byName(args[1]), Color.byName(args[2]), args[3]);
         }
         public Rifleman example() {
-            return new Rifleman(State.OFF, Color.STEELBLUE);
+            return new Rifleman(State.OFF, Color.STEELBLUE, null);
         }
         public String store(Rifleman r) {
-            return Util.format("Rifleman|{0}|{1}", r.state.getName(), r.color.getName());
+            return Util.format("Rifleman|{0}|{1}|{2}", r.state.getName(), r.color.getName(), r.message);
         }
         public String template(String type) {
-            return "Rifleman|{state}|{color}";
+            return "Rifleman|{state}|{color}|{message}";
         }
         public String getTag() {
             return "People";

@@ -166,6 +166,7 @@ import us.asciiroth.client.terrain.compound.ColorRelay;
 import us.asciiroth.client.terrain.compound.DualTerrain;
 import us.asciiroth.client.terrain.compound.EnergyTrapContainer;
 import us.asciiroth.client.terrain.compound.Equipper;
+import us.asciiroth.client.terrain.compound.Flagger;
 import us.asciiroth.client.terrain.compound.ItemCreator;
 import us.asciiroth.client.terrain.compound.Messenger;
 import us.asciiroth.client.terrain.compound.Mimic;
@@ -175,6 +176,7 @@ import us.asciiroth.client.terrain.compound.PoisonTrapContainer;
 import us.asciiroth.client.terrain.compound.SecretPassage;
 import us.asciiroth.client.terrain.compound.Timer;
 import us.asciiroth.client.terrain.compound.Unequipper;
+import us.asciiroth.client.terrain.compound.Unflagger;
 import us.asciiroth.client.terrain.grasses.BeachGrass;
 import us.asciiroth.client.terrain.grasses.BunchGrass;
 import us.asciiroth.client.terrain.grasses.Grass;
@@ -189,8 +191,6 @@ import us.asciiroth.client.terrain.triggers.TriggerOnceIf;
 import us.asciiroth.client.terrain.triggers.TriggerOnceIfNot;
 import us.asciiroth.client.terrain.triggers.TriggerOnceOnDrop;
 import us.asciiroth.client.terrain.triggers.TriggerOnceOnPickup;
-import us.asciiroth.client.terrain.triggers.TriggerOnceUnless;
-import us.asciiroth.client.terrain.triggers.TriggerUnless;
 import us.asciiroth.client.terrain.triggers.WinGame;
 import us.asciiroth.client.util.Util;
 
@@ -420,6 +420,7 @@ public class Registry {
         add(Fence.class, Fence.SERIALIZER);
         add(Field.class, Field.SERIALIZER);
         add(FishPool.class, FishPool.SERIALIZER);
+        add(Flagger.class, Flagger.SERIALIZER);
         add(Floor.class, Floor.SERIALIZER);
         add(Flowers.class, Flowers.SERIALIZER);
         add(Fountain.class, Fountain.SERIALIZER);
@@ -458,6 +459,7 @@ public class Registry {
         add(Tumbleweed.class, Tumbleweed.SERIALIZER);
         add(Turnstile.class, Turnstile.SERIALIZER);
         add(Unequipper.class, Unequipper.SERIALIZER);
+        add(Unflagger.class, Unflagger.SERIALIZER);
         add(Urn.class, Urn.SERIALIZER);
         add(VendingMachine.class, VendingMachine.SERIALIZER);
         add(Wall.class, Wall.SERIALIZER);
@@ -525,11 +527,9 @@ public class Registry {
         /* --------------------------------------------------------------------- */
         add(Trigger.class, Trigger.SERIALIZER);
         add(TriggerIf.class, TriggerIf.SERIALIZER);
-        add(TriggerUnless.class, TriggerUnless.SERIALIZER);
         add(TriggerIfNot.class, TriggerIfNot.SERIALIZER);
         add(TriggerOnce.class, TriggerOnce.SERIALIZER);
         add(TriggerOnceIf.class, TriggerOnceIf.SERIALIZER);
-        add(TriggerOnceUnless.class, TriggerOnceUnless.SERIALIZER);
         add(TriggerOnceIfNot.class, TriggerOnceIfNot.SERIALIZER);
         add(TriggerOnceOnDrop.class, TriggerOnceOnDrop.SERIALIZER);
         add(TriggerOnceOnPickup.class, TriggerOnceOnPickup.SERIALIZER);

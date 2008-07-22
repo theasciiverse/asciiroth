@@ -18,6 +18,7 @@ package us.asciiroth.client.agents;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.PLAYER;
 import static us.asciiroth.client.core.Flags.PUSHABLE;
+import static us.asciiroth.client.core.Flags.WEAK;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
@@ -73,9 +74,14 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
     }
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         if (agent.is(PLAYER) && is(PUSHABLE)) {
-            Cell cell = agentLoc.getAdjacentCell(dir);
-            Game.get().agentMove(event, cell, this, dir);
+            if (agent.is(WEAK)) {
+                event.cancel("You're too weak to push anything");
+            } else {
+                Cell cell = agentLoc.getAdjacentCell(dir);
+                Game.get().agentMove(event, cell, this, dir);
+            }
         } else if (agent instanceof RollingBoulder) {
+            // TODO: This definitely doesn't work right
             Cell next = agentLoc.getAdjacentCell(dir);
             if (next.canEnter(next, agent, dir, false)) {
                 Game.get().agentMove(event, agentLoc, agent, dir);

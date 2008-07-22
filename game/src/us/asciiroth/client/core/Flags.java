@@ -89,6 +89,12 @@ public class Flags {
     public static final int AMMO_ENLIVENER                  = 1 << 26;
     /** This item is meat, and CARNIVORES will chase after it rather than the player. */
     public static final int MEAT                            = 1 << 27;
+    
+    
+    /** A flag that can be set by an NPC to mark that the player has begun a quest. */
+    public static final int QUEST_STARTED                   = 1 << 30;
+    /** A flag that can be set by the game to mark that the player accomplished a quest. */
+    public static final int QUEST_COMPLETED                 = 1 << 31;
 
     private static final Map<Integer, String> labels = new LinkedHashMap<Integer, String>();
     static {
@@ -98,6 +104,8 @@ public class Flags {
         labels.put(PARALYSIS_RESISTANT, "Paralysis Resistant");
         labels.put(PARALYZED, "Paralyzed");
         labels.put(POISON_RESISTANT, "Poison Resistant");
+        labels.put(QUEST_STARTED, "On a Quest");
+        labels.put(QUEST_COMPLETED, "Quest Completed");
         labels.put(STONING_RESISTANT, "Resistant to Stoning");
         labels.put(THEFT_RESISTANT, "Theft Resistant");
         labels.put(TURNED_TO_STONE, "Turned to Stone");
@@ -112,6 +120,15 @@ public class Flags {
             }
         }
         return false;
+    }
+    
+    public static int getFlag(String label) {
+        for (Map.Entry<Integer, String> entry : labels.entrySet()) {
+            if (entry.getValue().equals(label)) {
+                return entry.getKey();
+            }
+        }
+        return -1;
     }
     
     /**

@@ -11,82 +11,63 @@
 <body>
 <h1>Non-Player Characters</h1>
 
-<p><em>Note: NPC classes exist but they are in the process of being revised
-based on experience using the first attempt to model quests in Asciiroth.
-This is actually a proposal for how they will work... I'm considering
-trade-offs to make them simpler. They are more complicated than the game was
-initially designed to accommodate.</em></p>
+<p>In the context of this game, NPCs are agents with particular kind of
+combat behavior and the ability to initiate and finish "quests" in the game.
+They can also just talk to the player. They are grouped into races with what
+amounts to simplistic profession-based differences. </p>
 
-<p>NPCs are, by a good stretch, the most complicated pieces in the game. In
-particular, there is a lot of state in an NPCs key and a lot of behavior
-behind this state. Here is the full NPC key:</p>
+<p><strong>Combat.</strong> NPCs can be peaceful or hostile (off or on). When
+an NPC is attacked on the board, it will fire a color event based on its
+<code>alertColor</code>, that will cause all other NPCs on the board to
+become hostile and attack the player. This is done through a normal color
+event, so you can also use such an event to convert NPCs to an attack stance
+(when the player "steals" something, for example). </p>
 
-<p><code>Type|Name|color|state|failureFirstMsg|failureRestMsg|flag|successFirstMsg|successRestMsg</code></p>
+<p><strong>Conversation.</strong> However, if the player touches an NPC
+without wielding a weapon, conversation will ensue. NPCs have a talk
+<code>message</code> that they will show the player, unless they have
+additional quest mechanics. NPCs will not approach the player just to
+talk.</p>
 
-<p>This package document describes all this state and how it works in
-detail.</p>
+<p><strong>Quests.</strong> In terms of winning or losing in Asciiroth,
+everything comes down to one or more "fetch/deliver quests" where the player
+has to move items around on the boards. Even a quest to slay a monster, for
+example, needs to be expressed in terms of items ("bring its head back to
+me.") This is because items and boards are the only state in the game. So NPC
+support for quests involve setting up the expectation that the player will
+deliver something for the NPC or bring something back to the NPC. This just
+provides a way to structure the goals of a scenario (the TOA scenario
+describes the goals using messages, as the island is devoid of people, so
+that's another viable approach). </p>
 
-<p>All NPCs have a name that must be unique throughout the scenario. The name
-is important both to identify the NPC, and to create flags that indicate what
-interaction the player has had so far with the NPC.</p>
+<p>An NPC can be given a <code>questColor</code>, a <code>doneFlag</code> and
+a <code>doneColor</code> to control the presentation and acceptance of a
+quest for the character. When these are provided, the NPC will seek out the
+player within a small area and fire the <code>questColor</code> event when
+contacted. This should be used with pieces like <code>Messenger</code> and
+<code>Equipper</code> to present a quest to the player. After that, the NPC
+will give the talk <code>message</code> until the player contacts the NPC
+with the right flag (basically the right item although there are some generic
+flags that can be used for this purpose, see below). The NPC will then fire
+the <code>doneColor</code>, which again should be hooked up to pieces like
+<code>Unequipper</code> and <code>Messenger</code> to close out the quest.</p>
 
-<p>NPCs can either be "on" or "off". Off is their normal state; they will not
-attack the player in this state. However, if the player attacks any NPC on a
-board with a melee weapon, or kills any NPC on a board, then all the NPCs on
-that board will go to the "on" state, and become hostile to the player. This
-is not reversible, and will prevent the player from talking to any of the
-NPCs on the board.</p>
+<p>Attacking an NPC means you can no longer talk to the NPC, which eliminates
+any hope of pursuing a quest through that NPC!</p>
 
-<p>In addition, NPCs have color like all other agents and they fire a color
-event when they die.</p>
+<p><strong>"On a Quest/Quest Completed."</strong> There are two flags that
+can be set and tested using <code>Flagger</code> and <code>Unflagger</code>,
+called "On a Quest" and "Quest Completed". You can't support overlapping
+quests with this, but you can set up a single quest in a scenario that
+doesn't involve fetching or delivering items. It's just an option. </p>
 
-<p>When a player first approaches an NPC, he or she will get the
-"failureFirstMessage". The message might, for example, explain a quest or
-task for the player to undertake (there's no way to decline the quest). A
-flag, based on the NPC's name, will be set, ("<em>Name</em> Contacted"), and
-a failure color event will be fired. The color event can be used with utility
-terrains to set up any additional state that's necessary for the quest (for
-example, "...please take this chicken to my brother..." requires a chicken in
-the player's inventory). </p>
+<p>NOTE: One weakness in practice is that talking to an NPC between the time
+a quest is presented, and after a quest is completed, you get the same talk
+message. Be sure to keep it generic or a non sequitur: "Nice to see you.
+Thanks for your help!" we may expand this a bit. It would be nice to remind
+the player what they were supposed before the quest is completed.\</p>
 
-<p>Subsequent contacts with the NPC, assuming the player does not have the
-indicated success falg, generate the "failureRestMessage".</p>
-
-<p>The player can presumably go off at this point and acquire either an item
-or a flag that matches this NPC's success flag (remember that triggers,
-including NPCs, can look for either a flag or an item in the player's
-inventory as a trigger condition). If the player returns and contacts the
-NPC, the agent will then show the "successFirstMessage", flag the player with
-the flag "<em>Name</em> Quest Done", and fire the success color event
-("...thanks for delivering the chicken, here's a purple mushroom I found in
-the forest.") Thereafter if the player approaches the NPC, he/she will get
-the "successRestMessage".</p>
-
-<p>To reiterate, given the NPC named "Dave", Dave's behavior will be driven
-by three flags: "Dave Contacted", a quest flag or item, and "Dave Quest
-Done". The NPC-specific flags are invisible to the player.</p>
-
-<h2>Simple NPCs</h2>
-
-<p>There is a version of the NPC key that creates "simple" NPCs, such as
-guards, that always give the same message when contacted and aren't intended
-to deliver quests to the player: </p>
-
-<p><code>Type|failureMessage</code></p>
-
-<p>This expands out to the following key:</p>
-
-<p><code>Type|Type|off|failureMessage|failureMessage|nada||</code></p>
-
-<p>This NPC can be aggravated into attacking, but is generically named (e.g.
-"Bowman"), always repeats the same message when contacted (e.g. "I'm on
-patrol, can't talk right now"), and cannot get into a success state (assuming
-"nada" is never used as a flag).</p>
-
-<h2>Death of NPCs</h2>
-
-<p>Unlike other agents, NPCs do not have a color that they fire as a color
-event when they die. The only behavior that can be triggered by this is the
-aggravation of other NPCs on the map.</p>
+<p><strong>Death.</strong> NPCs cannot fire a color event when they die.
+Nobles do drop an item if they're carrying one. </p>
 </body>
 </html>

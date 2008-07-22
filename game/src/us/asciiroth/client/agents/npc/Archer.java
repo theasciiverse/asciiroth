@@ -15,25 +15,19 @@
  */
 package us.asciiroth.client.agents.npc;
 
-import static us.asciiroth.client.core.Flags.MELEE_WEAPON;
-import static us.asciiroth.client.core.Flags.PLAYER;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
-import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
-import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Arrow;
-import us.asciiroth.client.util.Util;
 
 public class Archer extends NPC {
     
@@ -49,27 +43,18 @@ public class Archer extends NPC {
     
     private final Arrow arrow;
     
-    public Archer(State state, Color color) {
-        super("Archer", color, CombatStats.ARCHER_CTBH, "&Aacute;", state);
+    public Archer(State state, Color color, String message) {
+        super("Archer", state, color, message, CombatStats.ARCHER_CTBH, "&Aacute;");
         this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
     }
+    public Archer(State state, Color color, String message, Color questColor, Color doneColor, String flag) {
+        super("Archer", state, color, message, questColor, doneColor, flag, CombatStats.ARCHER_CTBH, "&Aacute;");
+        this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
+    }
+    
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.ARCHER_DAMAGE);
-    }
-    @Override
-    public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        super.onHitBy(event, agentLoc, agent, dir);
-        // Assuming NPC is not hostile... which means player isn't wielding
-        // a weapon at this NPC. The problem is that this code executes
-        // even if you just removed this archer...
-        if (state.isOff() && agent.is(PLAYER)) {
-            // The problem 
-            Item item = event.getPlayer().getBag().getSelected();
-            if (item.not(MELEE_WEAPON)) {
-                Events.get().fireModalMessage("I'd like to talk mate, but I'm on duty right now.");    
-            }
-        }
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (state.isOff()) {
@@ -86,22 +71,14 @@ public class Archer extends NPC {
         }
     }
     
-    public static final Serializer<Archer> SERIALIZER = new BaseSerializer<Archer>() {
+    public static final Serializer<? extends NPC> SERIALIZER = new NPCSerializer<Archer>() {
         public Archer create(String[] args) {
-            return new Archer(State.byName(args[1]), Color.byName(args[2]));
+            return (args.length == 7) ?
+                new Archer(State.byName(args[1]), Color.byName(args[2]), args[3], Color.byName(args[4]), Color.byName(args[5]), args[6]) :
+                new Archer(State.byName(args[1]), Color.byName(args[2]), args[3]);
         }
         public Archer example() {
-            return new Archer(State.OFF, Color.STEELBLUE);
-        }
-        public String store(Archer a) {
-            return Util.format("Archer|{0}|{1}", 
-                a.state.getName(), a.color.getName());
-        }
-        public String template(String type) {
-            return "Archer|{state}|{color}";
-        }
-        public String getTag() {
-            return "People";
+            return new Archer(State.OFF, Color.STEELBLUE, "");
         }
     };
 }

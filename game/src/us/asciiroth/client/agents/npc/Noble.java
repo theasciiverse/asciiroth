@@ -37,7 +37,7 @@ import us.asciiroth.client.util.Util;
  * killed.
  *
  */
-public class Noble extends TalkingNPC {
+public class Noble extends NPC {
 
     private static final Targeting wander = new Targeting().moveRandomly();
     
@@ -51,11 +51,11 @@ public class Noble extends TalkingNPC {
      * Constructor.
      * @param state
      * @param color
-     * @param flag
-     * @param success
+     * @param message
+     * @param item
      */
-    public Noble(State state, Color color, String flag, Color success, Item item) {
-        super("Noble", color, CombatStats.NOBLE_CTBH, "&Auml;", state, flag, success);
+    public Noble(State state, Color color, String message, Item item) {
+        super("Noble", state, color, message, CombatStats.NOBLE_CTBH, "&Auml;");
         this.item = item;
     }
     @Override
@@ -76,24 +76,23 @@ public class Noble extends TalkingNPC {
     @Override
     public void onDie(Event event, Cell agentLoc) {
         agentLoc.getBag().add(item);
-        super.onDie(event, agentLoc);
     }
-    
     /** Type serializer. */
     public static final Serializer<Noble> SERIALIZER = new BaseSerializer<Noble>() {
         public Noble create(String[] args) {
-            return new Noble(State.byName(args[1]), Color.byName(args[2]), args[3], 
-                Color.byName(args[4]), unescItem(args[5]));
+            return (args.length == 5) ?
+                new Noble(State.byName(args[1]), Color.byName(args[2]), args[3], unescItem(args[4])) :  
+                new Noble(State.byName(args[1]), Color.byName(args[2]), args[3], null);
         }
         public Noble example() {
-            return new Noble(State.OFF, Color.STEELBLUE, "test", Color.STEELBLUE, new Bow());
+            return new Noble(State.OFF, Color.STEELBLUE, null, new Bow());
         }
         public String store(Noble c) {
-            return Util.format("Noble|{0}|{1}|{2}|{3}|{4}", 
-                c.state.getName(), c.color.getName(), c.flag, c.success.getName(), esc(c.item));
+            return Util.format("Noble|{0}|{1}|{2}|{3}", 
+                c.state.getName(), c.color.getName(), c.message, esc(c.item));
         }
         public String template(String type) {
-            return "Noble|{state}|{color}|{flag}|{successColor}|{item}";
+            return "Noble|{state}|{color}|{message}|{item?}";
         }
         public String getTag() {
             return "People";

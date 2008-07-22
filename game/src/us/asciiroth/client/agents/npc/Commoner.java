@@ -33,7 +33,7 @@ import us.asciiroth.client.util.Util;
  * Commoner. 
  *
  */
-public class Commoner extends TalkingNPC {
+public class Commoner extends NPC {
 
     private static final Targeting wander = new Targeting().moveRandomly();
     
@@ -45,11 +45,10 @@ public class Commoner extends TalkingNPC {
      * Constructor.
      * @param state
      * @param color
-     * @param flag
-     * @param success
+     * @param message
      */
-    public Commoner(State state, Color color, String flag, Color success) {
-        super("Commoner", color, CombatStats.COMMONER_CTBH, "A", state, flag, success);
+    public Commoner(State state, Color color, String message) {
+        super("Commoner", state, color, message, CombatStats.COMMONER_CTBH, "A");
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
@@ -70,17 +69,17 @@ public class Commoner extends TalkingNPC {
     /** Type serializer. */
     public static final Serializer<Commoner> SERIALIZER = new BaseSerializer<Commoner>() {
         public Commoner create(String[] args) {
-            return new Commoner(State.byName(args[1]), Color.byName(args[2]), args[3], Color.byName(args[4]));
+            return new Commoner(State.byName(args[1]), Color.byName(args[2]), args[3]);
         }
         public Commoner example() {
-            return new Commoner(State.OFF, Color.STEELBLUE, "test", Color.STEELBLUE);
+            return new Commoner(State.OFF, Color.STEELBLUE, null);
         }
         public String store(Commoner c) {
-            return Util.format("Commoner|{0}|{1}|{2}|{3}", 
-                c.state.getName(), c.color.getName(), c.flag, c.success.getName());
+            return Util.format("Commoner|{0}|{1}|{2}", 
+                c.state.getName(), c.color.getName(), c.message);
         }
         public String template(String type) {
-            return "Commoner|{state}|{color}|{flag}|{successColor}";
+            return "Commoner|{state}|{color}|{message}";
         }
         public String getTag() {
             return "People";

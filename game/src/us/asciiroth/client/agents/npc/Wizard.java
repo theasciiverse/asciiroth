@@ -39,7 +39,7 @@ import com.google.gwt.user.client.Random;
  *  well as fireballs.
  *
  */
-public class Wizard extends TalkingNPC {
+public class Wizard extends NPC {
     
     private static final Targeting wander = new Targeting().moveRandomly();
     
@@ -54,8 +54,8 @@ public class Wizard extends TalkingNPC {
     private final Fireball fireball;
     private final Parabullet parabullet;
     
-    public Wizard(State state, Color color, String flag, Color success) {
-        super("Wizard", color, CombatStats.WIZARD_CTBH, "&Atilde;", state, flag, success);
+    public Wizard(State state, Color color, String message) {
+        super("Wizard", state, color, message, CombatStats.WIZARD_CTBH, "&Atilde;");
         this.fireball = (Fireball)Registry.get().getPiece(Fireball.class);
         this.parabullet = (Parabullet)Registry.get().getPiece(Parabullet.class);
         
@@ -85,17 +85,16 @@ public class Wizard extends TalkingNPC {
     
     public static final Serializer<Wizard> SERIALIZER = new BaseSerializer<Wizard>() {
         public Wizard create(String[] args) {
-            return new Wizard(State.byName(args[1]), Color.byName(args[2]), args[3], Color.byName(args[4]));
+            return new Wizard(State.byName(args[1]), Color.byName(args[2]), args[3]);
         }
         public Wizard example() {
-            return new Wizard(State.OFF, Color.STEELBLUE, "test", Color.STEELBLUE);
+            return new Wizard(State.OFF, Color.STEELBLUE, null);
         }
         public String store(Wizard w) {
-            return Util.format("Wizard|{0}|{1}|{2}|{3}", 
-                w.state.getName(), w.color.getName(), w.flag, w.success.getName());
+            return Util.format("Wizard|{0}|{1}|{2}", w.state.getName(), w.color.getName(), w.message);
         }
         public String template(String type) {
-            return "Wizard|{state}|{color}|{flag}|{successColor}";
+            return "Wizard|{state}|{color}|{message}";
         }
         public String getTag() {
             return "People";
