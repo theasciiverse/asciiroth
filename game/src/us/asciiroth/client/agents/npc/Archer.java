@@ -43,10 +43,24 @@ public class Archer extends NPC {
     
     private final Arrow arrow;
     
+    /**
+     * Constructor.
+     * @param state
+     * @param color
+     * @param message
+     */
     public Archer(State state, Color color, String message) {
-        super("Archer", state, color, message, CombatStats.ARCHER_CTBH, "&Aacute;");
-        this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
+        this(state, color, message, null, null, null);
     }
+    /**
+     * Constructor.
+     * @param state
+     * @param color
+     * @param message
+     * @param questColor
+     * @param doneColor
+     * @param flag
+     */
     public Archer(State state, Color color, String message, Color questColor, Color doneColor, String flag) {
         super("Archer", state, color, message, questColor, doneColor, flag, CombatStats.ARCHER_CTBH, "&Aacute;");
         this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
@@ -56,21 +70,22 @@ public class Archer extends NPC {
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.ARCHER_DAMAGE);
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (state.isOff()) {
-            if (tick % 10 == 0) {
-                Game.get().agentMove(cell, this, wander);
-            }
-        } else {
-            if (tick % 4 == 0) {
-                Game.get().agentMove(cell, this, attack);
-            }
-            if (tick % 5 == 0) {
-                Game.get().shoot(cell, this, arrow, fire);
-            }
+    @Override
+    protected void friendlyTick(Context ctx, Cell cell, int tick) {
+        if (tick % 10 == 0) {
+            Game.get().agentMove(cell, this, wander);
         }
     }
-    
+    @Override
+    protected void hostileTick(Context ctx, Cell cell, int tick) {
+        if (tick % 4 == 0) {
+            Game.get().agentMove(cell, this, attack);
+        }
+        if (tick % 5 == 0) {
+            Game.get().shoot(cell, this, arrow, fire);
+        }
+    }
+    /** Type serializer. */
     public static final Serializer<? extends NPC> SERIALIZER = new NPCSerializer<Archer>() {
         public Archer create(String[] args) {
             return (args.length == 7) ?
@@ -78,7 +93,7 @@ public class Archer extends NPC {
                 new Archer(State.byName(args[1]), Color.byName(args[2]), args[3]);
         }
         public Archer example() {
-            return new Archer(State.OFF, Color.STEELBLUE, "");
+            return new Archer(State.OFF, Color.STEELBLUE, "I am a test");
         }
     };
 }

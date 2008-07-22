@@ -46,31 +46,44 @@ public class Noble extends NPC {
         .moveRandomly();
     
     private final Item item;
-    
+
+    /**
+     * Constructor.
+     * @param state
+     * @param color
+     * @param message
+     */
+    public Noble(State state, Color color, String message, Item item) {
+        this(state, color, message, item, null, null, null);
+    }
     /**
      * Constructor.
      * @param state
      * @param color
      * @param message
      * @param item
+     * @param questColor
+     * @param doneColor
+     * @param flag
      */
-    public Noble(State state, Color color, String message, Item item) {
-        super("Noble", state, color, message, CombatStats.NOBLE_CTBH, "&Auml;");
+    public Noble(State state, Color color, String message, Item item, Color questColor, Color doneColor, String flag) {
+        super("Noble", state, color, message, questColor, doneColor, flag, CombatStats.NOBLE_CTBH, "&Auml;");
         this.item = item;
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.NOBLE_DAMAGE);
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (state.isOff()) {
-            if (tick % 10 == 0) {
-                Game.get().agentMove(cell, this, wander);
-            }
-        } else {
-            if (tick % 4 == 0) {
-                Game.get().agentMove(cell, this, flee);
-            }
+    @Override
+    protected void friendlyTick(Context ctx, Cell cell, int tick) {
+        if (tick % 10 == 0) {
+            Game.get().agentMove(cell, this, wander);
+        }
+    }
+    @Override
+    protected void hostileTick(Context ctx, Cell cell, int tick) {
+        if (tick % 4 == 0) {
+            Game.get().agentMove(cell, this, flee);
         }
     }
     @Override
@@ -85,17 +98,19 @@ public class Noble extends NPC {
                 new Noble(State.byName(args[1]), Color.byName(args[2]), args[3], null);
         }
         public Noble example() {
-            return new Noble(State.OFF, Color.STEELBLUE, null, new Bow());
+            return new Noble(State.OFF, Color.STEELBLUE, "I am a test", new Bow());
         }
-        public String store(Noble c) {
-            return Util.format("Noble|{0}|{1}|{2}|{3}", 
-                c.state.getName(), c.color.getName(), c.message, esc(c.item));
+        public String store(Noble n) {
+            return (n.questColor != null && n.doneColor != null && n.flag != null) ?
+                Util.format("Noble|{0}|{1}|{2}|{3}|{4}|{5}|{6}",n.state.getName(), n.getColor().getName(), n.message, esc(n.item), n.questColor.getName(), n.doneColor.getName(), n.flag) :
+                Util.format("Noble|{0}|{1}|{2}|{3}",n.state.getName(), n.getColor().getName(), n.message, esc(n.item));
         }
         public String template(String type) {
-            return "Noble|{state}|{color}|{message}|{item?}";
+            return "Noble|{state}|{color}|{message}|{item?}|{questColor?}|{doneColor?}|{flag?}";
         }
         public String getTag() {
             return "People";
         }
+        
     };
 }

@@ -34,7 +34,7 @@ public abstract class NPCSerializer<T extends NPC> extends BaseSerializer<T> imp
             Util.format("{0}|{1}|{2}|{3}",type,a.state.getName(), a.getColor().getName(), a.message);
     }
     public String template(String type) {
-        return type+"|{state}|{color}|{message}[|{questColor}|{doneColor}|{flag}]";
+        return type+"|{state}|{color}|{message}|{questColor?}|{doneColor?}|{flag?}";
     }
     public String getTag() {
         return "People";

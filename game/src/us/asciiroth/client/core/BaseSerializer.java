@@ -34,6 +34,9 @@ public abstract class BaseSerializer<T extends Piece> implements Serializer<T> {
      * @return  the piece key escaped for inclusion in another key
      */
     protected String esc(Piece piece) {
+        if (piece == null) {
+            return "";
+        }
         String key = Registry.get().getKey(piece);
         return key.replaceAll("\\|","^");
     }

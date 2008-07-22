@@ -18,7 +18,6 @@ package us.asciiroth.client.agents.npc;
 import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
@@ -27,10 +26,11 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
-import us.asciiroth.client.util.Util;
 
 /**
- * Commoner. 
+ * Commoner. When NPCs on the board go hostile, a commoner will run away
+ * rather than fight (by design, it should attack if the player is standing
+ * right next to it, so as not to be suicidal... not sure if this works). 
  *
  */
 public class Commoner extends NPC {
@@ -48,41 +48,47 @@ public class Commoner extends NPC {
      * @param message
      */
     public Commoner(State state, Color color, String message) {
-        super("Commoner", state, color, message, CombatStats.COMMONER_CTBH, "A");
+        this(state, color, message, null, null, null);
     }
+    
+    /**
+     * 
+     * @param state
+     * @param color
+     * @param message
+     * @param questColor
+     * @param doneColor
+     * @param flag
+     */
+    public Commoner(State state, Color color, String message, Color questColor, Color doneColor, String flag) {
+        super("Commoner", state, color, message, questColor, doneColor, flag, CombatStats.COMMONER_CTBH, "A");
+    }
+    
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.COMMONER_DAMAGE);
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (state.isOff()) {
-            if (tick % 10 == 0) {
-                Game.get().agentMove(cell, this, wander);
-            }
-        } else {
-            if (tick % 4 == 0) {
-                Game.get().agentMove(cell, this, flee);
-            }
+    @Override
+    protected void friendlyTick(Context ctx, Cell cell, int tick) {
+        if (tick % 10 == 0) {
+            Game.get().agentMove(cell, this, wander);
         }
     }
-    
+    @Override
+    protected void hostileTick(Context ctx, Cell cell, int tick) {
+        if (tick % 4 == 0) {
+            Game.get().agentMove(cell, this, flee);
+        }
+    }
     /** Type serializer. */
-    public static final Serializer<Commoner> SERIALIZER = new BaseSerializer<Commoner>() {
+    public static final Serializer<Commoner> SERIALIZER = new NPCSerializer<Commoner>() {
         public Commoner create(String[] args) {
-            return new Commoner(State.byName(args[1]), Color.byName(args[2]), args[3]);
+            return (args.length == 7) ?
+                new Commoner(State.byName(args[1]), Color.byName(args[2]), args[3], Color.byName(args[4]), Color.byName(args[5]), args[6]) :
+                new Commoner(State.byName(args[1]), Color.byName(args[2]), args[3]);
         }
         public Commoner example() {
-            return new Commoner(State.OFF, Color.STEELBLUE, null);
-        }
-        public String store(Commoner c) {
-            return Util.format("Commoner|{0}|{1}|{2}", 
-                c.state.getName(), c.color.getName(), c.message);
-        }
-        public String template(String type) {
-            return "Commoner|{state}|{color}|{message}";
-        }
-        public String getTag() {
-            return "People";
+            return new Commoner(State.OFF, Color.STEELBLUE, "I am a test");
         }
     };
 }

@@ -19,7 +19,6 @@ import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
@@ -30,7 +29,6 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.items.Fireball;
 import us.asciiroth.client.items.Parabullet;
-import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Random;
 
@@ -54,50 +52,60 @@ public class Wizard extends NPC {
     private final Fireball fireball;
     private final Parabullet parabullet;
     
+    /**
+     * Constructor.
+     * @param state
+     * @param color
+     * @param message
+     */
     public Wizard(State state, Color color, String message) {
-        super("Wizard", state, color, message, CombatStats.WIZARD_CTBH, "&Atilde;");
+        this(state, color, message, null, null, null);
+    }
+    
+    /**
+     * Constructor.
+     * @param state
+     * @param color
+     * @param message
+     * @param questColor
+     * @param doneColor
+     * @param flag
+     */
+    public Wizard(State state, Color color, String message, Color questColor, Color doneColor, String flag) {
+        super("Wizard", state, color, message, questColor, doneColor, flag, CombatStats.WIZARD_CTBH, "&Atilde;");
         this.fireball = (Fireball)Registry.get().getPiece(Fireball.class);
         this.parabullet = (Parabullet)Registry.get().getPiece(Parabullet.class);
-        
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.WIZARD_DAMAGE);
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (state.isOff()) {
-            if (tick % 10 == 0) {
-                Game.get().agentMove(cell, this, wander);
-            }
-        } else {
-            if (tick % 4 == 0) {
-                Game.get().agentMove(cell, this, attack);
-            }
-            if (tick % 5 == 0) {
-                if (Random.nextInt(3) == 0) {
-                    Game.get().shoot(cell, this, parabullet, fire);
-                } else {
-                    Game.get().shoot(cell, this, fireball, fire);    
-                }
-            }
+    @Override
+    protected void friendlyTick(Context ctx, Cell cell, int tick) {
+        if (tick % 10 == 0) {
+            Game.get().agentMove(cell, this, wander);
         }
     }
-    
-    public static final Serializer<Wizard> SERIALIZER = new BaseSerializer<Wizard>() {
+    @Override
+    protected void hostileTick(Context ctx, Cell cell, int tick) {
+        if (tick % 5 == 0) {
+            if (Random.nextInt(3) == 0) {
+                Game.get().shoot(cell, this, parabullet, fire);
+            } else {
+                Game.get().shoot(cell, this, fireball, fire);    
+            }
+        } else if (tick % 7 == 0) {
+            Game.get().agentMove(cell, this, attack);
+        }
+    }
+    public static final Serializer<Wizard> SERIALIZER = new NPCSerializer<Wizard>() {
         public Wizard create(String[] args) {
-            return new Wizard(State.byName(args[1]), Color.byName(args[2]), args[3]);
+            return (args.length == 7) ?
+                new Wizard(State.byName(args[1]), Color.byName(args[2]), args[3], Color.byName(args[4]), Color.byName(args[5]), args[6]) :
+                new Wizard(State.byName(args[1]), Color.byName(args[2]), args[3]);
         }
         public Wizard example() {
-            return new Wizard(State.OFF, Color.STEELBLUE, null);
-        }
-        public String store(Wizard w) {
-            return Util.format("Wizard|{0}|{1}|{2}", w.state.getName(), w.color.getName(), w.message);
-        }
-        public String template(String type) {
-            return "Wizard|{state}|{color}|{message}";
-        }
-        public String getTag() {
-            return "People";
+            return new Wizard(State.OFF, Color.STEELBLUE, "I am a test");
         }
     };
 }
