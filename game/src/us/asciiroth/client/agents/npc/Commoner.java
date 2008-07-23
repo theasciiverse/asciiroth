@@ -17,12 +17,9 @@ package us.asciiroth.client.agents.npc;
 
 import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
-import us.asciiroth.client.core.Direction;
-import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
@@ -35,60 +32,54 @@ import us.asciiroth.client.core.State;
  */
 public class Commoner extends NPC {
 
-    private static final Targeting wander = new Targeting().moveRandomly();
-    
-    private static final Targeting flee = new Targeting()
-        .fleePlayer(10)
-        .moveRandomly();
+    private static final Targeting WANDER_TARGETING = 
+        new Targeting().moveRandomly();
+    private static final Targeting FLEE_TARGETING = 
+        new Targeting().fleePlayer(10).moveRandomly();
     
     /**
      * Constructor.
      * @param state
-     * @param color
      * @param message
      */
-    public Commoner(State state, Color color, String message) {
-        this(state, color, message, null, null, null);
+    public Commoner(State state, String message) {
+        this(state, message, null, null, null, null);
     }
     
     /**
-     * 
+     * Constructor.
      * @param state
-     * @param color
      * @param message
      * @param questColor
      * @param doneColor
+     * @param inQuestMsg
      * @param flag
      */
-    public Commoner(State state, Color color, String message, Color questColor, Color doneColor, String flag) {
-        super("Commoner", state, color, message, questColor, doneColor, flag, CombatStats.COMMONER_CTBH, "A");
-    }
-    
-    @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        Game.get().damage(agentLoc, agent, CombatStats.COMMONER_DAMAGE);
+    public Commoner(State state, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
+        super("Commoner", state, message, questColor, doneColor, inQuestMsg, flag, 
+            CombatStats.COMMONER_CTBH, CombatStats.COMMONER_DAMAGE, "A");
     }
     @Override
     protected void friendlyTick(Context ctx, Cell cell, int tick) {
         if (tick % 10 == 0) {
-            Game.get().agentMove(cell, this, wander);
+            Game.get().agentMove(cell, this, WANDER_TARGETING);
         }
     }
     @Override
     protected void hostileTick(Context ctx, Cell cell, int tick) {
         if (tick % 4 == 0) {
-            Game.get().agentMove(cell, this, flee);
+            Game.get().agentMove(cell, this, FLEE_TARGETING);
         }
     }
     /** Type serializer. */
     public static final Serializer<Commoner> SERIALIZER = new NPCSerializer<Commoner>() {
         public Commoner create(String[] args) {
             return (args.length == 7) ?
-                new Commoner(State.byName(args[1]), Color.byName(args[2]), args[3], Color.byName(args[4]), Color.byName(args[5]), args[6]) :
-                new Commoner(State.byName(args[1]), Color.byName(args[2]), args[3]);
+                new Commoner(State.byName(args[1]), args[2], Color.byName(args[3]), Color.byName(args[4]), args[5], args[6]) :
+                new Commoner(State.byName(args[1]), args[2]);
         }
         public Commoner example() {
-            return new Commoner(State.OFF, Color.STEELBLUE, "I am a test");
+            return new Commoner(State.OFF, "I am a test");
         }
     };
 }

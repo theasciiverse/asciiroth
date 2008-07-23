@@ -16,6 +16,9 @@
 package us.asciiroth.client.agents.npc;
 
 import static us.asciiroth.client.core.Color.BLACK;
+import static us.asciiroth.client.core.Color.BLUE;
+import static us.asciiroth.client.core.Color.LIGHTBLUE;
+import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.PALEVIOLETRED;
 import static us.asciiroth.client.core.Color.WHITE;
 import static us.asciiroth.client.core.Flags.AMMUNITION;
@@ -23,47 +26,61 @@ import static us.asciiroth.client.core.Flags.MELEE_WEAPON;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.AbstractAnimatedAgent;
 import us.asciiroth.client.agents.AgentUtils;
+import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
-public abstract class NPC extends AbstractAnimatedAgent implements ColorListener {
+import com.google.gwt.user.client.Random;
+
+/**
+ * See package description.
+ *
+ */
+public abstract class NPC extends AbstractAnimatedAgent {
+    
+    private static final Targeting ENCOUNTER_TARGETING = 
+        new Targeting().attackPlayer(10); // but limited below to 3 or so cells.
     
     protected final State state;
     protected final String message;
     protected final Color questColor;
     protected final Color doneColor;
-    protected final String flag; 
+    protected final String inQuestMsg;
+    protected final String flag;
+    protected final int damage;
 
     /**
      * Full, insane base constructor. 
      * @param name
      * @param state
-     * @param alertColor
      * @param message
      * @param questColor
      * @param doneColor
+     * @param inQuestMsg
      * @param flag
      * @param chanceToHit
      * @param symbol
      */
-    protected NPC(String name, State state, Color alertColor, String message, 
-        Color questColor, Color doneColor, String flag, int chanceToHit, String symbol) {
-        super(name, 0, alertColor, chanceToHit,
+    protected NPC(String name, State state, String message, Color questColor, 
+        Color doneColor, String inQuestMsg, String flag, int chanceToHit, int damage, String symbol) {
+        super(name, 0, NONE, chanceToHit,
             state.isOn() ?
                 new Symbol(symbol, PALEVIOLETRED, null, PALEVIOLETRED, null) :
+            (questColor == NONE && doneColor != NONE) ?
+                new Symbol(symbol, LIGHTBLUE, null, BLUE, null) :
                 new Symbol(symbol, WHITE, null, BLACK, null)
         );
         if (state == null) {
@@ -74,38 +91,45 @@ public abstract class NPC extends AbstractAnimatedAgent implements ColorListener
         }
         this.state = state;
         this.message = message;
+        this.damage = damage;
         // These are optional.
         this.questColor = questColor;
         this.doneColor = doneColor;
+        this.inQuestMsg = inQuestMsg;
         this.flag = flag;
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (state.isOff()) {
-            friendlyTick(ctx, cell, tick);
+            if (hasColor(questColor) && 
+                AgentUtils.getDistance(cell, ctx.getBoard().getCurrentCell()) < 3 &&
+                Random.nextInt(100) < 70) {
+                Game.get().agentMove(cell, this, ENCOUNTER_TARGETING);
+            } else {
+                friendlyTick(ctx, cell, tick);    
+            }
         } else {
             hostileTick(ctx, cell, tick);
         }
     }
-    protected void hostileTick(Context ctx, Cell cell, int tick) {
-    }
-    protected void friendlyTick(Context ctx, Cell cell, int tick) {
-    }
     @Override
-    public void onDie(Event event, Cell cell) {
-        // Do nothing
+    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+        if (state.isOn()) {
+            Game.get().damage(agentLoc, agent, damage);    
+        }
     }
+    protected void hostileTick(Context ctx, Cell cell, int tick) {}
+    protected void friendlyTick(Context ctx, Cell cell, int tick) {}
+    @Override
+    public void onDie(Event event, Cell cell) {}
+
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         super.onHitBy(event, agentLoc, agent, dir);
         if (state.isOff()) {
             Item item = event.getPlayer().getBag().getSelected();
             if (item.is(MELEE_WEAPON)) {
-                event.getBoard().fireColorEvent(event, color);
+                event.getBoard().visit(AGGRAVATOR);
             } else {
-                Cell cell = agentLoc.getAdjacentCell(dir.getReverseDirection());
-                if (cell == null) {
-                    Log.get().debug("Cell is null");
-                }
                 talk(event, agentLoc.getAdjacentCell(dir));
             }
         }
@@ -123,7 +147,10 @@ public abstract class NPC extends AbstractAnimatedAgent implements ColorListener
         else if (hasColor(doneColor) && AgentUtils.matchesPlayer(player, flag)) {
             board.fireColorEvent(event, doneColor);
             turnOffColor(cell, 5);
-        } 
+        }
+        else if (!hasColor(questColor) && hasColor(doneColor)) {
+            Events.get().fireModalMessage(inQuestMsg);
+        }
         // No quest colors, give normal talk message
         else if (Util.isNotBlank(message)) {
             Events.get().fireModalMessage(message);    
@@ -138,15 +165,7 @@ public abstract class NPC extends AbstractAnimatedAgent implements ColorListener
             }
         }
     }
-    public void onColorEvent(Context ctx, Cell cell) {
-        // We know there's an agent on this cell of the appropriate color
-        Agent agent = cell.getAgent();
-        if (agent instanceof NPC && ((NPC)agent).state.isOff()) {
-            cell.removeAgent(agent);
-            cell.setAgent( AgentUtils.getAgentOtherState(agent, state) );
-        }
-    }
-    private boolean hasColor(Color color) {
+    protected boolean hasColor(Color color) {
         return (color != null && color != Color.NONE);
     }
     private void turnOffColor(Cell cell, int index) {
@@ -154,7 +173,6 @@ public abstract class NPC extends AbstractAnimatedAgent implements ColorListener
         cell.removeAgent(agent);
         
         String key = Registry.get().getKey(agent);
-        Log.get().debug("Before: " + key);
         String[] parts = key.split("\\|");
         parts[index] = "None";
         StringBuilder sb = new StringBuilder();
@@ -164,8 +182,20 @@ public abstract class NPC extends AbstractAnimatedAgent implements ColorListener
             }
             sb.append(parts[i]);
         }
-        Log.get().debug("After: " + sb.toString());
         agent = (Agent)Registry.get().getPiece( sb.toString() );
         cell.setAgent(agent);
     }
+    
+    public static final CellVisitor AGGRAVATOR = new CellVisitor() {
+        public boolean visit(Cell cell, int range) {
+            if (cell.getAgent() instanceof NPC) {
+                NPC agent = (NPC)cell.getAgent();
+                if (agent.state.isOff()) {
+                    cell.removeAgent(agent);
+                    cell.setAgent( AgentUtils.getAgentOtherState(agent, State.OFF) );
+                }
+            }
+            return false;
+        }
+    };
 }

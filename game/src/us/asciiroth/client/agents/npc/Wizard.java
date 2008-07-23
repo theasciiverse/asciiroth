@@ -18,12 +18,9 @@ package us.asciiroth.client.agents.npc;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
-import us.asciiroth.client.core.Direction;
-import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
@@ -39,15 +36,12 @@ import com.google.gwt.user.client.Random;
  */
 public class Wizard extends NPC {
     
-    private static final Targeting wander = new Targeting().moveRandomly();
-    
-    private static final Targeting attack = new Targeting()
-        .moveRandomly()
-        .attackPlayer(10)
-        .trackPlayer()
-        .keepDistance(4);
-
-    private static final Targeting fire = new Targeting().attackPlayer(10);
+    private static final Targeting WANDER_TARGETING = 
+        new Targeting().moveRandomly();
+    private static final Targeting ATTACK_TARGETING = 
+        new Targeting().moveRandomly().attackPlayer(10).trackPlayer().keepDistance(4);
+    private static final Targeting FIRE_TARGETING = 
+        new Targeting().attackPlayer(10);
     
     private final Fireball fireball;
     private final Parabullet parabullet;
@@ -55,57 +49,52 @@ public class Wizard extends NPC {
     /**
      * Constructor.
      * @param state
-     * @param color
      * @param message
      */
-    public Wizard(State state, Color color, String message) {
-        this(state, color, message, null, null, null);
+    public Wizard(State state, String message) {
+        this(state, message, null, null, null, null);
     }
     
     /**
      * Constructor.
      * @param state
-     * @param color
      * @param message
      * @param questColor
      * @param doneColor
      * @param flag
      */
-    public Wizard(State state, Color color, String message, Color questColor, Color doneColor, String flag) {
-        super("Wizard", state, color, message, questColor, doneColor, flag, CombatStats.WIZARD_CTBH, "&Atilde;");
+    public Wizard(State state, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
+        super("Wizard", state, message, questColor, doneColor, inQuestMsg, flag, 
+            CombatStats.WIZARD_CTBH, CombatStats.WIZARD_DAMAGE, "&Atilde;");
         this.fireball = (Fireball)Registry.get().getPiece(Fireball.class);
         this.parabullet = (Parabullet)Registry.get().getPiece(Parabullet.class);
     }
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        Game.get().damage(agentLoc, agent, CombatStats.WIZARD_DAMAGE);
-    }
-    @Override
     protected void friendlyTick(Context ctx, Cell cell, int tick) {
         if (tick % 10 == 0) {
-            Game.get().agentMove(cell, this, wander);
+            Game.get().agentMove(cell, this, WANDER_TARGETING);
         }
     }
     @Override
     protected void hostileTick(Context ctx, Cell cell, int tick) {
         if (tick % 5 == 0) {
             if (Random.nextInt(3) == 0) {
-                Game.get().shoot(cell, this, parabullet, fire);
+                Game.get().shoot(cell, this, parabullet, FIRE_TARGETING);
             } else {
-                Game.get().shoot(cell, this, fireball, fire);    
+                Game.get().shoot(cell, this, fireball, FIRE_TARGETING);    
             }
         } else if (tick % 7 == 0) {
-            Game.get().agentMove(cell, this, attack);
+            Game.get().agentMove(cell, this, ATTACK_TARGETING);
         }
     }
     public static final Serializer<Wizard> SERIALIZER = new NPCSerializer<Wizard>() {
         public Wizard create(String[] args) {
             return (args.length == 7) ?
-                new Wizard(State.byName(args[1]), Color.byName(args[2]), args[3], Color.byName(args[4]), Color.byName(args[5]), args[6]) :
-                new Wizard(State.byName(args[1]), Color.byName(args[2]), args[3]);
+                new Wizard(State.byName(args[1]), args[2], Color.byName(args[3]), Color.byName(args[4]), args[5], args[6]) :
+                new Wizard(State.byName(args[1]), args[2]);
         }
         public Wizard example() {
-            return new Wizard(State.OFF, Color.STEELBLUE, "I am a test");
+            return new Wizard(State.OFF, "I am a test");
         }
     };
 }

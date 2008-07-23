@@ -14,7 +14,8 @@
 <p>In the context of this game, NPCs are agents with particular kind of
 combat behavior and the ability to initiate and finish "quests" in the game.
 They can also just talk to the player. They are grouped into races with what
-amounts to simplistic profession-based differences. </p>
+amounts to simplistic profession-based differences. When presenting quests,
+they're easily the most complicated piece in the game to create via a map.</p>
 
 <p><strong>Combat.</strong> NPCs can be peaceful or hostile (off or on). When
 an NPC is attacked on the board, it will fire a color event based on its
@@ -40,17 +41,24 @@ provides a way to structure the goals of a scenario (the TOA scenario
 describes the goals using messages, as the island is devoid of people, so
 that's another viable approach). </p>
 
-<p>An NPC can be given a <code>questColor</code>, a <code>doneFlag</code> and
-a <code>doneColor</code> to control the presentation and acceptance of a
-quest for the character. When these are provided, the NPC will seek out the
-player within a small area and fire the <code>questColor</code> event when
-contacted. This should be used with pieces like <code>Messenger</code> and
-<code>Equipper</code> to present a quest to the player. After that, the NPC
-will give the talk <code>message</code> until the player contacts the NPC
-with the right flag (basically the right item although there are some generic
-flags that can be used for this purpose, see below). The NPC will then fire
-the <code>doneColor</code>, which again should be hooked up to pieces like
-<code>Unequipper</code> and <code>Messenger</code> to close out the quest.</p>
+<p>An NPC can be given a <code>questColor</code>, a <code>doneFlag</code>, a
+<code>doneColor</code> and an <code>inQuestMsg</code> to control the
+presentation and acceptance of a quest for the character. When these are
+provided, the NPC will seek out the player within a small area and fire the
+<code>questColor</code> event when contacted. This should be used with pieces
+like <code>Messenger</code> and <code>Equipper</code> to present a quest to
+the player. If there is a <code>doneColor</code> for this NPC, it will also
+change color at this point to indicate that it is waiting to hear back on a
+quest. (You don't have to do this; the NPC can fire a color event but not
+expect to hear back from the player.)</p>
+
+<p>After that, the NPC will give the <code>inQuestMsg</code> message until
+the player contacts the NPC with the right flag (basically the right item
+although there are some generic flags that can be used for this purpose, see
+below). The NPC will then fire the <code>doneColor</code>, which again should
+be hooked up to pieces like <code>Unequipper</code> and
+<code>Messenger</code> to close out the quest. After that, like non-quest
+NPCs, the NPC will present the normal <code>message</code>.</p>
 
 <p>Attacking an NPC means you can no longer talk to the NPC, which eliminates
 any hope of pursuing a quest through that NPC!</p>
@@ -60,12 +68,6 @@ can be set and tested using <code>Flagger</code> and <code>Unflagger</code>,
 called "On a Quest" and "Quest Completed". You can't support overlapping
 quests with this, but you can set up a single quest in a scenario that
 doesn't involve fetching or delivering items. It's just an option. </p>
-
-<p>NOTE: One weakness in practice is that talking to an NPC between the time
-a quest is presented, and after a quest is completed, you get the same talk
-message. Be sure to keep it generic or a non sequitur: "Nice to see you.
-Thanks for your help!" we may expand this a bit. It would be nice to remind
-the player what they were supposed before the quest is completed.\</p>
 
 <p><strong>Death.</strong> NPCs cannot fire a color event when they die.
 Nobles do drop an item if they're carrying one. </p>
