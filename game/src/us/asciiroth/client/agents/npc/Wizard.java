@@ -64,11 +64,18 @@ public class Wizard extends NPC {
      * @param flag
      */
     public Wizard(State state, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
-        super("Wizard", state, message, questColor, doneColor, inQuestMsg, flag, 
+        this("MallocWizard", state, message, questColor, doneColor, inQuestMsg, flag, 
             CombatStats.WIZARD_CTBH, CombatStats.WIZARD_DAMAGE, "&Atilde;");
+    }
+    
+    public Wizard(String name, State state, String message, Color questColor, 
+        Color doneColor, String inQuestMsg, String flag, int chanceToHit, int damage, String symbol) {
+        super(name, state, message, questColor, doneColor, inQuestMsg, flag, 
+            chanceToHit, damage, symbol);
         this.fireball = (Fireball)Registry.get().getPiece(Fireball.class);
         this.parabullet = (Parabullet)Registry.get().getPiece(Parabullet.class);
     }
+    
     @Override
     protected void friendlyTick(Context ctx, Cell cell, int tick) {
         if (tick % 10 == 0) {

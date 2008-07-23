@@ -61,7 +61,7 @@ public abstract class NPC extends AbstractAnimatedAgent {
     protected final String inQuestMsg;
     protected final String flag;
     protected final int damage;
-
+    
     /**
      * Full, insane base constructor. 
      * @param name
@@ -74,8 +74,9 @@ public abstract class NPC extends AbstractAnimatedAgent {
      * @param chanceToHit
      * @param symbol
      */
-    protected NPC(String name, State state, String message, Color questColor, 
-        Color doneColor, String inQuestMsg, String flag, int chanceToHit, int damage, String symbol) {
+    protected NPC(String name, State state, String message, Color questColor, Color doneColor, 
+        String inQuestMsg, String flag, int chanceToHit, int damage, String symbol) {
+        
         super(name, 0, NONE, chanceToHit,
             state.isOn() ?
                 new Symbol(symbol, PALEVIOLETRED, null, PALEVIOLETRED, null) :

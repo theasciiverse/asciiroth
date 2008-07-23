@@ -46,6 +46,11 @@ import us.asciiroth.client.agents.Triffid;
 import us.asciiroth.client.agents.Tumbleweed;
 import us.asciiroth.client.agents.npc.Archer;
 import us.asciiroth.client.agents.npc.Commoner;
+import us.asciiroth.client.agents.npc.MallocArcher;
+import us.asciiroth.client.agents.npc.MallocCommoner;
+import us.asciiroth.client.agents.npc.MallocNoble;
+import us.asciiroth.client.agents.npc.MallocRifleman;
+import us.asciiroth.client.agents.npc.MallocWizard;
 import us.asciiroth.client.agents.npc.Noble;
 import us.asciiroth.client.agents.npc.Rifleman;
 import us.asciiroth.client.agents.npc.Wizard;
@@ -499,6 +504,12 @@ public class Registry {
         add(Noble.class, Noble.SERIALIZER);
         add(Rifleman.class, Rifleman.SERIALIZER);
         add(Wizard.class, Wizard.SERIALIZER);
+        // Mallocs
+        add(MallocArcher.class, MallocArcher.SERIALIZER);
+        add(MallocCommoner.class, MallocCommoner.SERIALIZER);
+        add(MallocNoble.class, MallocNoble.SERIALIZER);
+        add(MallocRifleman.class, MallocRifleman.SERIALIZER);
+        add(MallocWizard.class, MallocWizard.SERIALIZER);
         
         /* --------------------------------------------------------------------- */
         /* TREES */

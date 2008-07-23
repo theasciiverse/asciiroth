@@ -42,7 +42,7 @@ public class Noble extends NPC {
     private static final Targeting FLEE_TARGETING = 
         new Targeting().fleePlayer(15).moveRandomly();
     
-    private final Item item;
+    protected final Item item;
 
     /**
      * Constructor.
@@ -65,15 +65,20 @@ public class Noble extends NPC {
      * @param flag
      */
     public Noble(State state, String message, Item item, Color questColor, Color doneColor, String inQuestMsg, String flag) {
-        super("Noble", state, message, questColor, doneColor, inQuestMsg, flag, 
+        this("MallocNoble", state, message, item, questColor, doneColor, inQuestMsg, flag, 
             CombatStats.NOBLE_CTBH, CombatStats.NOBLE_DAMAGE, "&Auml;");
-        this.item = item;
     }
     public Noble(State state, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
-        super("Noble", state, message, questColor, doneColor, inQuestMsg, flag, 
+        this("MallocNoble", state, message, null, questColor, doneColor, inQuestMsg, flag, 
             CombatStats.NOBLE_CTBH, CombatStats.NOBLE_DAMAGE, "&Auml;");
+    }
+    protected Noble(String name, State state, String message, Item item, Color questColor, 
+        Color doneColor, String inQuestMsg, String flag, int chanceToHit, int damage, String symbol) {
+        super(name, state, message, questColor, doneColor, inQuestMsg, flag, 
+            chanceToHit, damage, symbol);
         this.item = null;
     }
+    
     @Override
     protected void friendlyTick(Context ctx, Cell cell, int tick) {
         if (tick % 10 == 0) {
@@ -88,7 +93,9 @@ public class Noble extends NPC {
     }
     @Override
     public void onDie(Event event, Cell agentLoc) {
-        agentLoc.getBag().add(item);
+        if (item != null) {
+            agentLoc.getBag().add(item);    
+        }
     }
     /** Type serializer. */
     public static final Serializer<Noble> SERIALIZER = new BaseSerializer<Noble>() {

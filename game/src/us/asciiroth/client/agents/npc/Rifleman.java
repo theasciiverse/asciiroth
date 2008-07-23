@@ -58,10 +58,16 @@ public class Rifleman extends NPC {
      * @param flag
      */
     public Rifleman(State state, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
-        super("Rifleman", state, message, questColor, doneColor, inQuestMsg, flag, 
+        this("Rifleman", state, message, questColor, doneColor, inQuestMsg, flag, 
             CombatStats.RIFLEMAN_CTBH, CombatStats.RIFLEMAN_DAMAGE, "&Acirc;"); // "&Aring;"
+    }
+    protected Rifleman(String name, State state, String message, Color questColor, Color doneColor, 
+        String inQuestMsg, String flag, int chanceToHit, int damage, String symbol) {
+        super(name, state, message, questColor, doneColor, inQuestMsg, flag, 
+            chanceToHit, damage, symbol);
         this.bullet = (Bullet)Registry.get().getPiece(Bullet.class);
     }
+    
     @Override
     protected void friendlyTick(Context ctx, Cell cell, int tick) {
         if (tick % 10 == 0) {

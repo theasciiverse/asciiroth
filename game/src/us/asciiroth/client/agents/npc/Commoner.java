@@ -25,7 +25,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 
 /**
- * Commoner. When NPCs on the board go hostile, a commoner will run away
+ * MallocCommoner. When NPCs on the board go hostile, a commoner will run away
  * rather than fight (by design, it should attack if the player is standing
  * right next to it, so as not to be suicidal... not sure if this works). 
  *
@@ -55,10 +55,18 @@ public class Commoner extends NPC {
      * @param inQuestMsg
      * @param flag
      */
-    public Commoner(State state, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
-        super("Commoner", state, message, questColor, doneColor, inQuestMsg, flag, 
+    public Commoner(State state, String message, Color questColor, Color doneColor,
+        String inQuestMsg, String flag) {
+        super("MallocCommoner", state, message, questColor, doneColor, inQuestMsg, flag, 
             CombatStats.COMMONER_CTBH, CombatStats.COMMONER_DAMAGE, "A");
     }
+    
+    protected Commoner(String name, State state, String message, Color questColor, 
+        Color doneColor, String inQuestMsg, String flag, int chanceToHit, int damage, String symbol) {
+        super(name, state, message, questColor, doneColor, inQuestMsg, flag, 
+            chanceToHit, damage, symbol);
+    }
+    
     @Override
     protected void friendlyTick(Context ctx, Cell cell, int tick) {
         if (tick % 10 == 0) {

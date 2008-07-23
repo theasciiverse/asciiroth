@@ -55,10 +55,16 @@ public class Archer extends NPC {
      * @param flag
      */
     public Archer(State state, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
-        super("Archer", state, message, questColor, doneColor, inQuestMsg, flag, 
+        this("Archer", state, message, questColor, doneColor, inQuestMsg, flag, 
             CombatStats.ARCHER_CTBH, CombatStats.ARCHER_DAMAGE, "&Aacute;");
+    }
+    
+    protected Archer(String name, State state, String message, Color questColor, 
+        Color doneColor, String inQuestMsg, String flag, int chanceToHit, int damage, String symbol) {
+        super(name, state, message, questColor, doneColor, inQuestMsg, flag, chanceToHit, damage, symbol);
         this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
     }
+    
     @Override
     protected void friendlyTick(Context ctx, Cell cell, int tick) {
         if (tick % 10 == 0) {
