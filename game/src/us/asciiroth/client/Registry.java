@@ -71,6 +71,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.effects.EnergyCloud;
 import us.asciiroth.client.effects.Fire;
 import us.asciiroth.client.effects.PoisonCloud;
+import us.asciiroth.client.items.Agentray;
 import us.asciiroth.client.items.Arrow;
 import us.asciiroth.client.items.BlueRing;
 import us.asciiroth.client.items.Bomb;
@@ -106,6 +107,7 @@ import us.asciiroth.client.items.Scroll;
 import us.asciiroth.client.items.Stoneray;
 import us.asciiroth.client.items.Sword;
 import us.asciiroth.client.items.TerminusEst;
+import us.asciiroth.client.items.Weakray;
 import us.asciiroth.client.terrain.Altar;
 import us.asciiroth.client.terrain.BeeHive;
 import us.asciiroth.client.terrain.Boards;
@@ -355,6 +357,7 @@ public class Registry {
         /* --------------------------------------------------------------------- */
         /* ITEMS */
         /* --------------------------------------------------------------------- */
+        add(Agentray.class, Agentray.SERIALIZER);
         add(Arrow.class, Arrow.SERIALIZER);
         add(BlueRing.class, BlueRing.SERIALIZER);
         add(Bomb.class, Bomb.SERIALIZER);
@@ -392,6 +395,7 @@ public class Registry {
         add(Stoneray.class, Stoneray.SERIALIZER);
         add(Sword.class, Sword.SERIALIZER);
         add(TerminusEst.class, TerminusEst.SERIALIZER);
+        add(Weakray.class, Weakray.SERIALIZER);
         
         // Fish
         

@@ -18,6 +18,7 @@ package us.asciiroth.client.agents;
 import static us.asciiroth.client.core.Color.CYAN;
 import static us.asciiroth.client.core.Color.DARKSEAGREEN;
 import static us.asciiroth.client.core.Color.GREENYELLOW;
+import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Flags.FIRE_RESISTANT;
 import static us.asciiroth.client.core.Flags.PARALYSIS_RESISTANT;
 import static us.asciiroth.client.core.Flags.STONING_RESISTANT;
@@ -26,28 +27,24 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.ColorListener;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
-import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.items.Arrow;
-import us.asciiroth.client.items.Bullet;
-import us.asciiroth.client.items.Fireball;
-import us.asciiroth.client.items.Parabullet;
-import us.asciiroth.client.items.PoisonDart;
-
-import com.google.gwt.user.client.Random;
+import us.asciiroth.client.items.Agentray;
+import us.asciiroth.client.items.Weakray;
+import us.asciiroth.client.util.Util;
 
 /**
  * Supposed to be a boss agent, but really it's boring... just more of
  * the same, and with Terminus Est, quite easily defeated. Needs work.
  */
-public class Asciiroth extends AbstractAnimatedAgent {
+public class Asciiroth extends AbstractAnimatedAgent implements ColorListener {
 
     private static final Targeting FIRING_TARGETING = 
         new Targeting().attackPlayer(20);
@@ -61,15 +58,22 @@ public class Asciiroth extends AbstractAnimatedAgent {
         new Symbol("&alefsym;", GREENYELLOW)
     };
     
-    public Asciiroth(Color color) {
+    private final Weakray weakray;
+    private final Agentray agentray;
+    private final Agent agent;
+    
+    public Asciiroth(Color color, Agent agent) {
         super("Asciiroth", (PARALYSIS_RESISTANT | STONING_RESISTANT | FIRE_RESISTANT), 
             color, CombatStats.ASCIIROTH_CTBH, SYMBOLS[0]);
+        this.weakray = (Weakray)Registry.get().getPiece(Weakray.class);
+        this.agent = agent;
+        this.agentray = new Agentray(agent);
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 3 == 0) {
             Game.get().agentMove(cell, this, TARGETING);            
-        } else if (tick % 8 == 0){
-            Game.get().shoot(cell, this, getAmmo(), FIRING_TARGETING);
+        } else if (tick % 11 == 0){
+            Game.get().shoot(cell, this, weakray, FIRING_TARGETING);
         } else {
             Events.get().fireRerender(cell, this, SYMBOLS[tick%3]);
         }
@@ -78,41 +82,24 @@ public class Asciiroth extends AbstractAnimatedAgent {
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.ASCIIROTH_DAMAGE);
     }
-    @Override
-    public void onDie(Event event, Cell cell) {
-        super.onDie(event, cell);
+    public void onColorEvent(Context ctx, Cell cell) {
+        Game.get().shoot(cell, this, agentray, FIRING_TARGETING);
     }
-    private Item getAmmo() {
-        switch(Random.nextInt(5)) {
-        case 0:
-            return (Item)Registry.get().getPiece(Bullet.class);
-        case 1:
-            return (Item)Registry.get().getPiece(PoisonDart.class);
-        case 2:
-            return (Item)Registry.get().getPiece(Fireball.class);
-        case 3:
-            return (Item)Registry.get().getPiece(Arrow.class);
-        case 4:
-            return (Item)Registry.get().getPiece(Parabullet.class);
-        }
-        return null;
-    }
-    
     public static final Serializer<Asciiroth> SERIALIZER = new BaseSerializer<Asciiroth>() {
         public Asciiroth create(String[] args) {
-            return new Asciiroth(Color.byName(args[1]));
+            return new Asciiroth(Color.byName(args[1]), unescAgent(args[2]));
         }
         public Asciiroth example() {
-            return new Asciiroth(Color.NONE);
+            return new Asciiroth(Color.NONE, new LightningLizard(NONE));
         }
         public String getTag() {
             return "Agents";
         }
         public String store(Asciiroth a) {
-            return "Asciiroth|"+a.color.getName();
+            return Util.format("Asciiroth|{0}|{1}",a.color.getName(),esc(a.agent));
         }
         public String template(String type) {
-            return "Asciiroth|{color}";
+            return "Asciiroth|{color}|{agent}";
         }
     };
 }

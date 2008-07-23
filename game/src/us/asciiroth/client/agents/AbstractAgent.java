@@ -73,7 +73,6 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
     }
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        Log.get().debug("--> onHitBy");
         if (agent.is(PLAYER) && is(PUSHABLE)) {
             if (agent.is(WEAK)) {
                 event.cancel("You're too weak to push anything");
