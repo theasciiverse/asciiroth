@@ -39,18 +39,16 @@ import us.asciiroth.client.core.Symbol;
  */
 public class Rhindle extends AbstractAnimatedAgent {
     
-    private static final Targeting targeting = new Targeting()
-        .dodgeBullets(90)
-        .attackPlayer(10)
-        .moveRandomly()
-        .trackPlayer();
+    private static final Targeting TARGETING = 
+        new Targeting().dodgeBullets(90).attackPlayer(10).moveRandomly().trackPlayer();
     
     /**
      * Constructor.
      * @param color
      */
     public Rhindle(Color color) {
-        super("Rhindle", (CARNIVORE | ORGANIC), color, CombatStats.SQUEAKY_CTBH, new Symbol("&amp;", WHITE, null, BLACK, null));
+        super("Rhindle", (CARNIVORE | ORGANIC), color, CombatStats.SQUEAKY_CTBH, 
+            new Symbol("&amp;", WHITE, null, BLACK, null));
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
@@ -58,7 +56,7 @@ public class Rhindle extends AbstractAnimatedAgent {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 5 == 0) {
-            Game.get().agentMove(cell, this, targeting);
+            Game.get().agentMove(cell, this, TARGETING);
         }
     }
     /** Type serializer. */

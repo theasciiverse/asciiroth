@@ -41,12 +41,10 @@ import us.asciiroth.client.items.Stoneray;
  */
 public class Cephalid extends AbstractAnimatedAgent {
     
-    private static final Targeting shootTargeting = new Targeting()
-        .attackPlayer(14);
-    private static final Targeting moveTargeting = new Targeting()
-        .attackPlayer(14)
-        .moveRandomly()
-        .trackPlayer();
+    private static final Targeting SHOOT_TARGETING = 
+        new Targeting().attackPlayer(14);
+    private static final Targeting MOVE_TARGETING = 
+        new Targeting().attackPlayer(14).moveRandomly().trackPlayer();
 
     private final Stoneray stoneray;
     
@@ -70,11 +68,11 @@ public class Cephalid extends AbstractAnimatedAgent {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 5 == 0) {
-            Game.get().agentMove(cell, this, moveTargeting);
+            Game.get().agentMove(cell, this, MOVE_TARGETING);
         } else if (tick % 7 == 0) {
             // Smart enough to stop shooting when player is holding mirror shield.
             if (!(ctx.getPlayer().getBag().getSelected() instanceof MirrorShield)) {
-                Game.get().shoot(cell, this, stoneray, shootTargeting);    
+                Game.get().shoot(cell, this, stoneray, SHOOT_TARGETING);    
             }
         }
     }

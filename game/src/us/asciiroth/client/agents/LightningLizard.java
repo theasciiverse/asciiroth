@@ -40,9 +40,8 @@ import us.asciiroth.client.core.Symbol;
  */
 public class LightningLizard extends AbstractAnimatedAgent {
 
-    private static final Targeting moving = new Targeting()
-        .attackPlayer(12)
-        .dodgeBullets(90);
+    private static final Targeting MOVE_TARGETING = 
+        new Targeting().attackPlayer(12).dodgeBullets(90);
     
     /**
      * Constructor.
@@ -57,7 +56,7 @@ public class LightningLizard extends AbstractAnimatedAgent {
         Game.get().damage(agentLoc, agent, CombatStats.LIGHTNING_LIZARD_DAMAGE);
     }
     public void onTick(Context ctx, Cell cell, int tick) {
-        Game.get().agentMove(cell, this, moving);
+        Game.get().agentMove(cell, this, MOVE_TARGETING);
     }
     /** Type serializer. */
     public static final Serializer<LightningLizard> SERIALIZER = new BaseSerializer<LightningLizard>() {

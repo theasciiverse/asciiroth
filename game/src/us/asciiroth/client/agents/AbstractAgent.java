@@ -73,6 +73,7 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
     }
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
+        Log.get().debug("--> onHitBy");
         if (agent.is(PLAYER) && is(PUSHABLE)) {
             if (agent.is(WEAK)) {
                 event.cancel("You're too weak to push anything");
@@ -81,15 +82,10 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
                 Game.get().agentMove(event, cell, this, dir);
             }
         } else if (agent instanceof RollingBoulder) {
-            // TODO: This definitely doesn't work right
-            Cell next = agentLoc.getAdjacentCell(dir);
-            if (next.canEnter(next, agent, dir, false)) {
-                Game.get().agentMove(event, agentLoc, agent, dir);
-                // event.cancel();
-            } else {
-                Cell loc = agentLoc.getAdjacentCell(dir.getReverseDirection());
-                Game.get().damage(loc, this, 500);
-                event.cancel();
+            Cell cell = agentLoc.getAdjacentCell(dir);
+            Game.get().agentMove(event, cell, this, dir);
+            if (event.isCancelled()) {
+                Game.get().damage(cell, this, 500);
             }
         } else {
             event.cancel();

@@ -47,10 +47,8 @@ import com.google.gwt.user.client.Random;
  */
 public class Tetrite extends AbstractAnimatedAgent {
     
-    private static final Targeting targeting = new Targeting()
-        .dodgeBullets(50)
-        .attackPlayer(14)
-        .moveRandomly();
+    private static final Targeting TARGETING = 
+        new Targeting().dodgeBullets(50).attackPlayer(14).moveRandomly();
     
     private final int generation;
     
@@ -94,7 +92,7 @@ public class Tetrite extends AbstractAnimatedAgent {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 5 == 0) {
-            Game.get().agentMove(cell, this, targeting);
+            Game.get().agentMove(cell, this, TARGETING);
         }
     }
     /** Type serializer. */

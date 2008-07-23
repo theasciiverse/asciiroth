@@ -27,11 +27,8 @@ import us.asciiroth.client.core.Symbol;
  */
 public class Farthapod extends AbstractAnimatedAgent {
 
-    private static final Targeting targeting = new Targeting()
-        .dodgeBullets(90) // maybe too tough...
-        .attackPlayer(7)
-        .moveRandomly()
-        .trackPlayer();
+    private static final Targeting TARGETING = 
+        new Targeting().dodgeBullets(90).attackPlayer(7).moveRandomly().trackPlayer();
 
     private Farthapod(Color color) {
         super("Farthapod", (CARNIVORE | ORGANIC), color, CombatStats.FARTHAPOD_CTBH, 
@@ -39,7 +36,7 @@ public class Farthapod extends AbstractAnimatedAgent {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 5 == 0) {
-            Game.get().agentMove(cell, this, targeting);
+            Game.get().agentMove(cell, this, TARGETING);
         }
     }
     @Override

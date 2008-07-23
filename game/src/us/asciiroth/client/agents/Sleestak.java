@@ -41,14 +41,10 @@ import us.asciiroth.client.items.Arrow;
  */
 public class Sleestak extends AbstractAnimatedAgent {
     
-    private static final Targeting firing = new Targeting()
-        .attackPlayer(10);
-    
-    private static final Targeting moving = new Targeting()
-        .dodgeBullets(90)
-        .attackPlayer(12)
-        .moveRandomly()
-        .trackPlayer();
+    private static final Targeting FIRING_TARGETING = 
+        new Targeting().attackPlayer(10);
+    private static final Targeting MOVING_TARGETING = 
+        new Targeting().dodgeBullets(90).attackPlayer(12).moveRandomly().trackPlayer();
 
     private final Arrow arrow;
 
@@ -66,9 +62,9 @@ public class Sleestak extends AbstractAnimatedAgent {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 8 == 0) {
-            Game.get().agentMove(cell, this, moving);
+            Game.get().agentMove(cell, this, MOVING_TARGETING);
         } else if (tick % 6 == 0) {
-            Game.get().shoot(cell, this, arrow, firing);
+            Game.get().shoot(cell, this, arrow, FIRING_TARGETING);
         }
     }
     

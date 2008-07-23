@@ -49,15 +49,11 @@ import com.google.gwt.user.client.Random;
  */
 public class Asciiroth extends AbstractAnimatedAgent {
 
-    private static final Targeting firing = new Targeting()
-        .attackPlayer(20);
-
-    private static final Targeting targeting = new Targeting()
-        .attackPlayer(25)
-        .dodgeBullets(100)
-        .keepDistance(4)
-        .trackPlayer()
-        .moveRandomly();
+    private static final Targeting FIRING_TARGETING = 
+        new Targeting().attackPlayer(20);
+    private static final Targeting TARGETING = 
+        new Targeting().attackPlayer(25).dodgeBullets(100)
+        .keepDistance(4).trackPlayer().moveRandomly();
     
     private static final Symbol[] SYMBOLS = {
         new Symbol("&alefsym;", CYAN),
@@ -71,9 +67,9 @@ public class Asciiroth extends AbstractAnimatedAgent {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 3 == 0) {
-            Game.get().agentMove(cell, this, targeting);            
+            Game.get().agentMove(cell, this, TARGETING);            
         } else if (tick % 8 == 0){
-            Game.get().shoot(cell, this, getAmmo(), firing);
+            Game.get().shoot(cell, this, getAmmo(), FIRING_TARGETING);
         } else {
             Events.get().fireRerender(cell, this, SYMBOLS[tick%3]);
         }

@@ -39,10 +39,8 @@ import us.asciiroth.client.core.Symbol;
  */
 public class LavaWorm extends AbstractAnimatedAgent implements Animated {
     
-    private static final Targeting targeting = new Targeting()
-        .attackPlayer(8)
-        .moveRandomly()
-        .trackPlayer();
+    private static final Targeting TARGETING = 
+        new Targeting().attackPlayer(8).moveRandomly().trackPlayer();
 
     /**
      * Constructor
@@ -66,7 +64,7 @@ public class LavaWorm extends AbstractAnimatedAgent implements Animated {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 3 == 0) {
-            Game.get().agentMove(cell, this, targeting);
+            Game.get().agentMove(cell, this, TARGETING);
         }
     }
     /** Type serializer. */

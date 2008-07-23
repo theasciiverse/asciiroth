@@ -25,16 +25,15 @@ import us.asciiroth.client.core.Symbol;
  */
 public class KillerBee extends AbstractAnimatedAgent {
 
-    private static final Targeting targeting = new Targeting()
-        .attackPlayer(7)
-        .moveRandomly();
+    private static final Targeting TARGETING = 
+        new Targeting().attackPlayer(7).moveRandomly();
     
     private KillerBee(Color color) {
         super("Killer Bee", (FLIER | ORGANIC), color, CombatStats.KILLER_BEE_CTBH, new Symbol("a", GOLD));
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 3 == 0) {
-            Game.get().agentMove(cell, this, targeting);
+            Game.get().agentMove(cell, this, TARGETING);
         }
     }
     @Override

@@ -41,12 +41,10 @@ import us.asciiroth.client.items.Parabullet;
  */
 public class Optilisk extends AbstractAnimatedAgent {
 
-    private static final Targeting shootTargeting = new Targeting()
-        .attackPlayer(10);
-    private static final Targeting moveTargeting = new Targeting()
-        .attackPlayer(14)
-        .moveRandomly()
-        .trackPlayer();
+    private static final Targeting FIRING_TARGETING = 
+        new Targeting().attackPlayer(10);
+    private static final Targeting MOVE_TARGETING = 
+        new Targeting().attackPlayer(14).moveRandomly().trackPlayer();
     
     private final Parabullet bullet;
     
@@ -73,10 +71,10 @@ public class Optilisk extends AbstractAnimatedAgent {
             boolean disabled = (ctx.getBoard().getCurrentCell().getAgent() instanceof Paralyzed);
             // Smart enough to stop shooting at player when holding mirror shield, or already disabled
             if (!disabled && !(ctx.getPlayer().getBag().getSelected() instanceof MirrorShield)) {
-                Game.get().shoot(cell, this, bullet, shootTargeting);
+                Game.get().shoot(cell, this, bullet, FIRING_TARGETING);
             }
         } else if (tick % 12 == 0) {
-            Game.get().agentMove(cell, this, moveTargeting);
+            Game.get().agentMove(cell, this, MOVE_TARGETING);
         }
     }
     

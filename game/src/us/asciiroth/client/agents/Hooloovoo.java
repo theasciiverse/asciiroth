@@ -46,8 +46,8 @@ import us.asciiroth.client.terrain.TerrainUtils;
  */
 public class Hooloovoo extends AbstractAnimatedAgent {
     
-    private static final Targeting targeting = new Targeting()
-        .attackPlayer(8).moveRandomly();
+    private static final Targeting TARGETING = 
+        new Targeting().attackPlayer(8).moveRandomly();
     
     /**
      * Constructor.
@@ -94,7 +94,7 @@ public class Hooloovoo extends AbstractAnimatedAgent {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick%6 == 0) { // going to be too fast...
-            Game.get().agentMove(cell, this, targeting);    
+            Game.get().agentMove(cell, this, TARGETING);    
         }
     }
     /** Type serializer. */

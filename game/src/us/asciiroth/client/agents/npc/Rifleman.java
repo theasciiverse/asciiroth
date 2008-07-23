@@ -26,6 +26,9 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.items.Bullet;
 
+/**
+ * Shoots bullets.
+ */
 public class Rifleman extends NPC {
     
     private static final Targeting WANDER_TARGETING = 
@@ -56,7 +59,7 @@ public class Rifleman extends NPC {
      */
     public Rifleman(State state, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
         super("Rifleman", state, message, questColor, doneColor, inQuestMsg, flag, 
-            CombatStats.RIFLEMAN_CTBH, CombatStats.RIFLEMAN_DAMAGE, "&Aring;");
+            CombatStats.RIFLEMAN_CTBH, CombatStats.RIFLEMAN_DAMAGE, "&Acirc;"); // "&Aring;"
         this.bullet = (Bullet)Registry.get().getPiece(Bullet.class);
     }
     @Override

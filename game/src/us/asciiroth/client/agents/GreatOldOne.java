@@ -39,10 +39,8 @@ import us.asciiroth.client.core.Symbol;
  */
 public class GreatOldOne extends AbstractAnimatedAgent {
 
-    private static final Targeting targeting = new Targeting()
-        .attackPlayer(12)
-        .moveRandomly()
-        .trackPlayer();
+    private static final Targeting TARGETING = 
+        new Targeting().attackPlayer(12).moveRandomly().trackPlayer();
     
     /**
      * Constructor.
@@ -63,7 +61,7 @@ public class GreatOldOne extends AbstractAnimatedAgent {
     }    
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 5 == 0) {
-            Game.get().agentMove(cell, this, targeting);
+            Game.get().agentMove(cell, this, TARGETING);
         }
     }
     /** Type serializer. */

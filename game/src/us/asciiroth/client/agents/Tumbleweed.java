@@ -37,7 +37,7 @@ import us.asciiroth.client.terrain.TerrainUtils;
  */
 public class Tumbleweed extends AbstractAnimatedAgent {
     
-    private static Targeting targeting = new Targeting();
+    private static Targeting TARGETING = new Targeting();
     
     private final Direction direction;
     
@@ -51,7 +51,7 @@ public class Tumbleweed extends AbstractAnimatedAgent {
     }
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        Direction newDir = AgentUtils.findPathInDirection(agentLoc, agent, null, dir, targeting);
+        Direction newDir = AgentUtils.findPathInDirection(agentLoc, agent, null, dir, TARGETING);
         if (newDir != null) {
             Game.get().agentMove(event, agentLoc, agent, newDir);
         } else {
@@ -67,7 +67,7 @@ public class Tumbleweed extends AbstractAnimatedAgent {
             Cell next = cell.getAdjacentCell(direction);
             if (next != null) {
                 // Now allow normal path-finding around obstacles to occur.
-                Direction dir = AgentUtils.findPathInDirection(cell, this, null, direction, targeting);
+                Direction dir = AgentUtils.findPathInDirection(cell, this, null, direction, TARGETING);
                 next = cell.getAdjacentCell(dir);
                 if (next != null) {
                     if (next.canEnter(cell, this, dir, false)) {
@@ -91,7 +91,7 @@ public class Tumbleweed extends AbstractAnimatedAgent {
                 // Now in theory, this method will move the piece laterally, because it can 
                 // tell that the direction in question leads to a null cell... in fact it 
                 // doesn't seem to work.
-                Direction dir = AgentUtils.findPathInDirection(cell, this, null, direction, targeting);
+                Direction dir = AgentUtils.findPathInDirection(cell, this, null, direction, TARGETING);
                 // Then use that direction to move the tumbleweed...
                 next = cell.getAdjacentCell(dir);
                 // And use that position to find hopefully unblocked position on board

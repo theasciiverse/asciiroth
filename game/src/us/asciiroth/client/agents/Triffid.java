@@ -43,12 +43,10 @@ import us.asciiroth.client.items.PoisonDart;
  */
 public class Triffid extends AbstractAnimatedAgent {
     
-    private static final Targeting dartTargeting = new Targeting()
-        .attackPlayer(10);
-
-    private static final Targeting moveTargeting = new Targeting()
-        .attackPlayer(20)
-        .moveRandomly();
+    private static final Targeting DART_TARGETING = 
+        new Targeting().attackPlayer(10);
+    private static final Targeting MOVE_TARGETING = 
+        new Targeting().attackPlayer(20).moveRandomly();
     
     private final PoisonDart dart;
     
@@ -66,9 +64,9 @@ public class Triffid extends AbstractAnimatedAgent {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 25 == 0) {
-            Game.get().agentMove(cell, this, moveTargeting);
+            Game.get().agentMove(cell, this, MOVE_TARGETING);
         } else if (tick % 8 == 0) {
-            Game.get().shoot(cell, this, dart, dartTargeting);
+            Game.get().shoot(cell, this, dart, DART_TARGETING);
         }
     }
     

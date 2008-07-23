@@ -40,13 +40,10 @@ import us.asciiroth.client.items.Fireball;
  */
 public class Thermadon extends AbstractAnimatedAgent {
 
-    private static final Targeting shootTargeting = new Targeting()
-        .attackPlayer(6);
-    private static final Targeting moveTargeting = new Targeting()
-        .dodgeBullets(90)
-        .attackPlayer(14)
-        .moveRandomly()
-        .trackPlayer();
+    private static final Targeting SHOOT_TARGETING = 
+        new Targeting().attackPlayer(6);
+    private static final Targeting MOVE_TARGETING = 
+        new Targeting().dodgeBullets(90).attackPlayer(14).moveRandomly().trackPlayer();
     
     private final Fireball bullet;
     
@@ -70,9 +67,9 @@ public class Thermadon extends AbstractAnimatedAgent {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 15 == 0) {
-            Game.get().shoot(cell, this, bullet, shootTargeting);
+            Game.get().shoot(cell, this, bullet, SHOOT_TARGETING);
         } else if (tick % 7 == 0) {
-            Game.get().agentMove(cell, this, moveTargeting);
+            Game.get().agentMove(cell, this, MOVE_TARGETING);
         }
     }
     
