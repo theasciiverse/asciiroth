@@ -38,17 +38,24 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Agentray;
 import us.asciiroth.client.items.Weakray;
+import us.asciiroth.client.terrain.TerrainUtils;
 import us.asciiroth.client.util.Util;
 
 /**
- * Supposed to be a boss agent, but really it's boring... just more of
- * the same, and with Terminus Est, quite easily defeated. Needs work.
+ * A boss piece. Actually, it an only be killed with Terminus Est, 
+ * so far as I know. It should be put on the board with a couple of
+ * helper agents of the same color and type as the one passed to 
+ * Asciiroth's key (Lightning Lizards work great... just lovely). 
+ * Asciiroth will shoot a kind of projectile when one of these 
+ * helpers dies that will turn into another instance of the agent. 
+ * In addition, it also shoots clouds that weaken the player. 
+ * In all, nasty but not hard to destroy.
  */
 public class Asciiroth extends AbstractAnimatedAgent implements ColorListener {
 
     private static final Targeting FIRING_TARGETING = 
         new Targeting().attackPlayer(20);
-    private static final Targeting TARGETING = 
+    private static final Targeting MOVE_TARGETING = 
         new Targeting().attackPlayer(25).dodgeBullets(100)
         .keepDistance(4).trackPlayer().moveRandomly();
     
@@ -65,13 +72,14 @@ public class Asciiroth extends AbstractAnimatedAgent implements ColorListener {
     public Asciiroth(Color color, Agent agent) {
         super("Asciiroth", (PARALYSIS_RESISTANT | STONING_RESISTANT | FIRE_RESISTANT), 
             color, CombatStats.ASCIIROTH_CTBH, SYMBOLS[0]);
+        // TODO: clean up
         this.weakray = (Weakray)Registry.get().getPiece(Weakray.class);
         this.agent = agent;
         this.agentray = new Agentray(agent);
     }
     public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick % 3 == 0) {
-            Game.get().agentMove(cell, this, TARGETING);            
+        if (tick % 4 == 0) {
+            Game.get().agentMove(cell, this, MOVE_TARGETING);            
         } else if (tick % 11 == 0){
             Game.get().shoot(cell, this, weakray, FIRING_TARGETING);
         } else {
@@ -83,7 +91,9 @@ public class Asciiroth extends AbstractAnimatedAgent implements ColorListener {
         Game.get().damage(agentLoc, agent, CombatStats.ASCIIROTH_DAMAGE);
     }
     public void onColorEvent(Context ctx, Cell cell) {
-        Game.get().shoot(cell, this, agentray, FIRING_TARGETING);
+        Direction dir = TerrainUtils.getRandomDirection(Direction.getAdjacentDirections());
+        Event event = Game.get().createEvent();
+        Game.get().shoot(event, cell, this, agentray, dir);
     }
     public static final Serializer<Asciiroth> SERIALIZER = new BaseSerializer<Asciiroth>() {
         public Asciiroth create(String[] args) {
