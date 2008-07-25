@@ -42,22 +42,27 @@ import us.asciiroth.client.terrain.TerrainUtils;
 import us.asciiroth.client.util.Util;
 
 /**
- * A boss piece. Actually, it an only be killed with Terminus Est, 
- * so far as I know. It should be put on the board with a couple of
- * helper agents of the same color and type as the one passed to 
- * Asciiroth's key (Lightning Lizards work great... just lovely). 
- * Asciiroth will shoot a kind of projectile when one of these 
- * helpers dies that will turn into another instance of the agent. 
- * In addition, it also shoots clouds that weaken the player. 
- * In all, nasty but not hard to destroy.
+ * A boss piece. It can only be killed with Terminus Est, and although
+ * this alone is not too difficult, it is accompanied by attendants 
+ * who can be deadly, and is sure to weaken the character, which is 
+ * a serious handicap (or can be, depending on the scenario design). 
+ * Oh yeah, and Asciiroth does run away...
+ * <p>
+ * Asciiroth should be placed on the board with "attendant" Lightning 
+ * Lizards who have the same color and are the same as the agent passed
+ * to Asciiroth. When they die, Asciiroth will shoot an 
+ * <code>Agentray</code> that turns into a new lizard. In addition, 
+ * it also shoots clouds that weaken the player.
+ * <p>
+ * NOTE: If there's ever any bullet that would kill Asciiroth, then it 
+ * should dodge bullets. Currently it doesn't bother. 
  */
 public class Asciiroth extends AbstractAnimatedAgent implements ColorListener {
 
     private static final Targeting FIRING_TARGETING = 
         new Targeting().attackPlayer(20);
     private static final Targeting MOVE_TARGETING = 
-        new Targeting().attackPlayer(25).dodgeBullets(100)
-        .keepDistance(4).trackPlayer().moveRandomly();
+        new Targeting().attackPlayer(25).keepDistance(6).moveRandomly();
     
     private static final Symbol[] SYMBOLS = {
         new Symbol("&alefsym;", CYAN),
@@ -90,8 +95,25 @@ public class Asciiroth extends AbstractAnimatedAgent implements ColorListener {
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.ASCIIROTH_DAMAGE);
     }
+    @Override
+    public void onDie(Event event, Cell cell) {
+        shootAgentRay(event, cell);
+        super.onDie(event, cell);
+    }
     public void onColorEvent(Context ctx, Cell cell) {
-        Direction dir = TerrainUtils.getRandomDirection(Direction.getAdjacentDirections());
+        shootAgentRay(ctx, cell);
+    }
+    private void shootAgentRay(Context ctx, Cell cell) {
+        // If an agentray bullet is stopped by a wall adjoining Asciiroth, no creature
+        // is created. To prevent this, test to make sure we're not shooting in such 
+        // a direction. In fact this gets really tight... were Asciiroth trapped by 
+        // agents, it would be an issue.
+        Cell next = null;
+        Direction dir = null;
+        while (dir == null || next == null || !next.canEnter(cell, this, dir, false)) {
+            dir = TerrainUtils.getRandomDirection(Direction.getAdjacentDirections());
+            next = cell.getAdjacentCell(dir);
+        }
         Event event = Game.get().createEvent();
         Game.get().shoot(event, cell, this, agentray, dir);
     }

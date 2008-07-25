@@ -31,6 +31,7 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.ui.Log;
 
 /**
  * The main model object in the game, the board represents the 
@@ -362,8 +363,8 @@ public class Board {
         Terrain terrain = null;
         for (int y=0; y < Board.ROWS; ++y) {
             for (int x=0; x < Board.COLUMNS; ++x) {
-                cell = getCellAt(x,y);
-                terrain = cell.getTerrain();
+                cell = cells[x][y];
+                terrain = cell.terrain;
                 if (terrain instanceof ColorListener) {
                     if (terrain.getColor() == color) {
                         ColorListener cl = (ColorListener)terrain;

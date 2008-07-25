@@ -20,8 +20,8 @@ import java.util.Map;
 
 /**
  * In order to make effective use of proxies, limited use can be made of the
- * instanceof operator. Instead, flags are assigned to pieces to flag basic
- * characteristics of the piece.
+ * <code>instanceof</code> operator. Instead, flags are assigned to pieces 
+ * to indicate basic characteristics of the piece.
  * 
  */
 public class Flags {
@@ -90,6 +90,10 @@ public class Flags {
     /** This item is meat, and CARNIVORES will chase after it rather than the player. */
     public static final int MEAT                            = 1 << 27;
     
+    /** Just a marker, for use by scenarios. */
+    public static final int CURSED                          = 1 << 28;
+    /** Just a marker, for use by scenarios. */
+    public static final int ENLIGHTENED                     = 1 << 29;
     
     /** A flag that can be set by an NPC to mark that the player has begun a quest. */
     public static final int QUEST_STARTED                   = 1 << 30;
@@ -98,7 +102,9 @@ public class Flags {
 
     private static final Map<Integer, String> labels = new LinkedHashMap<Integer, String>();
     static {
+        labels.put(CURSED, "Cursed");
         labels.put(DETECT_HIDDEN, "Detect Hidden");
+        labels.put(ENLIGHTENED, "Enlightened");
         labels.put(FIRE_RESISTANT, "Fire Resistant");
         labels.put(POISONED, "Poisoned");
         labels.put(PARALYSIS_RESISTANT, "Paralysis Resistant");

@@ -36,7 +36,5 @@ public class Launch implements EntryPoint {
         } else {
             game.mainMenu();
         }
-        
-        // SoundManager.get().fadeIn("music/walking_in_desert.mp3");
 	}
 }

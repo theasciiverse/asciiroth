@@ -33,11 +33,6 @@ public class Pillar extends ImmobileAgent {
         super("Pillar", 0, 
             new Symbol("&#182;", LESSNEARBLACK, null, BUILDING_WALL, BUILDING_FLOOR));
     }
-    @Override
-    public Symbol getSymbol() {
-        return symbol;
-    }
-    
     /** Type serializer. */
     public static final Serializer<Pillar> SERIALIZER = new TypeOnlySerializer<Pillar>() {
         public Pillar create(String[] args) {

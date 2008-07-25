@@ -104,6 +104,7 @@ import us.asciiroth.client.items.PurpleMushroom;
 import us.asciiroth.client.items.RedRing;
 import us.asciiroth.client.items.Rock;
 import us.asciiroth.client.items.Scroll;
+import us.asciiroth.client.items.SilverAnkh;
 import us.asciiroth.client.items.Stoneray;
 import us.asciiroth.client.items.Sword;
 import us.asciiroth.client.items.TerminusEst;
@@ -111,6 +112,7 @@ import us.asciiroth.client.items.Weakray;
 import us.asciiroth.client.terrain.Altar;
 import us.asciiroth.client.terrain.BeeHive;
 import us.asciiroth.client.terrain.Boards;
+import us.asciiroth.client.terrain.Bookshelf;
 import us.asciiroth.client.terrain.BubblingLava;
 import us.asciiroth.client.terrain.Bushes;
 import us.asciiroth.client.terrain.CaveEntrance;
@@ -159,12 +161,14 @@ import us.asciiroth.client.terrain.StairsUp;
 import us.asciiroth.client.terrain.Surf;
 import us.asciiroth.client.terrain.Switch;
 import us.asciiroth.client.terrain.Teleporter;
+import us.asciiroth.client.terrain.Throne;
 import us.asciiroth.client.terrain.Turnstile;
 import us.asciiroth.client.terrain.Urn;
 import us.asciiroth.client.terrain.VendingMachine;
 import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.terrain.Water;
 import us.asciiroth.client.terrain.Weeds;
+import us.asciiroth.client.terrain.WishingWell;
 import us.asciiroth.client.terrain.WoodPiling;
 import us.asciiroth.client.terrain.compound.AgentCreator;
 import us.asciiroth.client.terrain.compound.AgentDestroyer;
@@ -392,6 +396,7 @@ public class Registry {
         add(RedRing.class, RedRing.SERIALIZER);
         add(Rock.class, Rock.SERIALIZER);
         add(Scroll.class, Scroll.SERIALIZER);
+        add(SilverAnkh.class, SilverAnkh.SERIALIZER);
         add(Stoneray.class, Stoneray.SERIALIZER);
         add(Sword.class, Sword.SERIALIZER);
         add(TerminusEst.class, TerminusEst.SERIALIZER);
@@ -406,6 +411,7 @@ public class Registry {
         add(AgentGate.class, AgentGate.SERIALIZER);
         add(Boards.class, Boards.SERIALIZER);
         add(BeeHive.class, BeeHive.SERIALIZER);
+        add(Bookshelf.class, Bookshelf.SERIALIZER);
         add(BubblingLava.class, BubblingLava.SERIALIZER);
         add(Bushes.class, Bushes.SERIALIZER);
         add(CaveEntrance.class, CaveEntrance.SERIALIZER);
@@ -465,6 +471,7 @@ public class Registry {
         add(PitTrap.class, PitTrap.SERIALIZER);
         add(EnergyTrapContainer.class, EnergyTrapContainer.SERIALIZER);
         add(PoisonTrapContainer.class, PoisonTrapContainer.SERIALIZER);
+        add(Throne.class, Throne.SERIALIZER);
         add(Tumbleweed.class, Tumbleweed.SERIALIZER);
         add(Turnstile.class, Turnstile.SERIALIZER);
         add(Unequipper.class, Unequipper.SERIALIZER);
@@ -474,6 +481,7 @@ public class Registry {
         add(Wall.class, Wall.SERIALIZER);
         add(Water.class, Water.SERIALIZER);
         add(Weeds.class, Weeds.SERIALIZER);
+        add(WishingWell.class, WishingWell.SERIALIZER);
         add(WoodPiling.class, WoodPiling.SERIALIZER);
         
         /* --------------------------------------------------------------------- */
