@@ -13,59 +13,60 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.    
  */
-package us.asciiroth.client.terrain.compound;
+package us.asciiroth.client.terrain.decorators;
 
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
-import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
-import us.asciiroth.client.items.Bow;
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.terrain.Decorator;
 import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.util.Util;
 
 /**
- * A utility terrain. When it receives a color event, it removes one instance of 
- * the indicated item from the player's inventory.  
+ * A utility terrain that shows a modal message. 
  *
  */
-public class Unequipper extends Decorator {
+public class Messenger extends Decorator {
 
-    private final Item item;
-
+    private final String message;
+    
     /**
      * Constructor.
      * @param terrain
      * @param color
-     * @param item
+     * @param message
      */
-    public Unequipper(Terrain terrain, Color color, Item item) {
-        super(terrain, 0, color, terrain.getSymbol());
-        this.item = item;
+    public Messenger(Terrain terrain, Color color, String message) {
+        super(terrain, 0, color);
+        if (message == null) {
+            throw new RuntimeException("Message should not be null");
+        }
+        this.message = message;
     }
     public Terrain proxy(Terrain terrain) {
-        return new Unequipper(terrain, color, item);
+        return new Messenger(terrain, color, message);
     }
     @Override
     public void onColorEventInternal(Context ctx, Cell cell, Cell origin) {
-        ctx.getPlayer().getBag().remove(item);
+        Events.get().fireModalMessage(message);
     }
     /** Type serializer. */
-    public static final Serializer<Unequipper> SERIALIZER = new BaseSerializer<Unequipper>() {
-        public Unequipper create(String[] args) {
-            return new Unequipper(unescTerrain(args[1]), Color.byName(args[2]), unescItem(args[3]));
+    public static final Serializer<Messenger> SERIALIZER = new BaseSerializer<Messenger>() {
+        public Messenger create(String[] args) {
+            return new Messenger(unescTerrain(args[1]), Color.byName(args[2]), args[3]);
         }
-        public Unequipper example() {
-            return new Unequipper(new Wall(), Color.STEELBLUE, new Bow());
+        public Messenger example() {
+            return new Messenger(new Wall(), Color.STEELBLUE, "test");
         }
-        public String store(Unequipper u) {
-            return Util.format("Unequipper|{0}|{1}|{2}", esc(u.terrain), u.color.getName(), esc(u.item));
+        public String store(Messenger m) {
+            return Util.format("Messenger|{0}|{1}|{2}", esc(m.terrain), m.color.getName(), m.message);
         }
         public String template(String type) {
-            return "Unequipper|{terrain}|{color}|{item}";
+            return "Messenger|{terrain}|{color}|{message}";
         }
         public String getTag() {
             return "Utility Terrain";

@@ -30,7 +30,6 @@ import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.json.BoardJSON;
 import us.asciiroth.client.json.PieceJSON;
 import us.asciiroth.client.ui.BoardView;
-import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Command;
 

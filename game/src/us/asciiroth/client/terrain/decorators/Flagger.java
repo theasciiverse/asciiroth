@@ -13,62 +13,63 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.    
  */
-package us.asciiroth.client.terrain.compound;
+package us.asciiroth.client.terrain.decorators;
 
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
-import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
-import us.asciiroth.client.items.Bow;
 import us.asciiroth.client.terrain.Decorator;
 import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.util.Util;
 
 /**
- * A utility terrain. When it receives a color event, it adds the indicated item 
- * to the player's inventory. (It doesn't matter if the player already has an 
- * item of this type). You do not have to use this piece to equip a player at the
- * beginning of a scenario; boards allow you to set starting items for a player if
- * he/she starts the game at that board. 
+ * A utility terrain. When it receives a color event, it adds the indicated flag 
+ * to the player.
  *
  */
-public class Equipper extends Decorator {
+public class Flagger extends Decorator {
 
-    private final Item item;
+    private final String flagStr;
+    private final int flag;
 
     /**
      * Constructor.
      * @param terrain
      * @param color
-     * @param item
+     * @param flagStr
      */
-    public Equipper(Terrain terrain, Color color, Item item) {
+    public Flagger(Terrain terrain, Color color, String flagStr) {
         super(terrain, 0, color, terrain.getSymbol());
-        this.item = item;
+        this.flagStr = flagStr;
+        this.flag = Flags.getFlag(flagStr);
+        if (this.flag == -1) {
+            throw new RuntimeException("Flag is not valid");
+        }
     }
     public Terrain proxy(Terrain terrain) {
-        return new Equipper(terrain, color, item);
+        return new Flagger(terrain, color, flagStr);
     }
     @Override
     public void onColorEventInternal(Context ctx, Cell cell, Cell origin) {
-        ctx.getPlayer().getBag().add(item);
+        ctx.getPlayer().add(flag);
     }
     /** Type serializer. */
-    public static final Serializer<Equipper> SERIALIZER = new BaseSerializer<Equipper>() {
-        public Equipper create(String[] args) {
-            return new Equipper(unescTerrain(args[1]), Color.byName(args[2]), unescItem(args[3]));
+    public static final Serializer<Flagger> SERIALIZER = new BaseSerializer<Flagger>() {
+        public Flagger create(String[] args) {
+            return new Flagger(unescTerrain(args[1]), Color.byName(args[2]), args[3]);
         }
-        public Equipper example() {
-            return new Equipper(new Wall(), Color.STEELBLUE, new Bow());
+        public Flagger example() {
+            return new Flagger(new Wall(), Color.STEELBLUE, "Poisoned");
         }
-        public String store(Equipper e) {
-            return Util.format("Equipper|{0}|{1}|{2}", esc(e.terrain), e.color.getName(), esc(e.item));
+        public String store(Flagger e) {
+            return Util.format("Flagger|{0}|{1}|{2}", esc(e.terrain), e.color.getName(), e.flagStr);
         }
         public String template(String type) {
-            return "Equipper|{terrain}|{color}|{item}";
+            return "Flagger|{terrain}|{color}|{item}";
         }
         public String getTag() {
             return "Utility Terrain";

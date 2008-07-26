@@ -13,63 +13,59 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.    
  */
-package us.asciiroth.client.terrain.compound;
+package us.asciiroth.client.terrain.decorators;
 
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
-import us.asciiroth.client.core.Flags;
+import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.items.Bow;
 import us.asciiroth.client.terrain.Decorator;
 import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.util.Util;
 
 /**
- * A utility terrain. When it receives a color event, it removes the indicated flag 
- * from the player.
+ * A utility terrain. When it receives a color event, it removes one instance of 
+ * the indicated item from the player's inventory.  
  *
  */
-public class Unflagger extends Decorator {
+public class Unequipper extends Decorator {
 
-    private final String flagStr;
-    private final int flag;
+    private final Item item;
 
     /**
      * Constructor.
      * @param terrain
      * @param color
-     * @param flagStr
+     * @param item
      */
-    public Unflagger(Terrain terrain, Color color, String flagStr) {
+    public Unequipper(Terrain terrain, Color color, Item item) {
         super(terrain, 0, color, terrain.getSymbol());
-        this.flagStr = flagStr;
-        this.flag = Flags.getFlag(flagStr);
-        if (this.flag == -1) {
-            throw new RuntimeException("Flag is not valid");
-        }
+        this.item = item;
     }
     public Terrain proxy(Terrain terrain) {
-        return new Unflagger(terrain, color, flagStr);
+        return new Unequipper(terrain, color, item);
     }
     @Override
     public void onColorEventInternal(Context ctx, Cell cell, Cell origin) {
-        ctx.getPlayer().remove(flag);
+        ctx.getPlayer().getBag().remove(item);
     }
     /** Type serializer. */
-    public static final Serializer<Unflagger> SERIALIZER = new BaseSerializer<Unflagger>() {
-        public Unflagger create(String[] args) {
-            return new Unflagger(unescTerrain(args[1]), Color.byName(args[2]), args[3]);
+    public static final Serializer<Unequipper> SERIALIZER = new BaseSerializer<Unequipper>() {
+        public Unequipper create(String[] args) {
+            return new Unequipper(unescTerrain(args[1]), Color.byName(args[2]), unescItem(args[3]));
         }
-        public Unflagger example() {
-            return new Unflagger(new Wall(), Color.STEELBLUE, "Poisoned");
+        public Unequipper example() {
+            return new Unequipper(new Wall(), Color.STEELBLUE, new Bow());
         }
-        public String store(Unflagger e) {
-            return Util.format("Unflagger|{0}|{1}|{2}", esc(e.terrain), e.color.getName(), e.flagStr);
+        public String store(Unequipper u) {
+            return Util.format("Unequipper|{0}|{1}|{2}", esc(u.terrain), u.color.getName(), esc(u.item));
         }
         public String template(String type) {
-            return "Unflagger|{terrain}|{color}|{item}";
+            return "Unequipper|{terrain}|{color}|{item}";
         }
         public String getTag() {
             return "Utility Terrain";

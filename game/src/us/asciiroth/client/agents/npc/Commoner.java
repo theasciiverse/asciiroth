@@ -60,7 +60,7 @@ public class Commoner extends NPC {
      */
     public Commoner(State state, Color color, String message, Color questColor, Color doneColor,
         String inQuestMsg, String flag) {
-        super("MallocCommoner", state, color, message, questColor, doneColor, inQuestMsg, flag, 
+        this("Commoner", state, color, message, questColor, doneColor, inQuestMsg, flag, 
             CombatStats.COMMONER_CTBH, CombatStats.COMMONER_DAMAGE, "A");
     }
     

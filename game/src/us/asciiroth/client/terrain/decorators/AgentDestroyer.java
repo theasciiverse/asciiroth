@@ -1,4 +1,4 @@
-package us.asciiroth.client.terrain.compound;
+package us.asciiroth.client.terrain.decorators;
 
 import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.board.Cell;

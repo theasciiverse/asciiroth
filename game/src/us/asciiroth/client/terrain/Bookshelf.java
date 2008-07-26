@@ -16,11 +16,9 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.BLACK;
-import static us.asciiroth.client.core.Color.BLUE;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.BURLYWOOD;
 import static us.asciiroth.client.core.Color.BURNTWOOD;
-import static us.asciiroth.client.core.Color.LIGHTBLUE;
 import static us.asciiroth.client.core.Color.LIMEGREEN;
 import static us.asciiroth.client.core.Flags.DETECT_HIDDEN;
 import us.asciiroth.client.Registry;

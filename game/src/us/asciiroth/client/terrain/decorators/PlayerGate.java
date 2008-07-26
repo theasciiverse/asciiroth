@@ -1,4 +1,4 @@
-package us.asciiroth.client.terrain.compound;
+package us.asciiroth.client.terrain.decorators;
 
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;

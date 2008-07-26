@@ -13,22 +13,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.    
  */
-package us.asciiroth.client.terrain.compound;
+package us.asciiroth.client.terrain.decorators;
 
+import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.Boulder;
 import us.asciiroth.client.agents.Pusher;
 import us.asciiroth.client.agents.Slider;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.BaseSerializer;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.terrain.Floor;
 import us.asciiroth.client.terrain.Pit;
@@ -49,10 +49,10 @@ import com.google.gwt.user.client.Timer;
 public class PitTrap extends Mimic {
     
     /** Constructor. */
-    public PitTrap(Color color) {
+    public PitTrap() {
         super(
             (Terrain)Registry.get().getPiece(Floor.class), 
-            (Terrain)Registry.get().getPiece(Pit.class), color);
+            (Terrain)Registry.get().getPiece(Pit.class), NONE);
     }
     @Override
     public boolean canEnter(Agent agent, Cell cell, Direction direction) {
@@ -91,21 +91,12 @@ public class PitTrap extends Mimic {
     }
     
     /** Type serializer. */
-    public static final Serializer<PitTrap> SERIALIZER = new BaseSerializer<PitTrap>() {
+    public static final Serializer<PitTrap> SERIALIZER = new TypeOnlySerializer<PitTrap>() {
         public PitTrap create(String[] args) {
-            return new PitTrap(Color.byName(args[1]));
+            return new PitTrap();
         }
         public String getTag() {
             return "Room Features";
-        }
-        public PitTrap example() {
-            return new PitTrap(Color.NONE);
-        }
-        public String store(PitTrap t) {
-            return "PitTrap|"+t.color.getName();
-        }
-        public String template(String type) {
-            return "PitTrap|{color}";
         }
     };
 }

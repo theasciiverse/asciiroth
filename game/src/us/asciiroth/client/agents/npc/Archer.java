@@ -67,7 +67,8 @@ public class Archer extends NPC {
     
     protected Archer(String name, State state, Color color, String message, Color questColor, 
         Color doneColor, String inQuestMsg, String flag, int chanceToHit, int damage, String symbol) {
-        super(name, state, color, message, questColor, doneColor, inQuestMsg, flag, chanceToHit, damage, symbol);
+        super(name, state, color, message, questColor, doneColor, inQuestMsg, flag, 
+            chanceToHit, damage, symbol);
         this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
     }
     

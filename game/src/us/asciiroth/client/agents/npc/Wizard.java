@@ -66,7 +66,7 @@ public class Wizard extends NPC {
      * @param flag
      */
     public Wizard(State state, Color color, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
-        this("MallocWizard", state, color, message, questColor, doneColor, inQuestMsg, flag, 
+        this("Wizard", state, color, message, questColor, doneColor, inQuestMsg, flag, 
             CombatStats.WIZARD_CTBH, CombatStats.WIZARD_DAMAGE, "&Atilde;");
     }
     

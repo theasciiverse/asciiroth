@@ -1,4 +1,4 @@
-package us.asciiroth.client.terrain.triggers;
+package us.asciiroth.client.terrain.decorators;
 
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;

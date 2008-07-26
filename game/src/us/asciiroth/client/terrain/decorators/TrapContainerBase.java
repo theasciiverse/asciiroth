@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.    
  */
-package us.asciiroth.client.terrain.compound;
+package us.asciiroth.client.terrain.decorators;
 
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Flags.DETECT_HIDDEN;

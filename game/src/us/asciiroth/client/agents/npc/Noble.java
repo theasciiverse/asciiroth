@@ -33,8 +33,8 @@ public class Noble extends NPC {
 
     private static final Targeting WANDER_TARGETING = 
         new Targeting().moveRandomly();
-    private static final Targeting FLEE_TARGETING = 
-        new Targeting().fleePlayer(15).moveRandomly();
+    private static final Targeting ATTACK_TARGETING = 
+        new Targeting().moveRandomly().attackPlayer(15).trackPlayer();
 
     /**
      * Constructor.
@@ -55,7 +55,7 @@ public class Noble extends NPC {
      * @param flag
      */
     public Noble(State state, Color color, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
-        this("MallocNoble", state, color, message, questColor, doneColor, inQuestMsg, flag, 
+        this("Noble", state, color, message, questColor, doneColor, inQuestMsg, flag, 
             CombatStats.NOBLE_CTBH, CombatStats.NOBLE_DAMAGE, "&Auml;");
     }
     protected Noble(String name, State state, Color color, String message, Color questColor, 
@@ -73,7 +73,7 @@ public class Noble extends NPC {
     @Override
     protected void hostileTick(Context ctx, Cell cell, int tick) {
         if (tick % 4 == 0) {
-            Game.get().agentMove(cell, this, FLEE_TARGETING);
+            Game.get().agentMove(cell, this, ATTACK_TARGETING);
         }
     }
     /** Type serializer. */

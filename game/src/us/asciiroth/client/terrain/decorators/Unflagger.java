@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.    
  */
-package us.asciiroth.client.terrain.compound;
+package us.asciiroth.client.terrain.decorators;
 
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
@@ -27,11 +27,11 @@ import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.util.Util;
 
 /**
- * A utility terrain. When it receives a color event, it adds the indicated flag 
- * to the player.
+ * A utility terrain. When it receives a color event, it removes the indicated flag 
+ * from the player.
  *
  */
-public class Flagger extends Decorator {
+public class Unflagger extends Decorator {
 
     private final String flagStr;
     private final int flag;
@@ -42,7 +42,7 @@ public class Flagger extends Decorator {
      * @param color
      * @param flagStr
      */
-    public Flagger(Terrain terrain, Color color, String flagStr) {
+    public Unflagger(Terrain terrain, Color color, String flagStr) {
         super(terrain, 0, color, terrain.getSymbol());
         this.flagStr = flagStr;
         this.flag = Flags.getFlag(flagStr);
@@ -51,25 +51,25 @@ public class Flagger extends Decorator {
         }
     }
     public Terrain proxy(Terrain terrain) {
-        return new Flagger(terrain, color, flagStr);
+        return new Unflagger(terrain, color, flagStr);
     }
     @Override
     public void onColorEventInternal(Context ctx, Cell cell, Cell origin) {
-        ctx.getPlayer().add(flag);
+        ctx.getPlayer().remove(flag);
     }
     /** Type serializer. */
-    public static final Serializer<Flagger> SERIALIZER = new BaseSerializer<Flagger>() {
-        public Flagger create(String[] args) {
-            return new Flagger(unescTerrain(args[1]), Color.byName(args[2]), args[3]);
+    public static final Serializer<Unflagger> SERIALIZER = new BaseSerializer<Unflagger>() {
+        public Unflagger create(String[] args) {
+            return new Unflagger(unescTerrain(args[1]), Color.byName(args[2]), args[3]);
         }
-        public Flagger example() {
-            return new Flagger(new Wall(), Color.STEELBLUE, "Poisoned");
+        public Unflagger example() {
+            return new Unflagger(new Wall(), Color.STEELBLUE, "Poisoned");
         }
-        public String store(Flagger e) {
-            return Util.format("Flagger|{0}|{1}|{2}", esc(e.terrain), e.color.getName(), e.flagStr);
+        public String store(Unflagger e) {
+            return Util.format("Unflagger|{0}|{1}|{2}", esc(e.terrain), e.color.getName(), e.flagStr);
         }
         public String template(String type) {
-            return "Flagger|{terrain}|{color}|{item}";
+            return "Unflagger|{terrain}|{color}|{item}";
         }
         public String getTag() {
             return "Utility Terrain";

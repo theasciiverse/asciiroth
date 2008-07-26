@@ -41,6 +41,7 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Random;
@@ -51,6 +52,8 @@ import com.google.gwt.user.client.Random;
  */
 public abstract class NPC extends AbstractAnimatedAgent {
     
+    private static final Color HUMAN_ALERT = new Color("Human Alert", "#000000");
+    private static final Color MALLOC_ALERT = new Color("Malloc Alert", "#000000");
     private static final Targeting ENCOUNTER_TARGETING = 
         new Targeting().attackPlayer(10); // but limited below to 3 or so cells.
     
@@ -58,12 +61,14 @@ public abstract class NPC extends AbstractAnimatedAgent {
     protected final String message;
     protected final Color questColor;
     protected final Color doneColor;
+    protected final Color alertColor;
     protected final String inQuestMsg;
     protected final String flag;
     protected final int damage;
     
     /**
-     * Full, insane base constructor. 
+     * Full, insane base constructor. I really wish I could expose this through sub-classes,
+     * but you cannot. Constructors suck in Java.
      * @param name
      * @param state
      * @param color
@@ -76,8 +81,9 @@ public abstract class NPC extends AbstractAnimatedAgent {
      * @param symbol
      */
     protected NPC(String name, State state, Color color, String message, Color questColor, 
-        Color doneColor, String inQuestMsg, String flag, int chanceToHit, int damage, String symbol) {
-        
+        Color doneColor, String inQuestMsg, String flag, int chanceToHit, int damage, 
+        String symbol) {
+
         super(name, 0, color, chanceToHit,
             state.isOn() ?
                 new Symbol(symbol, PALEVIOLETRED, null, PALEVIOLETRED, null) :
@@ -94,6 +100,7 @@ public abstract class NPC extends AbstractAnimatedAgent {
         this.state = state;
         this.message = message;
         this.damage = damage;
+        this.alertColor = (name.indexOf("Malloc")==-1) ? HUMAN_ALERT : MALLOC_ALERT; 
         // These are optional.
         this.questColor = questColor;
         this.doneColor = doneColor;
@@ -128,11 +135,25 @@ public abstract class NPC extends AbstractAnimatedAgent {
         if (state.isOff()) {
             Item item = event.getPlayer().getBag().getSelected();
             if (item.is(MELEE_WEAPON)) {
-                event.getBoard().visit(AGGRAVATOR);
+                alert(event);
             } else {
                 talk(event, agentLoc.getAdjacentCell(dir));
             }
         }
+    }
+    protected void alert(Event event) {
+        event.getBoard().visit(new CellVisitor() {
+            public boolean visit(Cell cell, int range) {
+                if (cell.getAgent() instanceof NPC) {
+                    NPC agent = (NPC)cell.getAgent();
+                    if (agent.alertColor == alertColor && agent.state.isOff()) {
+                        cell.removeAgent(agent);
+                        cell.setAgent( AgentUtils.getAgentOtherState(agent, State.OFF) );
+                    }
+                }
+                return false;
+            }
+        });
     }
     protected void talk(Event event, Cell cell) {
         Board board = event.getBoard();
@@ -185,17 +206,4 @@ public abstract class NPC extends AbstractAnimatedAgent {
         agent = (Agent)Registry.get().getPiece( sb.toString() );
         cell.setAgent(agent);
     }
-    
-    public static final CellVisitor AGGRAVATOR = new CellVisitor() {
-        public boolean visit(Cell cell, int range) {
-            if (cell.getAgent() instanceof NPC) {
-                NPC agent = (NPC)cell.getAgent();
-                if (agent.state.isOff()) {
-                    cell.removeAgent(agent);
-                    cell.setAgent( AgentUtils.getAgentOtherState(agent, State.OFF) );
-                }
-            }
-            return false;
-        }
-    };
 }
