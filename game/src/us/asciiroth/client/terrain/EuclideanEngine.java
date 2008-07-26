@@ -17,6 +17,7 @@ package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;
 import us.asciiroth.client.board.CellVisitor;
@@ -33,7 +34,6 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.EmptyHanded;
 import us.asciiroth.client.items.EuclideanShard;
-import us.asciiroth.client.util.Util;
 
 /**
  * When activated, fires a color event. This is intended to be tied in to the 

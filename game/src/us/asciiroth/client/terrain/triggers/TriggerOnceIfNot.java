@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain.triggers;
 
+import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
@@ -27,7 +28,6 @@ import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.terrain.TerrainUtils;
 import us.asciiroth.client.terrain.Wall;
-import us.asciiroth.client.util.Util;
 
 public class TriggerOnceIfNot extends TriggerOnce {
 

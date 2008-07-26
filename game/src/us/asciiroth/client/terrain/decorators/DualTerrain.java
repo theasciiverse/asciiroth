@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain.decorators;
 
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -33,7 +34,6 @@ import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.terrain.TerrainUtils;
 import us.asciiroth.client.terrain.Wall;
-import us.asciiroth.client.util.Util;
 
 /**
  * Dual terrain is a composite terrain that holds two other terrains,

@@ -22,6 +22,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import us.asciiroth.client.Profile;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Board;
@@ -49,8 +51,6 @@ import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.ui.MainMenu;
 import us.asciiroth.client.ui.MessageManager;
 import us.asciiroth.client.ui.PlayerPalette;
-import us.asciiroth.client.util.Profile;
-import us.asciiroth.client.util.Util;
 
 import com.google.gwt.core.client.GWT;
 import com.google.gwt.user.client.Command;

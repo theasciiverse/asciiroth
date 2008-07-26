@@ -17,6 +17,7 @@ package us.asciiroth.client.effects;
 
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.NONE;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
@@ -24,7 +25,6 @@ import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Command;
 

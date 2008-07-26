@@ -204,7 +204,6 @@ import us.asciiroth.client.terrain.triggers.TriggerOnceIf;
 import us.asciiroth.client.terrain.triggers.TriggerOnceIfNot;
 import us.asciiroth.client.terrain.triggers.TriggerOnceOnDrop;
 import us.asciiroth.client.terrain.triggers.TriggerOnceOnPickup;
-import us.asciiroth.client.util.Util;
 
 /**
  * A singleton that ensures our collection of piece instances, which are all immutable, 

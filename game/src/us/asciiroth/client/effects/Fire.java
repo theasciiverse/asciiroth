@@ -21,6 +21,7 @@ import static us.asciiroth.client.core.Color.YELLOW;
 import static us.asciiroth.client.core.Flags.AQUATIC;
 import static us.asciiroth.client.core.Flags.FIRE_RESISTANT;
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.trees.Stump;
 import us.asciiroth.client.agents.trees.Tree;
 import us.asciiroth.client.board.Cell;
@@ -37,7 +38,6 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Bomb;
 import us.asciiroth.client.terrain.Frozen;
-import us.asciiroth.client.util.Util;
 
 /**
  * Fire that usually comes as a side-effect of an exploding fireball.

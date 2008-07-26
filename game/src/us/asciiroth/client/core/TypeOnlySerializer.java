@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.core;
 
-import us.asciiroth.client.util.Util;
+import us.asciiroth.client.Util;
 
 /**
  * A serializer base that will work for any piece that is defined only

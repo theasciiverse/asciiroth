@@ -23,6 +23,7 @@ import static us.asciiroth.client.core.Flags.FIRE_RESISTANT;
 import static us.asciiroth.client.core.Flags.PARALYSIS_RESISTANT;
 import static us.asciiroth.client.core.Flags.STONING_RESISTANT;
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -39,7 +40,6 @@ import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Agentray;
 import us.asciiroth.client.items.Weakray;
 import us.asciiroth.client.terrain.TerrainUtils;
-import us.asciiroth.client.util.Util;
 
 /**
  * A boss piece. It can only be killed with Terminus Est, and although

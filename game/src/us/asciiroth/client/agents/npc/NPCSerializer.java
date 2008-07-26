@@ -15,9 +15,9 @@
  */
 package us.asciiroth.client.agents.npc;
 
+import us.asciiroth.client.Util;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Serializer;
-import us.asciiroth.client.util.Util;
 
 /**
  * Somewhat simplifies the NPC serializers, which hold the most state of 

@@ -19,7 +19,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-import us.asciiroth.client.util.Util;
+import us.asciiroth.client.Util;
 
 import com.google.gwt.user.client.Random;
 

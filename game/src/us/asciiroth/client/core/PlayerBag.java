@@ -16,9 +16,9 @@
 package us.asciiroth.client.core;
 
 import static us.asciiroth.client.core.Flags.WEAPON;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.EmptyHanded;
-import us.asciiroth.client.util.Util;
 
 /**
  * A bag that tracks the player's inventory. What makes the inventory

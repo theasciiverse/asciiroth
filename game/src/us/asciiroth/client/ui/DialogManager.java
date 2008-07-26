@@ -17,9 +17,9 @@ package us.asciiroth.client.ui;
 
 import java.util.Stack;
 
+import us.asciiroth.client.Util;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;

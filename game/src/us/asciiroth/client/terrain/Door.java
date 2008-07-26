@@ -18,6 +18,7 @@ package us.asciiroth.client.terrain;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.STEELBLUE;
 import static us.asciiroth.client.core.Color.WHITE;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.Boulder;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -34,7 +35,6 @@ import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.items.Key;
-import us.asciiroth.client.util.Util;
 
 /**
  * A door that can be open (unlocked) or closed (locked). In the latter case,

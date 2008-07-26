@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -29,7 +30,6 @@ import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.util.Util;
 
 /**
  * A pusher is an object that moves slowly in one and only one direction on

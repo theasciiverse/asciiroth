@@ -23,6 +23,7 @@ import static us.asciiroth.client.core.Color.YELLOW;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
@@ -41,7 +42,6 @@ import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.EmptyHanded;
-import us.asciiroth.client.util.Util;
 
 /**
  * A force field will not allow the player to pass through it while keeping any 

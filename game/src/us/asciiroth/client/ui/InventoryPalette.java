@@ -17,12 +17,12 @@ package us.asciiroth.client.ui;
 
 import java.util.List;
 
+import us.asciiroth.client.Util;
 import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.PlayerBag;
 import us.asciiroth.client.event.InventoryListener;
-import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.ui.ClickListener;

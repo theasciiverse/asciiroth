@@ -13,10 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.    
  */
-package us.asciiroth.client.util;
+package us.asciiroth.client;
 
 import static us.asciiroth.client.core.Flags.PENETRABLE;
-import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;

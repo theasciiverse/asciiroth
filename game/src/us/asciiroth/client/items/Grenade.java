@@ -2,6 +2,7 @@ package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.OLIVE;
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
@@ -9,7 +10,6 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.effects.Fire;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.util.Util;
 
 /**
  * A grenade that can be thrown and that explodes just like a fireball. 

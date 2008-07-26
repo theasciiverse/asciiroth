@@ -25,13 +25,13 @@ import static us.asciiroth.client.core.Flags.PLAYER;
 import java.util.HashMap;
 import java.util.Map;
 
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.MirrorShield;
 import us.asciiroth.client.items.Parabullet;
 import us.asciiroth.client.items.Stoneray;
 import us.asciiroth.client.ui.InputManager;
-import us.asciiroth.client.util.Util;
 
 /**
  * This represents both the player, and the state of the game for the 

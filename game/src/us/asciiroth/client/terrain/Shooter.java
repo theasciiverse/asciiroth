@@ -19,6 +19,7 @@ import static us.asciiroth.client.core.Color.BUILDING_WALL;
 import static us.asciiroth.client.core.Color.NEARBLACK;
 import static us.asciiroth.client.core.Color.SALMON;
 import static us.asciiroth.client.core.Color.STEELBLUE;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.BaseSerializer;
@@ -34,7 +35,6 @@ import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.items.Bullet;
-import us.asciiroth.client.util.Util;
 
 /**
  * A terrain type that shoots some form of ammunition (actually, it'll shoot 

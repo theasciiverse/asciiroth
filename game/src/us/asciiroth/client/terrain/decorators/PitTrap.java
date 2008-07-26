@@ -17,6 +17,7 @@ package us.asciiroth.client.terrain.decorators;
 
 import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.Boulder;
 import us.asciiroth.client.agents.Pusher;
 import us.asciiroth.client.agents.Slider;
@@ -32,7 +33,6 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.terrain.Floor;
 import us.asciiroth.client.terrain.Pit;
-import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Timer;
 

@@ -19,6 +19,7 @@ import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.PLAYER;
 import static us.asciiroth.client.core.Flags.PUSHABLE;
 import static us.asciiroth.client.core.Flags.WEAK;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
@@ -29,7 +30,6 @@ import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.ui.Log;
-import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Random;
 

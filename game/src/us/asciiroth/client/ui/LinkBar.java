@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.ui;
 
+import us.asciiroth.client.Util;
 import us.asciiroth.client.core.Game;
-import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Window;
 import com.google.gwt.user.client.ui.ClickListener;

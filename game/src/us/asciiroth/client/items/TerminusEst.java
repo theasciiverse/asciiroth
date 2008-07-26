@@ -20,6 +20,7 @@ import static us.asciiroth.client.core.Color.DARKORANGE;
 import static us.asciiroth.client.core.Color.DARKRED;
 import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -32,7 +33,6 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.util.Util;
 
 /**  
  * An artifact and a very capable sword. Taken from Gene Wolfe's 

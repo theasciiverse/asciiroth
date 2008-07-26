@@ -6,6 +6,7 @@ import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.SALMON;
 import static us.asciiroth.client.core.Color.WHITE;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Context;
@@ -17,7 +18,6 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.Fade;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Command;
 

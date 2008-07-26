@@ -16,6 +16,7 @@
 package us.asciiroth.client.terrain.decorators;
 
 import static us.asciiroth.client.core.Flags.DETECT_HIDDEN;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -29,7 +30,6 @@ import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.terrain.Floor;
 import us.asciiroth.client.terrain.Wall;
-import us.asciiroth.client.util.Util;
 
 /**
  * A mimic looks like one kind of terrain, but is entirely another kind

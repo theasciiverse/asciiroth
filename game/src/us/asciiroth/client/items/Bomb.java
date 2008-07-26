@@ -16,6 +16,7 @@
 package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Flags.PLAYER;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.Pusher;
 import us.asciiroth.client.agents.Slider;
 import us.asciiroth.client.board.Cell;
@@ -28,7 +29,6 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.util.Util;
 
 /**
  * An item that can be left on the ground that all agents will obligingly 

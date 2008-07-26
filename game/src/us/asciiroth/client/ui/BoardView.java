@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.ui;
 
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.HasBoard;
@@ -22,7 +23,6 @@ import us.asciiroth.client.core.ModifiableSymbol;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.CellListener;
-import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.ui.RootPanel;

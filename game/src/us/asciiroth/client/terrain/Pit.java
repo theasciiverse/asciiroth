@@ -20,6 +20,7 @@ import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.NEARBLACK;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.Boulder;
 import us.asciiroth.client.agents.Pusher;
 import us.asciiroth.client.agents.Slider;
@@ -35,7 +36,6 @@ import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Grenade;
-import us.asciiroth.client.util.Util;
 
 /**
  * Impassable but items can be thrown across it. If an item lands such that 

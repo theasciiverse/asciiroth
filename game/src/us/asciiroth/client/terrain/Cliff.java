@@ -1,5 +1,6 @@
 package us.asciiroth.client.terrain;
 
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -9,7 +10,6 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.terrain.decorators.Decorator;
-import us.asciiroth.client.util.Util;
 
 /**
  * Creates a cliff-like version of the terrain where the only way to enter or 

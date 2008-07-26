@@ -21,6 +21,7 @@ import static us.asciiroth.client.core.Flags.FLIER;
 import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Flags.THEFT_RESISTANT;
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -37,7 +38,6 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Bow;
-import us.asciiroth.client.util.Util;
 
 /**
  * A flying agent that steals the player's selected item, then attempts to run

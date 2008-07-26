@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain.triggers;
 
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
@@ -26,7 +27,6 @@ import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.terrain.decorators.Decorator;
-import us.asciiroth.client.util.Util;
 
 /**
  * Triggers a color event when entered without any conditions. 

@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain.triggers;
 
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
@@ -26,7 +27,6 @@ import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.terrain.TerrainUtils;
 import us.asciiroth.client.terrain.Wall;
-import us.asciiroth.client.util.Util;
 
 /**
  * A trigger that will fire a color event on the board one and only one 

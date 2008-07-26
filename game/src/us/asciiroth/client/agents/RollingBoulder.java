@@ -16,6 +16,7 @@
 package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.BROWN;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -30,7 +31,6 @@ import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.util.Util;
 
 /**
  * A large rock that rolls across the board and injures the player (or 

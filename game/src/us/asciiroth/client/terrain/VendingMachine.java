@@ -20,6 +20,7 @@ import static us.asciiroth.client.core.Color.GOLD;
 import static us.asciiroth.client.core.Color.GOLDENROD;
 import static us.asciiroth.client.core.Color.NEARBLACK;
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Direction;
@@ -30,7 +31,6 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.GoldCoin;
-import us.asciiroth.client.util.Util;
 
 /**
  * Asciiroth's means of supporting shops. This piece works like an Exchanger, 

@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.ui;
 
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.Event;

@@ -19,6 +19,7 @@ import static us.asciiroth.client.core.Color.BUILDING_WALL;
 import static us.asciiroth.client.core.Color.LESSNEARBLACK;
 import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Flags.PLAYER;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -29,7 +30,6 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.util.Util;
 
 /**
  * A statue. Statues represent an agent, and in fact, can be turned

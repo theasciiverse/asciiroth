@@ -19,13 +19,13 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.HasBoard;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.event.GameListener;
 import us.asciiroth.client.event.MessageListener;
-import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.Timer;

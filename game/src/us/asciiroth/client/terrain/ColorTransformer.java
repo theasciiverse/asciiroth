@@ -17,6 +17,7 @@ package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.TRAVERSABLE;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Color;
@@ -28,7 +29,6 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.util.Util;
 
 /**
  * When the player traverses this terrain type, any items in inventory 

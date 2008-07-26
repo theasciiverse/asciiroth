@@ -17,13 +17,13 @@ package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.WHITE;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.ui.DialogManager;
-import us.asciiroth.client.util.Util;
 
 /**
  * A scroll that will display an HTML page in a modal dialog. The url you provide

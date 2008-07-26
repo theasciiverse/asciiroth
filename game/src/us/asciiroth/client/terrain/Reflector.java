@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
@@ -34,7 +35,6 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.InFlightItem;
-import us.asciiroth.client.util.Util;
 
 /**
  * A reflector is an abstract puzzle piece that has a "reflector" pointing in a 

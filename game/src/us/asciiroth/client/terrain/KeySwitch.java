@@ -17,6 +17,7 @@ package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.STEELBLUE;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Direction;
@@ -28,7 +29,6 @@ import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Key;
-import us.asciiroth.client.util.Util;
 
 /**
  * A kind of switch that can only be flipped through the use of 

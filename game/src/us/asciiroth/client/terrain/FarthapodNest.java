@@ -20,6 +20,7 @@ import static us.asciiroth.client.core.Color.DARKSLATEBLUE;
 import static us.asciiroth.client.core.Color.GRASS;
 import static us.asciiroth.client.core.Color.LIGHTSTEELBLUE;
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.Farthapod;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -31,7 +32,6 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.util.Util;
 
 /**
  * An <code>AgentCreator</code> specifically for <code>Farthapod</code>s. It listens for 

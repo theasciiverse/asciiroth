@@ -19,6 +19,7 @@ import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.STEELBLUE;
 import static us.asciiroth.client.core.Color.WHITE;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -33,7 +34,6 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.util.Util;
 
 /**
  * Creates a one-way passage to either the west or the east. Agent must enter 

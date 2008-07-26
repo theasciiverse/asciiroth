@@ -18,6 +18,7 @@ package us.asciiroth.client.terrain;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.WHITE;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Direction;
@@ -28,7 +29,6 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.terrain.decorators.Decorator;
-import us.asciiroth.client.util.Util;
 
 /**
  * A sign that will show a message when the player walks onto it. Designed

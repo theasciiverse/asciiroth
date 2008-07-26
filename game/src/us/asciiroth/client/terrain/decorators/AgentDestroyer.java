@@ -1,6 +1,7 @@
 package us.asciiroth.client.terrain.decorators;
 
 import static us.asciiroth.client.core.Color.NONE;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -11,7 +12,6 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.terrain.Floor;
-import us.asciiroth.client.util.Util;
 
 /**
  * When this decorator receives a color event, it destroys the agent at 

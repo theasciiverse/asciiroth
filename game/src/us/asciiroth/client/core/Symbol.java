@@ -16,8 +16,8 @@
 package us.asciiroth.client.core;
 
 import static us.asciiroth.client.core.Color.NONE;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.ui.EntityTester;
-import us.asciiroth.client.util.Util;
 
 /**
  * An immutable, visual representation of a piece in the game. Game boards are 

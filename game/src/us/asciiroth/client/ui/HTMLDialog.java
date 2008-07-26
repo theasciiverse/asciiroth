@@ -15,7 +15,7 @@
  */
 package us.asciiroth.client.ui;
 
-import us.asciiroth.client.util.Util;
+import us.asciiroth.client.Util;
 
 import com.google.gwt.http.client.Request;
 import com.google.gwt.http.client.RequestBuilder;

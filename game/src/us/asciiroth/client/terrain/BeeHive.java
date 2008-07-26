@@ -22,6 +22,7 @@ import static us.asciiroth.client.core.Color.STEELBLUE;
 import java.util.List;
 
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.KillerBee;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellFilter;
@@ -37,7 +38,6 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.effects.InFlightItem;
-import us.asciiroth.client.util.Util;
 
 /**
  * A special kind of <code>AgentCreator</code> that creates bees when it receives 

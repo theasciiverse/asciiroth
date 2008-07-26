@@ -20,6 +20,7 @@ import static us.asciiroth.client.core.Color.PURPLE;
 import static us.asciiroth.client.core.Flags.PLAYER;
 import static us.asciiroth.client.core.Flags.POISONED;
 import static us.asciiroth.client.core.Flags.POISON_RESISTANT;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
@@ -33,7 +34,6 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.util.Util;
 
 /**
  * A cloud of poison, if the player is within it, it's very, very

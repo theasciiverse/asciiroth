@@ -24,6 +24,7 @@ import static us.asciiroth.client.core.Color.WHITE;
 import static us.asciiroth.client.core.Flags.AMMUNITION;
 import static us.asciiroth.client.core.Flags.MELEE_WEAPON;
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.AbstractAnimatedAgent;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.agents.Targeting;
@@ -41,7 +42,6 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Random;
 

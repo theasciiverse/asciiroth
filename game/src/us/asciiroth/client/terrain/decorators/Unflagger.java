@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain.decorators;
 
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
@@ -23,7 +24,6 @@ import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.terrain.Wall;
-import us.asciiroth.client.util.Util;
 
 /**
  * A utility terrain. When it receives a color event, it removes the indicated flag 
