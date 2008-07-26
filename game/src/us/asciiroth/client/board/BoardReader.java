@@ -40,8 +40,8 @@ import com.google.gwt.user.client.Command;
  * as part of loading a game.
  *
  */
-public class BoardReader2 {
-	public BoardReader2() {
+public class BoardReader {
+	public BoardReader() {
 	}
     
 	/**

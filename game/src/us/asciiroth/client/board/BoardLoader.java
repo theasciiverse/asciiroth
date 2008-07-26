@@ -28,9 +28,9 @@ import com.google.gwt.user.client.Command;
 
 public class BoardLoader {
     
-    private BoardReader2 reader;
+    private BoardReader reader;
     
-	public BoardLoader(BoardReader2 reader) {
+	public BoardLoader(BoardReader reader) {
         this.reader = reader;
 	}
     public void load(final BoardView view, final Player player, final Board board, final Command command) {

@@ -184,7 +184,7 @@ public class BoardWriter extends WriterBase {
     }
     /*
     private void verifySerialization(Board board, String ser) {
-        BoardReader2 reader = new BoardReader2();
+        BoardReader reader = new BoardReader();
         Board newBoard = new Board();
         reader.read(null, null, newBoard, ser, null);
         

@@ -26,7 +26,7 @@ import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.BoardLoader;
-import us.asciiroth.client.board.BoardReader2;
+import us.asciiroth.client.board.BoardReader;
 import us.asciiroth.client.board.BoardWriter;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
@@ -85,7 +85,7 @@ public class Game implements HasBoard {
     // IO
     // Yeow. That's a lot of readers/writers. Encapsulate? Combine?
     private Profile profile;
-    private BoardReader2 boardReader;
+    private BoardReader boardReader;
     private BoardWriter boardWriter;
     private BoardLoader boardLoader;
     private PlayerReader playerReader;
@@ -142,7 +142,7 @@ public class Game implements HasBoard {
         Events.get().addCellListener(boardView);
         Events.get().addMessageListener(new MessageManager(this));
         
-        boardReader = new BoardReader2();
+        boardReader = new BoardReader();
         boardWriter = new BoardWriter();
         boardLoader = new BoardLoader(boardReader);
         playerReader = new PlayerReader();
