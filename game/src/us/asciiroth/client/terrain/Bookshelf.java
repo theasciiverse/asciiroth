@@ -21,6 +21,7 @@ import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.BURLYWOOD;
 import static us.asciiroth.client.core.Color.BURNTWOOD;
 import static us.asciiroth.client.core.Color.LIGHTBLUE;
+import static us.asciiroth.client.core.Color.LIMEGREEN;
 import static us.asciiroth.client.core.Flags.DETECT_HIDDEN;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
@@ -44,7 +45,7 @@ import us.asciiroth.client.util.Util;
 public class Bookshelf extends AbstractTerrain {
     
     private static final Symbol MARKED = 
-        new Symbol("&#8803;", LIGHTBLUE, BLACK, BLUE, BUILDING_FLOOR);
+        new Symbol("&#8803;", LIMEGREEN, BLACK, LIMEGREEN, BUILDING_FLOOR);
     private final Item item;
     
     /**
@@ -60,6 +61,7 @@ public class Bookshelf extends AbstractTerrain {
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         if (dir.isDiagonal()) {
             event.cancel("It's a little too far to reach.");
+            return;
         } else {
             super.onEnter(event, player, cell, dir);
         }

@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.MEDIUMAQUAMARINE;
 import static us.asciiroth.client.core.Color.MEDIUMSPRINGGREEN;
 import static us.asciiroth.client.core.Flags.DETECT_HIDDEN;
 import us.asciiroth.client.agents.AgentUtils;
@@ -31,7 +32,8 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class GlassEye extends AbstractItem {
 
     private GlassEye() {
-        super("The Glass Eye", 0, new Symbol("&Theta;", MEDIUMSPRINGGREEN));
+        super("The Glass Eye", 0, 
+            new Symbol("&Theta;", MEDIUMSPRINGGREEN, null, MEDIUMAQUAMARINE, null));
     }
     @Override
     public void onSelect(Context context, Cell cell) {
