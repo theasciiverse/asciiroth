@@ -22,7 +22,6 @@ import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
-import us.asciiroth.client.terrain.Decorator;
 import us.asciiroth.client.terrain.Wall;
 
 /**

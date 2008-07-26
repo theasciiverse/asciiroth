@@ -41,7 +41,6 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Random;

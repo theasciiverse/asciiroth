@@ -27,6 +27,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.terrain.decorators.Decorator;
 import us.asciiroth.client.util.Util;
 
 /**

@@ -27,7 +27,6 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.terrain.Decorator;
 import us.asciiroth.client.terrain.Floor;
 import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.util.Util;

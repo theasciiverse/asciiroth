@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.    
  */
-package us.asciiroth.client.terrain;
+package us.asciiroth.client.terrain.decorators;
 
 import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.board.Cell;

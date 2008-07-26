@@ -23,7 +23,6 @@ import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.items.Bow;
-import us.asciiroth.client.terrain.Decorator;
 import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.util.Util;
 

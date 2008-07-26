@@ -10,7 +10,6 @@ import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.items.Bow;
-import us.asciiroth.client.terrain.Decorator;
 import us.asciiroth.client.terrain.Floor;
 import us.asciiroth.client.util.Util;
 
