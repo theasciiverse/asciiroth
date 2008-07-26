@@ -54,7 +54,7 @@ public class Flagger extends Decorator {
         return new Flagger(terrain, color, flagStr);
     }
     @Override
-    public void onColorEventInternal(Context ctx, Cell cell) {
+    public void onColorEventInternal(Context ctx, Cell cell, Cell origin) {
         ctx.getPlayer().add(flag);
     }
     /** Type serializer. */

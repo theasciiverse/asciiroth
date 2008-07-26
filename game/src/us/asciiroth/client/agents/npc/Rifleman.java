@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents.npc;
 
+import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Cell;
@@ -43,27 +44,30 @@ public class Rifleman extends NPC {
     /**
      * Constructor.
      * @param state
+     * @param color
      * @param message
      */
-    public Rifleman(State state, String message) {
-        this(state, message, null, null, null, null);
+    public Rifleman(State state, Color color, String message) {
+        this(state, color, message, null, null, null, null);
     }
     
     /**
      * Constructor.
      * @param state
+     * @param color
      * @param message
      * @param questColor
      * @param doneColor
      * @param flag
      */
-    public Rifleman(State state, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
-        this("Rifleman", state, message, questColor, doneColor, inQuestMsg, flag, 
+    public Rifleman(State state, Color color, String message, Color questColor, Color doneColor, 
+        String inQuestMsg, String flag) {
+        this("Rifleman", state, color, message, questColor, doneColor, inQuestMsg, flag, 
             CombatStats.RIFLEMAN_CTBH, CombatStats.RIFLEMAN_DAMAGE, "&Acirc;"); // "&Aring;"
     }
-    protected Rifleman(String name, State state, String message, Color questColor, Color doneColor, 
+    protected Rifleman(String name, State state, Color color, String message, Color questColor, Color doneColor, 
         String inQuestMsg, String flag, int chanceToHit, int damage, String symbol) {
-        super(name, state, message, questColor, doneColor, inQuestMsg, flag, 
+        super(name, state, color, message, questColor, doneColor, inQuestMsg, flag, 
             chanceToHit, damage, symbol);
         this.bullet = (Bullet)Registry.get().getPiece(Bullet.class);
     }
@@ -86,12 +90,12 @@ public class Rifleman extends NPC {
     /** Type serializer. */
     public static final Serializer<? extends NPC> SERIALIZER = new NPCSerializer<Rifleman>() {
         public Rifleman create(String[] args) {
-            return (args.length == 7) ?
-                new Rifleman(State.byName(args[1]), args[2], Color.byName(args[3]), Color.byName(args[4]), args[5], args[6]) :
-                new Rifleman(State.byName(args[1]), args[2]);
+            return (args.length == 8) ?
+                new Rifleman(State.byName(args[1]), Color.byName(args[2]), args[3], Color.byName(args[4]), Color.byName(args[5]), args[6], args[7]) :
+                new Rifleman(State.byName(args[1]), Color.byName(args[2]), args[3]);
         }
         public Rifleman example() {
-            return new Rifleman(State.OFF, "I am a test");
+            return new Rifleman(State.OFF, NONE, "I am a test");
         }
     };
 }

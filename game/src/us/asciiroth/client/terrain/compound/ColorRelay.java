@@ -50,8 +50,8 @@ public class ColorRelay extends Decorator {
         return new ColorRelay(terrain, color, relayTo);
     }
     @Override
-    public void onColorEventInternal(Context ctx, Cell cell) {
-        cell.getBoard().fireColorEvent(ctx, relayTo);
+    public void onColorEventInternal(Context ctx, Cell cell, Cell origin) {
+        cell.getBoard().fireColorEvent(ctx, relayTo, origin);
     }
     /** Type serializer. */
     public static final Serializer<ColorRelay> SERIALIZER = new BaseSerializer<ColorRelay>() {

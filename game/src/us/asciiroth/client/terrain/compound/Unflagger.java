@@ -54,7 +54,7 @@ public class Unflagger extends Decorator {
         return new Unflagger(terrain, color, flagStr);
     }
     @Override
-    public void onColorEventInternal(Context ctx, Cell cell) {
+    public void onColorEventInternal(Context ctx, Cell cell, Cell origin) {
         ctx.getPlayer().remove(flag);
     }
     /** Type serializer. */

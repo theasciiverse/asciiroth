@@ -66,7 +66,7 @@ public class Turnstile extends AbstractTerrain implements Animated, ColorListene
             new Symbol("&#187;", color, null, color, BUILDING_FLOOR);
         this.direction = direction;
     }
-    public void onColorEvent(Context ctx, Cell cell) {
+    public void onColorEvent(Context ctx, Cell cell, Cell origin) {
         Terrain newTerrain = TerrainUtils.getTerrainWithReverseDirection(cell, direction);
         cell.setTerrain(newTerrain);
     }

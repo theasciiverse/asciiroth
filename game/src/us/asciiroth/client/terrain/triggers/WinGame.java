@@ -39,7 +39,7 @@ public class WinGame extends Decorator {
         return new WinGame(terrain, this.color, this.url);
     }
     @Override
-    public void onColorEventInternal(Context ctx, Cell cell) {
+    public void onColorEventInternal(Context ctx, Cell cell, Cell origin) {
         Game.get().gameOver(url, true);
     }
     

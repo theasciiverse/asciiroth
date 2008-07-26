@@ -57,7 +57,7 @@ public class FarthapodNest extends AbstractTerrain implements ColorListener {
     public boolean canExit(Agent agent, Cell cell, Direction direction) {
         return (agent instanceof Farthapod);
     }
-    public void onColorEvent(Context ctx, Cell cell) {
+    public void onColorEvent(Context ctx, Cell cell, Cell origin) {
         if (cell.getAgent() == null) {
             cell.setAgent(this.farthapod);
         }

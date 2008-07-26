@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents.npc;
 
+import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Serializer;
@@ -29,32 +30,34 @@ public class MallocWizard extends Wizard {
     /**
      * Constructor.
      * @param state
+     * @param color
      * @param message
      */
-    public MallocWizard(State state, String message) {
-        this(state, message, null, null, null, null);
+    public MallocWizard(State state, Color color, String message) {
+        this(state, color, message, null, null, null, null);
     }
     
     /**
      * Constructor.
      * @param state
+     * @param color
      * @param message
      * @param questColor
      * @param doneColor
      * @param flag
      */
-    public MallocWizard(State state, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
-        super("Malloc Shaman", state, message, questColor, doneColor, inQuestMsg, flag, 
+    public MallocWizard(State state, Color color, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
+        super("Malloc Shaman", state, color, message, questColor, doneColor, inQuestMsg, flag, 
             CombatStats.WIZARD_CTBH, CombatStats.WIZARD_DAMAGE, "&Otilde;");
     }
     public static final Serializer<MallocWizard> SERIALIZER = new NPCSerializer<MallocWizard>() {
         public MallocWizard create(String[] args) {
-            return (args.length == 7) ?
-                new MallocWizard(State.byName(args[1]), args[2], Color.byName(args[3]), Color.byName(args[4]), args[5], args[6]) :
-                new MallocWizard(State.byName(args[1]), args[2]);
+            return (args.length == 8) ?
+                new MallocWizard(State.byName(args[1]), Color.byName(args[2]), args[3], Color.byName(args[4]), Color.byName(args[5]), args[6], args[7]) :
+                new MallocWizard(State.byName(args[1]), Color.byName(args[2]), args[3]);
         }
         public MallocWizard example() {
-            return new MallocWizard(State.OFF, "I am a test");
+            return new MallocWizard(State.OFF, NONE, "I am a test");
         }
         @Override
         public String getTag() {

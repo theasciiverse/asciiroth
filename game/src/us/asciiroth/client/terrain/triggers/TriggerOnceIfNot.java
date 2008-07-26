@@ -61,7 +61,7 @@ public class TriggerOnceIfNot extends TriggerOnce {
         if (!AgentUtils.matchesPlayer(player, test)) {
             // Now only fire if the key for this trigger instance hasn't already
             // been added as an invisible flag.
-            event.getBoard().fireColorEvent(event, color);
+            event.getBoard().fireColorEvent(event, color, cell);
             String message = getMessage();
             if (Util.isNotBlank(message)) {
                 Events.get().fireModalMessage(message);

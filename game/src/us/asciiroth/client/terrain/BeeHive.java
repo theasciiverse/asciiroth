@@ -62,7 +62,7 @@ public class BeeHive extends AbstractTerrain implements ColorListener {
     public BeeHive(Color color) {
         this(color, State.OFF);
     }
-    public void onColorEvent(Context ctx, Cell cell) {
+    public void onColorEvent(Context ctx, Cell cell, Cell origin) {
         if (cell.getAgent() == null) {
             cell.setAgent(this.bee);
         }

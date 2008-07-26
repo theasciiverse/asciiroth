@@ -44,7 +44,7 @@ public class Timer extends Decorator implements Animated {
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick%ticks==0) {
-            ctx.getBoard().fireColorEvent(ctx, color);
+            ctx.getBoard().fireColorEvent(ctx, color, cell);
         }
     }
     public boolean randomSeed() {

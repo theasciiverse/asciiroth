@@ -67,7 +67,7 @@ public class Switch extends AbstractTerrain {
             return;
         }
         TerrainUtils.toggleCellState(cell, state);
-        event.getBoard().fireColorEvent(event, color);
+        event.getBoard().fireColorEvent(event, color, cell);
     }
     /**
      * You can throw things at switches and trigger them, but you can't shoot
@@ -81,7 +81,7 @@ public class Switch extends AbstractTerrain {
         event.cancel();
         if (!flier.isTransient()) {
             TerrainUtils.toggleCellState(cell, state);
-            event.getBoard().fireColorEvent(event, color);
+            event.getBoard().fireColorEvent(event, color, cell);
         }
     }
     /** Type serializer. */

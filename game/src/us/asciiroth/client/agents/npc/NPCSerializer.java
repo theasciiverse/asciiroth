@@ -30,12 +30,12 @@ public abstract class NPCSerializer<T extends NPC> extends BaseSerializer<T> imp
     public String store(T a) {
         String type = Util.getType(a);
         return (a.questColor != null && a.doneColor != null && a.inQuestMsg != null && a.flag != null) ?
-            Util.format("{0}|{1}|{2}|{3}|{4}|{5}|{6}", type, a.state.getName(), a.message, 
-                a.questColor.getName(), a.doneColor.getName(), a.inQuestMsg, a.flag) :
-            Util.format("{0}|{1}|{2}", type, a.state.getName(), a.message);
+            Util.format("{0}|{1}|{2}|{3}|{4}|{5}|{6}|{7}", type, a.state.getName(), a.getColor().getName(), 
+                a.message, a.questColor.getName(), a.doneColor.getName(), a.inQuestMsg, a.flag) :
+            Util.format("{0}|{1}|{2}|{3}", type, a.state.getName(), a.getColor().getName(), a.message);
     }
     public String template(String type) {
-        return type+"|{state}|{message} [|{questColor}|{doneColor}|{inQuestMsg}|{flag}]";
+        return type+"|{state}|{color}|{message} [|{questColor}|{doneColor}|{inQuestMsg}|{flag}]";
     }
     public String getTag() {
         return "People";

@@ -51,7 +51,7 @@ public class Messenger extends Decorator {
         return new Messenger(terrain, color, message);
     }
     @Override
-    public void onColorEventInternal(Context ctx, Cell cell) {
+    public void onColorEventInternal(Context ctx, Cell cell, Cell origin) {
         Events.get().fireModalMessage(message);
     }
     /** Type serializer. */

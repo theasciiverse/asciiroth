@@ -22,7 +22,6 @@ import static us.asciiroth.client.core.Color.SILVER;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
@@ -42,7 +41,7 @@ public class Throne extends AbstractTerrain {
             new Symbol((direction == Direction.NORTH) ? "&#9691;" : "&#9690;", 
                 SILVER, BLACK, BUILDING_WALL, BUILDING_FLOOR));
         if (direction != Direction.NORTH && direction != Direction.SOUTH) {
-            throw new RuntimeException("Throne direction must be north/south");
+            throw new RuntimeException("Throne must be north/south");
         }
         this.direction = direction;
     }

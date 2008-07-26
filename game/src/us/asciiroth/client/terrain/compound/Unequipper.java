@@ -50,7 +50,7 @@ public class Unequipper extends Decorator {
         return new Unequipper(terrain, color, item);
     }
     @Override
-    public void onColorEventInternal(Context ctx, Cell cell) {
+    public void onColorEventInternal(Context ctx, Cell cell, Cell origin) {
         ctx.getPlayer().getBag().remove(item);
     }
     /** Type serializer. */

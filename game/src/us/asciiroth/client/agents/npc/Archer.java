@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents.npc;
 
+import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Cell;
@@ -40,28 +41,30 @@ public class Archer extends NPC {
     /**
      * Constructor.
      * @param state
+     * @param color
      * @param message
      */
-    public Archer(State state, String message) {
-        this(state, message, null, null, null, null);
+    public Archer(State state, Color color, String message) {
+        this(state, color, message, null, null, null, null);
     }
     /**
      * Constructor.
      * @param state
+     * @param color
      * @param message
      * @param questColor
      * @param doneColor
      * @param inQuestMsg
      * @param flag
      */
-    public Archer(State state, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
-        this("Archer", state, message, questColor, doneColor, inQuestMsg, flag, 
+    public Archer(State state, Color color, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
+        this("Archer", state, color, message, questColor, doneColor, inQuestMsg, flag, 
             CombatStats.ARCHER_CTBH, CombatStats.ARCHER_DAMAGE, "&Aacute;");
     }
     
-    protected Archer(String name, State state, String message, Color questColor, 
+    protected Archer(String name, State state, Color color, String message, Color questColor, 
         Color doneColor, String inQuestMsg, String flag, int chanceToHit, int damage, String symbol) {
-        super(name, state, message, questColor, doneColor, inQuestMsg, flag, chanceToHit, damage, symbol);
+        super(name, state, color, message, questColor, doneColor, inQuestMsg, flag, chanceToHit, damage, symbol);
         this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
     }
     
@@ -83,12 +86,12 @@ public class Archer extends NPC {
     /** Type serializer. */
     public static final Serializer<? extends NPC> SERIALIZER = new NPCSerializer<Archer>() {
         public Archer create(String[] args) {
-            return (args.length == 7) ?
-                new Archer(State.byName(args[1]), args[2], Color.byName(args[3]), Color.byName(args[4]), args[5], args[6]) :
-                new Archer(State.byName(args[1]), args[2]);
+            return (args.length == 8) ?
+                new Archer(State.byName(args[1]), Color.byName(args[2]), args[3], Color.byName(args[4]), Color.byName(args[5]), args[6], args[7]) :
+                new Archer(State.byName(args[1]), Color.byName(args[2]), args[3]);
         }
         public Archer example() {
-            return new Archer(State.OFF, "I am a test");
+            return new Archer(State.OFF, NONE, "I am a test");
         }
     };
 }

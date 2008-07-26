@@ -87,7 +87,7 @@ public class Statue extends AgentProxy implements ColorListener {
     /**
      * On a color trigger, the statue turns into the agent it represents.
      */
-    public void onColorEvent(Context ctx, Cell cell) {
+    public void onColorEvent(Context ctx, Cell cell, Cell origin) {
         cell.setAgent(agent);
     }
     

@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents.npc;
 
+import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Serializer;
@@ -27,33 +28,35 @@ public class MallocRifleman extends Rifleman {
     /**
      * Constructor.
      * @param state
+     * @param color
      * @param message
      */
-    public MallocRifleman(State state, String message) {
-        this(state, message, null, null, null, null);
+    public MallocRifleman(State state, Color color, String message) {
+        this(state, color, message, null, null, null, null);
     }
     
     /**
      * Constructor.
      * @param state
+     * @param color
      * @param message
      * @param questColor
      * @param doneColor
      * @param flag
      */
-    public MallocRifleman(State state, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
-        super("Malloc Carbiner", state, message, questColor, doneColor, inQuestMsg, flag, 
+    public MallocRifleman(State state, Color color, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
+        super("Malloc Carbiner", state, color, message, questColor, doneColor, inQuestMsg, flag, 
             CombatStats.RIFLEMAN_CTBH, CombatStats.RIFLEMAN_DAMAGE, "&Ocirc;"); // "&Aring;"
     }
     /** Type serializer. */
     public static final Serializer<? extends NPC> SERIALIZER = new NPCSerializer<MallocRifleman>() {
         public MallocRifleman create(String[] args) {
-            return (args.length == 7) ?
-                new MallocRifleman(State.byName(args[1]), args[2], Color.byName(args[3]), Color.byName(args[4]), args[5], args[6]) :
-                new MallocRifleman(State.byName(args[1]), args[2]);
+            return (args.length == 8) ?
+                new MallocRifleman(State.byName(args[1]), Color.byName(args[2]), args[3], Color.byName(args[4]), Color.byName(args[5]), args[6], args[7]) :
+                new MallocRifleman(State.byName(args[1]), Color.byName(args[2]), args[3]);
         }
         public MallocRifleman example() {
-            return new MallocRifleman(State.OFF, "I am a test");
+            return new MallocRifleman(State.OFF, NONE, "I am a test");
         }
         @Override
         public String getTag() {

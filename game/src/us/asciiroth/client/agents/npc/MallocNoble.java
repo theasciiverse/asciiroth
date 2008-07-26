@@ -15,97 +15,54 @@
  */
 package us.asciiroth.client.agents.npc;
 
-import us.asciiroth.client.core.BaseSerializer;
+import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
-import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
-import us.asciiroth.client.util.Util;
 
 /**
- * A noble. Like a commoner this person runs away when things get hostile, 
- * but a noble holds an item that gets put on the map when the noble is 
- * killed. This piece, if it includes a quest as well, is the most complicated
- * piece in terms of state within the game. 
- *
+ * A noble. Like a commoner this person runs away when things get hostile.
+ * Typically I like to have a noble drop something when they die.
  */
 public class MallocNoble extends Noble {
 
     /**
      * Constructor.
      * @param state
+     * @param color
      * @param message
      */
-    public MallocNoble(State state, String message, Item item) {
-        this(state, message, item, null, null, null, null);
-    }
-    public MallocNoble(State state, String message) {
-        this(state, message, null, null, null, null, null);
+    public MallocNoble(State state, Color color, String message) {
+        this(state, color, message, null, null, null, null);
     }
     /**
      * Constructor.
      * @param state
+     * @param color
      * @param message
-     * @param item
      * @param questColor
      * @param doneColor
      * @param flag
      */
-    public MallocNoble(State state, String message, Item item, Color questColor, 
-        Color doneColor, String inQuestMsg, String flag) {
-        super("Malloc Lord", state, message, item, questColor, doneColor, inQuestMsg, flag, 
-            CombatStats.NOBLE_CTBH, CombatStats.NOBLE_DAMAGE, "&Ouml;");
-    }
-    public MallocNoble(State state, String message, Color questColor, Color doneColor, 
+    public MallocNoble(State state, Color color, String message, Color questColor, Color doneColor, 
         String inQuestMsg, String flag) {
-        super("Malloc Lord", state, message, null, questColor, doneColor, inQuestMsg, flag, 
+        super("Malloc Lord", state, color, message, questColor, doneColor, inQuestMsg, flag, 
             CombatStats.NOBLE_CTBH, CombatStats.NOBLE_DAMAGE, "&Auml;");
     }
     /** Type serializer. */
-    public static final Serializer<MallocNoble> SERIALIZER = new BaseSerializer<MallocNoble>() {
+    public static final Serializer<? extends NPC> SERIALIZER = new NPCSerializer<MallocNoble>() {
         public MallocNoble create(String[] args) {
-            switch(args.length) {
-            case 3:
-                return new MallocNoble(State.byName(args[1]), args[2]);
-            case 4:
-                return new MallocNoble(State.byName(args[1]), args[2], unescItem(args[3]));
-            case 7:
-                return new MallocNoble(State.byName(args[1]), args[2], Color.byName(args[3]), 
-                    Color.byName(args[4]), args[5], args[6]);
-            case 8:
-                return new MallocNoble(State.byName(args[1]), args[2], unescItem(args[3]), 
-                    Color.byName(args[4]), Color.byName(args[5]), args[6], args[7]);
-            }
-            return null;
+            return (args.length == 8) ?
+                new MallocNoble(State.byName(args[1]), Color.byName(args[2]), args[3], Color.byName(args[4]), Color.byName(args[5]), args[6], args[7]) :
+                new MallocNoble(State.byName(args[1]), Color.byName(args[2]), args[3]);
         }
         public MallocNoble example() {
-            return new MallocNoble(State.OFF, "I am a test");
+            return new MallocNoble(State.OFF, NONE, "I am a test");
         }
-        public String store(MallocNoble n) {
-            // Easily the most complicated serialization because item can be null, the quest flags
-            // can be null, or either/or.
-            boolean noQuest = (n.questColor == null && n.doneColor == null && n.flag == null);
-            if (noQuest) {
-                if (n.item == null) {
-                    return Util.format("MallocNoble|{0}|{1}", n.state.getName(), n.message);
-                } else {
-                    return Util.format("MallocNoble|{0}|{1}|{2}", n.state.getName(), n.message, esc(n.item));
-                }
-            }
-            if (n.item == null) {
-                return Util.format("MallocNoble|{0}|{1}|{2}|{3}|{4}|{5}", n.state.getName(), 
-                    n.message, n.questColor.getName(), n.doneColor.getName(), n.inQuestMsg, n.flag);
-            }
-            return Util.format("MallocNoble|{0}|{1}|{2}|{3}|{4}|{5}|{6}", n.state.getName(), 
-                n.message, esc(n.item), n.questColor.getName(), n.doneColor.getName(), n.inQuestMsg, n.flag);
-        }
-        public String template(String type) {
-            return "MallocNoble|{state}|{message}|{item?} [|{questColor}|{doneColor}|{inQuestMsg}|{flag}]";
-        }
+        @Override
         public String getTag() {
             return "Mallocs";
         }
-        
     };
 }

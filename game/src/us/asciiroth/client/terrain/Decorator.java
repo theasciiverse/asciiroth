@@ -63,11 +63,11 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
     public Decorator(Terrain terrain, int flags) {
         this(terrain, flags, NONE, terrain.getSymbol());
     }
-    public void onColorEvent(Context ctx, Cell cell) {
+    public void onColorEvent(Context ctx, Cell cell, Cell origin) {
         if (terrain instanceof ColorListener) {
-            ((ColorListener)terrain).onColorEvent(ctx, cell);
+            ((ColorListener)terrain).onColorEvent(ctx, cell, origin);
         }
-        onColorEventInternal(ctx, cell);
+        onColorEventInternal(ctx, cell, origin);
     }
     public Terrain getProxiedTerrain() {
         return terrain;
@@ -195,8 +195,9 @@ public abstract class Decorator extends AbstractPiece implements Terrain, Terrai
      * behavior of the decorated terrain.
      * @param ctx
      * @param cell
+     * @param origin
      */
-    protected void onColorEventInternal(Context ctx, Cell cell) {
+    protected void onColorEventInternal(Context ctx, Cell cell, Cell origin) {
     }
     /**
      * Override this method in subclasses in order to augment the onAdjacentTo

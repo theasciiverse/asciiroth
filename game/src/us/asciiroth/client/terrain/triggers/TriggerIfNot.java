@@ -62,7 +62,7 @@ public class TriggerIfNot extends Trigger {
     @Override
     public void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
         if (!AgentUtils.matchesPlayer(player, test)) {
-            event.getBoard().fireColorEvent(event, color);
+            event.getBoard().fireColorEvent(event, color, cell);
             String message = getMessage();
             if (Util.isNotBlank(message)) {
                 Events.get().fireMessage(cell, message);

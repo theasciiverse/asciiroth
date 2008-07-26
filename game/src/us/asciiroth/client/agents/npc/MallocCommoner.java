@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents.npc;
 
+import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Serializer;
@@ -31,34 +32,36 @@ public class MallocCommoner extends Commoner {
     /**
      * Constructor.
      * @param state
+     * @param color
      * @param message
      */
-    public MallocCommoner(State state, String message) {
-        this(state, message, null, null, null, null);
+    public MallocCommoner(State state, Color color, String message) {
+        this(state, color, message, null, null, null, null);
     }
     
     /**
      * Constructor.
      * @param state
+     * @param color
      * @param message
      * @param questColor
      * @param doneColor
      * @param inQuestMsg
      * @param flag
      */
-    public MallocCommoner(State state, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
-        super("Malloc Grunt", state, message, questColor, doneColor, inQuestMsg, flag, 
+    public MallocCommoner(State state, Color color, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
+        super("Malloc Grunt", state, color, message, questColor, doneColor, inQuestMsg, flag, 
             CombatStats.COMMONER_CTBH, CombatStats.COMMONER_DAMAGE, "O");
     }
     /** Type serializer. */
     public static final Serializer<MallocCommoner> SERIALIZER = new NPCSerializer<MallocCommoner>() {
         public MallocCommoner create(String[] args) {
-            return (args.length == 7) ?
-                new MallocCommoner(State.byName(args[1]), args[2], Color.byName(args[3]), Color.byName(args[4]), args[5], args[6]) :
-                new MallocCommoner(State.byName(args[1]), args[2]);
+            return (args.length == 8) ?
+                new MallocCommoner(State.byName(args[1]), Color.byName(args[2]), args[3], Color.byName(args[4]), Color.byName(args[5]), args[6], args[7]) :
+                new MallocCommoner(State.byName(args[1]), Color.byName(args[2]), args[3]);
         }
         public MallocCommoner example() {
-            return new MallocCommoner(State.OFF, "I am a test");
+            return new MallocCommoner(State.OFF, NONE, "I am a test");
         }
         @Override
         public String getTag() {

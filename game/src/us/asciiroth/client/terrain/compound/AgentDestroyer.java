@@ -45,7 +45,7 @@ public class AgentDestroyer extends Decorator {
         }
     }
     @Override
-    public void onColorEventInternal(Context ctx, Cell cell) {
+    public void onColorEventInternal(Context ctx, Cell cell, Cell origin) {
         if (cell.getAgent() != null) {
             cell.removeAgent(cell.getAgent());
         }

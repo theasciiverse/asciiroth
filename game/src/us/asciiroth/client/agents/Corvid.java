@@ -123,7 +123,7 @@ public class Corvid extends AbstractAnimatedAgent {
                 event.cancel();
             }
         }
-        event.getBoard().fireColorEvent(event, color);
+        event.getBoard().fireColorEvent(event, color, agentLoc);
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         Events.get().fireRerender(cell, this, SYMBOLS[tick%2]);

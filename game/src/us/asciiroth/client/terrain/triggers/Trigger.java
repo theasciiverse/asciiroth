@@ -69,7 +69,7 @@ public class Trigger extends Decorator {
     }
     @Override
     public void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
-        event.getBoard().fireColorEvent(event, color);
+        event.getBoard().fireColorEvent(event, color, cell);
         if (Util.isNotBlank(message)) {
             Events.get().fireMessage(cell, message);
         }

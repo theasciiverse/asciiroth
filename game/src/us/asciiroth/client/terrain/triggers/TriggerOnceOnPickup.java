@@ -56,7 +56,7 @@ public class TriggerOnceOnPickup extends Decorator {
     @Override
     protected void onPickupInternal(Event event, Cell loc, Agent agent, Item item) {
         if (flag.equals(item.getName()) || flag.equals(Util.getType(item))) {
-            event.getBoard().fireColorEvent(event, color);
+            event.getBoard().fireColorEvent(event, color, loc);
             TerrainUtils.removeDecorator(event, this);
         }
     }

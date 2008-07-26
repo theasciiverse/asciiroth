@@ -51,15 +51,23 @@ public abstract class BaseSerializer<T extends Piece> implements Serializer<T> {
         key = key.replaceAll("\\^","|");
         return (Terrain)Registry.get().getPiece(key);
     }
-    
     /**
-     * unescape an item. 
+     * Unescape an item. 
      * @param key
      * @return  the item represented by this escaped key
      */
     protected Item unescItem(String key) {
         key = key.replaceAll("\\^","|");
         return (Item)Registry.get().getPiece(key);
+    }
+    /**
+     * Unescape a piece. 
+     * @param key
+     * @return  the item represented by this escaped key
+     */
+    protected Piece unesc(String key) {
+        key = key.replaceAll("\\^","|");
+        return Registry.get().getPiece(key);
     }
     /**
      * Does this string represent the value true or false?

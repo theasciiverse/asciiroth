@@ -99,16 +99,16 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
     public Color getColor() {
         return color;
     }
-    public void onColorEvent(Context ctx, Cell cell) {
+    public void onColorEvent(Context ctx, Cell cell, Cell origin) {
         // First, trigger the current cell, then flip them
         switchTerrains(cell);
         if (state.isOn()) {
             if (terrain1 instanceof ColorListener) {
-                ((ColorListener)terrain1).onColorEvent(ctx, cell);
+                ((ColorListener)terrain1).onColorEvent(ctx, cell, origin);
             }
         } else {
             if (terrain2 instanceof ColorListener) {
-                ((ColorListener)terrain2).onColorEvent(ctx, cell);
+                ((ColorListener)terrain2).onColorEvent(ctx, cell, origin);
             }
         }
     }

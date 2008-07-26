@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents.npc;
 
+import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Cell;
@@ -49,28 +50,30 @@ public class Wizard extends NPC {
     /**
      * Constructor.
      * @param state
+     * @param color
      * @param message
      */
-    public Wizard(State state, String message) {
-        this(state, message, null, null, null, null);
+    public Wizard(State state, Color color, String message) {
+        this(state, color, message, null, null, null, null);
     }
     
     /**
      * Constructor.
      * @param state
+     * @param color
      * @param message
      * @param questColor
      * @param doneColor
      * @param flag
      */
-    public Wizard(State state, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
-        this("MallocWizard", state, message, questColor, doneColor, inQuestMsg, flag, 
+    public Wizard(State state, Color color, String message, Color questColor, Color doneColor, String inQuestMsg, String flag) {
+        this("MallocWizard", state, color, message, questColor, doneColor, inQuestMsg, flag, 
             CombatStats.WIZARD_CTBH, CombatStats.WIZARD_DAMAGE, "&Atilde;");
     }
     
-    public Wizard(String name, State state, String message, Color questColor, 
+    public Wizard(String name, State state, Color color, String message, Color questColor, 
         Color doneColor, String inQuestMsg, String flag, int chanceToHit, int damage, String symbol) {
-        super(name, state, message, questColor, doneColor, inQuestMsg, flag, 
+        super(name, state, color, message, questColor, doneColor, inQuestMsg, flag, 
             chanceToHit, damage, symbol);
         this.fireball = (Fireball)Registry.get().getPiece(Fireball.class);
         this.parabullet = (Parabullet)Registry.get().getPiece(Parabullet.class);
@@ -96,12 +99,12 @@ public class Wizard extends NPC {
     }
     public static final Serializer<Wizard> SERIALIZER = new NPCSerializer<Wizard>() {
         public Wizard create(String[] args) {
-            return (args.length == 7) ?
-                new Wizard(State.byName(args[1]), args[2], Color.byName(args[3]), Color.byName(args[4]), args[5], args[6]) :
-                new Wizard(State.byName(args[1]), args[2]);
+            return (args.length == 8) ?
+                new Wizard(State.byName(args[1]), Color.byName(args[2]), args[3], Color.byName(args[4]), Color.byName(args[5]), args[6], args[7]) :
+                new Wizard(State.byName(args[1]), Color.byName(args[2]), args[3]);
         }
         public Wizard example() {
-            return new Wizard(State.OFF, "I am a test");
+            return new Wizard(State.OFF, NONE, "I am a test");
         }
     };
 }

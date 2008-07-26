@@ -100,7 +100,7 @@ public class Asciiroth extends AbstractAnimatedAgent implements ColorListener {
         shootAgentRay(event, cell);
         super.onDie(event, cell);
     }
-    public void onColorEvent(Context ctx, Cell cell) {
+    public void onColorEvent(Context ctx, Cell cell, Cell origin) {
         shootAgentRay(ctx, cell);
     }
     private void shootAgentRay(Context ctx, Cell cell) {

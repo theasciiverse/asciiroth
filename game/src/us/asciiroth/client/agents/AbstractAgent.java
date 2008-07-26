@@ -96,6 +96,6 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
         }
     }
     public void onDie(Event event, Cell cell) {
-        event.getBoard().fireColorEvent(event, color);        
+        event.getBoard().fireColorEvent(event, color, cell);
     }
 }

@@ -30,6 +30,7 @@ public interface ColorListener {
      * differently when triggered, most flip between a set of states.
      * @param ctx   a context object with references to game state
      * @param cell
+     * @param origin
      */
-    public void onColorEvent(Context ctx, Cell cell);
+    public void onColorEvent(Context ctx, Cell cell, Cell origin);
 }

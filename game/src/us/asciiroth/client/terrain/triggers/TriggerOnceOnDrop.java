@@ -56,7 +56,7 @@ public class TriggerOnceOnDrop extends Decorator {
     public void onDropInternal(Event event, Cell cell, Item item) {
         if ((flag.equals(item.getName()) || flag.equals(Util.getType(item))) /* && 
             TerrainUtils.neverVisited(event, this)*/ ) {
-            event.getBoard().fireColorEvent(event, color);
+            event.getBoard().fireColorEvent(event, color, cell);
             TerrainUtils.removeDecorator(event, this);
         }
     }

@@ -66,6 +66,7 @@ public abstract class NPC extends AbstractAnimatedAgent {
      * Full, insane base constructor. 
      * @param name
      * @param state
+     * @param color
      * @param message
      * @param questColor
      * @param doneColor
@@ -74,10 +75,10 @@ public abstract class NPC extends AbstractAnimatedAgent {
      * @param chanceToHit
      * @param symbol
      */
-    protected NPC(String name, State state, String message, Color questColor, Color doneColor, 
-        String inQuestMsg, String flag, int chanceToHit, int damage, String symbol) {
+    protected NPC(String name, State state, Color color, String message, Color questColor, 
+        Color doneColor, String inQuestMsg, String flag, int chanceToHit, int damage, String symbol) {
         
-        super(name, 0, NONE, chanceToHit,
+        super(name, 0, color, chanceToHit,
             state.isOn() ?
                 new Symbol(symbol, PALEVIOLETRED, null, PALEVIOLETRED, null) :
             (questColor == NONE && doneColor != NONE) ?
@@ -120,8 +121,6 @@ public abstract class NPC extends AbstractAnimatedAgent {
     }
     protected void hostileTick(Context ctx, Cell cell, int tick) {}
     protected void friendlyTick(Context ctx, Cell cell, int tick) {}
-    @Override
-    public void onDie(Event event, Cell cell) {}
 
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
@@ -141,12 +140,12 @@ public abstract class NPC extends AbstractAnimatedAgent {
         
         // Assign quest
         if (hasColor(questColor)) {
-            board.fireColorEvent(event, questColor);
+            board.fireColorEvent(event, questColor, cell);
             turnOffColor(cell, 4);
         } 
         // Quest has been completed
         else if (hasColor(doneColor) && AgentUtils.matchesPlayer(player, flag)) {
-            board.fireColorEvent(event, doneColor);
+            board.fireColorEvent(event, doneColor, cell);
             turnOffColor(cell, 5);
         }
         else if (!hasColor(questColor) && hasColor(doneColor)) {
@@ -162,7 +161,7 @@ public abstract class NPC extends AbstractAnimatedAgent {
         super.onHitBy(event, itemLoc, item, dir);
         if (state.isOff()) {
             if (item.is(MELEE_WEAPON) || item.is(AMMUNITION)) {
-                event.getBoard().fireColorEvent(event, color);
+                event.getBoard().fireColorEvent(event, color, itemLoc);
             }
         }
     }

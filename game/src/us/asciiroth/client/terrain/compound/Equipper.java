@@ -53,7 +53,7 @@ public class Equipper extends Decorator {
         return new Equipper(terrain, color, item);
     }
     @Override
-    public void onColorEventInternal(Context ctx, Cell cell) {
+    public void onColorEventInternal(Context ctx, Cell cell, Cell origin) {
         ctx.getPlayer().getBag().add(item);
     }
     /** Type serializer. */
