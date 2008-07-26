@@ -11,19 +11,35 @@ that wraps and augments the behavior of any other terrain piece. More
 specifically, they add trigger behavior when the player enters that cell. </p>
 
 <p>Triggers can be broadly classified into triggers that will fire every time
-the cell is entered, and "once" triggers that will fire only one time (they
-record a hidden flag based on their serialized key, so even if the trigger is
-located on different boards, as long as it is the same as another trigger
-that has fired, it will not fire again).</p>
+the cell is entered, and "once" triggers that will fire only one time (when
+they fire, they find and replace all similar triggers on the board with the
+underlying terrain. So the scope of this behavior is limited to the current
+board). Triggers that fire once display a modal message, because it cannot be
+repeated; repeatable triggers show a normal inline message above the board.
+</p>
 
-<p>Different triggers have different conditions under which they will fire a
-color event, and different behavior regarding when they will show their
-message (e.g. on success or on failure to meet a trigger condition). In
-addition, the message will be a modal message if the trigger is a "once"
-trigger since the player cannot reproduce the event and needs to explicitly
-acknowledge that they have read the message.</p>
+<p>Triggers that fire when an "if" or "if not" condition is present, test
+against a string called a "flag". (That's a little unfortunate as there are
+also bit flags in the game.) The test is considered true if the flag matches
+the visible name of any item in the player's inventory, or the visible
+description of a flag currently applied to the player. So game behavior can
+most readily be modified by giving the player some item that can be tested
+later by a trigger... most quests and scenario objectives have to be
+structured around acquiring and delivering items.</p>
 
-<p>You can use the color NONE to suppress the color event, or leave the
-message blank to suppress showing a message.</p>
+<p>All triggers have a color (use "None" if your trigger does not fire a
+color event), and an optional message to show the user, as including a
+message is a very common feature of triggers.</p>
+
+<p>When the color event fires, all terrain and agents on the board are
+examined to see if they are a <code>ColorListener</code>... there are many
+pieces that respond to color events. If the color of the event and the color
+of the listener match, the listener will react. In the case of triggers, it's
+likely that you would trigger pieces such as <code>Messenger</code>,
+<code>Flagger</code>, <code>Unflagger</code>, <code>Equipper</code>, and the
+like, to create the behavior you desire for the trigger. These special
+"utility terrains" are just embedded in the board (usually out of the way,
+such as in a wall). The player will not even be aware that the cell in
+question is special in any way.</p>
 </body>
 </html>

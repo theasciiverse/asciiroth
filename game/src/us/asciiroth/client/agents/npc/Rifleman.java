@@ -28,7 +28,7 @@ import us.asciiroth.client.core.State;
 import us.asciiroth.client.items.Bullet;
 
 /**
- * Shoots bullets.
+ * A rifleman shoots bullets when hostile.
  */
 public class Rifleman extends NPC {
     

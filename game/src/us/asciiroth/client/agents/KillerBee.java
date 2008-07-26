@@ -29,7 +29,8 @@ public class KillerBee extends AbstractAnimatedAgent {
         new Targeting().attackPlayer(7).moveRandomly();
     
     private KillerBee(Color color) {
-        super("Killer Bee", (FLIER | ORGANIC), color, CombatStats.KILLER_BEE_CTBH, new Symbol("a", GOLD));
+        super("Killer Bee", (FLIER | ORGANIC), color, 
+            CombatStats.KILLER_BEE_CTBH, new Symbol("a", GOLD));
     }
     public void onTick(Context ctx, Cell cell, int tick) {
         if (tick % 3 == 0) {
@@ -43,9 +44,8 @@ public class KillerBee extends AbstractAnimatedAgent {
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.KILLER_BEE_DAMAGE);
-        // TODO: This is truly goofy. Any event with a direction should cough this up. In fact
-        // all the relevant cells are derivable from the information in event, and from that,
-        // the agent, etc.  
+        // TODO: This is a common calculation, what could provide it and
+        // what would it be named?
         Cell beeCell = agentLoc.getAdjacentCell(dir.getReverseDirection());
         Game.get().die(beeCell, this);
     }

@@ -31,9 +31,8 @@ import us.asciiroth.client.items.Parabullet;
 import com.google.gwt.user.client.Random;
 
 /**
- *  Wizards are talking NPCs who are also good in combat, firing paralyzing bullets as
- *  well as fireballs.
- *
+ *  Wizards are great in combat, shooting fireballs and paralyzing 
+ *  bullets. Beware. 
  */
 public class Wizard extends NPC {
     

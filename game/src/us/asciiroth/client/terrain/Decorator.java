@@ -37,8 +37,8 @@ import us.asciiroth.client.effects.InFlightItem;
  * and if the wrapped terrain implements <code>ColorListener</code>, the wrapped piece 
  * will receive the color event as well.
  * <p>
- * TODO: Unlike agent proxy, this piece cannot augment the flags of the underlyng piece...
- * inded it doesn't look like they would work at all.
+ * TODO: Unlike agent proxy, this piece cannot augment the flags of the underlying piece...
+ * it doesn't look like they would work at all.
  *  
  */
 public abstract class Decorator extends AbstractPiece implements Terrain, TerrainProxy, ColorListener {

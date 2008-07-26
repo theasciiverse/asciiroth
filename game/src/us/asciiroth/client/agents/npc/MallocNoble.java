@@ -48,7 +48,7 @@ public class MallocNoble extends Noble {
     public MallocNoble(State state, Color color, String message, Color questColor, Color doneColor, 
         String inQuestMsg, String flag) {
         super("Malloc Lord", state, color, message, questColor, doneColor, inQuestMsg, flag, 
-            CombatStats.NOBLE_CTBH, CombatStats.NOBLE_DAMAGE, "&Auml;");
+            CombatStats.NOBLE_CTBH, CombatStats.NOBLE_DAMAGE, "&Ouml;");
     }
     /** Type serializer. */
     public static final Serializer<? extends NPC> SERIALIZER = new NPCSerializer<MallocNoble>() {

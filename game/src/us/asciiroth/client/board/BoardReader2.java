@@ -30,10 +30,9 @@ import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.json.BoardJSON;
 import us.asciiroth.client.json.PieceJSON;
 import us.asciiroth.client.ui.BoardView;
+import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.Command;
-import com.google.gwt.user.client.DOM;
-import com.google.gwt.user.client.Element;
 
 /**
  * The board reader is used by the editor which does not need the player
@@ -90,12 +89,9 @@ public class BoardReader2 {
                     throw new RuntimeException("Token " + token + " not mapped to a piece");
                 }
                 // This is the only place that a cell should ever be created.
-                /*
                 cell = board.cells[mapX][mapY] = (exists) ? 
                     cell.init(board) : new Cell(board, view.getElementAt(mapX, mapY), mapX, mapY);
-                */
-                // Testing serialization, the last "else" is necessary; when that's removed
-                // this can be simplified back to the above.
+                /*
                 if (exists) {
                     cell = board.cells[mapX][mapY] = cell.init(board);
                 } else if (view != null) {
@@ -105,6 +101,7 @@ public class BoardReader2 {
                     Element td = DOM.createElement("td");
                     cell = board.cells[mapX][mapY] = new Cell(board, td, mapX, mapY);
                 }
+                */
                 addTerrainToBoard(board, cell, key);
             }
         }

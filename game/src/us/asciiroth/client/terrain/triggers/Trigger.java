@@ -31,10 +31,7 @@ import us.asciiroth.client.util.Util;
 /**
  * Triggers a color event when entered without any conditions. 
  * In this sense, not a lot different than a switch, but invisible.
- * All triggers also provide the ability to message the user. If the 
- * trigger is a "Once" trigger than the message will be modal and require
- * dismissal from the user, otherwise, the message simply displays each
- * time the trigger is fired.  
+ * Subclasses of trigger are generally more useful.
  */
 public class Trigger extends Decorator {
 

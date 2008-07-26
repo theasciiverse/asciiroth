@@ -26,7 +26,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 
 /**
- * MallocCommoner. When NPCs on the board go hostile, a commoner will run away
+ * Commoner. When NPCs on the board go hostile, a commoner will run away
  * rather than fight (by design, it should attack if the player is standing
  * right next to it, so as not to be suicidal... not sure if this works). 
  *

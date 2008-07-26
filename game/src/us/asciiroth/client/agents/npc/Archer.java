@@ -27,6 +27,9 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.items.Arrow;
 
+/**
+ * An archer. 
+ */
 public class Archer extends NPC {
     
     private static final Targeting WANDER_TARGETING = 

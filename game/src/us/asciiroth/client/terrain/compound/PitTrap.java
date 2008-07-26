@@ -55,6 +55,10 @@ public class PitTrap extends Mimic {
             (Terrain)Registry.get().getPiece(Pit.class), color);
     }
     @Override
+    public boolean canEnter(Agent agent, Cell cell, Direction direction) {
+        return false;
+    }
+    @Override
     public void onEnter(Event event, final Player player, final Cell cell, Direction dir) {
         Events.get().fireModalMessage("You fall through a pit!");
         cell.setTerrain(terrain);   
