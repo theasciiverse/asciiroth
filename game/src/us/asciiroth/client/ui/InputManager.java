@@ -17,6 +17,9 @@ package us.asciiroth.client.ui;
 
 import static us.asciiroth.client.core.Flags.PARALYZED;
 import static us.asciiroth.client.core.Flags.TURNED_TO_STONE;
+import us.asciiroth.client.agents.AgentUtils;
+import us.asciiroth.client.agents.Targeting;
+import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Game;
@@ -24,6 +27,7 @@ import us.asciiroth.client.event.Events;
 import us.asciiroth.client.event.FlagsListener;
 import us.asciiroth.client.event.GameListener;
 
+import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.Timer;
 import com.google.gwt.user.client.ui.FocusPanel;
@@ -41,7 +45,7 @@ import com.google.gwt.user.client.ui.RootPanel;
  * would make of that?
  *
  */
-public class InputManager extends FocusPanel implements GameListener, FlagsListener {
+public class InputManager extends FocusPanel implements GameListener, FlagsListener, MouseCellListener {
 
 	// Movement keys
     private static final int KEY_UP =           38;
@@ -151,6 +155,41 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
 		// The only issue is that when you start a new game, this isn't reset.
 		limitedToGameCommands = (agent.is(PARALYZED) || agent.is(TURNED_TO_STONE));
 	}
+    public void onMouseDown(Element td, Cell cell, boolean shifted) {
+        Events.get().fireClearCurrentCell();
+        clearActionBuffer();
+        us.asciiroth.client.core.Event e = Game.get().createEvent();
+        Cell current = e.getBoard().getCurrentCell();
+        if (current == cell) {
+            if (cell.getAdjacentCell(Direction.NORTH) == null) {
+                Game.get().move(Direction.NORTH);
+            } else if (cell.getAdjacentCell(Direction.SOUTH) == null) {
+                Game.get().move(Direction.SOUTH);
+            } else if (cell.getAdjacentCell(Direction.EAST) == null) {
+                Game.get().move(Direction.EAST);
+            } else if (cell.getAdjacentCell(Direction.WEST) == null) {
+                Game.get().move(Direction.WEST);   
+            } else {
+                Game.get().pickupOrUseDepending();
+            }
+        } else {
+            Direction dir = AgentUtils.getDirectionToCell(current, cell);
+            if (shifted) {
+                Game.get().fireWeapon(dir);
+            } else {
+                Cell next = current.getAdjacentCell(dir);
+                if (cell == next) { // always do the move, even into boulders, switches, etc.
+                    Game.get().move(dir);
+                } else {
+                    dir = AgentUtils.findPathInDirection(current, e.getPlayer(), cell, dir, new Targeting());
+                    Game.get().move(dir);
+                }
+            }
+        }
+        Events.get().fireHandleInventoryMessaging();
+    }
+    public void onMouseOver(Element td, Cell cell, boolean shifted) {}
+    public void onMouseUp(Element td, Cell cell, boolean shifted) {}
 
     @Override
 	public void onBrowserEvent(Event event) {

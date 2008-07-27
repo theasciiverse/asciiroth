@@ -32,16 +32,24 @@ import com.google.gwt.user.client.ui.PopupPanel;
 public class CellInfoPanel extends PopupPanel implements MouseCellListener {
     
     private HTML content;
-    private Timer cellInfo;
+    private Cell lastCell;
+    private Timer cellShow;
+    private Timer cellHide;
     private Element lastTd;
     
     public CellInfoPanel() {
         super(true, false);
         sinkEvents(Event.ONMOUSEOVER);
-        cellInfo = new Timer() {
+        cellHide = new Timer() {
             @Override
             public void run() {
                 hide();
+            }
+        };
+        cellShow = new Timer() {
+            @Override
+            public void run() {
+                display();
             }
         };
         content = new HTML();
@@ -55,29 +63,31 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
             hide();
         }
     }
-    public void display(final Element td, final Cell cell) {
-        content.setHTML( Util.renderCellInfo(cell) );
+    public void display() {
+        content.setHTML( Util.renderCellInfo(lastCell) );
         setPopupPositionAndShow(new PopupPanel.PositionCallback() {
             public void setPosition(int offsetWidth, int offsetHeight) {
                 // TODO: We'd like to get the width of the TD
-                int left = td.getAbsoluteLeft() + 30;
-                int top = td.getAbsoluteTop();
+                int left = lastCell.getTd().getAbsoluteLeft() + 30;
+                int top = lastCell.getTd().getAbsoluteTop();
                 setPopupPosition(left, top);
-                cellInfo.cancel();
-                cellInfo.schedule(2000);
+                cellHide.cancel();
+                cellHide.schedule(2000);
             }
         });
     }
-    
-    public void onMouseDown(Element td, Cell cell, boolean shifted) {
-    }
     public void onMouseOver(Element td, Cell cell, boolean shifted) {
-        if (!DialogManager.get().isPaused() && td != lastTd) {
+        cellShow.cancel();
+        if (!DialogManager.get().isPaused() /* && td != lastTd */) {
             // This lastTd thing prevents the panel from flickering in 
             // Firefox 2 when you hover over cell with animation.
             lastTd = td;
-            display(td, cell);    
+            lastCell = cell;
+            cellShow.schedule(700);
         }
+    }
+    public void onMouseDown(Element td, Cell cell, boolean shifted) {
+        cellShow.cancel();
     }
     public void onMouseUp(Element td, Cell cell, boolean shifted) {
     }

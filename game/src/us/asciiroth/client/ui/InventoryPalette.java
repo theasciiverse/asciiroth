@@ -22,6 +22,7 @@ import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.PlayerBag;
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.event.InventoryListener;
 
 import com.google.gwt.user.client.DOM;
@@ -64,6 +65,7 @@ public class InventoryPalette extends Palette implements InventoryListener {
                 }
             }
         });
+        
         setBodyWidget(focuser);
         RootPanel.get("sideViews").add(this);
     }
@@ -99,7 +101,13 @@ public class InventoryPalette extends Palette implements InventoryListener {
             html.setStyleName(bag.isSelected(entry) ? "selectedItem" : "notSelectedItem");
             html.addClickListener(new ClickListener() {
                 public void onClick(Widget sender) {
-                    bag.select(j);
+                    if (bag.getSelected() == bag.get(j)) {
+                        Events.get().fireClearCurrentCell();
+                        Game.get().useSelectedItem();
+                        Events.get().fireHandleInventoryMessaging();
+                    } else {
+                        bag.select(j);
+                    }
                 }
             });
             html.addMouseListener(new MouseListenerAdapter() {

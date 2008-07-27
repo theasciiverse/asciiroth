@@ -216,9 +216,9 @@ import us.asciiroth.client.terrain.triggers.TriggerOnceOnPickup;
  * <strong>It is essential that pieces are created through the Registry; the game assumes
  * two pieces, of the same type and with the same state, will be the same object instance.</strong> 
  * It is also required that all piece instances be immutable for this reason. With the 
- * exception of the player (who is an agent on the board), all changes in the game are modeled
- * by swapping piece instances, not by changing piece state. The only exception in terms of 
- * pieces are effects; these are never persisted to the board in its serialized state.
+ * exception of the player (who is an agent on the board), and effects (which are not saved 
+ * and so never serialized), all changes in the game are modeled by swapping piece instances, 
+ * not by changing piece state. 
  *    
  */
 public class Registry {

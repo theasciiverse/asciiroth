@@ -139,6 +139,7 @@ public class Game implements HasBoard {
         
         boardView = new BoardView(this);
         boardView.addMouseCellListener(new CellInfoPanel());
+        boardView.addMouseCellListener(inputManager);
         Events.get().addCellListener(boardView);
         Events.get().addMessageListener(new MessageManager(this));
         

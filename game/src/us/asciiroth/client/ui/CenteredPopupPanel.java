@@ -38,7 +38,7 @@ public abstract class CenteredPopupPanel extends PopupPanel {
      * Constructor.
      */
     protected CenteredPopupPanel() {
-        super(false, true);
+        super(true, true);
         setStyleName("n-dialog");
         panel = new VerticalPanel();
         panel.setSpacing(0);

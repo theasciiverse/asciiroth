@@ -18,14 +18,12 @@ amounts to simplistic profession-based differences. When presenting quests,
 they're easily the most complicated piece in the game to create via a map.</p>
 
 <p><strong>Combat.</strong> NPCs can be peaceful or hostile (off or on). When
-an NPC is attacked on the board, it will fire a color event based on its
-<code>alertColor</code>, that will cause all other NPCs on the board to
-become hostile and attack the player. This is done through a normal color
-event, so you can also use such an event to convert NPCs to an attack stance
-(when the player "steals" something, for example). </p>
+a peaceful NPC is attacked on the board, all other NPCs of the same race on
+the board will become hostile and start attacking the player. (NPCs can also
+be created initially as hostiles.) </p>
 
-<p><strong>Conversation.</strong> However, if the player touches an NPC
-without wielding a weapon, conversation will ensue. NPCs have a talk
+<p><strong>Conversation.</strong> However, if the player touches a peaceful
+NPC without wielding a weapon, conversation will ensue. NPCs have a talk
 <code>message</code> that they will show the player, unless they have
 additional quest mechanics. NPCs will not approach the player just to
 talk.</p>
@@ -58,7 +56,10 @@ although there are some generic flags that can be used for this purpose, see
 below). The NPC will then fire the <code>doneColor</code>, which again should
 be hooked up to pieces like <code>Unequipper</code> and
 <code>Messenger</code> to close out the quest. After that, like non-quest
-NPCs, the NPC will present the normal <code>message</code>.</p>
+NPCs, the NPC will present the normal <code>message</code>. Note that for
+NPCs who present quests, the first time they present <code>message</code> is
+after the quest has been completed, so in this case the message can be
+tailored accordingly.</p>
 
 <p>Attacking an NPC means you can no longer talk to the NPC, which eliminates
 any hope of pursuing a quest through that NPC!</p>
@@ -67,10 +68,12 @@ any hope of pursuing a quest through that NPC!</p>
 can be set and tested using <code>Flagger</code> and <code>Unflagger</code>,
 called "On a Quest" and "Quest Completed". You can't support overlapping
 quests with this, but you can set up a single quest in a scenario that
-doesn't involve fetching or delivering items. It's just an option. </p>
+doesn't involve fetching or delivering items. It's just an option. Another
+option would be to set up the expectation that the player remove a curse or
+seek enlightenment, as these are two other marker flags.</p>
 
-<p><strong>Death.</strong> NPCs can fire a color event when they die. One 
-use for this is to couple it with a PieceCreator to cause the NPC to drop
-something upon dying. </p>
+<p><strong>Death.</strong> NPCs can fire a color event when they die. You
+could, for example, couple this with a <code>PieceCreator</code> toe ae a
+head :-its cause the NPC to drop something upon dying (like its head).</p>
 </body>
 </html>

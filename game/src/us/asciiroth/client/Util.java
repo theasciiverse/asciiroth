@@ -240,27 +240,27 @@ public class Util {
     
     public static native String renderSymbol(String className, String entity, String color, String bgcolor) /*-{
         return [
-            @us.asciiroth.client.util.Util::S6,
+            @us.asciiroth.client.Util::S6,
             className,
-            @us.asciiroth.client.util.Util::S7,
+            @us.asciiroth.client.Util::S7,
             color,
-            @us.asciiroth.client.util.Util::S8,
+            @us.asciiroth.client.Util::S8,
             bgcolor,
-            @us.asciiroth.client.util.Util::S9,
+            @us.asciiroth.client.Util::S9,
             entity,
-            @us.asciiroth.client.util.Util::S10
+            @us.asciiroth.client.Util::S10
         ].join("");
     }-*/;    
     
     public static native String renderSymbol(String entity, String color, String bgcolor) /*-{
         return [
-            @us.asciiroth.client.util.Util::S1,
+            @us.asciiroth.client.Util::S1,
             color,
-            @us.asciiroth.client.util.Util::S2,
+            @us.asciiroth.client.Util::S2,
             bgcolor,
-            @us.asciiroth.client.util.Util::S3,
+            @us.asciiroth.client.Util::S3,
             entity,
-            @us.asciiroth.client.util.Util::S4
+            @us.asciiroth.client.Util::S4
         ].join("");
     }-*/;
     
