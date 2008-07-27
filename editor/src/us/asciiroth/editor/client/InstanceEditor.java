@@ -16,9 +16,9 @@
 package us.asciiroth.editor.client;
 
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Piece;
-import us.asciiroth.client.util.Util;
 import us.asciiroth.editor.client.ui.InstancePalette;
 
 import com.google.gwt.user.client.ui.ClickListener;

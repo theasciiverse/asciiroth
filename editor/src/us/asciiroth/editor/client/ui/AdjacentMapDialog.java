@@ -15,9 +15,9 @@
  */
 package us.asciiroth.editor.client.ui;
 
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.core.Direction;
-import us.asciiroth.client.util.Util;
 import us.asciiroth.editor.client.Editor;
 
 import com.google.gwt.user.client.ui.ClickListener;

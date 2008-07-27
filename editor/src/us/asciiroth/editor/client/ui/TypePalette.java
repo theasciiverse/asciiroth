@@ -22,9 +22,9 @@ import java.util.List;
 import java.util.Map;
 
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.ui.Palette;
-import us.asciiroth.client.util.Util;
 import us.asciiroth.editor.client.Editor;
 
 import com.google.gwt.user.client.ui.ClickListener;

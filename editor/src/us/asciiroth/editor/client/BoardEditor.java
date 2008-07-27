@@ -16,6 +16,7 @@
 package us.asciiroth.editor.client;
 
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -32,7 +33,6 @@ import us.asciiroth.client.terrain.Ocean;
 import us.asciiroth.client.ui.BoardView;
 import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.ui.MouseCellListener;
-import us.asciiroth.client.util.Util;
 import us.asciiroth.editor.client.ui.BrushPalette;
 
 import com.google.gwt.user.client.Element;

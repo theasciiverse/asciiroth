@@ -132,7 +132,7 @@ public class ApplicationBar extends HorizontalPanel {
                     help = new HTMLDialog();
                     help.setWidth("400px");
                 }
-                help.setHTML("help.html");
+                help.setHTML("editor-help.html");
                 DialogManager.get().push(help);
             }
         });

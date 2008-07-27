@@ -15,16 +15,16 @@
  */
 package us.asciiroth.editor.client;
 
+import us.asciiroth.client.Profile;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.BoardLoader;
-import us.asciiroth.client.board.BoardReader2;
+import us.asciiroth.client.board.BoardReader;
 import us.asciiroth.client.board.BoardWriter;
 import us.asciiroth.client.core.HasBoard;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.ui.DialogManager;
-import us.asciiroth.client.util.Profile;
-import us.asciiroth.client.util.Util;
 import us.asciiroth.editor.client.store.EditorStore;
 import us.asciiroth.editor.client.store.FilePathCallback;
 import us.asciiroth.editor.client.store.LoadCallback;
@@ -61,7 +61,7 @@ public class Editor implements HasBoard {
         
         // TOOD: Need to be able to attach mouse listeners to the grid or the BoardView 
         boardEditor = new BoardEditor(this);
-        boardReader = new BoardReader2();
+        boardReader = new BoardReader();
         boardLoader = new BoardLoader(boardReader);
         boardWriter = new BoardWriter();
         Events.get().addCellListener(boardEditor);
@@ -88,7 +88,7 @@ public class Editor implements HasBoard {
     private Board board;
     
     private BoardEditor boardEditor;
-    private BoardReader2 boardReader;
+    private BoardReader boardReader;
     private BoardLoader boardLoader;
     private BoardWriter boardWriter;
     

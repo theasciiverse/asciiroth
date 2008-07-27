@@ -16,6 +16,7 @@
 package us.asciiroth.editor.client;
 
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -27,7 +28,6 @@ import us.asciiroth.client.terrain.Frozen;
 import us.asciiroth.client.ui.CenteredPopupPanel;
 import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.ui.MousyButton;
-import us.asciiroth.client.util.Util;
 
 import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.FlexTable;
