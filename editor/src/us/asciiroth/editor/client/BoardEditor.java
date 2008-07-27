@@ -69,7 +69,9 @@ public class BoardEditor extends BoardView implements MouseCellListener {
     }
     public void onMouseUp(Element td, Cell cell, boolean shifted) {
         dragging = false;
-    }    
+    }
+    public void onMouseOut(Element td, Cell cell, boolean shifted) {}
+    
     public Terrain getDefaultTerrain() {
         if (hasBoard.getBoard().isOutside()) {
             return (Terrain)Registry.get().getPiece(Ocean.class);
