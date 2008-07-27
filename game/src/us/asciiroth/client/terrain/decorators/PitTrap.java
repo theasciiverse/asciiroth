@@ -79,9 +79,11 @@ public class PitTrap extends Mimic {
     public void onAgentEnter(Event event, Agent agent, Cell cell, Direction dir) {
         if (agent instanceof Boulder || agent instanceof Slider || agent instanceof Pusher) {
             cell.getAdjacentCell(dir.getReverseDirection()).removeAgent(agent);
-            cell.setTerrain(terrain);
+            cell.setTerrain(terrain); // now should look like pit
             if (agent instanceof Boulder) {
-                Events.get().fireMessage(cell, "The boulder fills a hidden pit!");    
+                Events.get().fireMessage(cell, "The boulder fills a hidden pit!");
+                Terrain floor = (Terrain)Registry.get().getPiece(Floor.class);
+                cell.setTerrain(floor, true);
             } else {
                 Events.get().fireMessage(cell,
                     Util.format("The {0} falls through a hidden pit", 

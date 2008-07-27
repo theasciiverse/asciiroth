@@ -47,7 +47,8 @@ public class Scroll extends AbstractItem {
      *              relative to the base folder of the scenario. 
      */
     public Scroll(String name, String url) {
-        super(name, 0, new Symbol("&sect;", WHITE, null, BLACK, null));
+        super("Scroll: &ldquo;"+name+"&rdquo;", 0, 
+            new Symbol("&sect;", WHITE, null, BLACK, null));
         this.url = url;
         if (name == null || url == null || !url.endsWith(".html")) {
             throw new RuntimeException("Scroll name or url is null");

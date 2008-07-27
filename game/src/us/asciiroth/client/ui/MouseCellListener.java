@@ -23,4 +23,5 @@ public interface MouseCellListener {
     public void onMouseDown(Element td, Cell cell, boolean shifted);
     public void onMouseOver(Element td, Cell cell, boolean shifted);
     public void onMouseUp(Element td, Cell cell, boolean shifted);
+    public void onMouseOut(Element td, Cell cell, boolean shifted);
 }

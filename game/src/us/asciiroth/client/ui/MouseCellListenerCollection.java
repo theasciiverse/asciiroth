@@ -45,4 +45,11 @@ public class MouseCellListenerCollection extends ArrayList<MouseCellListener> {
             listener.onMouseUp(td, cell, shifted);
         }
     }
+    public void fireMouseOut(Element td, Cell cell, boolean shifted) {
+        MouseCellListener listener;
+        for (int i=0, len = size(); i < len; i++) {
+            listener = (MouseCellListener)get(i);
+            listener.onMouseOut(td, cell, shifted);
+        }
+    }
 }

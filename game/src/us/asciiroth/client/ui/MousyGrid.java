@@ -68,9 +68,6 @@ public class MousyGrid extends Grid implements SourcesMouseCellEvents {
             boolean shifted = event.getShiftKey();
             Cell cell = null;
             switch(event.getTypeInt()) {
-            // TODO: You can drag off the grid, and then dragging doesn't disable. 
-            // You would think the mouseout event would fix this but it isn't working.
-            // It doesn't even appear to fire.  
             case Event.ONMOUSEDOWN:
                 cell = findCell(event);
                 if (cell != null) {
@@ -87,6 +84,12 @@ public class MousyGrid extends Grid implements SourcesMouseCellEvents {
                 cell = findCell(event);
                 if (cell != null) {
                     listeners.fireMouseOver(td, cell, shifted);
+                }
+                break;
+            case Event.ONMOUSEOUT:
+                cell = findCell(event);
+                if (cell != null) {
+                    listeners.fireMouseOut(td, cell, shifted);
                 }
                 break;
             }

@@ -155,6 +155,11 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
 		// The only issue is that when you start a new game, this isn't reset.
 		limitedToGameCommands = (agent.is(PARALYZED) || agent.is(TURNED_TO_STONE));
 	}
+	/**
+	 * This is a complicated method that attempts to do what would be the most
+	 * obvious action indicated by clicking on a cell on the board, in order 
+	 * to provide a simple, mouse-based interface for novice users
+	 */
     public void onMouseDown(Element td, Cell cell, boolean shifted) {
         Events.get().fireClearCurrentCell();
         clearActionBuffer();
@@ -190,7 +195,8 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     }
     public void onMouseOver(Element td, Cell cell, boolean shifted) {}
     public void onMouseUp(Element td, Cell cell, boolean shifted) {}
-
+    public void onMouseOut(Element td, Cell cell, boolean shifted) {}
+    
     @Override
 	public void onBrowserEvent(Event event) {
         event.preventDefault();

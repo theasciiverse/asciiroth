@@ -19,14 +19,14 @@ import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 
 import com.google.gwt.user.client.Element;
-import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.Timer;
 import com.google.gwt.user.client.ui.HTML;
 import com.google.gwt.user.client.ui.PopupPanel;
 
 /**
  * This panel appears when you mouse over a cell and provides a legend for 
- * the contents of the cell. 
+ * the contents of the cell. It is really complicated becausee mouseout
+ * doesn't always seem to work...
  *
  */
 public class CellInfoPanel extends PopupPanel implements MouseCellListener {
@@ -34,18 +34,9 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
     private HTML content;
     private Cell lastCell;
     private Timer cellShow;
-    private Timer cellHide;
-    private Element lastTd;
     
     public CellInfoPanel() {
         super(true, false);
-        sinkEvents(Event.ONMOUSEOVER);
-        cellHide = new Timer() {
-            @Override
-            public void run() {
-                hide();
-            }
-        };
         cellShow = new Timer() {
             @Override
             public void run() {
@@ -56,13 +47,6 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
         content.setStyleName("n-info");
         add(content);
     }
-    @Override
-    public void onBrowserEvent(com.google.gwt.user.client.Event event) {
-        super.onBrowserEvent(event);
-        if (event.getTypeInt() == Event.ONMOUSEOVER) {
-            hide();
-        }
-    }
     public void display() {
         content.setHTML( Util.renderCellInfo(lastCell) );
         setPopupPositionAndShow(new PopupPanel.PositionCallback() {
@@ -71,24 +55,27 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
                 int left = lastCell.getTd().getAbsoluteLeft() + 30;
                 int top = lastCell.getTd().getAbsoluteTop();
                 setPopupPosition(left, top);
-                cellHide.cancel();
-                cellHide.schedule(2000);
             }
         });
     }
     public void onMouseOver(Element td, Cell cell, boolean shifted) {
-        cellShow.cancel();
-        if (!DialogManager.get().isPaused() /* && td != lastTd */) {
-            // This lastTd thing prevents the panel from flickering in 
-            // Firefox 2 when you hover over cell with animation.
-            lastTd = td;
+        if (!DialogManager.get().isPaused() && cell != lastCell) {
+            // This lastCell thing prevents FF from resetting the 
+            // timer over and over on animated cells, where the mouseover
+            // event fires repeatedly
+            cellShow.cancel();
             lastCell = cell;
-            cellShow.schedule(700);
+            cellShow.schedule(600);
         }
     }
     public void onMouseDown(Element td, Cell cell, boolean shifted) {
         cellShow.cancel();
+        hide();
     }
     public void onMouseUp(Element td, Cell cell, boolean shifted) {
+    }
+    public void onMouseOut(Element td, Cell cell, boolean shifted) {
+        cellShow.cancel();
+        hide();
     }
 }
