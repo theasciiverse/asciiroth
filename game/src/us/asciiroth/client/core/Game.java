@@ -362,8 +362,11 @@ public class Game implements HasBoard {
         }
     }
 
-    public void shoot(Event event, Cell agentLoc, Agent agent, Item ammo, Direction dir) {
-        InFlightItem flier = new InFlightItem(ammo, dir, agent);
+    public void shoot(Event event, Cell agentLoc, Piece originator, Item ammo, Direction dir) {
+        if (originator == null) {
+            throw new RuntimeException("Something tried to shoot with a null originator");
+        }
+        InFlightItem flier = new InFlightItem(ammo, dir, originator);
         agentLoc.getTerrain().onFlyOver(event, agentLoc, flier);
         if (!event.isCancelled()) {
             agentLoc.getEffects().addInFlightItem(flier);
