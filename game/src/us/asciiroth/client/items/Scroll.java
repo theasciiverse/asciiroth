@@ -47,7 +47,7 @@ public class Scroll extends AbstractItem {
      *              relative to the base folder of the scenario. 
      */
     public Scroll(String name, String url) {
-        super("Scroll: &ldquo;"+name+"&rdquo;", 0, 
+        super(name, 0, 
             new Symbol("&sect;", WHITE, null, BLACK, null));
         this.url = url;
         if (name == null || url == null || !url.endsWith(".html")) {
@@ -61,6 +61,10 @@ public class Scroll extends AbstractItem {
     public Scroll(String name) {
         super(name, 0, new Symbol("&sect;", WHITE, null, BLACK, null));
         this.url = null;
+    }
+    @Override
+    public String getName() {
+        return "Scroll: &ldquo;"+name+"&rdquo;";
     }
     @Override
     public void onUse(Event event) {
