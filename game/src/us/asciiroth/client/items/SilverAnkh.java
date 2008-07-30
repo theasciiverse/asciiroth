@@ -23,14 +23,16 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * Just an object, with no special properties.
+ * Just an object, with no special properties. The fallback symbol is kind of 
+ * lame. Fallback symbols generally are kind of lame, I wouldn't play the game
+ * in IE...
  */
 public class SilverAnkh extends AbstractItem {
 
     public SilverAnkh() {
         // It has to be a little dark than silver to be seen outside..
         super("Silver Ankh", 0, NONE, 
-            new Symbol("&#9765;", SILVER, null, BUILDING_WALL, null));
+            new Symbol("&#9765;", "&rho;", SILVER, null, BUILDING_WALL, null));
     }
     /** Type serializer. */
     public static final Serializer<SilverAnkh> SERIALIZER = new TypeOnlySerializer<SilverAnkh>() {

@@ -37,7 +37,6 @@ import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;

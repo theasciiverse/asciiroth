@@ -29,10 +29,4 @@ public class GameOverDialog extends HTMLDialog {
         super.hide();  
         Game.get().mainMenu();
     }
-    @Override
-    public void setHTML(String url) {
-        String s = Game.get().getPlayer().getScenarioURL()+url;
-        Log.get().debug("Loading: " + s);
-        super.setHTML(s);
-    }
 }

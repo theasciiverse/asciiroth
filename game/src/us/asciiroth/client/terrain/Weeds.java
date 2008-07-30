@@ -39,7 +39,7 @@ public class Weeds extends AbstractTerrain {
             return new Weeds();
         }
         public String getTag() {
-            return "Outside Terrain";
+            return "Grasses";
         }
     };
 }

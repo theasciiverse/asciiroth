@@ -17,7 +17,7 @@ public class GoldenHarp extends AbstractItem {
      * Constructor.
      */
     public GoldenHarp() {
-        super("Golden Harp", 0, new Symbol("&notin;", GOLD, null, DARKGOLDENROD, null));
+        super("Golden Harp", 0, new Symbol("&isin;", GOLD, null, DARKGOLDENROD, null));
     }
     @Override
     public void onUse(Event event) {

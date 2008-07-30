@@ -18,7 +18,6 @@ package us.asciiroth.client.ui;
 import java.util.Stack;
 
 import us.asciiroth.client.Util;
-import us.asciiroth.client.core.Game;
 import us.asciiroth.client.event.Events;
 
 import com.google.gwt.user.client.DOM;
@@ -104,10 +103,23 @@ public class DialogManager implements PopupListener {
      * Display an HTML file in the modal dialog. Does not adjust for the
      * URL of the scenario; used for help, about and similar dialogs.
      * 
-     * @param width
      * @param url
      */
-    public void push(String width, String url) {
+    public void pushSystemDialog(String url) {
+        push("25em", url);
+    }
+    /**
+     * Used to display HTML in a modal dialog that comes from a specific
+     * scenario, and so is adjusted to the scenario base URL. 
+     *
+     * @param scenarioURL
+     * @param url
+     */
+    public void pushScenarioDialog(String scenarioURL, String url) {
+        push(HTMLDialog.DEFAULT_WIDTH, scenarioURL+url);
+    }
+
+    private void push(String width, String url) {
         if (messageDialog == null) {
             messageDialog = new HTMLDialog();
         }
@@ -115,16 +127,6 @@ public class DialogManager implements PopupListener {
         messageDialog.setHTML(url);
         push(messageDialog);
     }
-    /**
-     * Used to display HTML in a modal dialog that comes from a specific
-     * scenario, and so is adjusted to the scenario base URL. 
-     * 
-     * @param url
-     */
-    public void push(String url) {
-        push(HTMLDialog.DEFAULT_WIDTH, Game.get().getPlayer().getScenarioURL()+url);
-    }
-    
     
     public void pop() {
         if (!stack.isEmpty()) {

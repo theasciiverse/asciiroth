@@ -60,13 +60,13 @@ public class LinkBar {
         Hyperlink help = new Hyperlink("Help", "help");
         help.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
-                DialogManager.get().push("25em", "help.html");
+                DialogManager.get().pushSystemDialog("help.html");
             }
         });
         Hyperlink about = new Hyperlink("About", "about");
         about.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
-                DialogManager.get().push("25em", "about.html");
+                DialogManager.get().pushSystemDialog("about.html");
             }
         });
         Hyperlink quit = new Hyperlink("Quit", "quit");

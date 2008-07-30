@@ -174,20 +174,21 @@ public class Game implements HasBoard {
     /* --------------------------------------------------------------------- */
     /* Accessors (I hate these, but it's simple) */
     /* --------------------------------------------------------------------- */
-
-    // One reference can't get rid of, in Statue serializer
-    public Player getPlayer() {
-    	return player;
-    }
     
-    // There are now 3 references to this that I can't get rid of. 
+    // There are now 3 references to this that I can't get rid of.
     public Board getBoard() {
         return board;
     }
+
     public Profile getProfile() {
         return profile;
     }
     
+    /**
+     * Oh, you can whine about context objects, but the tools in this 
+     * environment are limited. 
+     * @return  an event object.
+     */
     public Event createEvent() {
         return new Event(player, board);
     }
@@ -321,7 +322,7 @@ public class Game implements HasBoard {
                     cancel();
                     body.getStyle().setProperty("background-color", Color.BLACK.toString());
                     GameOverDialog dialog = new GameOverDialog();
-                    dialog.setHTML(url);
+                    dialog.setHTML(player.getScenarioURL()+url);
                     DialogManager.get().push(dialog);
                 }
             }

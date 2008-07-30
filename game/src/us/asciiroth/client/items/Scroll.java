@@ -65,7 +65,7 @@ public class Scroll extends AbstractItem {
     @Override
     public void onUse(Event event) {
         if (url != null) {
-            DialogManager.get().push(url);    
+            DialogManager.get().pushScenarioDialog(event.getPlayer().getScenarioURL(), url);    
         } else {
             Events.get().fireMessage(event.getBoard().getCurrentCell(),
                 "It says nothing unexpected (or interesting).");

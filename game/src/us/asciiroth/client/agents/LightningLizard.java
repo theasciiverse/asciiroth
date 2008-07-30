@@ -49,7 +49,7 @@ public class LightningLizard extends AbstractAnimatedAgent {
      */
     public LightningLizard(Color color) {
         super("Lightning Lizard", (CARNIVORE | ORGANIC), color, CombatStats.LIGHTNING_LIZARD_CTBH, 
-            new Symbol("&weierp;", ORANGE, null, DARKORANGE, null));
+            new Symbol("&weierp;", "&lambda;", ORANGE, null, DARKORANGE, null));
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {

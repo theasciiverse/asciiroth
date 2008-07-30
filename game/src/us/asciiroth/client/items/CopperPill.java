@@ -34,7 +34,7 @@ public class CopperPill extends AbstractItem {
      * Constructor.
      */
     public CopperPill() {
-        super("Copper Pill", 0, new Symbol("&theta", PERU));
+        super("Copper Pill", 0, new Symbol("&theta;", PERU));
     }
     
     @Override

@@ -65,9 +65,9 @@ public class Asciiroth extends AbstractAnimatedAgent implements ColorListener {
         new Targeting().attackPlayer(25).keepDistance(6).moveRandomly();
     
     private static final Symbol[] SYMBOLS = {
-        new Symbol("&alefsym;", CYAN),
-        new Symbol("&alefsym;", DARKSEAGREEN),
-        new Symbol("&alefsym;", GREENYELLOW)
+        new Symbol("&#1488;", CYAN),
+        new Symbol("&#1488;", DARKSEAGREEN),
+        new Symbol("&#1488;", GREENYELLOW)
     };
     
     private final Weakray weakray;

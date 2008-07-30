@@ -27,7 +27,7 @@ public class Grenade extends AbstractItem {
     }
     /** Constructor. */
     public Grenade() {
-        super("Grenade", 0, new Symbol("&sigma", OLIVE));
+        super("Grenade", 0, new Symbol("&sigma;", OLIVE));
         this.fire = (Fire)Registry.get().getPiece(Fire.class);
     }
     @Override

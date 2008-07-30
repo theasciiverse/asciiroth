@@ -73,7 +73,7 @@ public class MainMenu extends CenteredPopupPanel {
         }
         addMainButton("About", new ClickListener() {
             public void onClick(Widget sender) {
-                DialogManager.get().push("25em", "about.html");
+                DialogManager.get().pushSystemDialog("about.html");
             }
         });
         if (isDesktopApp) {

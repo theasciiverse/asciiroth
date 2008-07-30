@@ -24,19 +24,17 @@ import us.asciiroth.client.ui.EntityTester;
  * marked as either outside or not (underground), which indicates that the 
  * board is either lit by sunlight (and thus more naturally colored), or not. 
  * In the latter case, the color scheme is the same kind of inverse white-on-black
- * colors you see in a terminal and that is the stuff of rouguelike games.
+ * colors you see in a terminal and that is the stuff of roguelike games.
  * <p>
  * Symbols are layered, currently with terrain on the bottom, followed by items, 
  * then effects, and then the agent if present. The highest entity, color or 
  * background color is merged into the final symbol displayed for a given cell.
  * <p>
- * Use the following form to set both inside/outside colors:
- * <p>
- * <code>new Symbol("&bull;", Color.WHITE, Color.BLACK).setOutside(Color.BLACK, Color.WHITE)</code> 
  */
 public class Symbol {
     
-    /** The glyph (usually an HTML entity) for this symbol. Use the non-breaking
+    /** 
+     * The glyph (usually an HTML entity) for this symbol. Use the non-breaking
      * space "&#160;" or "&nbsp;" for pieces that have no visible glyph.
      */
     final private String entity;

@@ -50,7 +50,7 @@ public class Bookshelf extends AbstractTerrain {
      * Constructor.
      */
     public Bookshelf(Item item) {
-        super("Bookshelf", 0, new Symbol("&#8803;", 
+        super("Bookshelf", 0, new Symbol("&#8803;", "&equiv;", 
             BURLYWOOD, BLACK, BURNTWOOD, BUILDING_FLOOR));
         this.item = item;
         
