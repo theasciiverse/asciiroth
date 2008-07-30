@@ -18,7 +18,6 @@ package us.asciiroth.client.terrain;
 import static us.asciiroth.client.core.Color.BARELY_BUILDING_WALL;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.NEARBLACK;
-import static us.asciiroth.client.core.Flags.NOT_EDITABLE;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import us.asciiroth.client.board.Cell;
@@ -31,7 +30,7 @@ import us.asciiroth.client.core.Symbol;
 public abstract class OpeningMarker extends AbstractTerrain {
 
     public OpeningMarker(String name, String entity) {
-        super(name, (PENETRABLE | TRAVERSABLE | NOT_EDITABLE),
+        super(name, (PENETRABLE | TRAVERSABLE),
                 new Symbol(entity, NEARBLACK, null, BARELY_BUILDING_WALL, BUILDING_FLOOR));
     }
     @Override
