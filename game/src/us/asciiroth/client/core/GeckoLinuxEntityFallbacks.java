@@ -21,7 +21,10 @@ public class GeckoLinuxEntityFallbacks extends NoEntityFallbacks {
     }
     @Override
     public String fallback(String entity) {
+        return (entity == "&#10048;") ? "&#969;" : entity;
+        /*
         String fallback = fallbacks.get(entity);
         return (fallback == null) ? entity : fallback;
+        */
     }
 }
