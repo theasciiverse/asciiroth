@@ -40,7 +40,6 @@ public class Throne extends AbstractTerrain {
         super("Throne", (TRAVERSABLE | PENETRABLE), 
             new Symbol(
                 (direction == Direction.NORTH) ? "&#9691;" : "&#9690;",
-                (direction == Direction.NORTH) ? "&#9575;" : "&#9572;",
                 SILVER, BLACK, BUILDING_WALL, BUILDING_FLOOR));
         if (direction != Direction.NORTH && direction != Direction.SOUTH) {
             throw new RuntimeException("Throne must be north/south");

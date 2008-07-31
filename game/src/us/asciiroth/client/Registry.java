@@ -589,4 +589,19 @@ public class Registry {
             throw new RuntimeException("Serializer.create() failed for: " + key);
         }
     }
+
+    public String getEntitySpec() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("<table>");
+        for (Map.Entry<String, Serializer<?>> entry : sers.entrySet()) {
+            Serializer<?> s = entry.getValue();
+            sb.append("<tr><td class='s'>");
+            sb.append(s.example().getSymbol().getEntity()).append("</td><td class='s'>");
+            sb.append(s.example().getSymbol().getEntity().replaceAll("&", "&amp;")).append("</td><td>");
+            sb.append(s.example().getName());
+            sb.append("</td></tr>");
+        }
+        sb.append("</table>");
+        return sb.toString();
+    }
 }

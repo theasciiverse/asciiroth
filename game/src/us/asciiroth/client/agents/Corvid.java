@@ -49,8 +49,8 @@ import us.asciiroth.client.items.Bow;
 public class Corvid extends AbstractAnimatedAgent {
     
     private static final Symbol[] SYMBOLS = new Symbol[] {
-        new Symbol("&and;", "^", POWDERBLUE, null, MIDNIGHTBLUE, null),
-        new Symbol("&or;", "v", POWDERBLUE, null, MIDNIGHTBLUE, null)
+        new Symbol("&and;", POWDERBLUE, null, MIDNIGHTBLUE, null),
+        new Symbol("&or;", POWDERBLUE, null, MIDNIGHTBLUE, null)
     };
     
     private static final Targeting stealing = new Targeting()

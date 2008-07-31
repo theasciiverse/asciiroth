@@ -16,7 +16,10 @@
 package us.asciiroth.client.core;
 
 import static us.asciiroth.client.core.Flags.AMMUNITION;
+import static us.asciiroth.client.core.Flags.PARALYZED;
 import static us.asciiroth.client.core.Flags.PLAYER;
+import static us.asciiroth.client.core.Flags.POISONED;
+import static us.asciiroth.client.core.Flags.WEAK;
 
 import java.util.HashMap;
 import java.util.List;
@@ -740,5 +743,15 @@ public class Game implements HasBoard {
             };
             loadingTimer.scheduleRepeating(100);
         }
+    }
+
+    /**
+     * When enabled for debugging, fixes the player so you can continue playing.
+     */
+    public void fixMe() {
+        player.remove(WEAK);
+        player.remove(POISONED);
+        player.remove(PARALYZED);
+        player.changeHealth( player.changeHealth(0)-Player.MAX_HEALTH );
     }
 }

@@ -26,7 +26,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Cypress extends Tree {
     /** Constructor. */
     private Cypress() {
-        super("Cypress Tree", new Symbol("&upsih;", "Y", GRASS));
+        super("Cypress Tree", new Symbol("&upsih;", GRASS));
     }
     /** Type serializer. */
     public static final Serializer<Cypress> SERIALIZER = new TypeOnlySerializer<Cypress>() {

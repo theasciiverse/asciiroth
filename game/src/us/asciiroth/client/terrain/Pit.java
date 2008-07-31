@@ -47,7 +47,7 @@ public class Pit extends AbstractTerrain {
     /** Constructor. */
     private Pit() {
         super("Pit", PENETRABLE, 
-            new Symbol("&cup;", "U", NEARBLACK, BLACK, BLACK, BUILDING_FLOOR));
+            new Symbol("&cup;", NEARBLACK, BLACK, BLACK, BUILDING_FLOOR));
     }
     @Override
     public boolean canEnter(Agent agent, Cell cell, Direction direction) {

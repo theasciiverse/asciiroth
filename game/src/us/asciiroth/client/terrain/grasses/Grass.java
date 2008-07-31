@@ -41,7 +41,7 @@ public class Grass extends AbstractTerrain {
     }
     /** Constructor. */
     public Grass() {
-        super("Grass", (TRAVERSABLE | PENETRABLE), new Symbol("&#160", NONE, Color.GRASS));
+        super("Grass", (TRAVERSABLE | PENETRABLE), new Symbol("&#160;", NONE, Color.GRASS));
     }
     /** Type serializer. */
     public static final Serializer<Grass> SERIALIZER = new TypeOnlySerializer<Grass>() {

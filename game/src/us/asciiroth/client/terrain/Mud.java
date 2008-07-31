@@ -21,7 +21,7 @@ import com.google.gwt.user.client.Random;
 public class Mud extends AbstractTerrain {
 
     private Mud() {
-        super("Mud", (TRAVERSABLE | PENETRABLE | ETHEREAL), new Symbol("&#160", NONE, MUD));
+        super("Mud", (TRAVERSABLE | PENETRABLE | ETHEREAL), new Symbol("&#160;", NONE, MUD));
     }
 
     @Override

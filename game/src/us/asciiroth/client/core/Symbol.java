@@ -17,7 +17,8 @@ package us.asciiroth.client.core;
 
 import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.Util;
-import us.asciiroth.client.ui.EntityTester;
+
+import com.google.gwt.core.client.GWT;
 
 /**
  * An immutable, visual representation of a piece in the game. Game boards are 
@@ -32,6 +33,8 @@ import us.asciiroth.client.ui.EntityTester;
  * <p>
  */
 public class Symbol {
+    
+    final static private EntityFallbacks entityFallbacks = GWT.create(EntityFallbacks.class);
     
     /** 
      * The glyph (usually an HTML entity) for this symbol. Use the non-breaking
@@ -74,44 +77,13 @@ public class Symbol {
      * @param obg
      */
     public Symbol(String entity, Color fg, Color bg, Color ofg, Color obg) {
-        this.entity = entity;
+        // At this point, browser/os-specific substitutes are made for entities
+        // that don't render for that combo
+        this.entity = entityFallbacks.fallback(entity);
         this.color = (fg == NONE) ? null : fg;
         this.background = bg;
         this.outsideColor = (ofg == NONE) ? null : ofg;
         this.outsideBackground = obg;
-    }
-    
-    /**
-     * Constructor
-     * @param entity
-     * @param fallback
-     * @param color
-     */
-    public Symbol(String entity, String fallback, Color color) {
-        this(entity, fallback, color, null);
-    }
-    /**
-     * Constructor.
-     * @param entity
-     * @param fallback
-     * @param color
-     * @param background
-     */
-    public Symbol(String entity, String fallback, Color color, Color background) {
-        this(entity, fallback, color, background, color, background);
-    }
-    
-    /**
-     * Constructor.
-     * @param entity
-     * @param fallback
-     * @param fg
-     * @param bg
-     * @param ofg
-     * @param obg
-     */
-    public Symbol(String entity, String fallback, Color fg, Color bg, Color ofg, Color obg) {
-        this(EntityTester.get().getRenderableEntity(entity, fallback),fg, bg, ofg, obg);
     }
     
     public String getEntity() {

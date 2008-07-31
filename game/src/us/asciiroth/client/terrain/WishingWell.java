@@ -52,7 +52,7 @@ public class WishingWell extends AbstractTerrain {
      */
     public WishingWell(Terrain terrain, State state) {
         super("Well", PENETRABLE, 
-            new Symbol("&#8578;", "&copy;", 
+            new Symbol("&#8578;", 
                 OCEAN, terrain.getSymbol().getBackground(false), 
                 OCEAN, terrain.getSymbol().getBackground(true)));
         this.terrain = terrain;

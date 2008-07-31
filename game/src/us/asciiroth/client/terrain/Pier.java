@@ -31,7 +31,7 @@ public class Pier extends AbstractTerrain {
     
     /** Constructor. */
     private Pier() {
-        super("Pier", (TRAVERSABLE | PENETRABLE), new Symbol("&#160", NONE, PIER));
+        super("Pier", (TRAVERSABLE | PENETRABLE), new Symbol("&#160;", NONE, PIER));
     }
     /** Type serializer. */
     public static final Serializer<Pier> SERIALIZER = new TypeOnlySerializer<Pier>() {

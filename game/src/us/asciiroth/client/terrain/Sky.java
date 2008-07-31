@@ -31,7 +31,7 @@ public class Sky extends AbstractTerrain {
 
     private Sky() {
         super("Sky", (ETHEREAL | PENETRABLE), 
-            new Symbol("&#160", NONE, SKYBLUE));
+            new Symbol("&#160;", NONE, SKYBLUE));
     }
     /** Type serializer. */
     public static final Serializer<Sky> SERIALIZER = new TypeOnlySerializer<Sky>() {

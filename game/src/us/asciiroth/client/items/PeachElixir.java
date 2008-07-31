@@ -32,7 +32,7 @@ public class PeachElixir extends AbstractItem {
     
     /** Constructor. */
     public PeachElixir() {
-        super("Peach Elixir", 0, new Symbol("&iexcl;", "i",  Color.PEACHPUFF, null, Color.LIGHTSALMON, null));
+        super("Peach Elixir", 0, new Symbol("&iexcl;", Color.PEACHPUFF, null, Color.LIGHTSALMON, null));
     }
     @Override
     public void onUse(Event event) {

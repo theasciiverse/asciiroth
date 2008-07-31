@@ -57,7 +57,7 @@ public class Shooter extends AbstractTerrain implements Animated, ColorListener 
      */
     private Shooter(Item ammo, Direction direction, Color color, State state) {
         super("Shooter", 0, color, 
-            new Symbol("&#8903;", "&#9641;", SALMON, NEARBLACK, SALMON, BUILDING_WALL));
+            new Symbol("&#8903;", SALMON, NEARBLACK, SALMON, BUILDING_WALL));
         if (state == null) {
             throw new RuntimeException("Shooter created without a state");
         }

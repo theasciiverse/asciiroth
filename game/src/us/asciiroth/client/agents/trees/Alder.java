@@ -26,7 +26,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Alder extends Tree {
     /** Constructor. */
     private Alder() {
-        super("Alder Tree", new Symbol("&upsih;", "Y", FOREST));
+        super("Alder Tree", new Symbol("&upsih;", FOREST));
     }
     /** Type serializer. */
     public static final Serializer<Alder> SERIALIZER = new TypeOnlySerializer<Alder>() {

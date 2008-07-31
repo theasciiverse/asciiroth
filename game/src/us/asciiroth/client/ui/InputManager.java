@@ -112,8 +112,8 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     private static final int KEY_F3              = 114; // save
     /// private static final int KEY_F4              = 115;
     private static final int KEY_F5              = 116; // main menu
-    // private static final int KEY_F6              = 117;
-    // private static final int KEY_F7              = 118;
+    private static final int KEY_F6              = 117;
+    private static final int KEY_F7              = 118;
     // private static final int KEY_F8              = 119;
     // private static final int KEY_F9              = 120;
     private static final int KEY_F10             = 121; // save & quit
@@ -344,6 +344,12 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
             return;
         case KEY_F5:
             Game.get().mainMenu();
+            return;
+        case KEY_F6:
+            Game.get().fixMe();
+            return;
+        case KEY_F7:
+            DialogManager.get().push(FontSpec.class);
             return;
         case KEY_F10:
             Game.get().saveGameAndQuit();

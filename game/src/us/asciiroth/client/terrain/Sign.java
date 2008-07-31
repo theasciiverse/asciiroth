@@ -39,7 +39,7 @@ public class Sign extends Decorator {
     private String message;
     
     public Sign(Terrain terrain, String message) {
-        super(terrain, "Sign", 0, NONE, new Symbol("&#9768;", "&plusmn;", 
+        super(terrain, "Sign", 0, NONE, new Symbol("&#9768;", 
             WHITE, terrain.getSymbol().getBackground(false), 
             BLACK, terrain.getSymbol().getBackground(true)));
         this.message = message;

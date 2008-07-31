@@ -30,7 +30,7 @@ public class Bushes extends AbstractTerrain {
     
     /** Constructor. */
     private Bushes() {
-        super("Bushes", (PENETRABLE | TRAVERSABLE), new Symbol("&#160", NONE, BUSHES));
+        super("Bushes", (PENETRABLE | TRAVERSABLE), new Symbol("&#160;", NONE, BUSHES));
     }
     /** Type serializer. */
     public static final Serializer<Bushes> SERIALIZER = new TypeOnlySerializer<Bushes>() {

@@ -28,9 +28,49 @@
 		<when-property-is name="persistType" value="memory"/>
 	</replace-with>
 
-	<!-- For daily work, this much improves compile time.--> 
+	<!-- For daily work, this much improves compile time.  
 	<set-property name="user.agent" value="safari"/>
 	<set-property name="persistType" value="air"/>
+	-->
+
+	<define-property name="fontFallbacks" 
+		values="none,ie,opera,geckoLinux"/>
+	
+	<property-provider name="fontFallbacks"><![CDATA[
+		var ua = window.navigator.userAgent.toLowerCase();
+		if (ua.indexOf("msie") != -1) {
+			return "ie";
+		} else if (ua.indexOf("opera") != -1) {
+			return "opera";
+		} else if (ua.indexOf("gecko") != -1 && ua.indexOf("linux") != -1) {
+			return "geckoLinux";
+		} else if (window.runtime && ua.indexOf("linux") != -1) {
+			return "airLinux";
+		}
+		return "none";
+	]]></property-provider>
+	
+	<replace-with class="us.asciiroth.client.core.NoEntityFallbacks">
+		<when-type-is class="us.asciiroth.client.core.EntityFallbacks"/>
+		<when-property-is name="fontFallbacks" value="none"/>
+	</replace-with>
+	<replace-with class="us.asciiroth.client.core.IEEntityFallbacks">
+		<when-type-is class="us.asciiroth.client.core.EntityFallbacks"/>
+		<when-property-is name="fontFallbacks" value="ie"/>
+	</replace-with>
+	<replace-with class="us.asciiroth.client.core.OperaEntityFallbacks">
+		<when-type-is class="us.asciiroth.client.core.EntityFallbacks"/>
+		<when-property-is name="fontFallbacks" value="opera"/>
+	</replace-with>
+	<replace-with class="us.asciiroth.client.core.GeckoLinuxEntityFallbacks">
+		<when-type-is class="us.asciiroth.client.core.EntityFallbacks"/>
+		<when-property-is name="fontFallbacks" value="geckoLinux"/>
+	</replace-with>
+	<!-- Has really bad font support. Still alpha. -->
+	<replace-with class="us.asciiroth.client.core.airLinuxEntityFallbacks">
+		<when-type-is class="us.asciiroth.client.core.EntityFallbacks"/>
+		<when-property-is name="fontFallbacks" value="airLinux"/>
+	</replace-with>
 	
 	<entry-point class="us.asciiroth.client.Launch"/>
 </module>

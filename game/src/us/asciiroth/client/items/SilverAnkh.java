@@ -32,7 +32,7 @@ public class SilverAnkh extends AbstractItem {
     public SilverAnkh() {
         // It has to be a little dark than silver to be seen outside..
         super("Silver Ankh", 0, NONE, 
-            new Symbol("&#9765;", "&rho;", SILVER, null, BUILDING_WALL, null));
+            new Symbol("&#9765;", SILVER, null, BUILDING_WALL, null));
     }
     /** Type serializer. */
     public static final Serializer<SilverAnkh> SERIALIZER = new TypeOnlySerializer<SilverAnkh>() {

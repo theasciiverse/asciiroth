@@ -30,9 +30,9 @@ import com.google.gwt.user.client.Command;
 public class EuclideanTransporter extends AbstractTerrain implements Animated {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
-        new Symbol("&otimes;", "&oplus;", RED, null, RED, BUILDING_FLOOR),
+        new Symbol("&otimes;", RED, null, RED, BUILDING_FLOOR),
         new Symbol("&oplus;", RED, null, RED, BUILDING_FLOOR),
-        new Symbol("&otimes;", "&oplus;", BLUE, null, BLUE, BUILDING_FLOOR),
+        new Symbol("&otimes;", BLUE, null, BLUE, BUILDING_FLOOR),
         new Symbol("&oplus;", BLUE, null, BLUE, BUILDING_FLOOR)
     };
     

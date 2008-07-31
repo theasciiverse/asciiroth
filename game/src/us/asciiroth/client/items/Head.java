@@ -37,7 +37,7 @@ public class Head extends AbstractItem {
      * @param name
      */
     public Head(String name) {
-        super(name+" Head", MEAT, new Symbol("&#9787;", "&ouml;", WHITE, null, BLACK, null));
+        super(name+" Head", MEAT, new Symbol("&#9787;", WHITE, null, BLACK, null));
         this.name = name;
     }
     @Override

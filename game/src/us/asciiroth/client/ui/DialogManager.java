@@ -86,6 +86,8 @@ public class DialogManager implements PopupListener {
                 confirmSaveDialog = new ConfirmSaveDialog();
             }
             push(confirmSaveDialog);
+        } else if (FontSpec.class == c) {
+            push(new FontSpec());
         }
     }
     public void push(PopupPanel dialog) {

@@ -34,7 +34,7 @@ public class KelpSmoothie extends AbstractItem {
      * Constructor.
      */
     public KelpSmoothie() {
-        super("Kelp Smoothie", 0, new Symbol("&iexcl;", "i", CHARTREUSE));
+        super("Kelp Smoothie", 0, new Symbol("&iexcl;", CHARTREUSE));
     }
     @Override
     public void onUse(Event event) {
