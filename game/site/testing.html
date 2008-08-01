@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <title>Asciiroth Testing</title>
+  <meta name="generator" content="Amaya, see http://www.w3.org/Amaya/" />
+  <style type="text/css">
+
+.na { background-color: silver; }
+.pass { background-color: lightgreen; }</style>
+</head>
+
+<body>
+<h3>Current Asciiroth Status</h3>
+
+<p>My current assessment of just how "cross-browser" (and cross operating
+system) Asciiroth is. Please note that cross-browser support isn't a key goal
+for me: my bottom line is Firefox 3 and Adobe AIR. I don't have a Mac
+available to test on.</p>
+
+<table border="1" style="width: 100%">
+  <caption></caption>
+  <tbody>
+    <tr>
+      <td></td>
+      <td></td>
+      <td>Display</td>
+      <td>Persistence</td>
+      <td>Keyboard</td>
+      <td>Fonts</td>
+      <td>Performance</td>
+    </tr>
+    <tr>
+      <td>Windows</td>
+      <td>IE</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass (1)</td>
+      <td>Terrible</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><strong>Firefox 3</strong></td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>Safari</td>
+      <td class="pass">Pass</td>
+      <td>Fail (2)</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><strong>AIR</strong></td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>Opera</td>
+      <td class="pass">Pass</td>
+      <td>Fail (2)</td>
+      <td class="pass">Pass (4)</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass (6)</td>
+    </tr>
+    <tr>
+      <td>Mac</td>
+      <td>IE</td>
+      <td class="na"> </td>
+      <td class="na"> </td>
+      <td class="na"> </td>
+      <td class="na"> </td>
+      <td class="na"> </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>Firefox 3</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>Safari</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>AIR</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>Opera</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Linux (RHEL4)</td>
+      <td>IE</td>
+      <td class="na"> </td>
+      <td class="na"> </td>
+      <td class="na"> </td>
+      <td class="na"> </td>
+      <td class="na"> </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><strong>Firefox 2</strong></td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass (4)</td>
+      <td class="pass">Pass (3)</td>
+      <td class="pass">Pass</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>Safari</td>
+      <td class="na"></td>
+      <td class="na"></td>
+      <td class="na"></td>
+      <td class="na"></td>
+      <td class="na"></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>AIR</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
+      <td>Terrible (5)</td>
+      <td class="pass">Pass</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>Opera</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>(1) A lot symbols have to be replaced; IE's Unicode font support is
+poor.</p>
+
+<p>(2) No Gears support, no other replacement currently available. WHAT 5
+support?</p>
+
+<p>(3) One symbol, a flower, doesn't work and has to fall back.</p>
+
+<p>(4) Repeat key doesn't work. </p>
+
+<p>(5) Many symbols not present, will have to create fallback class for
+AirLinux, more extensive even than IE. </p>
+
+<p>(6) Slow to load scripts, but then runs fine.</p>
+</body>
+</html>

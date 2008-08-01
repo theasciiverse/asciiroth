@@ -180,10 +180,20 @@ public class MessageManager extends Timer implements GameListener, MessageListen
                 return false;
             }
         }
+        // This is a little better, but more often runs through all the
+        // possible positioners. More would be better. Okay for now.
+        Cell current = hasBoard.getBoard().getCurrentCell();
+        for (Cell cell : current.getAdjacentCells(null)) {
+            if (panel.overlaps(cell.getTd())) {
+                return false;
+            }
+        }
+        /*
         Element td = hasBoard.getBoard().getCurrentCell().getTd();
         if (panel.overlaps(td)) {
             return false;
         }
+        */
         // Does it extend off the page? The panel's left is not less than 5 and 
         // it's top plus its height (and padding) are not greater than the window's height
         int bottom = (panel.getAbsoluteTop() + panel.getOffsetHeight() + 5);
@@ -197,11 +207,11 @@ public class MessageManager extends Timer implements GameListener, MessageListen
         for (int i=0; i < POSITIONS.length; i++) {
             POSITIONS[i].position(panel);
             if (positionDoesNotOverlap(panel)) {
-                // Log.get().debug(i + ": " + panel.label.getHTML().substring(0,10));
+                Log.get().debug(i + ": " + panel.label.getHTML().substring(0,10));
                 return;
             }
         }
-        // Log.get().debug("x: " + panel.label.getHTML().substring(0,10));
+        Log.get().debug("x: " + panel.label.getHTML().substring(0,10));
     }
     
     private interface Positioner {
