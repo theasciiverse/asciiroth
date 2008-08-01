@@ -20,9 +20,14 @@
 		<when-property-is name="editorPersistType" value="memory"/>
 	</replace-with>
 	
-	<!-- For daily work, this much improves compile time. --> 
-	<set-property name="user.agent" value="safari"/>
-	<set-property name="editorPersistType" value="air"/>
+	<!-- This is the only supported version... --> 
+	<set-property name="user.agent" 		value="safari"/>
+	<set-property name="editorPersistType" 	value="air"/>
+	<set-property name="os" 				value="win"/>
+	<replace-with class="us.asciiroth.client.core.NoEntityFallbacks">
+		<when-type-is class="us.asciiroth.client.core.EntityFallbacks"/>
+		<when-property-is name="user.agent" value="safari"/>
+	</replace-with>
 	
-	<entry-point class='us.asciiroth.editor.client.Launch'/>
+	<entry-point class="us.asciiroth.editor.client.Launch"/>
 </module>

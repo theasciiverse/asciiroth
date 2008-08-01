@@ -24,12 +24,15 @@
             <fileset dir="${asciiroth.dir}/${app.dir}/us.asciiroth.Launch"/>
         </copy>
     </target>
-    
+	
     <target name="dist" depends="compile, pre-dist, stamp, air">
         <!-- Copy over editor-specific site docs to site dist. -->
         <copy todir="${asciiroth.dir}/${dist.dir}">
             <fileset dir="${site.dir}"/>
         </copy>
+    	<!-- Delete the un-AIR'ed version before copying over. -->
+    	<delete dir="${dist.dir}/app/${app.entry.class}"/>
+    	
         <!-- Now copy the editor code into the site dist. -->
         <copy todir="${asciiroth.dir}/${dist.dir}">
             <fileset dir="${dist.dir}"/>
