@@ -207,11 +207,11 @@ public class MessageManager extends Timer implements GameListener, MessageListen
         for (int i=0; i < POSITIONS.length; i++) {
             POSITIONS[i].position(panel);
             if (positionDoesNotOverlap(panel)) {
-                Log.get().debug(i + ": " + panel.label.getHTML().substring(0,10));
+                // Log.get().debug(i + ": " + panel.label.getHTML().substring(0,10));
                 return;
             }
         }
-        Log.get().debug("x: " + panel.label.getHTML().substring(0,10));
+        // Log.get().debug("x: " + panel.label.getHTML().substring(0,10));
     }
     
     private interface Positioner {

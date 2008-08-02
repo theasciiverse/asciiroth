@@ -98,7 +98,9 @@ public class DialogManager implements PopupListener {
         }
         if (stack.size() == 1) {
             Util.setOpacity(layout, 0.6);
-            Events.get().fireGamePaused();
+            if (!(dialog instanceof LoadingDialog)) {
+                Events.get().fireGamePaused();    
+            }
         }
     }
     /**

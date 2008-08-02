@@ -74,6 +74,7 @@ public class CellMessagePanel extends CellPanel {
     public void hide() {
         this.td = null;
         label.setHTML("");
+        messages.clear();
         super.hide();
     }
     public void display(final int left, final int top) {

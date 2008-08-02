@@ -255,7 +255,6 @@ public class Game implements HasBoard {
             public void run() {
                 if (!board.hasNonTransientEffect()) {
                     this.cancel();
-                    
                     // Save current board, all unsaved boards, and the player's state.
                     Map<String, String> boards = new HashMap<String, String>();
                     boards.putAll(player.getUnsavedMaps());
@@ -268,7 +267,7 @@ public class Game implements HasBoard {
 
                     // Should be safe, we've copied everything over.
                     player.getUnsavedMaps().clear();
-                }
+                }                
             }
         };
         loadingTimer.scheduleRepeating(100);
@@ -458,6 +457,7 @@ public class Game implements HasBoard {
         landWithoutEvents();
         Cell current = board.getCurrentCell();
         if (current != null) { // which is the case when using the map editor...
+            Events.get().fireGameResumed();
             Event event = Game.get().createEvent();
             for (Cell adj : current.getAdjacentCells(null)) {
                 adj.getTerrain().onAdjacentTo(event, current);    
@@ -675,11 +675,13 @@ public class Game implements HasBoard {
             return;
         }
         Events.get().fireHideAllMessages();
+        DialogManager.get().push(LoadingDialog.class);
         loadingTimer = new Timer() {
             @Override
             public void run() {
                 if (!board.hasNonTransientEffect()) {
                     this.cancel();
+                    Events.get().fireGamePaused();
                     String json = boardWriter.write(board, true);
                     player.getUnsavedMaps().put(player.getBoardID(), json);
                     
@@ -687,7 +689,7 @@ public class Game implements HasBoard {
                     player.setStartXY(x, y);
 
                     loadBoard(player, LAND_PLAYER);
-                }
+                }                
             }
         };
         loadingTimer.scheduleRepeating(100);
@@ -713,6 +715,7 @@ public class Game implements HasBoard {
                 public void run() {
                     if (!board.hasNonTransientEffect()) {
                         this.cancel();
+                        Events.get().fireGamePaused();
                         String json = boardWriter.write(board, true);
                         player.getUnsavedMaps().put(player.getBoardID(), json);
                         
@@ -738,13 +741,13 @@ public class Game implements HasBoard {
                             player.setStartXY(Board.COLUMNS-1, y);
                             loadBoard(player, LAND_PLAYER);
                         }
-                    }
+                    }                    
                 }
             };
             loadingTimer.scheduleRepeating(100);
         }
     }
-
+    
     /**
      * When enabled for debugging, fixes the player so you can continue playing.
      */

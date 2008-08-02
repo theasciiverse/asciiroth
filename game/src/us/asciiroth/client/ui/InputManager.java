@@ -128,22 +128,18 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
         super();
         this.charCode = -1;
         setStyleName("n-inputManager");
-        timer = new Timer() {
-            @Override
-            public void run() {
-                setFocus(true);
-            }
-        };
+        timer = new Timer() { @Override public void run() { setFocus(true); } };
         sinkEvents( Event.ONKEYDOWN | Event.ONKEYPRESS ); 
         RootPanel.get().add(this);
 	}
-	
+
     private Timer timer;
     private int charCode;
     private boolean isSpecialCommand;
     private boolean isThrowCommand;
     private boolean limitedToGameCommands;
-    
+    private boolean processed;
+
     public void onGamePaused() {
         timer.cancel();
     }
@@ -161,6 +157,8 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
 	 * to provide a simple, mouse-based interface for novice users
 	 */
     public void onMouseDown(Element td, Cell cell, boolean shifted) {
+        // Timer? Could do it periodically till mouseup...
+        
         Events.get().fireClearCurrentCell();
         clearActionBuffer();
         us.asciiroth.client.core.Event e = Game.get().createEvent();
@@ -200,33 +198,36 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     @Override
 	public void onBrowserEvent(Event event) {
         // Capture key on keydown because that's most reliable, and process action on keypress
-        // because that's the only event that reliably repeats.
+        // because that's the only event that reliably repeats. However, the way that escape 
+        // works, with the event previewing going on, keypress events have to be avoided when
+        // that's the key. Just don't touch it 'cause it's all magic...
         
-        // This works, but when crossing the board, you can move before it's loaded, with
-        // bad consequences. But this is hopeful.
+        // On the normal keyboard, shift seemed to work better because control with AIR/Safari
+        // led to odd side effects. However when you use the number pad, the numbers change 
+        // when you press shift, you don't get the same charCode. So there, the control key is
+        // necessary. Opera doesn't recognize the keys on the keypad as being 
+        // any different at all, so no numpad support for Opera.
         
-        event.preventDefault();
+        int currentCharCode = event.getKeyCode();
         
-        if (event.getTypeInt() == Event.ONKEYDOWN) {
-            this.charCode = event.getKeyCode();
-            // On the normal keyboard, shift seemed to work better because control with AIR/Safari
-            // led to odd side effects. However when you use the number pad, the numbers change 
-            // when you press shift, you don't get the same charCode. So there, the control key is
-            // necessary. Opera doesn't recognize the keys on the keypad as being 
-            // any different at all, so no numpad support for Opera.
-            this.isSpecialCommand = event.getShiftKey() || event.getCtrlKey();
-            // Log.get().debug("Special:",isSpecialCommand?"true":"false","KeyCode:",Integer.toString(charCode));
-            
-        } else if (event.getTypeInt() == Event.ONKEYPRESS) {
+        switch(event.getTypeInt()) {
+        case Event.ONKEYDOWN:
+            charCode = currentCharCode;
+            isSpecialCommand = event.getShiftKey() || event.getCtrlKey();
             processed = false;
+            break;
+        case Event.ONKEYPRESS:
+            if (currentCharCode != InputManager.KEY_ESC) {
+                event.preventDefault();
+                processed = false;
+            }
+            break;
         }
 	}
     
     public void clearActionBuffer() {
         processed = true;
     }
-
-    private boolean processed = false;
     
     public void processNextAction() {
         if (!processed) {

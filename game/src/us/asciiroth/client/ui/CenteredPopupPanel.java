@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.ui;
 
+import us.asciiroth.client.core.Game;
+
 import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.HorizontalPanel;
@@ -38,7 +40,15 @@ public abstract class CenteredPopupPanel extends PopupPanel {
      * Constructor.
      */
     protected CenteredPopupPanel() {
-        super(true, true);
+        this(true, true);
+    }
+    /**
+     * Constructor.
+     * @param autoHide
+     * @param modal
+     */
+    protected CenteredPopupPanel(boolean autoHide, boolean modal) {
+        super(autoHide, modal);
         setStyleName("n-dialog");
         panel = new VerticalPanel();
         panel.setSpacing(0);
