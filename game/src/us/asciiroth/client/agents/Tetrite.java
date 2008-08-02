@@ -90,8 +90,8 @@ public class Tetrite extends AbstractAnimatedAgent {
             i--;
         }
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick % 5 == 0) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame % 5 == 0) {
             Game.get().agentMove(cell, this, TARGETING);
         }
     }

@@ -49,8 +49,8 @@ public class Hit extends AbstractPiece implements Animated, Effect {
     public boolean randomSeed() {
     	return false;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick == 0) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame == 0) {
             Events.get().fireRerender(cell, agent, getSymbol());
         } else {
             cell.getEffects().remove(this);

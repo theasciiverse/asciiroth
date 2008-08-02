@@ -67,8 +67,8 @@ public class Teleporter extends AbstractTerrain implements Animated {
     public boolean randomSeed() {
     	return true;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        Events.get().fireRerender(cell, this, SYMBOLS[(int)tick % 4]);
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        Events.get().fireRerender(cell, this, SYMBOLS[(int)frame % 4]);
     }
     
     /** Type serializer. */

@@ -57,10 +57,10 @@ public class HelmOfTheAsciiroth extends AbstractItem implements Animated {
     public boolean randomSeed() {
     	return true;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
         boolean outside = ctx.getBoard().isOutside();
         Color bg = cell.getTerrain().getSymbol().getBackground(outside);
-        Color nbg = Util.oscillate(bg, Color.GREEN, 10, tick);
+        Color nbg = Util.oscillate(bg, Color.GREEN, 10, frame);
         Symbol s = new Symbol(symbol.getEntity(), symbol.getColor(false), nbg, symbol.getColor(true), nbg);
         Events.get().fireRerender(cell, this, s);
     }

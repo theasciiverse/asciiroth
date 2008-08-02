@@ -72,8 +72,8 @@ public class Pusher extends AbstractAgent implements Animated, ColorListener {
     public boolean randomSeed() {
         return false;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (state.isOn() && (tick%6==0)) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (state.isOn() && (frame%6==0)) {
             Event event = Game.get().createEvent();
             Game.get().agentMove(event, cell, this, direction);
         }

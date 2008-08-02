@@ -55,9 +55,9 @@ public class Smash implements Animated, Effect {
     public boolean not(int flag) {
         return true;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick < 5) {
-            Events.get().fireRerender(cell, this, SYMBOLS[tick]);
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame < 5) {
+            Events.get().fireRerender(cell, this, SYMBOLS[frame]);
         } else {
             cell.getEffects().remove(this);
         }

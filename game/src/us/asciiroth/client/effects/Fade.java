@@ -75,15 +75,15 @@ public class Fade implements Animated, Effect {
     public boolean not(int flag) {
         return true;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
         boolean outside = ctx.getBoard().isOutside();
         Color bg = cell.getTerrain().getSymbol().getBackground(outside);
         if (bg == null) {
             bg = BLACK;
         }
-        Color fg = Util.oscillate(bg, symbol.getColor(outside), 10, tick);
+        Color fg = Util.oscillate(bg, symbol.getColor(outside), 10, frame);
         
-        if (tick < 10) {
+        if (frame < 10) {
             // The reason we have to assign back to symbol is that the teleporter
             // is also part of the animation and it's looking at getSymbol() when
             // rendering the fade, right in the same loop. If getSymbol() doesn't

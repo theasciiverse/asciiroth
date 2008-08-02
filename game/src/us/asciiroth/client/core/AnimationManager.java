@@ -73,7 +73,7 @@ public class AnimationManager extends Timer implements GameListener {
                 List<AnimationProxy> animated = evt.getBoard().getAnimated();
                 // Walk backwards, as animations can remove themselves from the board.
                 for (int i = (animated.size()-1); i >= 0; i--) {
-                    animated.get(i).tick(evt);
+                    animated.get(i).frame(evt);
                 }
                 Events.get().fireHandleModalMessage();
             }

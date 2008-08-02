@@ -46,9 +46,9 @@ public class Fountain extends AbstractTerrain implements Animated {
     public boolean randomSeed() {
     	return true;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick%3==0) { // So it's 3, 6, 9, 12, 15
-            Events.get().fireRerender(cell, this, SYMBOLS[(tick %15)/3]);    
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame%3==0) { // So it's 3, 6, 9, 12, 15
+            Events.get().fireRerender(cell, this, SYMBOLS[(frame %15)/3]);    
         }
     }
     /** Type serializer. */

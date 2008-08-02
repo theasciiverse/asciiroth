@@ -63,9 +63,9 @@ public class Open implements Animated, Effect {
     public boolean not(int flag) {
         return true;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick < 15) {
-            int i = (int)(tick/5);
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame < 15) {
+            int i = (int)(frame/5);
             Events.get().fireRerender(cell, this, SYMBOLS[i]);
         } else {
             command.execute();

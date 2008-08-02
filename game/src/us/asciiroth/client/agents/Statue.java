@@ -79,9 +79,9 @@ public class Statue extends AgentProxy implements ColorListener {
     	return false;
     }
     @Override
-    public void onTick(Context ctx, Cell cell, int tick) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
     	if (is(PLAYER)) {
-    		super.onTick(ctx, cell, tick);
+    		super.onFrame(ctx, cell, frame);
     	}
     }
     /**

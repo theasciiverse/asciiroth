@@ -81,8 +81,8 @@ public class Shooter extends AbstractTerrain implements Animated, ColorListener 
     public boolean randomSeed() {
     	return true;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick % 5 == 0 && state.isOn()) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame % 5 == 0 && state.isOn()) {
             Direction dir = (direction == Direction.NONE) ? 
                 TerrainUtils.getRandomDirection(Direction.getAdjacentDirections()) : direction;
             Game.get().shoot(Game.get().createEvent(), cell, this, this.ammo, dir);

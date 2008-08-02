@@ -32,8 +32,8 @@ public class KillerBee extends AbstractAnimatedAgent {
         super("Killer Bee", (FLIER | ORGANIC), color, 
             CombatStats.KILLER_BEE_CTBH, new Symbol("a", GOLD));
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick % 3 == 0) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame % 3 == 0) {
             Game.get().agentMove(cell, this, TARGETING);
         }
     }

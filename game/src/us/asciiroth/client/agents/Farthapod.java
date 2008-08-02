@@ -34,8 +34,8 @@ public class Farthapod extends AbstractAnimatedAgent {
         super("Farthapod", (CARNIVORE | ORGANIC), color, CombatStats.FARTHAPOD_CTBH, 
             new Symbol("&curren;", SILVER, null, DARKSLATEBLUE, null));
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick % 5 == 0) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame % 5 == 0) {
             Game.get().agentMove(cell, this, TARGETING);
         }
     }

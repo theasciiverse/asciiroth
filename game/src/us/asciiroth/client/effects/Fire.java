@@ -67,13 +67,13 @@ public class Fire extends AbstractPiece implements Animated, Effect {
     public boolean randomSeed() {
     	return false;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
         Agent agent = cell.getAgent();
-        if (tick < 5) {
+        if (frame < 5) {
             if (agent != null && agent.not(FIRE_RESISTANT)) {
                 Game.get().damage(cell, agent, CombatStats.FIRE_DAMAGE);
             }
-            Events.get().fireRerender(cell, this, SYMBOLS[tick%4]);
+            Events.get().fireRerender(cell, this, SYMBOLS[frame%4]);
         } else {
             cell.getEffects().remove(this);
             // Fire causes some further changes to terrain.

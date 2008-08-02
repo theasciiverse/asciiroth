@@ -27,22 +27,22 @@ import us.asciiroth.client.terrain.Wall;
 
 /**
  * A decorator that fires a color event periodically (you can specify
- * how fast in ticks). This would be used to open close doors or the 
+ * how fast in frames). This would be used to open close doors or the 
  * like as part of a puzzle or challenge.
  */
 public class Timer extends Decorator implements Animated {
 
-    private final int ticks;
+    private final int frames;
     
-    public Timer(Terrain terrain, Color color, int ticks) {
+    public Timer(Terrain terrain, Color color, int frames) {
         super(terrain, 0, color);
-        if (ticks <= 0) {
+        if (frames <= 0) {
             throw new RuntimeException("Ticks must be positive");
         }
-        this.ticks = ticks;
+        this.frames = frames;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick%ticks==0) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame%frames==0) {
             ctx.getBoard().fireColorEvent(ctx, color, cell);
         }
     }
@@ -50,7 +50,7 @@ public class Timer extends Decorator implements Animated {
         return false;
     }
     public Terrain proxy(Terrain terrain) {
-        return new Timer(terrain, color, ticks);
+        return new Timer(terrain, color, frames);
     }
 
     public static final Serializer<Timer> SERIALIZER = new BaseSerializer<Timer>() {
@@ -65,10 +65,10 @@ public class Timer extends Decorator implements Animated {
         }
         public String store(Timer t) {
             return Util.format("Timer|{0}|{1}|{2}", 
-                esc(t.terrain), t.color.getName(), Integer.toString(t.ticks));
+                esc(t.terrain), t.color.getName(), Integer.toString(t.frames));
         }
         public String template(String type) {
-            return "Timer|{terrain}|{color}|{ticks}";
+            return "Timer|{terrain}|{color}|{frames}";
         }
     };
 }

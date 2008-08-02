@@ -66,10 +66,10 @@ public class Cephalid extends AbstractAnimatedAgent {
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         AgentUtils.turnToStone(agentLoc, agent, color);
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick % 5 == 0) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame % 5 == 0) {
             Game.get().agentMove(cell, this, MOVE_TARGETING);
-        } else if (tick % 7 == 0) {
+        } else if (frame % 7 == 0) {
             // Smart enough to stop shooting when player is holding mirror shield.
             if (!(ctx.getPlayer().getBag().getSelected() instanceof MirrorShield)) {
                 Game.get().shoot(cell, this, stoneray, SHOOT_TARGETING);    

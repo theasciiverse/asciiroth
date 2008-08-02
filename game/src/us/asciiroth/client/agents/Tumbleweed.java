@@ -59,8 +59,8 @@ public class Tumbleweed extends AbstractAnimatedAgent {
         }
     }
     
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick%20==0) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame%20==0) {
             // Need to test this first because findPathInDirection will automatically try and
             // compensate for the board edge by finding a direction going sideways along it, 
             // and that's not how we want to adjust in this situation.

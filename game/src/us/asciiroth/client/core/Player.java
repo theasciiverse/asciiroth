@@ -190,7 +190,7 @@ public class Player implements Agent, Animated {
     public boolean randomSeed() {
     	return false;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
         // While damage count down is positive, decrement and then at zero, re-render
         if (damageCountDown > 0 && --damageCountDown == 0) {
             Events.get().fireRerender(cell, this, getSymbol());

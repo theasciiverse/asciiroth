@@ -51,10 +51,10 @@ public class TerminusEst extends AbstractItem implements Animated {
     public boolean randomSeed() {
     	return true;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
         Color color = (!cell.getBoard().isOutside()) ?
-            Util.oscillate(RED, ORANGE, 8, tick) :
-            Util.oscillate(DARKRED, DARKORANGE, 8, tick);
+            Util.oscillate(RED, ORANGE, 8, frame) :
+            Util.oscillate(DARKRED, DARKORANGE, 8, frame);
         Symbol s = new Symbol(symbol.getEntity(), color);
         Events.get().fireRerender(cell, this, s);
     }

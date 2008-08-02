@@ -82,13 +82,13 @@ public class Asciiroth extends AbstractAnimatedAgent implements ColorListener {
         this.agent = agent;
         this.agentray = new Agentray(agent);
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick % 4 == 0) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame % 4 == 0) {
             Game.get().agentMove(cell, this, MOVE_TARGETING);            
-        } else if (tick % 11 == 0){
+        } else if (frame % 11 == 0){
             Game.get().shoot(cell, this, weakray, FIRING_TARGETING);
         } else {
-            Events.get().fireRerender(cell, this, SYMBOLS[tick%3]);
+            Events.get().fireRerender(cell, this, SYMBOLS[frame%3]);
         }
     }
     @Override

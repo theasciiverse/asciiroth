@@ -112,7 +112,7 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
     public boolean randomSeed() {
     	return false;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
         Event e = Game.get().createEvent();
         Cell next = cell.getAdjacentCell(direction);
         if (next != null) {

@@ -125,9 +125,9 @@ public class Corvid extends AbstractAnimatedAgent {
         }
         event.getBoard().fireColorEvent(event, color, agentLoc);
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        Events.get().fireRerender(cell, this, SYMBOLS[tick%2]);
-        if (tick%3 == 0) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        Events.get().fireRerender(cell, this, SYMBOLS[frame%2]);
+        if (frame%3 == 0) {
             if (item == null) {
                 Game.get().agentMove(cell, this, stealing);
             } else {

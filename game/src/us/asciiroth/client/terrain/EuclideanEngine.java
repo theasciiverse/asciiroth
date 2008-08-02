@@ -84,9 +84,9 @@ public class EuclideanEngine extends AbstractTerrain implements Animated {
     public boolean randomSeed() {
     	return true;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
         if (state.isOn()) {
-            Events.get().fireRerender(cell, this, SYMBOLS[tick%3]);
+            Events.get().fireRerender(cell, this, SYMBOLS[frame%3]);
         }
     }
     

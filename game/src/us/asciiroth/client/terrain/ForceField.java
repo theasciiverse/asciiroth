@@ -82,14 +82,14 @@ public class ForceField extends AbstractTerrain implements ColorListener, Animat
     public boolean randomSeed() {
     	return true;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
         if (state.isOff()) {
             return;
         }
         if (direction == Direction.NORTH) {
-            Events.get().fireRerender(cell, this, NORTH_SYMBOLS[tick%4]);        
+            Events.get().fireRerender(cell, this, NORTH_SYMBOLS[frame%4]);        
         } else {
-            Events.get().fireRerender(cell, this, EAST_SYMBOLS[tick%4]);
+            Events.get().fireRerender(cell, this, EAST_SYMBOLS[frame%4]);
         }
     }
     @Override

@@ -79,9 +79,9 @@ public class EuclideanTransporter extends AbstractTerrain implements Animated {
     public boolean randomSeed() {
     	return true;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (state.isOn() && tick%3==0) {
-            Events.get().fireRerender(cell, this, SYMBOLS[tick%4]);
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (state.isOn() && frame%3==0) {
+            Events.get().fireRerender(cell, this, SYMBOLS[frame%4]);
         }
     }
     

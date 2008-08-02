@@ -28,7 +28,7 @@ public class AnimationProxy {
     
     private int x;
     private int y;
-    private int tick;
+    private int frame;
     private Animated piece;
     
     /**
@@ -41,7 +41,7 @@ public class AnimationProxy {
         this.x = x;
         this.y = y;
         this.piece = piece;
-        this.tick = (piece.randomSeed()) ? Random.nextInt(100) : 0; 
+        this.frame = (piece.randomSeed()) ? Random.nextInt(100) : 0; 
     }
     
     /**
@@ -70,10 +70,10 @@ public class AnimationProxy {
      * Execute on animation frame, for the piece at this location.
      * @param ctx
      */
-    public void tick(Context ctx) {
+    public void frame(Context ctx) {
         Cell cell = ctx.getBoard().getCellAt(x, y);
-        piece.onTick(ctx, cell, tick);
-        tick++;
+        piece.onFrame(ctx, cell, frame);
+        frame++;
     }
     @Override
     public int hashCode() {

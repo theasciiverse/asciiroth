@@ -121,10 +121,10 @@ public class Turnstile extends AbstractTerrain implements Animated, ColorListene
     public boolean randomSeed() {
     	return true;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick % 30 == 0) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame % 30 == 0) {
             Events.get().fireRerender(cell, this, symbol);
-        } else if (tick % 15 == 0) {
+        } else if (frame % 15 == 0) {
             Events.get().fireRerender(cell, this, coloredSymbol);
         }
     }

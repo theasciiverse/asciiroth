@@ -92,8 +92,8 @@ public class Hooloovoo extends AbstractAnimatedAgent {
             event.cancel(); 
         }
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick%6 == 0) { // going to be too fast...
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame%6 == 0) { // going to be too fast...
             Game.get().agentMove(cell, this, TARGETING);    
         }
     }

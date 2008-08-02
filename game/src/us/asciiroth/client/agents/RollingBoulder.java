@@ -59,8 +59,8 @@ public class RollingBoulder extends AbstractAgent implements Animated, ColorList
             Game.get().damage(agentLoc, agent, 500);
         }
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (state.isOn() && tick % 5 == 0) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (state.isOn() && frame % 5 == 0) {
             Event event = Game.get().createEvent();
             Game.get().agentMove(event, cell, this, direction);
         }

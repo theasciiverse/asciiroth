@@ -38,14 +38,14 @@ public class Paralyzed extends AgentProxy {
     	return false;
     }
     @Override
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick <= 40) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame <= 40) {
             if (is(PLAYER)) {
-        		super.onTick(ctx, cell, tick);
+        		super.onFrame(ctx, cell, frame);
         	}
             return;
         }
-        // After 40 ticks where the agent gets no onTick method and thus
+        // After 40 frames where the agent gets no onTick method and thus
         // can't move or anything, replace Paralyzed with the original agent.
         if (is(PLAYER)) {
             ctx.getPlayer().remove(PARALYZED);

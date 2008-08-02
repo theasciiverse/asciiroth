@@ -135,8 +135,8 @@ public class FishPool extends AbstractTerrain implements Animated {
      * When off, the fish pool periodically tests to see if it should go 
      * "on". When on, after a period, it turns off and moves.
      */
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick%8 != 0) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame%8 != 0) {
             return;
         }
         boolean changeState = (state.isOn()) ?

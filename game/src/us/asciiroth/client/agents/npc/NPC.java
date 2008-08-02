@@ -107,17 +107,17 @@ public abstract class NPC extends AbstractAnimatedAgent {
         this.inQuestMsg = inQuestMsg;
         this.flag = flag;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
         if (state.isOff()) {
             if (hasColor(questColor) && 
                 AgentUtils.getDistance(cell, ctx.getBoard().getCurrentCell()) < 3 &&
                 Random.nextInt(100) < 70) {
                 Game.get().agentMove(cell, this, ENCOUNTER_TARGETING);
             } else {
-                friendlyTick(ctx, cell, tick);    
+                friendlyTick(ctx, cell, frame);    
             }
         } else {
-            hostileTick(ctx, cell, tick);
+            hostileTick(ctx, cell, frame);
         }
     }
     @Override
@@ -126,8 +126,8 @@ public abstract class NPC extends AbstractAnimatedAgent {
             Game.get().damage(agentLoc, agent, damage);    
         }
     }
-    protected void hostileTick(Context ctx, Cell cell, int tick) {}
-    protected void friendlyTick(Context ctx, Cell cell, int tick) {}
+    protected void hostileTick(Context ctx, Cell cell, int frame) {}
+    protected void friendlyTick(Context ctx, Cell cell, int frame) {}
 
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {

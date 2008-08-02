@@ -54,8 +54,8 @@ public class Rhindle extends AbstractAnimatedAgent {
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.SQUEAKY_DAMAGE);
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick % 5 == 0) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame % 5 == 0) {
             Game.get().agentMove(cell, this, TARGETING);
         }
     }

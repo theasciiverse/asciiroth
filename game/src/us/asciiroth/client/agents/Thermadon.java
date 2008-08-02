@@ -65,10 +65,10 @@ public class Thermadon extends AbstractAnimatedAgent {
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.THERMADON_DAMAGE);
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick % 15 == 0) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame % 15 == 0) {
             Game.get().shoot(cell, this, bullet, SHOOT_TARGETING);
-        } else if (tick % 7 == 0) {
+        } else if (frame % 7 == 0) {
             Game.get().agentMove(cell, this, MOVE_TARGETING);
         }
     }

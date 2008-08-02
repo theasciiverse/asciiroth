@@ -50,8 +50,8 @@ public class Chalice extends AbstractItem implements Animated {
     public boolean randomSeed() {
     	return true;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        Events.get().fireRerender(cell, this, SYMBOLS[tick%5]);
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        Events.get().fireRerender(cell, this, SYMBOLS[frame%5]);
     }
     /** Type serializer. */
     public static final Serializer<Chalice> SERIALIZER = new TypeOnlySerializer<Chalice>() {

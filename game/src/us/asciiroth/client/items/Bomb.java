@@ -48,9 +48,9 @@ public class Bomb extends AbstractItem implements Animated {
     public boolean randomSeed() {
         return false;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
         Color nfg = Util.oscillate(ctx.getBoard().isOutside() ? 
-            Color.BLACK : Color.WHITE, Color.RED, 5, tick);
+            Color.BLACK : Color.WHITE, Color.RED, 5, frame);
         Symbol s = new Symbol(symbol.getEntity(), nfg, null);
         Events.get().fireRerender(cell, this, s);
     }

@@ -55,7 +55,7 @@ public class LightningLizard extends AbstractAnimatedAgent {
     public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Game.get().damage(agentLoc, agent, CombatStats.LIGHTNING_LIZARD_DAMAGE);
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
         Game.get().agentMove(cell, this, MOVE_TARGETING);
     }
     /** Type serializer. */

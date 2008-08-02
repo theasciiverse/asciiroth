@@ -53,13 +53,13 @@ public class EnergyCloud extends AbstractPiece implements Animated, Effect {
     public boolean randomSeed() {
     	return false;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
+    public void onFrame(Context ctx, Cell cell, int frame) {
         boolean outside = ctx.getBoard().isOutside();
         Color bg = cell.getTerrain().getSymbol().getBackground(outside);
-        Color newBg = Util.oscillate(bg, symbol.getBackground(outside), 7, tick);
+        Color newBg = Util.oscillate(bg, symbol.getBackground(outside), 7, frame);
         
         Agent agent = cell.getAgent();
-        if (tick < 7) {
+        if (frame < 7) {
             this.currentSymbol = new Symbol(symbol.getEntity(), NONE, newBg);
             Events.get().fireRerender(cell, this, currentSymbol);            
             if (agent != null && agent.is(PLAYER)) {

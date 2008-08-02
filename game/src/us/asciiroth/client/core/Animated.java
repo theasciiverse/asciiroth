@@ -29,16 +29,16 @@ public interface Animated {
      * animated on the board.
      * @param ctx
      * @param cell
-     * @param tick
+     * @param frame
      */
-    public void onTick(Context ctx, Cell cell, int tick);
+    public void onFrame(Context ctx, Cell cell, int frame);
     
     /**
      * Should this animation start with a randomly seeded number as 
      * its first frame? For some animations, this can prevent all 
      * presentations of the piece on the board executing the same 
      * animation frame at the same time.
-     * @return  true if a random tick should begin the animated piece's timeline
+     * @return  true if a random frame should begin the animated piece's timeline
      */
     public boolean randomSeed();
     

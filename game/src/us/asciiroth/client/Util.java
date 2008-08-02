@@ -127,25 +127,25 @@ public class Util {
      * better ways to do this, but this works (== looks cool).
      * @param from
      * @param to
-     * @param tick
+     * @param frame
      * @return  new color
      */
-    public static Color oscillate(Color from, Color to, int rate, int tick) {
+    public static Color oscillate(Color from, Color to, int rate, int frame) {
         if (from == null) {
             from = Color.BLACK;
         }
         if (to == null) {
             from = Color.BLACK;
         }
-        int red = oscillateComponent(from.getRed(), to.getRed(), rate, tick);
-        int green = oscillateComponent(from.getGreen(), to.getGreen(), rate, tick);
-        int blue = oscillateComponent(from.getBlue(), to.getBlue(), rate, tick);
+        int red = oscillateComponent(from.getRed(), to.getRed(), rate, frame);
+        int green = oscillateComponent(from.getGreen(), to.getGreen(), rate, frame);
+        int blue = oscillateComponent(from.getBlue(), to.getBlue(), rate, frame);
         return new Color(red, green, blue);
     }
     
     // It's all magic... I have no idea what this does.
     // Trained monkeys wrote it. Don't touch it. I hate this method. 
-    private static int oscillateComponent(int start, int end, int frames, int tick) {
+    private static int oscillateComponent(int start, int end, int frames, int frame) {
         if (start == end) {
             return start;
         }/*
@@ -156,7 +156,7 @@ public class Util {
         }*/
         int diff = Math.abs(end-start);
         int steps = (int)Math.ceil(diff/frames);
-        int inc = (Math.abs((tick%(frames*2)) - frames) * steps);
+        int inc = (Math.abs((frame%(frames*2)) - frames) * steps);
         
         if (end < start) {
             int finalC = (start - inc);
@@ -170,7 +170,7 @@ public class Util {
         // Divide difference by number of steps we wish to walk
         int steps = (int)Math.ceil(diff/frames);
         // convert tick into a walk up and down the steps: abs(-n...0...n) 
-        int inc = (Math.abs((tick%(frames*2)) - frames) * steps);
+        int inc = (Math.abs((frame%(frames*2)) - frames) * steps);
         // depending on whether "higher" is really higher, add or subtract from boundary value
         if (lower<higher) {
             int finalC = lower + inc;
@@ -227,7 +227,7 @@ public class Util {
     /**
      * Render the symbol for a piece. This would be the fourth way this happens, always in a span, too.
      * @param piece
-     * @return  an HTML string rendering the terrain with a tick if it has been augmented
+     * @return  an HTML string rendering the terrain with a frame if it has been augmented
      */
     public static String renderSymbolForInstancePalette(Piece piece) {
         Symbol symbol = piece.getSymbol();

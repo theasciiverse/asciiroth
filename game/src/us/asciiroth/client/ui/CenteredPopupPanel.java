@@ -15,8 +15,6 @@
  */
 package us.asciiroth.client.ui;
 
-import us.asciiroth.client.core.Game;
-
 import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.HorizontalPanel;

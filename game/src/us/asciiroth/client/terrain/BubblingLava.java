@@ -64,9 +64,9 @@ public class BubblingLava extends AbstractTerrain implements Animated {
     public boolean randomSeed() {
     	return true;
     }
-    public void onTick(Context ctx, Cell cell, int tick) {
-        if (tick%4==0) { // 4, 8, 12, 16, 20, 24, 28, 32, 36
-            int t = (tick%36)/4;
+    public void onFrame(Context ctx, Cell cell, int frame) {
+        if (frame%4==0) { // 4, 8, 12, 16, 20, 24, 28, 32, 36
+            int t = (frame%36)/4;
             if (t < 8) {
                 Events.get().fireRerender(cell, this, SYMBOLS[t]);
             } else {
