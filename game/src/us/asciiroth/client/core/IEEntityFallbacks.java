@@ -34,9 +34,7 @@ public class IEEntityFallbacks extends NoEntityFallbacks {
         fallbacks.put("&rceil;", "|"); // Fishing Pole
         fallbacks.put("&upsih;", "Y"); // Willow, etc.
         fallbacks.put("&weierp;", "&lambda;"); // Lightning Lizard
-        
-        
-        fallbacks.put("&#183;", "&sdot;"); // Parabullet
+        fallbacks.put("&#183;", "&middot;"); // Parabullet, Floor, &sdot; doesn't work
     }
     @Override
     public String fallback(String entity) {

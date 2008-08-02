@@ -17,8 +17,16 @@
 
 <p>My current assessment of just how "cross-browser" (and cross operating
 system) Asciiroth is. Please note that cross-browser support isn't a key goal
-for me: my bottom line is Firefox 3 and Adobe AIR. I don't have a Mac
-available to test on.</p>
+for me: my bottom line is Firefox 3 and Adobe AIR. I have very limited access
+to Linux and Mac machines.</p>
+
+<p>The biggest issue has been font support. Help with this would be
+appreciated. Once a game has started, hit F7 to get a table of symbols used
+in the game. The first column is the symbol as rendered; every browser has
+some way of showing "this is a symbol I can't render" (often a square). The
+second column is the string value of the symbol and there's also the name.
+<em>A list of symbols that don't render, as well as your browser, browser
+version and operating system, would be quite helpful.</em></p>
 
 <table border="1" style="width: 100%">
   <caption></caption>
@@ -39,7 +47,7 @@ available to test on.</p>
       <td class="pass">Pass</td>
       <td class="pass">Pass</td>
       <td class="pass">Pass (1)</td>
-      <td>Terrible</td>
+      <td>Fail (7)</td>
     </tr>
     <tr>
       <td></td>
@@ -88,25 +96,25 @@ available to test on.</p>
     </tr>
     <tr>
       <td></td>
-      <td>Firefox 3</td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
+      <td><strong>Firefox 3</strong></td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass (4)</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
     </tr>
     <tr>
       <td></td>
       <td>Safari</td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
+      <td class="pass">Pass</td>
+      <td>Fail (2)</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
+      <td class="pass">Pass</td>
     </tr>
     <tr>
       <td></td>
-      <td>AIR</td>
+      <td><strong>AIR</strong></td>
       <td></td>
       <td></td>
       <td></td>
@@ -151,21 +159,21 @@ available to test on.</p>
     </tr>
     <tr>
       <td></td>
-      <td>AIR</td>
+      <td><strong>AIR</strong></td>
       <td class="pass">Pass</td>
       <td class="pass">Pass</td>
       <td class="pass">Pass</td>
-      <td>Terrible (5)</td>
+      <td class="pass">Pass (5)</td>
       <td class="pass">Pass</td>
     </tr>
     <tr>
       <td></td>
       <td>Opera</td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
+      <td class="pass">Pass</td>
+      <td>Fail (2)</td>
+      <td class="pass">Pass (4)</td>
+      <td class="pass">Pass (3)</td>
+      <td class="pass">Pass (6)</td>
     </tr>
   </tbody>
 </table>
@@ -173,16 +181,20 @@ available to test on.</p>
 <p>(1) A lot symbols have to be replaced; IE's Unicode font support is
 poor.</p>
 
-<p>(2) No Gears support, no other replacement currently available. WHAT 5
-support?</p>
+<p>(2) No Gears support. Eventually may implement with native WHAT 5 support,
+if implemented by browser.</p>
 
 <p>(3) One symbol, a flower, doesn't work and has to fall back.</p>
 
-<p>(4) Repeat key doesn't work. </p>
+<p>(4) Repeat key doesn't work. This is a bigger problem than I originally
+thought.</p>
 
-<p>(5) Many symbols not present, will have to create fallback class for
-AirLinux, more extensive even than IE. </p>
+<p>(5) Many symbols not present in alpha version of AIR, requires many
+fallback symbols </p>
 
 <p>(6) Slow to load scripts, but then runs fine.</p>
+
+<p>(7) IE is unusably slow to load scripts and open dialogs, although it
+otherwise works. On the right machine with IE8, it might be playable.</p>
 </body>
 </html>

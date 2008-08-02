@@ -134,7 +134,7 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
                 setFocus(true);
             }
         };
-        sinkEvents( Event.ONKEYDOWN ); 
+        sinkEvents( Event.ONKEYDOWN | Event.ONKEYPRESS ); 
         RootPanel.get().add(this);
 	}
 	
@@ -199,50 +199,52 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     
     @Override
 	public void onBrowserEvent(Event event) {
+        // Capture key on keydown because that's most reliable, and process action on keypress
+        // because that's the only event that reliably repeats.
+        
+        // This works, but when crossing the board, you can move before it's loaded, with
+        // bad consequences. But this is hopeful.
+        
         event.preventDefault();
+        
         if (event.getTypeInt() == Event.ONKEYDOWN) {
             this.charCode = event.getKeyCode();
             // On the normal keyboard, shift seemed to work better because control with AIR/Safari
             // led to odd side effects. However when you use the number pad, the numbers change 
             // when you press shift, you don't get the same charCode. So there, the control key is
             // necessary. Opera doesn't recognize the keys on the keypad as being 
-            // any different at all, so numpad support for Opera (but that's just one of a number
-            // of issues on Opera... it just likes to be different).
+            // any different at all, so no numpad support for Opera.
             this.isSpecialCommand = event.getShiftKey() || event.getCtrlKey();
+            // Log.get().debug("Special:",isSpecialCommand?"true":"false","KeyCode:",Integer.toString(charCode));
             
-            // Log.get().debug("Special:",isSpecialCommand?"true":"false",
-            // "KeyCode:",Integer.toString(charCode));
+        } else if (event.getTypeInt() == Event.ONKEYPRESS) {
+            processed = false;
         }
 	}
     
     public void clearActionBuffer() {
-        charCode = -1;
-        isThrowCommand = false;
-        // isSpecialCommand = false;
+        processed = true;
     }
+
+    private boolean processed = false;
     
     public void processNextAction() {
-        // Need to prevent timers from trying to execute the same action twice, 
-        // and need to clear the action so it isn't executed over and over.
-        if (charCode == -1) {
-            return;
+        if (!processed) {
+            processed = true;
+            
+            Events.get().fireClearCurrentCell();
+            if (isThrowCommand && !limitedToGameCommands) {
+                handleThrow(charCode);
+            } else if (isSpecialCommand && !limitedToGameCommands) {
+                handleSpecialCommand(charCode);
+            } else {
+                handleCommand(charCode);
+            }
+            if (charCode != KEY_T) {
+                isThrowCommand = false;
+            }
+            Events.get().fireHandleInventoryMessaging();
         }
-        
-        int tempCharCode = charCode;
-        charCode = -1; // not a clear action buffer as we still need throw state
-        
-        Events.get().fireClearCurrentCell();
-        if (isThrowCommand && !limitedToGameCommands) {
-            handleThrow(tempCharCode);
-        } else if (isSpecialCommand && !limitedToGameCommands) {
-            handleSpecialCommand(tempCharCode);
-        } else {
-            handleCommand(tempCharCode);
-        }
-        if (tempCharCode != KEY_T) {
-            isThrowCommand = false;
-        }
-        Events.get().fireHandleInventoryMessaging();
     }
     
     private void handleThrow(int charCode) {

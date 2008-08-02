@@ -15,9 +15,10 @@
  */
 package us.asciiroth.client.core;
 
-public class AirLinuxEntityFallbacks extends NoEntityFallbacks {
-    public AirLinuxEntityFallbacks() {
-        // fallbacks.put("&#10048;", "&#969;"); // Flower
+public class LinuxFirefoxEntityFallbacks extends NoEntityFallbacks {
+    public LinuxFirefoxEntityFallbacks() {
+        // fallbacks.put("&#10048;", "&#969;"); // Flowers
+        fallbacks.put("&#10048;", "w"); // Flowers
     }
     @Override
     public String fallback(String entity) {

@@ -47,30 +47,45 @@
 		<when-type-is class="us.asciiroth.client.core.EntityFallbacks"/>
 		<when-property-is name="user.agent" value="ie6"/>
 	</replace-with>
-	<replace-with class="us.asciiroth.client.core.OperaEntityFallbacks">
-		<when-type-is class="us.asciiroth.client.core.EntityFallbacks"/>
-		<when-property-is name="user.agent" value="opera"/>
-	</replace-with>
-
 	
+	<replace-with class="us.asciiroth.client.core.WinOperaEntityFallbacks">
+		<when-type-is class="us.asciiroth.client.core.EntityFallbacks"/>
+		<all>
+			<when-property-is name="user.agent" value="opera"/>
+			<when-property-is name="os" value="win"/>
+		</all>
+	</replace-with>
+	<replace-with class="us.asciiroth.client.core.LinuxOperaEntityFallbacks">
+		<when-type-is class="us.asciiroth.client.core.EntityFallbacks"/>
+		<all>
+			<when-property-is name="user.agent" value="opera"/>
+			<when-property-is name="os" value="linux"/>
+		</all>
+	</replace-with>
+	<replace-with class="us.asciiroth.client.core.LinuxAirEntityFallbacks">
+		<when-type-is class="us.asciiroth.client.core.EntityFallbacks"/>
+		<!-- This combination only occurs when using AIR, presumably -->
+		<all>
+			<when-property-is name="user.agent" value="safari"/>
+			<when-property-is name="os" value="linux"/>
+		</all>
+	</replace-with>
+	<replace-with class="us.asciiroth.client.core.LinuxFirefoxEntityFallbacks">
+		<when-type-is class="us.asciiroth.client.core.EntityFallbacks"/>
+		<all>
+			<any>
+				<when-property-is name="user.agent" value="gecko1_8"/>
+				<when-property-is name="user.agent" value="gecko"/>
+			</any>
+			<when-property-is name="os" value="linux"/>
+		</all>
+	</replace-with>
 	
-	<!-- 
-	<replace-with class="us.asciiroth.client.core.GeckoLinuxEntityFallbacks">
-		<when-type-is class="us.asciiroth.client.core.EntityFallbacks"/>
-		<when-property-is name="user.agent" value="gecko"/>
-		<when-property-is name="os" value="linux"/>
-	</replace-with>
-	<replace-with class="us.asciiroth.client.core.AirLinuxEntityFallbacks">
-		<when-type-is class="us.asciiroth.client.core.EntityFallbacks"/>
-		... These two only occur using AIR on Linux ...
-		<when-property-is name="user.agent" value="safari"/>
-		<when-property-is name="os" value="linux"/>
-	</replace-with>
-	 -->
 	<entry-point class="us.asciiroth.client.Launch"/>
 	
-	<!-- For daily work, this much improves compile time. -->  
-	<set-property name="user.agent" value="safari"/>
-	<set-property name="persistType" value="air"/>
+	<!-- For daily work, this much improves compile time.-->   
+	<set-property name="user.agent" value="opera"/>
+	<set-property name="persistType" value="memory"/>
 	<set-property name="os" value="win"/>
+	
 </module>

@@ -28,6 +28,8 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.effects.Open;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.terrain.Chest;
+import us.asciiroth.client.terrain.Crate;
 
 import com.google.gwt.user.client.Command;
 
@@ -69,8 +71,9 @@ public abstract class TrapContainerBase extends Decorator {
     }
     @Override
     public void onAdjacentToInternal(Context context, Cell cell) {
-        if (context.getPlayer().is(DETECT_HIDDEN)) {
-            Events.get().fireRerender(cell, this, detected);    
+        if (context.getPlayer().is(DETECT_HIDDEN) && 
+            (terrain instanceof Chest || terrain instanceof Crate)) {
+            Events.get().fireRerender(cell, this, detected);
         }
     }
     @Override

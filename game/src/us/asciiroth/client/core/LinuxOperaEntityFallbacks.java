@@ -15,10 +15,12 @@
  */
 package us.asciiroth.client.core;
 
-public class OperaEntityFallbacks extends NoEntityFallbacks {
-    public OperaEntityFallbacks() {
-        fallbacks.put("&prop;", "&fnof;"); // Fish
-        fallbacks.put("&#8803;", "&equiv;"); // Bookshelf
+/**
+ * This is the only one that doesn't work. Pretty good. 
+ */
+public class LinuxOperaEntityFallbacks extends NoEntityFallbacks {
+    public LinuxOperaEntityFallbacks() {
+        fallbacks.put("&#10048;", "&#969;"); // Flower
     }
     @Override
     public String fallback(String entity) {
