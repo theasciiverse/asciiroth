@@ -24,7 +24,6 @@ import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Terrain;
-import us.asciiroth.client.terrain.Frozen;
 import us.asciiroth.client.ui.CenteredPopupPanel;
 import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.ui.MousyButton;
@@ -75,17 +74,6 @@ public class CellEditor extends CenteredPopupPanel {
             }
         });
         panel.add(startHere);
-        Hyperlink frozen = new Hyperlink("Make Frozen", "frozen");
-        frozen.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
-                Editor.get().setDirty(true);
-                if (!(cell.getTerrain() instanceof Frozen)) {
-                    cell.setTerrain(new Frozen(cell.getTerrain()), true);
-                }
-                DialogManager.get().pop();
-            }
-        });
-        panel.add(frozen);
     }
     
     private void renderCell(Cell cell) {
