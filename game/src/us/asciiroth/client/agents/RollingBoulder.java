@@ -50,8 +50,9 @@ public class RollingBoulder extends AbstractAgent implements Animated, ColorList
         this.state = state;
     }
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+    public void onHit(Event event, Cell attackerLoc, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.BOULDER_DAMAGE);
+        Direction dir = Direction.inferDirection(attackerLoc, agentLoc);
         Cell next = agentLoc.getAdjacentCell(dir);
         if (next.canEnter(next, agent, dir, false)) {
             Game.get().move(direction);

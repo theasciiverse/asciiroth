@@ -64,8 +64,8 @@ public abstract class AgentProxy implements Agent, Animated {
     public void onDie(Event event, Cell agentLoc) {
         this.agent.onDie(event, agentLoc);
     }
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        this.agent.onHit(event, agentLoc, agent, dir);
+    public void onHit(Event event, Cell attackerLoc, Cell agentLoc, Agent agent) {
+        this.agent.onHit(event, attackerLoc, agentLoc, agent);
     }
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         this.agent.onHitBy(event, agentLoc, agent, dir);

@@ -435,7 +435,8 @@ public class Game implements HasBoard {
         Agent nextAgent = next.getAgent();
         if (nextAgent != null) {
             if (nextAgent.is(PLAYER)) { 
-                agent.onHit(event, next, nextAgent, direction);    
+                agent.onHit(event, agentLoc, next, nextAgent);
+                // agent.onHit(event, next, nextAgent, direction);    
             }
             nextAgent.onHitBy(event, agentLoc, agent, direction);
             if (event.isCancelled()) {
@@ -499,7 +500,7 @@ public class Game implements HasBoard {
         }
         if (target.getAgent() != null) {
             Agent agent = target.getAgent();
-            player.onHit(event, target, agent, direction);
+            player.onHit(event, origin, target, agent);
             // WARN: This isn't right. The cell and the agent should always be 
             // the same, and the player hasn't moved yet.
             // agent.onHitBy(event, target, player, direction);

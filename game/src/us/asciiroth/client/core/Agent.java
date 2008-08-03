@@ -58,11 +58,11 @@ public interface Agent extends Piece {
      * not fire if one non-player agent collides with another non-player agent). 
      * 
      * @param event
+     * @param attackerCell
      * @param agentLoc
      * @param agent
-     * @param dir
      */
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir);
+    public void onHit(Event event, Cell attackerCell, Cell agentLoc, Agent agent);
     
     /**
      * Called when this agent is hit by another agent (another agent collides 

@@ -80,7 +80,7 @@ public class Corvid extends AbstractAnimatedAgent {
     }
     
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+    public void onHit(Event event, Cell attackerLoc, Cell agentLoc, Agent agent) {
         Player player = event.getPlayer();
         Item item = player.getBag().getSelected();
         if (item != PlayerBag.EMPTY_HANDED) {
@@ -95,12 +95,8 @@ public class Corvid extends AbstractAnimatedAgent {
             player.getBag().remove(item);
             Events.get().fireModalMessage("The corvid snatches the "+item.getName()+" from your hands!");
             
-            // TODO: As in killer been, this is about as odd as it gets; we should know 
-            // where this agent is!
-            Cell cell = agentLoc.getAdjacentCell(dir.getReverseDirection());
-            cell.removeAgent(this);
-            
-            cell.setAgent(Registry.get().cache(new Corvid(color, item)));
+            attackerLoc.removeAgent(this);
+            attackerLoc.setAgent(Registry.get().cache(new Corvid(color, item)));
         } else {
             Game.get().damage(agentLoc, agent, CombatStats.CORVID_DAMAGE);
         }

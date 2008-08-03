@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Color.DARKGREEN;
+import static us.asciiroth.client.core.Flags.ORGANIC;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -24,7 +24,6 @@ import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
-import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
@@ -59,7 +58,7 @@ public class Triffid extends AbstractAnimatedAgent {
         this.dart = (PoisonDart)Registry.get().getPiece(PoisonDart.class);
     }
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+    public void onHit(Event event, Cell attackerLoc, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.TRIFFID_DAMAGE);
     }
     public void onFrame(Context ctx, Cell cell, int frame) {

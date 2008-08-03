@@ -166,7 +166,7 @@ public class Player implements Agent, Animated {
     public boolean canEnter(Direction direction, Cell from, Cell to) {
         return true;
     }
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+    public void onHit(Event event, Cell attackerLoc, Cell agentLoc, Agent agent) {
         Item item = getBag().getSelected();
         item.onHit(event, agentLoc, agent);
     }

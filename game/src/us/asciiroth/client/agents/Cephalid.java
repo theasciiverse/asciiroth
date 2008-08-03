@@ -63,7 +63,7 @@ public class Cephalid extends AbstractAnimatedAgent {
         event.cancel();
     }
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+    public void onHit(Event event, Cell attackerLoc, Cell agentLoc, Agent agent) {
         AgentUtils.turnToStone(agentLoc, agent, color);
     }
     public void onFrame(Context ctx, Cell cell, int frame) {

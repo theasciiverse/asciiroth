@@ -79,7 +79,7 @@ public class Pusher extends AbstractAgent implements Animated, ColorListener {
         }
     }
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+    public void onHit(Event event, Cell attackerLoc, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.PUSHER_DAMAGE);
     }
     public void onColorEvent(Context ctx, Cell cell, Cell origin) {

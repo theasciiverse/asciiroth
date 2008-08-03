@@ -89,7 +89,7 @@ public class Asciiroth extends AbstractAnimatedAgent implements ColorListener {
         }
     }
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+    public void onHit(Event event, Cell attackerLoc, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.ASCIIROTH_DAMAGE);
     }
     @Override

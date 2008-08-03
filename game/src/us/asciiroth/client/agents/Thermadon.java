@@ -62,7 +62,7 @@ public class Thermadon extends AbstractAnimatedAgent {
         event.cancel();
     }
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+    public void onHit(Event event, Cell attackerLoc, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.THERMADON_DAMAGE);
     }
     public void onFrame(Context ctx, Cell cell, int frame) {

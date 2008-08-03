@@ -20,6 +20,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import us.asciiroth.client.board.Cell;
+
 /**
  * A direction on the map, also representing the information to interact with 
  * adjacent terrain on the map or adjacent maps. 
@@ -139,6 +141,23 @@ public class Direction {
     @Override
     public String toString() {
         return name;
+    }
+
+    /**
+     * Given movement from a start cell to an origin cell, what's the direction
+     * that has to be taken?
+     * @param origin
+     * @param target
+     * @return  the direction necessary to travel from "origin" to "target" cell.
+     */
+    public static Direction inferDirection(Cell origin, Cell target) {
+        for (Direction dir : Direction.getAdjacentDirections()) {
+            Cell cell = origin.getAdjacentCell(dir);
+            if (cell == target) {
+                return dir;
+            }
+        }
+        return null;
     }
     
     /** 

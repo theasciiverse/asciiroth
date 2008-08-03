@@ -15,17 +15,16 @@
  */
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Flags.CARNIVORE;
-import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.core.Flags.CARNIVORE;
+import static us.asciiroth.client.core.Flags.ORGANIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
-import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
@@ -51,7 +50,7 @@ public class Rhindle extends AbstractAnimatedAgent {
             new Symbol("&amp;", WHITE, null, BLACK, null));
     }
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+    public void onHit(Event event, Cell attackerLoc, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.SQUEAKY_DAMAGE);
     }
     public void onFrame(Context ctx, Cell cell, int frame) {

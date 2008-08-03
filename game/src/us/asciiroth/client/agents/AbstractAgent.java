@@ -70,7 +70,7 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
     public boolean canEnter(Direction direction, Cell from, Cell to) {
         return true;
     }
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+    public void onHit(Event event, Cell attackerLoc, Cell agentLoc, Agent agent) {
     }
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         if (agent.is(PLAYER) && is(PUSHABLE)) {

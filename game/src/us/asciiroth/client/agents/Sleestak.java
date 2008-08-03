@@ -26,7 +26,6 @@ import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Context;
-import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
@@ -59,7 +58,7 @@ public class Sleestak extends AbstractAnimatedAgent {
         this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
     }
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+    public void onHit(Event event, Cell attackerLoc, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.SLEESTAK_DAMAGE);
     }
     public void onFrame(Context ctx, Cell cell, int frame) {

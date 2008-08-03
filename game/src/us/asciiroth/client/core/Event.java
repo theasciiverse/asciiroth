@@ -40,7 +40,7 @@ public class Event extends Context {
      * Cancel this event. Usually this means the originally intended action is prevented,
      * but it can mean in certain circumstances that the normal flow of the event is 
      * changed. See the documentation for individual callback methods for details on what
-     * will happen if the event is cancelled in the handling of that callback.
+     * will happen if the event is canceled in the handling of that callback.
      *
      */
     public void cancel() {
@@ -68,8 +68,8 @@ public class Event extends Context {
         Events.get().fireMessage(cell, message);
     }
     /**
-     * Is the event cancelled?
-     * @return      true if the event has been cancelled
+     * Is the event canceled?
+     * @return      true if the event has been canceled
      */
     public boolean isCancelled() {
         return cancelled;
@@ -82,9 +82,5 @@ public class Event extends Context {
      */
     public void suppressCancel() {
         cancelled = false;
-    }
-    
-    public Cell getDestination(Cell start, Direction dir) {
-        return start.getAdjacentCell(dir.getReverseDirection());        
     }
 }

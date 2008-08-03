@@ -64,7 +64,7 @@ public class Tetrite extends AbstractAnimatedAgent {
         this.generation = generation;
     }
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+    public void onHit(Event event, Cell attackerLoc, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.TETRITE_DAMAGE);
     }
     @Override

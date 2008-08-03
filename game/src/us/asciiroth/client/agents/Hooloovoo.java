@@ -59,7 +59,7 @@ public class Hooloovoo extends AbstractAnimatedAgent {
     }
     
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+    public void onHit(Event event, Cell attackerLoc, Cell agentLoc, Agent agent) {
         // Currently this is the only option
         Player player = event.getPlayer();
         if (player.getBag().size() > 1) {

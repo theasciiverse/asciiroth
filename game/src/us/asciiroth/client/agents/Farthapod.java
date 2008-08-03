@@ -44,7 +44,7 @@ public class Farthapod extends AbstractAnimatedAgent {
         event.cancel();
     }
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+    public void onHit(Event event, Cell attackerLoc, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.FARTHAPOD_DAMAGE);
     }
     /** Type serializer. */

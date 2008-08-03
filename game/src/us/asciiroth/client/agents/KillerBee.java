@@ -42,12 +42,9 @@ public class KillerBee extends AbstractAnimatedAgent {
         event.cancel();
     }
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+    public void onHit(Event event, Cell attackerLoc, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.KILLER_BEE_DAMAGE);
-        // TODO: This is a common calculation, what could provide it and
-        // what would it be named?
-        Cell beeCell = agentLoc.getAdjacentCell(dir.getReverseDirection());
-        Game.get().die(beeCell, this);
+        Game.get().die(attackerLoc, this);
     }
     /** Type serializer. */
     public static final Serializer<KillerBee> SERIALIZER = new BaseSerializer<KillerBee>() {

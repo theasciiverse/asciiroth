@@ -121,7 +121,7 @@ public abstract class NPC extends AbstractAnimatedAgent {
         }
     }
     @Override
-    public void onHit(Event event, Cell agentLoc, Agent agent, Direction dir) {
+    public void onHit(Event event, Cell attackerLoc, Cell agentLoc, Agent agent) {
         if (state.isOn()) {
             Game.get().damage(agentLoc, agent, damage);    
         }
