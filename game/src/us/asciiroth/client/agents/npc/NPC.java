@@ -24,6 +24,7 @@ import static us.asciiroth.client.core.Color.WHITE;
 import static us.asciiroth.client.core.Flags.AMMUNITION;
 import static us.asciiroth.client.core.Flags.FIRE_RESISTANT;
 import static us.asciiroth.client.core.Flags.MELEE_WEAPON;
+import static us.asciiroth.client.core.Flags.ORGANIC;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.AbstractAnimatedAgent;
@@ -84,7 +85,7 @@ public abstract class NPC extends AbstractAnimatedAgent {
         Color doneColor, String inQuestMsg, String flag, int chanceToHit, int damage, 
         String symbol) {
         // These string tests are really ugly...
-        super(name, (name.indexOf("Wizard")==-1)?0:FIRE_RESISTANT, color, chanceToHit,
+        super(name, (name.indexOf("Wizard")==-1)?ORGANIC:(ORGANIC | FIRE_RESISTANT), color, chanceToHit,
             state.isOn() ?
                 new Symbol(symbol, PALEVIOLETRED, null, PALEVIOLETRED, null) :
             (questColor == NONE && doneColor != NONE) ?

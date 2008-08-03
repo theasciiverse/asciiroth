@@ -39,8 +39,7 @@ public class Gun extends AbstractItem {
     }
     @Override
     public Item onFire() {
-        return new Fireball();
-        // return bullet;
+        return bullet;
     }
     @Override
     public void onUse(Event event) {

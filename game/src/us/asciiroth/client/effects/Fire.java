@@ -20,6 +20,7 @@ import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.YELLOW;
 import static us.asciiroth.client.core.Flags.AQUATIC;
 import static us.asciiroth.client.core.Flags.FIRE_RESISTANT;
+import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Flags.TRANSIENT;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.Util;
@@ -67,7 +68,7 @@ public class Fire extends AbstractEffect implements Animated {
     public void onFrame(Context ctx, Cell cell, int frame) {
         Agent agent = cell.getAgent();
         if (frame < 5) {
-            if (agent != null && agent.not(FIRE_RESISTANT)) {
+            if (agent != null && agent.is(ORGANIC) && agent.not(FIRE_RESISTANT)) {
                 Game.get().damage(cell, agent, CombatStats.FIRE_DAMAGE);
             }
             Events.get().fireRerender(cell, this, SYMBOLS[frame%4]);

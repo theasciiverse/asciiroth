@@ -188,12 +188,6 @@ public class MessageManager extends Timer implements GameListener, MessageListen
                 return false;
             }
         }
-        /*
-        Element td = hasBoard.getBoard().getCurrentCell().getTd();
-        if (panel.overlaps(td)) {
-            return false;
-        }
-        */
         // Does it extend off the page? The panel's left is not less than 5 and 
         // it's top plus its height (and padding) are not greater than the window's height
         int bottom = (panel.getAbsoluteTop() + panel.getOffsetHeight() + 5);

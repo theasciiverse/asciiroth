@@ -12,15 +12,11 @@ import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.effects.Fade;
 import us.asciiroth.client.event.Events;
-
-import com.google.gwt.user.client.Command;
 
 /**
  * This is a special transporter that has complicated activation requirements (exactly

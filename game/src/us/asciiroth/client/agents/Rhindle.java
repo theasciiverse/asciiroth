@@ -18,6 +18,7 @@ package us.asciiroth.client.agents;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.WHITE;
 import static us.asciiroth.client.core.Flags.CARNIVORE;
+import static us.asciiroth.client.core.Flags.FIRE_RESISTANT;
 import static us.asciiroth.client.core.Flags.ORGANIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -46,7 +47,7 @@ public class Rhindle extends AbstractAnimatedAgent {
      * @param color
      */
     public Rhindle(Color color) {
-        super("Rhindle", (CARNIVORE | ORGANIC), color, CombatStats.SQUEAKY_CTBH, 
+        super("Rhindle", (CARNIVORE | ORGANIC | FIRE_RESISTANT), color, CombatStats.SQUEAKY_CTBH, 
             new Symbol("&amp;", WHITE, null, BLACK, null));
     }
     @Override

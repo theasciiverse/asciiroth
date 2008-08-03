@@ -15,10 +15,10 @@
  */
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Flags.CARNIVORE;
-import static us.asciiroth.client.core.Flags.LAVITIC;
-import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Color.RED;
+import static us.asciiroth.client.core.Flags.CARNIVORE;
+import static us.asciiroth.client.core.Flags.FIRE_RESISTANT;
+import static us.asciiroth.client.core.Flags.LAVITIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -47,7 +47,7 @@ public class LavaWorm extends AbstractAnimatedAgent implements Animated {
      * @param color     color of event fired when this agent dies
      */
     public LavaWorm(Color color) {
-        super("Lava Worm", (LAVITIC | CARNIVORE | ORGANIC), color, 
+        super("Lava Worm", LAVITIC | CARNIVORE | FIRE_RESISTANT, color, 
             CombatStats.LAVA_WORM_CTBH, new Symbol("&pound;", RED));
     }
     @Override
