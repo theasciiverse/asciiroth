@@ -28,10 +28,10 @@ import com.google.gwt.user.client.ui.Widget;
 
 public class LinkBar {
 
-    // TODO: Definitely want to externalize these off the build.properties file...
+    // It's not worth it to localize these...
     private static String GEARS_LINK = "http://gears.google.com/?action=install&message={0}&return={1}";
     private static String GEARS_MESSAGE = "Install Gears and then restart Asciiroth; you'll be able to save your game.";
-    private static String RETURN_URL = "http://purl.org/net/alxdark";
+    private static String RETURN_URL = "http://icculus.org/asciiroth/";
     
     public LinkBar() {
         Hyperlink saveGame = new Hyperlink("Save", "save");

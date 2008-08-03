@@ -52,25 +52,16 @@ expect to hear back from the player.)</p>
 
 <p>After that, the NPC will give the <code>inQuestMsg</code> message until
 the player contacts the NPC with the right flag (basically the right item
-although there are some generic flags that can be used for this purpose, see
-below). The NPC will then fire the <code>doneColor</code>, which again should
-be hooked up to pieces like <code>Unequipper</code> and
-<code>Messenger</code> to close out the quest. After that, like non-quest
-NPCs, the NPC will present the normal <code>message</code>. Note that for
-NPCs who present quests, the first time they present <code>message</code> is
-after the quest has been completed, so in this case the message can be
-tailored accordingly.</p>
+although it also tests the flags that are visible to the player). The NPC
+will then fire the <code>doneColor</code>, which again should be hooked up to
+pieces like <code>Unequipper</code> and <code>Messenger</code> to close out
+the quest. After that, like non-quest NPCs, the NPC will present the normal
+<code>message</code>. Note that for NPCs who present quests, the first time
+they present <code>message</code> is after the quest has been completed, so
+in this case the message can be tailored accordingly.</p>
 
 <p>Attacking an NPC means you can no longer talk to the NPC, which eliminates
 any hope of pursuing a quest through that NPC!</p>
-
-<p><strong>"On a Quest/Quest Completed."</strong> There are two flags that
-can be set and tested using <code>Flagger</code> and <code>Unflagger</code>,
-called "On a Quest" and "Quest Completed". You can't support overlapping
-quests with this, but you can set up a single quest in a scenario that
-doesn't involve fetching or delivering items. It's just an option. Another
-option would be to set up the expectation that the player remove a curse or
-seek enlightenment, as these are two other marker flags.</p>
 
 <p><strong>Death.</strong> NPCs can fire a color event when they die. You
 could, for example, couple this with a <code>PieceCreator</code> toe ae a

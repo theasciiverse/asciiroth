@@ -18,7 +18,6 @@ package us.asciiroth.client.effects;
 import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.YELLOW;
-import static us.asciiroth.client.core.Flags.AQUATIC;
 import static us.asciiroth.client.core.Flags.FIRE_RESISTANT;
 import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Flags.TRANSIENT;
@@ -37,7 +36,6 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Bomb;
-import us.asciiroth.client.terrain.Frozen;
 
 /**
  * Fire that usually comes as a side-effect of an exploding fireball.
@@ -83,19 +81,6 @@ public class Fire extends AbstractEffect implements Animated {
             if (cell.getBag().contains(bomb)) {
                 cell.getBag().remove(bomb);
                 Util.explosion(ctx.getPlayer(), cell);
-            }
-            if (cell.getTerrain() instanceof Frozen) {
-                Frozen frozen = (Frozen)cell.getTerrain();
-                if (frozen.getTerrain().is(AQUATIC)) {
-                    if (agent != null && !cell.containsPlayer()) {
-                        cell.removeAgent(agent);
-                    }
-                    if (cell.getAgent() == null) {
-                        cell.setTerrain(frozen.getTerrain());    
-                    }
-                } else {
-                    cell.setTerrain(frozen.getTerrain());
-                }
             }
         }
     }

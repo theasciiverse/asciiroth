@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <project name="The Tombs of Asciiroth" basedir="." default="compile">
-    <description>The Tombs of Asciiroth: A real-time roguelike adventure game</description>
+    <description>The Tombs of Asciiroth</description>
     
     <property file="build.properties"/>
 

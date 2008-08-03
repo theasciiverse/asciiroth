@@ -84,8 +84,8 @@
 	<entry-point class="us.asciiroth.client.Launch"/>
 	
 	<!-- For daily work, this much improves compile time.--> 
-	<set-property name="user.agent" value="safari"/>
-	<set-property name="persistType" value="air"/>
+	<set-property name="user.agent" value="gecko"/>
+	<set-property name="persistType" value="gears"/>
 	<set-property name="os" value="win"/>
 	
 </module>

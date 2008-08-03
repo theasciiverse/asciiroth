@@ -355,8 +355,6 @@ public class Game implements HasBoard {
     }
     
     public void shoot(Cell agentLoc, Agent agent, Item ammo, Targeting targeting) {
-        // TODO: Event when an agent is eating meat, it'll still shoot at the
-        // player. Dirty pool?
         Direction dir = AgentUtils.getDirectionToCellRangeLimited(
             agentLoc, board.getCurrentCell(), targeting);
         if (dir != null) {

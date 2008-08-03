@@ -64,7 +64,7 @@ public abstract class AbstractAgent extends AbstractPiece implements Agent {
         // The actual test number can be anything, even 0 or less, and all we 
         // need in the case of agents is an indication of dead or not dead. 0 
         // is dead, 1 is not.
-        Log.get().debug(Util.format("Chance to hit {0}: {1}",name,Integer.toString(test)));
+        // Log.get().debug(Util.format("Chance to hit {0}: {1}",name,Integer.toString(test)));
         return (Random.nextInt(100) <= test) ? 0 : 1;
     }
     public boolean canEnter(Direction direction, Cell from, Cell to) {

@@ -140,10 +140,10 @@ public class Player implements Agent, Animated {
             healCountDown = 2;
         }
         // This is annoying, but short of passing a context object into 
-        // every friggin' method...
+        // every friggin' method... or having actual state.
         Events.get().fireCellChanged(Game.get().getBoard().getCurrentCell());
         Events.get().firePlayerChanged(this);
-        if (health <= 0) { // TODO: Ew. 
+        if (health <= 0) {
         	Game.get().gameOver("../../dead.html", false);
         }
         return health;

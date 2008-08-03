@@ -4,7 +4,7 @@
     <version>@app.version@</version>
     <filename>Tombs of Asciiroth</filename>
 	<name>Tombs of Asciiroth</name>
-	<description>The Tombs of Asciiroth: A real-time roguelike adventure game</description>
+	<description>The Tombs of Asciiroth</description>
 	<copyright>Copyright 2008, Alx Dark</copyright>
     <initialWindow>
         <!-- Works but won't be correct in final .air file. -->
