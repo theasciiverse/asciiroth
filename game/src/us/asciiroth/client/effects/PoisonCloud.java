@@ -20,6 +20,7 @@ import static us.asciiroth.client.core.Color.PURPLE;
 import static us.asciiroth.client.core.Flags.PLAYER;
 import static us.asciiroth.client.core.Flags.POISONED;
 import static us.asciiroth.client.core.Flags.POISON_RESISTANT;
+import static us.asciiroth.client.core.Flags.TRANSIENT;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
@@ -43,7 +44,7 @@ public class PoisonCloud extends AbstractEffect implements Animated {
     private Symbol currentSymbol;
     
     private PoisonCloud() {
-        super("Poison Cloud", 0, new Symbol("&#160;", NONE, PURPLE));
+        super("Poison Cloud", TRANSIENT, new Symbol("&#160;", NONE, PURPLE));
     }
     public boolean randomSeed() {
     	return false;

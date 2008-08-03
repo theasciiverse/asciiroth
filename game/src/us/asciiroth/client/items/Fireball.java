@@ -1,9 +1,9 @@
 package us.asciiroth.client.items;
 
-import static us.asciiroth.client.core.Flags.AMMUNITION;
 import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.YELLOW;
+import static us.asciiroth.client.core.Flags.AMMUNITION;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -14,8 +14,6 @@ import com.google.gwt.user.client.Random;
  * A good old exploding fireball that does massive amounts of damage.
  * This is a grenade that implements ammunition (and thus is transient),
  * as well as some further animation.
- * 
- * TODO: Need to verify that this can be saved.
  */
 public class Fireball extends Grenade {
 
@@ -27,7 +25,7 @@ public class Fireball extends Grenade {
     };
     
     /** Constructor. */
-    private Fireball() {
+    public Fireball() {
         super("Fireball", AMMUNITION, SYMBOLS[0]);
     }
     @Override

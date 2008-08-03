@@ -41,7 +41,7 @@ import us.asciiroth.client.terrain.Wall;
  * insofar as it doesn't change the behavior of either terrain (except for 
  * the <code>ColorListener</code> interface which it implements: color events
  * will switch the dual terrain, and if the newly activated terrain implements 
- * the <code>ColorListener</code> inteface, it will fire that as well). The 
+ * the <code>ColorListener</code> interface, it will fire that as well). The 
  * inactive terrain is simply ignored, but knowledge of its presence at the 
  * given cell continues to exist. 
  * <p>
@@ -53,11 +53,9 @@ import us.asciiroth.client.terrain.Wall;
  * in the map editor, it is correctly marked as a compound-style terrain 
  * (otherwise it would be indistinguishable from its active terrain).
  * <p>
- * TODO: There are issues with this type of terrain, in particular, if one
- * of the included terrains transforms a cell, it will actually wipe out the
- * DualTerrain. 
+ * NOTE: If one of the included terrains transforms a cell, it will 
+ * wipe out the DualTerrain. 
  * 
- *
  */
 public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
 

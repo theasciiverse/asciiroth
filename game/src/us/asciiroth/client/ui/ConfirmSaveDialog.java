@@ -31,6 +31,7 @@ public class ConfirmSaveDialog extends CenteredPopupPanel {
         
         saveButton = addButton("Save", new ClickListener() {
             public void onClick(Widget sender) {
+                DialogManager.get().pop();
                 Game.get().saveGame();
             }
         });

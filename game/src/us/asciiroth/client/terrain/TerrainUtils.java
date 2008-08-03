@@ -27,10 +27,13 @@ import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TerrainProxy;
+import us.asciiroth.client.effects.Fade;
 import us.asciiroth.client.effects.Open;
 import us.asciiroth.client.event.Events;
 
@@ -42,6 +45,18 @@ import com.google.gwt.user.client.Random;
  *
  */
 public class TerrainUtils {
+
+    public static void doTeleport(final Event event, Cell cell, Direction dir, 
+        Player player, final String boardID, final int x, final int y) {
+        event.cancel();
+        cell.getAdjacentCell(dir.getReverseDirection()).removeAgent(player);
+        final Fade fade = new Fade(player.getSymbol(), new Command() {
+            public void execute() {
+                Game.get().teleport(boardID, x, y);
+            }
+        });
+        cell.getEffects().add(fade);
+    }
     
     public static void removeDecorator(final Event event, final TerrainProxy terrain) {
         event.getBoard().visit(new CellVisitor() {

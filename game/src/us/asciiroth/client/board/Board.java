@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.board;
 
+import static us.asciiroth.client.core.Flags.TRANSIENT;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -31,6 +33,7 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.ui.Log;
 
 /**
  * The main model object in the game, the board represents the 
@@ -205,24 +208,24 @@ public class Board {
      * when the player returns, they will appear to have hung in mid air the whole 
      * time. So instead, saving occurs on a timer that checks until there are no 
      * such effects, allowing them to all resolve their movement before the board 
-     * is finall serialized.
+     * is final serialized.
      * @return  true if there are any non transient effects currently in effect on the board.
      */
     public boolean hasNonTransientEffect() {
-        // Frack..
         for (int y=0; y < Board.ROWS; ++y) {
             for (int x=0; x < Board.COLUMNS; ++x) {
                 Cell cell = cells[x][y];
                 if (!cell.hasNoEffects()) {
                     for (Bag.Entry<Effect> entry : cell.getEffects().asEntryList()) {
-                        Effect effect = entry.getPiece();
-                        if (!effect.isTransient()) {
+                        if (entry.getPiece().not(TRANSIENT)) {
+                            // Log.get().debug("Non-transient, waiting to save");
                             return true;
                         }
                     }
                 }
             }
         }
+        // Log.get().debug("Everything transient, saving");
         return false;
     }
     

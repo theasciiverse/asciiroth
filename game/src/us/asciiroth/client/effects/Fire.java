@@ -20,6 +20,7 @@ import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.YELLOW;
 import static us.asciiroth.client.core.Flags.AQUATIC;
 import static us.asciiroth.client.core.Flags.FIRE_RESISTANT;
+import static us.asciiroth.client.core.Flags.TRANSIENT;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.trees.Stump;
@@ -54,7 +55,7 @@ public class Fire extends AbstractEffect implements Animated {
     };
     
     private Fire() {
-        super("Fire", 0, SYMBOLS[0]);
+        super("Fire", TRANSIENT, SYMBOLS[0]);
     }
     @Override
     public boolean isAboveAgent() {

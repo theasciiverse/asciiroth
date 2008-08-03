@@ -12,14 +12,10 @@ import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.effects.Fade;
 import us.asciiroth.client.event.Events;
-
-import com.google.gwt.user.client.Command;
 
 /**
  * When the player enters this terrain, he or she is teleported to the indicated 
@@ -54,15 +50,7 @@ public class Teleporter extends AbstractTerrain implements Animated {
     }
     @Override
     public void onEnter(final Event event, Player player, final Cell cell, Direction dir) {
-        // TODO: Duplicated in cave entrance...
-        event.cancel();
-        cell.getAdjacentCell(dir.getReverseDirection()).removeAgent(player);
-        final Fade fade = new Fade(player.getSymbol(), new Command() {
-            public void execute() {
-                Game.get().teleport(boardID, x, y);
-            }
-        });
-        cell.getEffects().add(fade);
+        TerrainUtils.doTeleport(event, cell, dir, player, boardID, x, y);
     }
     public boolean randomSeed() {
     	return true;

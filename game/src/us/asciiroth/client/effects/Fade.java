@@ -17,6 +17,7 @@ package us.asciiroth.client.effects;
 
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.NONE;
+import static us.asciiroth.client.core.Flags.TRANSIENT;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
@@ -46,7 +47,7 @@ public class Fade extends AbstractEffect implements Animated {
      * @param command
      */
     public Fade(Symbol symbol, Command command) {
-        super("Fade", 0, NONE, symbol);
+        super("Fade", TRANSIENT, NONE, symbol);
         this.command = command;
     }
     @Override

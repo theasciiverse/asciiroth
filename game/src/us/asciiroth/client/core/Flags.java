@@ -96,9 +96,7 @@ public class Flags {
     public static final int ENLIGHTENED                     = 1 << 29;
     
     /** A flag that can be set by an NPC to mark that the player has begun a quest. */
-    public static final int QUEST_STARTED                   = 1 << 30;
-    /** A flag that can be set by the game to mark that the player accomplished a quest. */
-    public static final int QUEST_COMPLETED                 = 1 << 31;
+    public static final int TRANSIENT                       = 1 << 30;
 
     private static final Map<Integer, String> labels = new LinkedHashMap<Integer, String>();
     static {
@@ -110,8 +108,6 @@ public class Flags {
         labels.put(PARALYSIS_RESISTANT, "Paralysis Resistant");
         labels.put(PARALYZED, "Paralyzed");
         labels.put(POISON_RESISTANT, "Poison Resistant");
-        labels.put(QUEST_STARTED, "On a Quest");
-        labels.put(QUEST_COMPLETED, "Quest Completed");
         labels.put(STONING_RESISTANT, "Resistant to Stoning");
         labels.put(THEFT_RESISTANT, "Theft Resistant");
         labels.put(TURNED_TO_STONE, "Turned to Stone");

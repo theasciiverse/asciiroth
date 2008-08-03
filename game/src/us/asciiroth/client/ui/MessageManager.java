@@ -212,13 +212,12 @@ public class MessageManager extends Timer implements GameListener, MessageListen
             }
         }
         // So show it, but go through and hide anyone who is underneath the current panel,
-        // because there may be... the user is triggering a lot of messages simulaneously.
+        // because there may be... the user is triggering a lot of messages simultaneously.
         for (CellMessagePanel peer : panels) {
             if (peer != panel && !positionDoesNotOverlap(peer)) {
                 peer.hide();
             }
         }
-        
         // Log.get().debug("x: " + panel.label.getHTML().substring(0,10));
     }
     

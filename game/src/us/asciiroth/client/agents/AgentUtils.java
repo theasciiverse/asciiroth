@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Flags.AMMUNITION;
 import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Flags.PARALYSIS_RESISTANT;
 import static us.asciiroth.client.core.Flags.PLAYER;
@@ -38,7 +39,6 @@ import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.PlayerBag;
 import us.asciiroth.client.core.State;
-import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.PurpleMushroom;
@@ -412,10 +412,8 @@ public class AgentUtils {
         if (!next.hasNoEffects()) {
             for (int i=0; i < next.getEffects().size(); i++) {
                 Effect e = next.getEffects().get(i);
-                if (e instanceof InFlightItem) {
-                    if (((InFlightItem)e).isTransient()) {
-                        return false;
-                    }
+                if (e.is(AMMUNITION)) {
+                    return false;
                 }
             }
         }

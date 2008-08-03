@@ -28,9 +28,6 @@ public abstract class AbstractEffect extends AbstractPiece implements Effect {
     public AbstractEffect(String name, int flags, Symbol symbol) {
         super(name, flags, symbol);
     }
-    public boolean isTransient() {
-        return true;
-    }
     public boolean isAboveAgent() {
         return false;
     }

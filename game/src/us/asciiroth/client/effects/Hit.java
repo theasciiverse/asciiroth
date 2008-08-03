@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.effects;
 
+import static us.asciiroth.client.core.Flags.TRANSIENT;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -36,7 +37,7 @@ public class Hit extends AbstractEffect implements Animated {
      * @param agent
      */
     public Hit(Agent agent) {
-        super("Hit", 0, new Symbol(agent.getSymbol().getEntity(), Color.BLACK, Color.RED));
+        super("Hit", TRANSIENT, new Symbol(agent.getSymbol().getEntity(), Color.BLACK, Color.RED));
     }
     @Override
     public boolean isAboveAgent() {

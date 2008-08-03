@@ -18,6 +18,7 @@ package us.asciiroth.client.effects;
 import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.YELLOWGREEN;
 import static us.asciiroth.client.core.Flags.PLAYER;
+import static us.asciiroth.client.core.Flags.TRANSIENT;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
@@ -40,7 +41,7 @@ public class EnergyCloud extends AbstractEffect implements Animated {
     private Symbol currentSymbol;
     
     private EnergyCloud() {
-        super("Energy Cloud", 0, new Symbol("&#160;", NONE, YELLOWGREEN));
+        super("Energy Cloud", TRANSIENT, new Symbol("&#160;", NONE, YELLOWGREEN));
     }
     public boolean randomSeed() {
     	return false;

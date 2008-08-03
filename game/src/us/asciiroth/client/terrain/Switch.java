@@ -17,6 +17,7 @@ package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.STEELBLUE;
+import static us.asciiroth.client.core.Flags.AMMUNITION;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Color;
@@ -79,7 +80,7 @@ public class Switch extends AbstractTerrain {
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
         event.cancel();
-        if (!flier.isTransient()) {
+        if (!flier.not(AMMUNITION)) {
             TerrainUtils.toggleCellState(cell, state);
             event.getBoard().fireColorEvent(event, color, cell);
         }

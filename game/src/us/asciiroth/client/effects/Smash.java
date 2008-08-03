@@ -19,6 +19,7 @@ import static us.asciiroth.client.core.Color.BUILDING_WALL;
 import static us.asciiroth.client.core.Color.LESSNEARBLACK;
 import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.core.Flags.TRANSIENT;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Context;
@@ -40,7 +41,7 @@ public class Smash extends AbstractEffect implements Animated {
     };
     
     public Smash() {
-        super("Smash", 0, NONE, SYMBOLS[0]);
+        super("Smash", TRANSIENT, NONE, SYMBOLS[0]);
     }
     public boolean randomSeed() {
     	return false;

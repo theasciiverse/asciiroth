@@ -131,7 +131,7 @@ public class AirStore implements Store {
     }-*/;
     
     // TODO: We've got ridiculous "transactions" going on that aren't transactionalizing
-    // anything, because I'm not sure how to pass ugly ole Java maps into these methods.
+    // anything, because I'm not sure how to pass ugly 'ole Java maps into these methods.
     
     private native void deletePlayer(String name) /*-{
         try {

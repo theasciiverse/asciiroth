@@ -18,6 +18,7 @@ package us.asciiroth.client.effects;
 import static us.asciiroth.client.core.Flags.AMMO_ENLIVENER;
 import static us.asciiroth.client.core.Flags.AMMUNITION;
 import static us.asciiroth.client.core.Flags.PLAYER;
+import static us.asciiroth.client.core.Flags.TRANSIENT;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -46,7 +47,7 @@ public class InFlightItem extends AbstractEffect implements Animated {
      * @param originator
      */
     public InFlightItem(Item item, Direction direction, Piece originator) {
-        super(item.getName(), 0, item.getSymbol());
+        super(item.getName(), item.is(AMMUNITION)?TRANSIENT:0, item.getSymbol());
         this.item = item;
         this.direction = direction;
         this.originator = originator;
@@ -96,10 +97,6 @@ public class InFlightItem extends AbstractEffect implements Animated {
      */
     public void setOriginator(Piece originator) {
         this.originator = originator;
-    }
-    @Override
-    public boolean isTransient() {
-        return (item.is(AMMUNITION));
     }
     @Override
     public Symbol getSymbol() {

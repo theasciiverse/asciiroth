@@ -18,6 +18,7 @@ package us.asciiroth.client.effects;
 import static us.asciiroth.client.core.Color.BUILDING_WALL;
 import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.core.Flags.TRANSIENT;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Context;
@@ -45,7 +46,7 @@ public class Open extends AbstractEffect implements Animated {
      * @param command   the behavior to execute after the piece has opened
      */
     public Open(Command command) {
-        super("Open", 0, NONE, SYMBOLS[0]);
+        super("Open", TRANSIENT, NONE, SYMBOLS[0]);
         this.command = command;
     }
     public Command getCommand() {

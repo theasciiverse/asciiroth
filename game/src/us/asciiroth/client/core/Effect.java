@@ -31,20 +31,6 @@ package us.asciiroth.client.core;
  */
 public interface Effect extends Piece {
     /**
-     * Is this effect transient? If it is not transient, then it must
-     * finish before the current board can be saved, either to save the
-     * game or to move to a new board (otherwise we do not know what 
-     * state to leave the board in).
-     * <p>
-     * TODO: Arguably unnecessary. Everything is significant except ammunition,
-     * which does not need to be saved.
-     *  
-     * @return  true if the effect can be ignored when serializing the board,
-     *          false if the serialization must wait until this effect is over
-     */
-    public boolean isTransient();
-    
-    /**
      * Should this effect be displayed above or below an agent if an agent appears
      * on the same cell?
      * @return  true if this effect should appear above the agent

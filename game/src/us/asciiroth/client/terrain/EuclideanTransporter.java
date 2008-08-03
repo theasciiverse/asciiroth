@@ -58,14 +58,7 @@ public class EuclideanTransporter extends AbstractTerrain implements Animated {
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         if (state.isOn()) {
-            event.cancel();
-            cell.getAdjacentCell(dir.getReverseDirection()).removeAgent(player);
-            final Fade fade = new Fade(player.getSymbol(), new Command() {
-                public void execute() {
-                    Game.get().teleport(boardID, x, y);
-                }
-            });
-            cell.getEffects().add(fade);
+            TerrainUtils.doTeleport(event, cell, dir, player, boardID, x, y);
         } else {
             Events.get().fireMessage(cell, "You're standing on a complex device");
         }
