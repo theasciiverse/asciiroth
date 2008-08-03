@@ -18,6 +18,7 @@ package us.asciiroth.client.agents;
 import static us.asciiroth.client.core.Color.DARKSLATEBLUE;
 import static us.asciiroth.client.core.Color.SLATEBLUE;
 import static us.asciiroth.client.core.Flags.AMMUNITION;
+import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Flags.THEFT_RESISTANT;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -42,6 +43,10 @@ import us.asciiroth.client.terrain.TerrainUtils;
  * Furthermore, ammunition bounces off of Hooloovoos and becomes harmful
  * to the player. They are not super fast, however. They fire a color event 
  * when killed.
+ * <p>
+ * I've had to make Hooloovoo's organic because otherwise, they have no 
+ * weakness and they're impossible to kill! Now at least they can be 
+ * killed with a bomb.
  *
  */
 public class Hooloovoo extends AbstractAnimatedAgent {
@@ -54,7 +59,7 @@ public class Hooloovoo extends AbstractAnimatedAgent {
      * @param color
      */
     public Hooloovoo(Color color) {
-        super("Hooloovoo", 0, color, CombatStats.HOOLOOVOO_CTBH, 
+        super("Hooloovoo", ORGANIC, color, CombatStats.HOOLOOVOO_CTBH, 
             new Symbol("H", SLATEBLUE, DARKSLATEBLUE));
     }
     

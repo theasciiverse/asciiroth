@@ -76,7 +76,6 @@ public class Fade extends AbstractEffect implements Animated {
             // change, it appears that nothing happens, even though Fade is asking
             // to re-render the cell correctly in all respects. 
             this.currentSymbol = new Symbol(symbol.getEntity(), fg);
-            Log.get().debug(currentSymbol.toString());
             Events.get().fireRerender(cell, this, currentSymbol);
         } else {
             cell.getEffects().remove(this);

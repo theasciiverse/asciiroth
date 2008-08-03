@@ -447,9 +447,6 @@ public class AgentUtils {
     }
     
     public static double getDistance(Cell cell1, Cell cell2) {
-        if (cell1 == null || cell2 == null) {
-            Log.get().debug("getDistance has a null cell");
-        }
         int diffX = (cell2.getX() - cell1.getX());
         int diffY = (cell2.getY() - cell1.getY());
         return (Math.sqrt( Math.pow(diffX, 2) + Math.pow(diffY, 2)));
