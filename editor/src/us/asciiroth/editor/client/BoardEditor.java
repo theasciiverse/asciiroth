@@ -47,9 +47,8 @@ public class BoardEditor extends BoardView implements MouseCellListener {
     public BoardEditor(HasBoard hasBoard) {
         super(hasBoard);
         grid.addMouseCellListener(this);
-        // TODO: Ugh. Why is this different than HasBoard, why not HasBrushPalette?
-        // It just goes on and on. All of this needs to be rewritten, that's going
-        // to be painful. (Or not. This is just the map editor.)
+        // Note: Ugh. This is different than HasBoard, why not HasBrushPalette?
+        // But then again, why rewrite it, it's just the map editor.
         brushPalette = Editor.get().getBrushPalette();
     }
     public void onMouseDown(Element td, Cell cell, boolean shifted) {
