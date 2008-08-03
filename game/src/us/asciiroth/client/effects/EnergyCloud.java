@@ -21,12 +21,10 @@ import static us.asciiroth.client.core.Flags.PLAYER;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
-import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -37,18 +35,12 @@ import us.asciiroth.client.event.Events;
  * An energy field that will weaken the player.   
  *
  */
-public class EnergyCloud extends AbstractPiece implements Animated, Effect {
+public class EnergyCloud extends AbstractEffect implements Animated {
 
     private Symbol currentSymbol;
     
     private EnergyCloud() {
         super("Energy Cloud", 0, new Symbol("&#160;", NONE, YELLOWGREEN));
-    }
-    public boolean isTransient() {
-        return true;
-    }
-    public boolean isAboveAgent() {
-        return false;
     }
     public boolean randomSeed() {
     	return false;

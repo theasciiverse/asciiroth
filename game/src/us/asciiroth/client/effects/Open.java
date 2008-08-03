@@ -16,12 +16,11 @@
 package us.asciiroth.client.effects;
 
 import static us.asciiroth.client.core.Color.BUILDING_WALL;
+import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
-import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
 
@@ -31,7 +30,7 @@ import com.google.gwt.user.client.Command;
  * Something being smashed apart.
  *
  */
-public class Open implements Animated, Effect {
+public class Open extends AbstractEffect implements Animated {
 
     private static final Symbol[] SYMBOLS = {
         new Symbol("_", WHITE, null, BUILDING_WALL, null),
@@ -46,22 +45,14 @@ public class Open implements Animated, Effect {
      * @param command   the behavior to execute after the piece has opened
      */
     public Open(Command command) {
+        super("Open", 0, NONE, SYMBOLS[0]);
         this.command = command;
     }
-    public boolean isTransient() {
-        return true;
-    }
-    public boolean isAboveAgent() {
-        return false;
+    public Command getCommand() {
+        return command;
     }
     public boolean randomSeed() {
     	return false;
-    }
-    public boolean is(int flag) {
-        return false;
-    }
-    public boolean not(int flag) {
-        return true;
     }
     public void onFrame(Context ctx, Cell cell, int frame) {
         if (frame < 15) {
@@ -71,17 +62,5 @@ public class Open implements Animated, Effect {
             command.execute();
             cell.getEffects().remove(this);
         }
-    }
-    public String getName() {
-        return "Open";
-    }
-    public Color getColor() {
-        return Color.NONE;
-    }
-    public Symbol getSymbol() {
-        return SYMBOLS[0];
-    }
-    public Command getCommand() {
-        return command;
     }
 }

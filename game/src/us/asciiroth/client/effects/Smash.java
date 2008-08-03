@@ -17,12 +17,11 @@ package us.asciiroth.client.effects;
 
 import static us.asciiroth.client.core.Color.BUILDING_WALL;
 import static us.asciiroth.client.core.Color.LESSNEARBLACK;
+import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.WHITE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
-import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
-import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
 
@@ -30,7 +29,7 @@ import us.asciiroth.client.event.Events;
  * Something being smashed apart.
  *
  */
-public class Smash implements Animated, Effect {
+public class Smash extends AbstractEffect implements Animated {
 
     private static final Symbol[] SYMBOLS = {
         new Symbol("&lowast;", WHITE, null, BUILDING_WALL, null),
@@ -40,20 +39,11 @@ public class Smash implements Animated, Effect {
         new Symbol("&there4;", LESSNEARBLACK, null, BUILDING_WALL, null),
     };
     
-    public boolean isTransient() {
-        return true;
-    }
-    public boolean isAboveAgent() {
-        return false;
+    public Smash() {
+        super("Smash", 0, NONE, SYMBOLS[0]);
     }
     public boolean randomSeed() {
     	return false;
-    }
-    public boolean is(int flag) {
-        return false;
-    }
-    public boolean not(int flag) {
-        return true;
     }
     public void onFrame(Context ctx, Cell cell, int frame) {
         if (frame < 5) {
@@ -61,14 +51,5 @@ public class Smash implements Animated, Effect {
         } else {
             cell.getEffects().remove(this);
         }
-    }
-    public String getName() {
-        return "Smash";
-    }
-    public Color getColor() {
-        return Color.NONE;
-    }
-    public Symbol getSymbol() {
-        return SYMBOLS[0];
     }
 }

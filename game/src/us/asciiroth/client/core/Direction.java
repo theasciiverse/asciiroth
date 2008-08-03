@@ -141,7 +141,6 @@ public class Direction {
         return name;
     }
     
-    
     /** 
      * A list of directions that lead to adjacent boards, the cardinal directions as well as up and down. 
      * @return a list of directions 

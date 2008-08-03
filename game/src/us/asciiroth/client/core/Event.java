@@ -83,4 +83,8 @@ public class Event extends Context {
     public void suppressCancel() {
         cancelled = false;
     }
+    
+    public Cell getDestination(Cell start, Direction dir) {
+        return start.getAdjacentCell(dir.getReverseDirection());        
+    }
 }

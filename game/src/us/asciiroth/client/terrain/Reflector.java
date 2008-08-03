@@ -82,11 +82,8 @@ public class Reflector extends AbstractTerrain implements ColorListener {
         Direction reflected = reflectedDirection(flier.getDirection());
         flier.setDirection(reflected);
         flier.setOriginator(this);
-        // NOTE: No longer matters as nothing is currently distance limited.
-        // flier.setSquares(flier.getSquares()+Player.THROW_DISTANCE);
     }
-    // TODO: See, if I were really clever, I'd see a pattern here. And I do, but the
-    // way Direction is modeled, there's no easy way to use it.
+
     private Direction reflectedDirection(Direction incoming) {
         if (direction == Direction.NORTH) {
             if (incoming == Direction.SOUTHEAST) {

@@ -47,10 +47,6 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
         super(name, flags, color, symbol);
     }
     
-    // TODO: Can agents just be fire resistant or water resistant? That's a little 
-    // different than lavitic/aquatic... the latter can only move in those mediums,
-    // while the former can use those mediums and more
-    
     public boolean canEnter(Agent agent, Cell cell, Direction direction) {
         return (
              is(TRAVERSABLE) ||

@@ -16,12 +16,10 @@
 package us.asciiroth.client.effects;
 
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
-import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
 
@@ -29,7 +27,7 @@ import us.asciiroth.client.event.Events;
  * Shows when an agent has been hit.
  *
  */
-public class Hit extends AbstractPiece implements Animated, Effect {
+public class Hit extends AbstractEffect implements Animated {
     
     private Agent agent;
     
@@ -40,9 +38,7 @@ public class Hit extends AbstractPiece implements Animated, Effect {
     public Hit(Agent agent) {
         super("Hit", 0, new Symbol(agent.getSymbol().getEntity(), Color.BLACK, Color.RED));
     }
-    public boolean isTransient() {
-        return true;
-    }
+    @Override
     public boolean isAboveAgent() {
         return true;
     }

@@ -22,7 +22,6 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
-import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
 
@@ -36,10 +35,9 @@ import com.google.gwt.user.client.Command;
  * on the current appearance of the cell, etc.
  *
  */
-public class Fade implements Animated, Effect {
+public class Fade extends AbstractEffect implements Animated {
 
     private Command command;
-    private Symbol symbol;
     private Symbol currentSymbol;
     
     /**
@@ -48,32 +46,15 @@ public class Fade implements Animated, Effect {
      * @param command
      */
     public Fade(Symbol symbol, Command command) {
-        this.symbol = symbol;
+        super("Fade", 0, NONE, symbol);
         this.command = command;
     }
-    public String getName() {
-        return "Fade";
-    }
-    public Symbol getSymbol() {
-        return currentSymbol;
-    }
-    public Color getColor() {
-        return NONE;
-    }
-    public boolean isTransient() {
-        return true;
-    }
+    @Override
     public boolean isAboveAgent() {
         return true;
     }
     public boolean randomSeed() {
     	return false;
-    }
-    public boolean is(int flag) {
-        return false;
-    }
-    public boolean not(int flag) {
-        return true;
     }
     public void onFrame(Context ctx, Cell cell, int frame) {
         boolean outside = ctx.getBoard().isOutside();

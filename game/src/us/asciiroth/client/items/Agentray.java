@@ -37,6 +37,9 @@ public class Agentray extends AbstractItem {
             agent.getSymbol().getColor(false), null, agent.getSymbol().getColor(true), null));
         this.agent = agent;
     }
+    public Agent getAgent() {
+        return agent;
+    }
     @Override
     public void onThrowEnd(final Event event, Cell cell) {
         event.cancel();

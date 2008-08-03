@@ -46,7 +46,7 @@ import us.asciiroth.client.terrain.Frozen;
  * and ice, and burn up trees into tree stumps. 
  *
  */
-public class Fire extends AbstractPiece implements Animated, Effect {
+public class Fire extends AbstractEffect implements Animated {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
         new Symbol("&omega;", RED),
@@ -58,9 +58,7 @@ public class Fire extends AbstractPiece implements Animated, Effect {
     private Fire() {
         super("Fire", 0, SYMBOLS[0]);
     }
-    public boolean isTransient() {
-        return true;
-    }
+    @Override
     public boolean isAboveAgent() {
         return true;
     }

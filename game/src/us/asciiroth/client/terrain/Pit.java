@@ -60,7 +60,7 @@ public class Pit extends AbstractTerrain {
     @Override
     public void onAgentEnter(Event event, Agent agent, Cell cell, Direction dir) {
         if (agent instanceof Boulder) {
-            // TODO: This is actually necessary, I think because the piece hasn't been moved yet.
+            // This is actually necessary, I think because the piece hasn't been moved yet.
             // This is what makes it all so error prone.
             cell.getAdjacentCell(dir.getReverseDirection()).removeAgent(agent);
             Terrain floor = (Terrain)Registry.get().getPiece(Floor.class);

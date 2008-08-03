@@ -72,14 +72,11 @@ public class Asciiroth extends AbstractAnimatedAgent implements ColorListener {
     
     private final Weakray weakray;
     private final Agentray agentray;
-    private final Agent agent;
     
     public Asciiroth(Color color, Agent agent) {
         super("Asciiroth", (PARALYSIS_RESISTANT | STONING_RESISTANT | FIRE_RESISTANT), 
             color, CombatStats.ASCIIROTH_CTBH, SYMBOLS[0]);
-        // TODO: clean up
         this.weakray = (Weakray)Registry.get().getPiece(Weakray.class);
-        this.agent = agent;
         this.agentray = new Agentray(agent);
     }
     public void onFrame(Context ctx, Cell cell, int frame) {
@@ -128,7 +125,8 @@ public class Asciiroth extends AbstractAnimatedAgent implements ColorListener {
             return "Agents";
         }
         public String store(Asciiroth a) {
-            return Util.format("Asciiroth|{0}|{1}",a.color.getName(),esc(a.agent));
+            return Util.format("Asciiroth|{0}|{1}",
+                a.color.getName(),esc(a.agentray.getAgent()));
         }
         public String template(String type) {
             return "Asciiroth|{color}|{agent}";

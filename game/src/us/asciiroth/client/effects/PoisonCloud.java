@@ -23,12 +23,10 @@ import static us.asciiroth.client.core.Flags.POISON_RESISTANT;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
-import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -40,18 +38,12 @@ import us.asciiroth.client.event.Events;
  * likely he or she will become poisoned. 
  *
  */
-public class PoisonCloud extends AbstractPiece implements Animated, Effect {
+public class PoisonCloud extends AbstractEffect implements Animated {
 
     private Symbol currentSymbol;
     
     private PoisonCloud() {
         super("Poison Cloud", 0, new Symbol("&#160;", NONE, PURPLE));
-    }
-    public boolean isTransient() {
-        return true;
-    }
-    public boolean isAboveAgent() {
-        return false;
     }
     public boolean randomSeed() {
     	return false;

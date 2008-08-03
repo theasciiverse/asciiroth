@@ -24,8 +24,6 @@ import us.asciiroth.client.event.Events;
 /**
  * A gate. Agents (all agents, not just the player) can move through a gate straight on,
  * but must stop to open it first.
- * 
- * TODO: Clean up, redundant methods.
  */
 public class Gate extends AbstractTerrain {
 

@@ -15,16 +15,14 @@
  */
 package us.asciiroth.client.effects;
 
-import static us.asciiroth.client.core.Flags.AMMUNITION;
 import static us.asciiroth.client.core.Flags.AMMO_ENLIVENER;
+import static us.asciiroth.client.core.Flags.AMMUNITION;
 import static us.asciiroth.client.core.Flags.PLAYER;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
-import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
@@ -35,7 +33,7 @@ import us.asciiroth.client.event.Events;
 /**
  *  
  */
-public class InFlightItem extends AbstractPiece implements Animated, Effect {
+public class InFlightItem extends AbstractEffect implements Animated {
 
     private Item item;
     private Direction direction;
@@ -99,11 +97,9 @@ public class InFlightItem extends AbstractPiece implements Animated, Effect {
     public void setOriginator(Piece originator) {
         this.originator = originator;
     }
+    @Override
     public boolean isTransient() {
         return (item.is(AMMUNITION));
-    }
-    public boolean isAboveAgent() {
-        return false;
     }
     @Override
     public Symbol getSymbol() {
