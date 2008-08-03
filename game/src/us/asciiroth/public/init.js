@@ -9,7 +9,7 @@ var scenarios = [
 		url: "scenarios/toa/",
 		creator: "Alx Dark",
 		description: "Escape from the isles of Asciiroth with some proof of your archaeological prowess. A larger and more involved scenario, to be sure."
-	},{
+	}/*,{
 		name: "Chalice Quest",
 		url: "scenarios/chalicequest/",
 		creator: "Corwin Dark, Alx Dark",
@@ -24,7 +24,7 @@ var scenarios = [
 		url: "scenarios/test/",
 		creator: "Alx Dark",
 		description: "Maps for testing various kinds of pieces. Kind of a spoiler!!!"
-	}
+	}*/
 ];
 
 // Copyright 2007-2008 Adobe Systems Incorporated.

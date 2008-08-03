@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.agents;
 
+import static us.asciiroth.client.core.Flags.PUSHABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -42,7 +43,7 @@ public class Slider extends AbstractAgent {
      * @param dir   either "north" or "east"
      */
     public Slider(Direction dir) {
-        super("Slider", 0, Color.NONE, CombatStats.INDESTRUCTIBLE,
+        super("Slider", PUSHABLE, Color.NONE, CombatStats.INDESTRUCTIBLE,
             new Symbol(
             (dir == Direction.NORTH) ? "&#8597;" :
             (dir == Direction.EAST) ? "&#8596;" :
@@ -55,16 +56,15 @@ public class Slider extends AbstractAgent {
     }
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
-        // TODO: Is this not pushable, with rules?
-        if ((direction == Direction.NORTH && !dir.isNorthSouth()) ||
-            (direction == Direction.EAST && !dir.isEastWest())) {
-            event.cancel();
-        } else {
-            // Just start with any agent can push this thing... will agents try and
-            // walk into a square with another agent? I don't think so... only the
-            // pusher would try this, or the player.
+        if ((direction == Direction.NORTH && dir.isNorthSouth()) ||
+            (direction == Direction.EAST && dir.isEastWest())) {
             Cell cell = agentLoc.getAdjacentCell(dir);
             Game.get().agentMove(event, cell, this, dir);
+            // Not actually a pushable, since they can push each other, which 
+            // boulders can't do.
+            // super.onHitBy(event, agentLoc, agent, dir);
+        } else {
+            event.cancel();
         }
     }
 

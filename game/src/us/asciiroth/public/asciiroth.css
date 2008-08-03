@@ -2,7 +2,7 @@ html, td { cursor: url("cursor.png"), auto; }
 html, body { overflow: hidden; background-color: black; color: white; -khtml-user-select: none;
 	-webkit-user-select: none; -moz-user-select: none; user-select: none; }
 body, td { font: 9pt Trebuchet MS, sans-serif; }
-a { font: 9pt Trebuchet MS, sans-serif; color: steelblue; }
+a { font: 9pt Trebuchet MS, sans-serif; color: steelblue; cursor: url("cursor.png"), auto; }
 /* Eliminates annoying focus border around the widget receiving key events. */
 :focus { -moz-outline-style: none; }
 small { color: steelblue; }

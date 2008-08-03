@@ -148,12 +148,7 @@ public class Util {
     private static int oscillateComponent(int start, int end, int frames, int frame) {
         if (start == end) {
             return start;
-        }/*
-        if (end < start) {
-        	int t = start;
-    		start = end;
-        	end = t;
-        }*/
+        }
         int diff = Math.abs(end-start);
         int steps = (int)Math.ceil(diff/frames);
         int inc = (Math.abs((frame%(frames*2)) - frames) * steps);
@@ -164,22 +159,6 @@ public class Util {
         }
         int finalC = (start + inc);
         return (finalC < start) ? start : (finalC > end) ? end : finalC;
-        
-        /*
-        int diff = Math.abs(lower-higher);
-        // Divide difference by number of steps we wish to walk
-        int steps = (int)Math.ceil(diff/frames);
-        // convert tick into a walk up and down the steps: abs(-n...0...n) 
-        int inc = (Math.abs((frame%(frames*2)) - frames) * steps);
-        // depending on whether "higher" is really higher, add or subtract from boundary value
-        if (lower<higher) {
-            int finalC = lower + inc;
-            return (finalC < lower) ? lower : (finalC > higher) ? higher : finalC;
-        }
-        // Like at this point the naming breaks down because everything is the opposite
-        int finalC = higher + inc;
-        return (finalC < higher) ? higher : (finalC > lower) ? lower : finalC;
-        */
     }
     
     public static boolean isNotBlank(String str) {

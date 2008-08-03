@@ -143,7 +143,7 @@
         first copy task... -->
     <target name="stamp">
     	<copy file="${src.dir}/application.xml" todir="${dist.dir}/${app.filename}"/>
-		<!--
+    	<!--
         <copy todir="${dist.dir}/${app.filename}">
             <fileset dir="${src.dir}">
                 <include name="application.xml"/>

@@ -50,7 +50,7 @@ public class TerrainUtils {
         Player player, final String boardID, final int x, final int y) {
         event.cancel();
         cell.getAdjacentCell(dir.getReverseDirection()).removeAgent(player);
-        final Fade fade = new Fade(player.getSymbol(), new Command() {
+        Fade fade = new Fade(player.getSymbol(), new Command() {
             public void execute() {
                 Game.get().teleport(boardID, x, y);
             }
