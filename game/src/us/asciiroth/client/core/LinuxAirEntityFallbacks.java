@@ -16,9 +16,7 @@
 package us.asciiroth.client.core;
 
 /**
- * TODO: These need to be tested. AIR is an alpha on Linux and it 
- * shows in the font support, which is the weakest of all the browser/OS
- * combinations.
+ * AIR is an alpha on Linux and it shows in the font support.
  *
  */
 public class LinuxAirEntityFallbacks extends NoEntityFallbacks {

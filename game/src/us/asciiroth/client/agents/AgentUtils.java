@@ -408,8 +408,7 @@ public class AgentUtils {
                 return false;
             }
         }
-        // TODO: With the above test, this may be redundant but seems quick to examine
-        // most of the time, and may prevent an agent from wandering into a bullet.
+        // Don't wander into a bullet...
         if (!next.hasNoEffects()) {
             for (int i=0; i < next.getEffects().size(); i++) {
                 Effect e = next.getEffects().get(i);

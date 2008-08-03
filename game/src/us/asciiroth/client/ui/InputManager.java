@@ -39,10 +39,6 @@ import com.google.gwt.user.client.ui.RootPanel;
  * at the document level (this widget constantly has to grab the focus
  * in order to work). But I don't see any way to do that from within
  * GWT.
- * <p>
- * TODO: I wonder if I can just make a widget that sets the document
- * as its element, and captures keyboard events? I wonder what GWT
- * would make of that?
  *
  */
 public class InputManager extends FocusPanel implements GameListener, FlagsListener, MouseCellListener {

@@ -31,8 +31,6 @@ import com.google.gwt.user.client.ui.ScrollPanel;
  * A reusable dialog that loads an HTML URL into a scroll panel. Used at 
  * least for help and about dialogs, and might be used elsewhere in the
  * game as well.
- * <p>
- * TODO: There's no focused button here, doesn't matter a lot.
  */
 public class HTMLDialog extends CenteredPopupPanel {
     
@@ -40,6 +38,7 @@ public class HTMLDialog extends CenteredPopupPanel {
     
     private ScrollPanel spanel;
     private String url;
+    private MousyButton closeButton;
     
     public HTMLDialog() {
         super();
@@ -50,7 +49,7 @@ public class HTMLDialog extends CenteredPopupPanel {
         spanel.setHeight("19em");
         addComponent(spanel);
         
-        addCloseButton();
+        closeButton = addCloseButton();
     }
     public void setHTML(String url) {
         this.url = url;
@@ -89,5 +88,6 @@ public class HTMLDialog extends CenteredPopupPanel {
     }
     @Override
     public void focus() {
+        closeButton.setFocus(true);
     }
 }

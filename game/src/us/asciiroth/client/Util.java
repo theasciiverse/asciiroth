@@ -197,24 +197,7 @@ public class Util {
         }
         return true;
     }
-    
-    // TODO Actually only used one place, the CellInfoPanel
-    public static String renderCellInfo(Cell cell) {
-        StringBuffer sb = new StringBuffer();
-        sb.append(Util.renderSymbolAndLabel(false, cell.getTerrain(), 1));
-        if (cell.getAgent() != null) {
-            sb.append("<br/>");
-            sb.append(Util.renderSymbolAndLabel(false, cell.getAgent(), 1));
-        }
-        if (!cell.getBag().isEmpty()) {
-            Item item = cell.getBag().last();
-            int count = cell.getBag().getCount(item); 
-            sb.append("<br/>");
-            sb.append(Util.renderSymbolAndLabel(false, item, count));
-        }
-        return sb.toString();
-    }
-    
+        
     public static String renderSymbolForTypePalette(Piece piece) {
         Symbol symbol = piece.getSymbol();
         String color = (symbol.getColor(false) != null) ? symbol.getColor(false).toString() : "inherit";

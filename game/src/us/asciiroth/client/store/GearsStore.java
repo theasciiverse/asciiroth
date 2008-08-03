@@ -23,11 +23,6 @@ import com.google.gwt.user.client.Command;
 
 /**
  * It's nothing fancy but it works. 
- * 
- * TODO: If I cared, and I really don't, I could get rid of the
- * alert dialogs. Probably instead, I'll start using them anywhere
- * an error dialog is used...
- *
  */
 public class GearsStore implements Store {
 

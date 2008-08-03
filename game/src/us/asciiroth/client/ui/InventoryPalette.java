@@ -74,7 +74,6 @@ public class InventoryPalette extends Palette implements InventoryListener {
         // Resetting this widget fixes a rendering bug in FF3
         // where the rounded border on the bottom of the div 
         // is not updated when you add items.
-        // TODO: Maybe we can remove this some day. :-)
         setBodyWidget(focuser);
         
         // It seems like this should be simpler.

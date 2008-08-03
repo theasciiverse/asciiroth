@@ -65,13 +65,13 @@ public class Noble extends NPC {
     }
     
     @Override
-    protected void friendlyTick(Context ctx, Cell cell, int frame) {
+    protected void friendlyTurn(Context ctx, Cell cell, int frame) {
         if (frame % 10 == 0) {
             Game.get().agentMove(cell, this, WANDER_TARGETING);
         }
     }
     @Override
-    protected void hostileTick(Context ctx, Cell cell, int frame) {
+    protected void hostileTurn(Context ctx, Cell cell, int frame) {
         if (frame % 4 == 0) {
             Game.get().agentMove(cell, this, ATTACK_TARGETING);
         }

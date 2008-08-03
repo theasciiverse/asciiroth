@@ -114,10 +114,10 @@ public abstract class NPC extends AbstractAnimatedAgent {
                 Random.nextInt(100) < 70) {
                 Game.get().agentMove(cell, this, ENCOUNTER_TARGETING);
             } else {
-                friendlyTick(ctx, cell, frame);    
+                friendlyTurn(ctx, cell, frame);    
             }
         } else {
-            hostileTick(ctx, cell, frame);
+            hostileTurn(ctx, cell, frame);
         }
     }
     @Override
@@ -126,8 +126,8 @@ public abstract class NPC extends AbstractAnimatedAgent {
             Game.get().damage(agentLoc, agent, damage);    
         }
     }
-    protected void hostileTick(Context ctx, Cell cell, int frame) {}
-    protected void friendlyTick(Context ctx, Cell cell, int frame) {}
+    protected void hostileTurn(Context ctx, Cell cell, int frame) {}
+    protected void friendlyTurn(Context ctx, Cell cell, int frame) {}
 
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {

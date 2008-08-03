@@ -15,9 +15,9 @@
  */
 package us.asciiroth.client.agents;
 
-import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.SADDLEBROWN;
+import static us.asciiroth.client.core.Flags.ORGANIC;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
@@ -32,7 +32,8 @@ import us.asciiroth.client.terrain.TerrainUtils;
 
 /**
  * A decorative piece that tumbles across the board in the indicated direction. 
- * It doesn't really do anything but lend color to desert boards.
+ * It doesn't really do anything but lend color to desert boards. By the gods,
+ * this piece was complicated to make... 
  *
  */
 public class Tumbleweed extends AbstractAnimatedAgent {
@@ -47,13 +48,17 @@ public class Tumbleweed extends AbstractAnimatedAgent {
      */
     public Tumbleweed(Direction direction) {
         super("Tumbleweed", ORGANIC, NONE, CombatStats.INDESTRUCTIBLE, new Symbol("*", SADDLEBROWN));
+        if (direction == null) {
+            throw new RuntimeException("Tumbleweed needs a direction");
+        }
         this.direction = direction;
     }
     @Override
     public void onHitBy(Event event, Cell agentLoc, Agent agent, Direction dir) {
         Direction newDir = AgentUtils.findPathInDirection(agentLoc, agent, null, dir, TARGETING);
         if (newDir != null) {
-            Game.get().agentMove(event, agentLoc, agent, newDir);
+            Cell next = agentLoc.getAdjacentCell(dir);
+            Game.get().agentMove(event, next, this, newDir);
         } else {
             event.cancel();
         }
@@ -71,10 +76,7 @@ public class Tumbleweed extends AbstractAnimatedAgent {
                 next = cell.getAdjacentCell(dir);
                 if (next != null) {
                     if (next.canEnter(cell, this, dir, false)) {
-                        
-                        // TODO: get rid of this.
                         Event e = Game.get().createEvent();
-                        
                         Game.get().agentMove(e, cell, this, dir);
                     }
                 }

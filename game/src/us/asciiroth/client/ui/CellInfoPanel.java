@@ -17,6 +17,7 @@ package us.asciiroth.client.ui;
 
 import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Item;
 
 import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.Timer;
@@ -48,7 +49,7 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
         add(content);
     }
     public void display() {
-        content.setHTML( Util.renderCellInfo(lastCell) );
+        content.setHTML( renderCellInfo(lastCell) );
         setPopupPositionAndShow(new PopupPanel.PositionCallback() {
             public void setPosition(int offsetWidth, int offsetHeight) {
                 // TODO: We'd like to get the width of the TD
@@ -77,5 +78,20 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
     public void onMouseOut(Element td, Cell cell, boolean shifted) {
         cellShow.cancel();
         hide();
+    }
+    protected String renderCellInfo(Cell cell) {
+        StringBuffer sb = new StringBuffer();
+        sb.append(Util.renderSymbolAndLabel(false, cell.getTerrain(), 1));
+        if (cell.getAgent() != null) {
+            sb.append("<br/>");
+            sb.append(Util.renderSymbolAndLabel(false, cell.getAgent(), 1));
+        }
+        if (!cell.getBag().isEmpty()) {
+            Item item = cell.getBag().last();
+            int count = cell.getBag().getCount(item); 
+            sb.append("<br/>");
+            sb.append(Util.renderSymbolAndLabel(false, item, count));
+        }
+        return sb.toString();
     }
 }
