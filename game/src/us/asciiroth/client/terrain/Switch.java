@@ -80,7 +80,7 @@ public class Switch extends AbstractTerrain {
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
         event.cancel();
-        if (!flier.not(AMMUNITION)) {
+        if (flier.getItem().not(AMMUNITION)) {
             TerrainUtils.toggleCellState(cell, state);
             event.getBoard().fireColorEvent(event, color, cell);
         }

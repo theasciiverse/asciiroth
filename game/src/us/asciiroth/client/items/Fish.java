@@ -41,7 +41,7 @@ public class Fish extends AbstractItem {
     }
     @Override
     public void onUse(Event event) {
-        AgentUtils.heal(event, this, 35);
+        AgentUtils.heal(event, this, 25);
     }
     @Override
     public void onSteppedOn(Event event, Cell agentLoc, Agent agent) {

@@ -22,9 +22,7 @@ import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.PALEVIOLETRED;
 import static us.asciiroth.client.core.Color.WHITE;
 import static us.asciiroth.client.core.Flags.AMMUNITION;
-import static us.asciiroth.client.core.Flags.FIRE_RESISTANT;
 import static us.asciiroth.client.core.Flags.MELEE_WEAPON;
-import static us.asciiroth.client.core.Flags.ORGANIC;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.AbstractAnimatedAgent;
@@ -73,6 +71,7 @@ public abstract class NPC extends AbstractAnimatedAgent {
      * @param name
      * @param state
      * @param color
+     * @param flags
      * @param message
      * @param questColor
      * @param doneColor
@@ -81,11 +80,11 @@ public abstract class NPC extends AbstractAnimatedAgent {
      * @param chanceToHit
      * @param symbol
      */
-    protected NPC(String name, State state, Color color, String message, Color questColor, 
+    protected NPC(String name, State state, Color color, int flags, String message, Color questColor, 
         Color doneColor, String inQuestMsg, String flag, int chanceToHit, int damage, 
         String symbol) {
         // These string tests are really ugly...
-        super(name, (name.indexOf("Wizard")==-1)?ORGANIC:(ORGANIC | FIRE_RESISTANT), color, chanceToHit,
+        super(name, flags, color, chanceToHit,
             state.isOn() ?
                 new Symbol(symbol, PALEVIOLETRED, null, PALEVIOLETRED, null) :
             (questColor == NONE && doneColor != NONE) ?

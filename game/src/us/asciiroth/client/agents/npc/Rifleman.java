@@ -16,6 +16,7 @@
 package us.asciiroth.client.agents.npc;
 
 import static us.asciiroth.client.core.Color.NONE;
+import static us.asciiroth.client.core.Flags.ORGANIC;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Cell;
@@ -67,7 +68,7 @@ public class Rifleman extends NPC {
     }
     protected Rifleman(String name, State state, Color color, String message, Color questColor, Color doneColor, 
         String inQuestMsg, String flag, int chanceToHit, int damage, String symbol) {
-        super(name, state, color, message, questColor, doneColor, inQuestMsg, flag, 
+        super(name, state, color, ORGANIC, message, questColor, doneColor, inQuestMsg, flag, 
             chanceToHit, damage, symbol);
         this.bullet = (Bullet)Registry.get().getPiece(Bullet.class);
     }
