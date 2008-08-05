@@ -42,7 +42,6 @@ import us.asciiroth.client.core.State;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.PurpleMushroom;
-import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
 
@@ -236,7 +235,7 @@ public class AgentUtils {
      */
     public static boolean testResistance(Player player, int resistance) {
         if (player.is(resistance)) {
-            if (Random.nextInt(100) < 5) {
+            if (Random.nextInt(100) < 15) {
                 player.remove(resistance);
             }
             return true;

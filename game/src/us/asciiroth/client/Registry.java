@@ -183,6 +183,7 @@ import us.asciiroth.client.terrain.decorators.PieceCreator;
 import us.asciiroth.client.terrain.decorators.PitTrap;
 import us.asciiroth.client.terrain.decorators.PlayerGate;
 import us.asciiroth.client.terrain.decorators.PoisonTrapContainer;
+import us.asciiroth.client.terrain.decorators.ResistancesTrapContainer;
 import us.asciiroth.client.terrain.decorators.SecretPassage;
 import us.asciiroth.client.terrain.decorators.Timer;
 import us.asciiroth.client.terrain.decorators.Unequipper;
@@ -469,6 +470,7 @@ public class Registry {
         add(PitTrap.class, PitTrap.SERIALIZER);
         add(EnergyTrapContainer.class, EnergyTrapContainer.SERIALIZER);
         add(PoisonTrapContainer.class, PoisonTrapContainer.SERIALIZER);
+        add(ResistancesTrapContainer.class, ResistancesTrapContainer.SERIALIZER);
         add(Throne.class, Throne.SERIALIZER);
         add(Tumbleweed.class, Tumbleweed.SERIALIZER);
         add(Turnstile.class, Turnstile.SERIALIZER);

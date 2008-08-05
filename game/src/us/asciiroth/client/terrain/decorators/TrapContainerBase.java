@@ -43,6 +43,7 @@ public abstract class TrapContainerBase extends Decorator {
 
     protected final int POISON = 1;
     protected final int ENERGY = 2;
+    protected final int RESISTANCES = 3;
     
     protected int trapType;
     protected final Symbol detected;
@@ -93,9 +94,12 @@ public abstract class TrapContainerBase extends Decorator {
             if (trapType == POISON) {
                 Events.get().fireMessage(cell, "A poison trap!");
                 Util.poisonCloud(player, cell);
-            } else {
+            } else if (trapType == ENERGY){
                 Events.get().fireMessage(cell, "An energy trap!");
                 Util.energyCloud(player, cell);
+            } else {
+                Events.get().fireMessage(cell, "A resistance trap!");
+                Util.resistanceCloud(player, cell);
             }
             command.execute();
         }
