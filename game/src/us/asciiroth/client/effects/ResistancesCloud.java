@@ -15,18 +15,15 @@
  */
 package us.asciiroth.client.effects;
 
+import static us.asciiroth.client.core.Color.CORAL;
 import static us.asciiroth.client.core.Color.NONE;
-import static us.asciiroth.client.core.Color.YELLOWGREEN;
-import static us.asciiroth.client.core.Flags.FIRE_RESISTANT;
 import static us.asciiroth.client.core.Flags.PARALYSIS_RESISTANT;
 import static us.asciiroth.client.core.Flags.PLAYER;
 import static us.asciiroth.client.core.Flags.POISON_RESISTANT;
 import static us.asciiroth.client.core.Flags.STONING_RESISTANT;
 import static us.asciiroth.client.core.Flags.THEFT_RESISTANT;
 import static us.asciiroth.client.core.Flags.TRANSIENT;
-import static us.asciiroth.client.core.Flags.WATER_RESISTANT;
 import us.asciiroth.client.Util;
-import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -47,7 +44,7 @@ public class ResistancesCloud extends AbstractEffect implements Animated {
     private Symbol currentSymbol;
     
     private ResistancesCloud() {
-        super("Resistances Cloud", TRANSIENT, new Symbol("&#160;", NONE, YELLOWGREEN));
+        super("Resistances Cloud", TRANSIENT, new Symbol("&#160;", NONE, CORAL));
     }
     public boolean randomSeed() {
     	return false;
@@ -60,15 +57,25 @@ public class ResistancesCloud extends AbstractEffect implements Animated {
         Agent agent = cell.getAgent();
         if (frame < 7) {
             this.currentSymbol = new Symbol(symbol.getEntity(), NONE, newBg);
-            Events.get().fireRerender(cell, this, currentSymbol);            
+            Events.get().fireRerender(cell, this, currentSymbol);
             if (agent != null && agent.is(PLAYER)) {
                 Player player = ctx.getPlayer();
-                player.remove(FIRE_RESISTANT);
-                player.remove(WATER_RESISTANT);
-                player.remove(THEFT_RESISTANT);
-                player.remove(POISON_RESISTANT);
-                player.remove(PARALYSIS_RESISTANT);
-                player.remove(STONING_RESISTANT);
+                if (player.is(THEFT_RESISTANT)) {
+                    player.remove(THEFT_RESISTANT);
+                    Events.get().fireMessage(cell, "Theft resistance is gone. ");
+                }
+                if (player.is(POISON_RESISTANT)) {
+                    player.remove(POISON_RESISTANT);
+                    Events.get().fireMessage(cell, "Poison resistance is gone. ");
+                }
+                if (player.is(PARALYSIS_RESISTANT)) {
+                    player.remove(PARALYSIS_RESISTANT);
+                    Events.get().fireMessage(cell, "Paralysis resistance is gone. ");
+                }
+                if (player.is(STONING_RESISTANT)) {
+                    player.remove(STONING_RESISTANT);
+                    Events.get().fireMessage(cell, "Resistance to stoning gone. ");
+                }
             }
         } else {
             cell.getEffects().remove(this);

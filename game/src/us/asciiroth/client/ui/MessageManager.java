@@ -62,7 +62,7 @@ public class MessageManager extends Timer implements GameListener, MessageListen
         
         for (int i = panels.size()-1; i >=0; i--) {
             CellMessagePanel panel = panels.get(i);
-            if (panel.isInUse() && ((panel.getMessageLastAdded()+2000) < now)) {
+            if (panel.isInUse() && panel.getTimeout() < now) {
                 panel.hide();
                 panels.remove(panel);
             }

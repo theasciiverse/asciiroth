@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.items;
 
-import static us.asciiroth.client.core.Flags.POISON_RESISTANT;
 import static us.asciiroth.client.core.Color.CHARTREUSE;
+import static us.asciiroth.client.core.Flags.POISON_RESISTANT;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -39,8 +39,7 @@ public class KelpSmoothie extends AbstractItem {
     @Override
     public void onUse(Event event) {
         Events.get().fireMessage(event.getBoard().getCurrentCell(),
-            "Truly foul. (You're resistant to poison, although it can wear off as it's used.");
-        // event.getPlayer().getFlags().add(Flags.POISON_RESISTANT, true);
+            "Truly foul. (You can't be poisoned, but the effect can wear off when used.)");
         event.getPlayer().add(POISON_RESISTANT);
         event.getPlayer().getBag().remove(this);
     }

@@ -30,6 +30,7 @@ import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.effects.EnergyCloud;
 import us.asciiroth.client.effects.Fire;
 import us.asciiroth.client.effects.PoisonCloud;
+import us.asciiroth.client.effects.ResistancesCloud;
 import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.ui.ErrorDialog;
 import us.asciiroth.client.ui.Log;
@@ -123,7 +124,7 @@ public class Util {
     }
     
     public static void resistanceCloud(final Player player, final Cell origin) {
-        final EnergyCloud cloud = (EnergyCloud)Registry.get().getPiece(EnergyCloud.class);
+        final ResistancesCloud cloud = (ResistancesCloud)Registry.get().getPiece(ResistancesCloud.class);
         origin.getBoard().visitRange(origin, 4, true, new CellVisitor() {
             public boolean visit(Cell cell, int range) {
                 if (cell.getTerrain().is(PENETRABLE) && 

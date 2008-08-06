@@ -21,7 +21,7 @@ import com.google.gwt.user.client.Element;
 
 public class CellMessagePanel extends CellPanel {
     
-    private long messageLastAdded;
+    private long timeout;
     private MessageList messages;
     private Element td;
     
@@ -63,12 +63,21 @@ public class CellMessagePanel extends CellPanel {
         messages.clear();
     }
     public void addMessage(String message) {
-        messageLastAdded = new Date().getTime();
         messages.add(message);
-        label.setHTML(messages.toBreakList());
+        String s = messages.toBreakList();
+        label.setHTML(s);
+        timeout = (new Date().getTime() + (s.length()*40));
     }
-    public long getMessageLastAdded() {
-        return messageLastAdded;
+    /**
+     * The length of time a message shows gets longer as the length of the 
+     * message increases. Although the message manager is on a timer, so there's
+     * a resolution of about 500 ms to this. Still, it seems to work okay.
+     * @return  the number of milliseconds (at a minimum) the message should 
+     *          be shown before it is automatically hidden. Moving or interacting
+     *          with the board can cause the message to dismiss sooner. 
+     */
+    public long getTimeout() {
+        return timeout;
     }
     @Override
     public void hide() {

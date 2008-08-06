@@ -47,7 +47,6 @@ import us.asciiroth.client.ui.InputManager;
 import us.asciiroth.client.ui.InventoryPalette;
 import us.asciiroth.client.ui.LinkBar;
 import us.asciiroth.client.ui.LoadingDialog;
-import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.ui.MainMenu;
 import us.asciiroth.client.ui.MessageManager;
 import us.asciiroth.client.ui.PlayerPalette;

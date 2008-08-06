@@ -71,6 +71,7 @@ import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.effects.EnergyCloud;
 import us.asciiroth.client.effects.Fire;
 import us.asciiroth.client.effects.PoisonCloud;
+import us.asciiroth.client.effects.ResistancesCloud;
 import us.asciiroth.client.items.Agentray;
 import us.asciiroth.client.items.Arrow;
 import us.asciiroth.client.items.BlueRing;
@@ -470,6 +471,7 @@ public class Registry {
         add(PitTrap.class, PitTrap.SERIALIZER);
         add(EnergyTrapContainer.class, EnergyTrapContainer.SERIALIZER);
         add(PoisonTrapContainer.class, PoisonTrapContainer.SERIALIZER);
+        add(ResistancesCloud.class, ResistancesCloud.SERIALIZER);
         add(ResistancesTrapContainer.class, ResistancesTrapContainer.SERIALIZER);
         add(Throne.class, Throne.SERIALIZER);
         add(Tumbleweed.class, Tumbleweed.SERIALIZER);

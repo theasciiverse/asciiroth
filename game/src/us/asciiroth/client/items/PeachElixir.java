@@ -36,7 +36,7 @@ public class PeachElixir extends AbstractItem {
     }
     @Override
     public void onUse(Event event) {
-        Events.get().fireMessage(event.getBoard().getCurrentCell(),"Delicious! ");
+        Events.get().fireMessage(event.getBoard().getCurrentCell(),"Delicious! (You can't be turned to stone, but the effect can wear off when used.)");
         event.getPlayer().add(STONING_RESISTANT);
         event.getPlayer().getBag().remove(this);
     }

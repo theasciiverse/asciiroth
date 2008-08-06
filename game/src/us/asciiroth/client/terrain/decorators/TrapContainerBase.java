@@ -81,7 +81,7 @@ public abstract class TrapContainerBase extends Decorator {
     protected void onNotAdjacentToInternal(Context context, Cell cell) {
         Events.get().fireRerender(cell, this, terrain.getSymbol());
     }
-    private class TrappedOpenCommand implements Command{
+    private class TrappedOpenCommand implements Command {
         private Player player;
         private Cell cell;
         private Command command;
@@ -97,7 +97,7 @@ public abstract class TrapContainerBase extends Decorator {
             } else if (trapType == ENERGY){
                 Events.get().fireMessage(cell, "An energy trap!");
                 Util.energyCloud(player, cell);
-            } else {
+            } else if (trapType == RESISTANCES){
                 Events.get().fireMessage(cell, "A resistance trap!");
                 Util.resistanceCloud(player, cell);
             }

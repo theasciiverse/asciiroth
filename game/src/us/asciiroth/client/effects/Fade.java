@@ -25,7 +25,6 @@ import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Command;
 
