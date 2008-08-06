@@ -21,13 +21,16 @@ package us.asciiroth.client.core;
  */
 public class LinuxAirEntityFallbacks extends NoEntityFallbacks {
     public LinuxAirEntityFallbacks() {
+        fallbacks.put("&#183;", "&bull;"); // Paralysis Bullet
+        fallbacks.put("&oplus;", "&Theta;"); // Euclidean Transporter
+        fallbacks.put("&otimes;", "&Phi;"); // Euclidean Transporter
         fallbacks.put("&#10048;", "&#969;"); // Flowers
         fallbacks.put("&#1488;", "&Delta;"); // asciiroth
         fallbacks.put("&#8578;", "&copy;"); // well
         fallbacks.put("&#8803;", "&equiv;"); // Bookshelf
         fallbacks.put("&#8852;", "_"); // Empty Chest
         fallbacks.put("&#8864;", "x"); // Chest/Crate
-        fallbacks.put("&#8903;", "&#9641;"); // Shooter
+        fallbacks.put("&#8903;", "N"); // Shooter
         fallbacks.put("&#9690;", "&#9572;"); // Throne
         fallbacks.put("&#9691;", "&#9575;"); // Throne
         fallbacks.put("&#9765;", "&rho;"); // Silver Ankh 
@@ -37,7 +40,6 @@ public class LinuxAirEntityFallbacks extends NoEntityFallbacks {
         fallbacks.put("&cup;", "U"); // Pit 
         fallbacks.put("&curren;", "&cent;"); // farthapod
         fallbacks.put("&isin;", "E"); // Golden Harp 
-        fallbacks.put("&otimes;", "&oplus;"); // Euclidean Transporter
         fallbacks.put("&perp;", ","); // stump
         fallbacks.put("&prop;", "&fnof;"); // Fish
         fallbacks.put("&rceil;", "|"); // Fishing Pole
