@@ -59,6 +59,14 @@ public class InFlightItem extends AbstractEffect implements Animated {
     public Item getItem() {
         return item;
     }
+    @Override
+    public boolean is(int flag) {
+        return item.is(flag);
+    }
+    @Override
+    public boolean not(int flag) {
+        return item.not(flag);
+    }
     /**
      * Set the item that is currently in flight.
      * @param item

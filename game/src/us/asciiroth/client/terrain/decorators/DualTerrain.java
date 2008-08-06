@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.terrain.decorators;
 
+import us.asciiroth.client.Registry;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -32,7 +33,6 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.effects.InFlightItem;
-import us.asciiroth.client.terrain.TerrainUtils;
 import us.asciiroth.client.terrain.Wall;
 
 /**
@@ -189,7 +189,11 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
         }
     }
     public void switchTerrains(Cell cell) {
-        TerrainUtils.toggleCellState(cell, state);
+        DualTerrain t = new DualTerrain(terrain2, terrain1, state, color);
+        cell.setTerrain( Registry.get().cache(t) );
+        // This will turn off an embedded piece with a state string like "on/off"
+        // as well...  
+        // TerrainUtils.toggleCellState(cell, state);
     }
     public String getName() {
         if (state.isOn()) {

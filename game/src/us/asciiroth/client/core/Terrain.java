@@ -19,7 +19,7 @@ import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.effects.InFlightItem;
 
 /**
- * Terrain is a piece type that describes the behavior and appearnce of 
+ * Terrain is a piece type that describes the behavior and appearance of 
  * a cell on the board. There is only one terrain piece per cell, although 
  * some terrain types nest other terrain pieces (actually this nesting can 
  * go several levels deep). Items and agents can be placed on terrain, 
@@ -72,8 +72,8 @@ public interface Terrain extends Piece {
      * Agent attempting to exit the <code>from</code> cell, heading 
      * toward the <code>to</code> cell. The terrain being used is the 
      * <code>from</code> cell terrain, and the agent is still in the <code>from</code> 
-     * cell. If the event is cancelled at this point, the agent will not be able 
-     * leave this cell. The move will be cancelled. This event is fired for the 
+     * cell. If the event is canceled at this point, the agent will not be able 
+     * leave this cell. The move will be canceled. This event is fired for the 
      * player as well as all other agents
      * @param event
      * @param player
@@ -87,7 +87,7 @@ public interface Terrain extends Piece {
     public void onAgentExit(Event event, Agent agent, Cell cell, Direction dir);
     
     /**
-     * Terrain has an item flying over it. If the event is cancelled
+     * Terrain has an item flying over it. If the event is canceled
      * at this point, the item will fall to the ground on this cell.
      * @param event
      * @param cell
@@ -96,7 +96,7 @@ public interface Terrain extends Piece {
     public void onFlyOver(Event event, Cell cell, InFlightItem flier);
     /**
      * Item is going to drop onto the terrain at this point. If the event
-     * if cancelled at this point, then the item will simply disappear
+     * if canceled at this point, then the item will simply disappear
      * from the board.
      * @param event
      * @param itemLoc
@@ -104,7 +104,7 @@ public interface Terrain extends Piece {
      */
     public void onDrop(Event event, Cell itemLoc, Item item);
     /**
-     * Item is going to be picked up. If the event is cancelled at this
+     * Item is going to be picked up. If the event is canceled at this
      * point, the item will not be picked up and will remain on the cell. 
      * @param event
      * @param loc

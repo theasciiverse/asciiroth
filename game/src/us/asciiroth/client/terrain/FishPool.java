@@ -52,10 +52,11 @@ public class FishPool extends AbstractTerrain implements Animated {
     
     private final Terrain terrain;
     private final State state;
+    private final Fish fish;
 
     private int chanceToGoOn = 20;
     private int chanceToGoOff = 40;
-    private int chanceToReplenish = 70;
+    private int chanceToReplenish = 80;
     
     /**
      * Constructor
@@ -74,6 +75,7 @@ public class FishPool extends AbstractTerrain implements Animated {
         );
         this.terrain = terrain;
         this.state = state;
+        this.fish = (Fish)Registry.get().getPiece(Fish.class);
     }
 
     @Override
@@ -86,47 +88,13 @@ public class FishPool extends AbstractTerrain implements Animated {
     }
     
     private void catchFish(Event event, Player player, Cell to) {
-        Item fish = selectFish();
         player.getBag().add(fish);
         Events.get().fireMessage(to, "You caught a fish!");
-        // Events.get().fireMessage(to, "You caught a "+fish.getName().toLowerCase()+"!");
         if ((Random.nextInt(100) < chanceToReplenish)) {
             turnOff(to);
         } else {
             to.setTerrain(terrain);
         }
-    }
-    
-    private Item selectFish() {
-        return (Fish)Registry.get().getPiece(Fish.class);
-        
-        /*
-            Carp        heal little             20
-            Perch       heal a lot              20
-            Pike        cure poison             15
-            Mackerel    weapon(sword)           15
-            Salmon      grenade                 15
-            Bass        poison resistance       5
-            Sturgeon    paralysis resistance    5
-            Trout       theft resistance        5
-        int roll = Random.nextInt(100); // really should be R100+1
-        if (roll < 20) {
-            return (Item)Registry.get().getPiece(Carp.class);
-        } else if (roll < 40) {
-            return (Item)Registry.get().getPiece(Perch.class);
-        } else if (roll < 55) {
-            return (Item)Registry.get().getPiece(Pike.class);
-        } else if (roll < 70) {
-            return (Item)Registry.get().getPiece(Mackerel.class);
-        } else if (roll < 85) {
-            return (Item)Registry.get().getPiece(Salmon.class);
-        } else if (roll < 90) {
-            return (Item)Registry.get().getPiece(Bass.class);
-        } else if (roll < 55) {
-            return (Item)Registry.get().getPiece(Sturgeon.class);
-        }
-        return (Item)Registry.get().getPiece(Trout.class);
-         */
     }
     public boolean randomSeed() {
     	return true;

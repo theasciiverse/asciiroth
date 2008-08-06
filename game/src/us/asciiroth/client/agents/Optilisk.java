@@ -66,13 +66,13 @@ public class Optilisk extends AbstractAnimatedAgent {
         Game.get().damage(agentLoc, agent, CombatStats.OPTILISK_DAMAGE);
     }
     public void onFrame(Context ctx, Cell cell, int frame) {
-        if (frame % 8 == 0) {
+        if (frame % 6 == 0) {
             boolean disabled = (ctx.getBoard().getCurrentCell().getAgent() instanceof Paralyzed);
             // Smart enough to stop shooting at player when holding mirror shield, or already disabled
             if (!disabled && !(ctx.getPlayer().getBag().getSelected() instanceof MirrorShield)) {
                 Game.get().shoot(cell, this, bullet, FIRING_TARGETING);
             }
-        } else if (frame % 12 == 0) {
+        } else if (frame % 10 == 0) {
             Game.get().agentMove(cell, this, MOVE_TARGETING);
         }
     }

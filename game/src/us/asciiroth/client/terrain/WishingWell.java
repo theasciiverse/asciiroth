@@ -81,7 +81,7 @@ public class WishingWell extends AbstractTerrain {
             Events.get().fireMessage(cell, 
                 "You toss a rock into the well. It's calming, isn't it?");
         } else if (bag.getSelected() != PlayerBag.EMPTY_HANDED){
-            Events.get().fireMessage(cell, "Why would you throw that in to the well?");
+            Events.get().fireMessage(cell, "Try a coin...");
         }
     }
     
@@ -116,8 +116,8 @@ public class WishingWell extends AbstractTerrain {
         public WishingWell example() {
             return new WishingWell(new Floor(), State.ON);
         }
-        public String store(WishingWell ww) {
-            return Util.format("WishingWell|{0}|{1}", esc(ww.terrain), ww.state.getName());
+        public String store(WishingWell w) {
+            return Util.format("WishingWell|{0}|{1}", esc(w.terrain), w.state.getName());
         }
         public String template(String type) {
             return "WishingWell|{terrain}|{state}";
