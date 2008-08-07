@@ -37,6 +37,10 @@
         </copy>
     </target>
 	
+    <target name="stamp">
+        <stamp-output air-descriptor="dist/asciiroth-editor"/>
+    </target>
+    
     <target name="dist" depends="compile, pre-dist, stamp, air">
         <!-- Copy over editor-specific site docs to site dist. -->
         <copy todir="../game/dist">
