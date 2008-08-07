@@ -179,21 +179,17 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
                 Game.get().pickupOrUseDepending();
             }
         } else {
-            Log.get().debug("2");
             // Otherwise assume a fire/move action
             Direction dir = AgentUtils.getDirectionToCell(current, cell);
             if (shifted) {
-                Log.get().debug("3");
                 Game.get().fireWeapon(dir);
             } else {
-                Log.get().debug("4");
                 Cell next = current.getAdjacentCell(dir);
                 if (cell == next) { // always do the move, even into boulders, switches, etc.
-                    Log.get().debug("5");
                     Game.get().move(dir);
                 } else {
-                    Log.get().debug("6");
-                    dir = AgentUtils.findPathInDirection(current, e.getPlayer(), cell, dir, new Targeting());
+                    dir = AgentUtils.findPathInDirection(
+                        current, e.getPlayer(), cell, dir, new Targeting());
                     Game.get().move(dir);
                 }
             }
@@ -217,20 +213,16 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
         // necessary. Opera doesn't recognize the keys on the keypad as being 
         // any different at all, so no numpad support for Opera.
         
-        int currentCharCode = event.getKeyCode();
-        
-        switch(event.getTypeInt()) {
-        case Event.ONKEYDOWN:
-            charCode = currentCharCode;
+        int type = event.getTypeInt();
+        if (type == Event.ONKEYDOWN) {
+            charCode = event.getKeyCode();
             isSpecialCommand = event.getShiftKey() || event.getCtrlKey();
             processed = false;
-            break;
-        case Event.ONKEYPRESS:
-            if (currentCharCode != InputManager.KEY_ESC) {
+        } else if (type == Event.ONKEYPRESS) {
+            if (event.getKeyCode() != InputManager.KEY_ESC) {
                 event.preventDefault();
                 processed = false;
             }
-            break;
         }
 	}
     

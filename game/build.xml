@@ -73,9 +73,9 @@
     
     <target name="compile-air" depends="prepare"
         description="For development, compile only the AIR version of the game">
-        <gwt-compiler   gwt-module-classpath    ="resources/air-game"
-                        app-dir                 ="dist/air"
-                        app-entry-class         ="us.asciiroth.Launch"/>
+        <gwt-compiler gwt-module-classpath ="resources/air-game"
+                      app-dir              ="dist/air"
+                      app-entry-class      ="us.asciiroth.Launch"/>
     </target>
     
     <target name="compile" depends="prepare"
@@ -85,13 +85,13 @@
             only contains permutations for inclusion in the AIR release (either the
             game, or the game in the editor for previews). -->
         
-        <gwt-compiler   gwt-module-classpath    ="resources/air-game"
-                        app-dir                 ="dist/air"
-                        app-entry-class         ="us.asciiroth.Launch"/>
-                        
-        <gwt-compiler   gwt-module-classpath    ="resources/full-game"
-                        app-dir                 ="dist/web"
-                        app-entry-class         ="us.asciiroth.Launch"/>
+        <gwt-compiler gwt-module-classpath ="resources/air-game"
+                      app-dir              ="dist/air"
+                      app-entry-class      ="us.asciiroth.Launch"/>
+                                          
+        <gwt-compiler gwt-module-classpath ="resources/full-game"
+                      app-dir              ="dist/web"
+                      app-entry-class      ="us.asciiroth.Launch"/>
     </target>
 
     <!-- These have not been adjusted to run with the editor because it's completely
@@ -109,7 +109,7 @@
             </classpath>
             <arg value="-out" />
             <arg value="dist/web"/>
-            <arg value="us.asciiroth.Launch" />
+            <arg value="us.asciiroth.Launch/Game.html" />
         </java>
     </target>
 
@@ -128,7 +128,7 @@
             </classpath>
             <arg value="-out" />
             <arg value="dist/web"/>
-            <arg value="us.asciiroth.Launch" />
+            <arg value="us.asciiroth.Launch/Game.html" />
         </java>
     </target>
 	
@@ -136,14 +136,14 @@
         <copy todir="dist">
             <fileset dir="site"/>
         </copy>
-        <javadoc    packagenames="*"        sourcepath="src"                       
-                    destdir="dist/api"      nodeprecated="true"
-                    public="true"           nodeprecatedlist="true"
-                    author="true"           version="true"
-                    use="true"              windowtitle="Tombs of the Asciiroth API"
-                    footer="${app.version}"
-                    doctitle="&lt;h1&gt;$Tombs of the Asciiroth API&lt;/h1&gt;"
-                    bottom="&lt;p style=&quot;text-align:center&quot;&gt;&lt;i&gt;&#169; ${app.year} Alx Dark&lt;/i&gt;&lt;/p&gt;">
+        <javadoc packagenames="*"   sourcepath="src"                       
+                 destdir="dist/api" nodeprecated="true"
+                 public="true"      nodeprecatedlist="true"
+                 author="true"      version="true"
+                 use="true"         windowtitle="Tombs of the Asciiroth API"
+                 footer="${app.version}"
+                 doctitle="&lt;h1&gt;$Tombs of the Asciiroth API&lt;/h1&gt;"
+                 bottom="&lt;p style=&quot;text-align:center&quot;&gt;&lt;i&gt;&#169; ${app.year} Alx Dark&lt;/i&gt;&lt;/p&gt;">
             <classpath refid="classpath"/>
         </javadoc>
     </target>
@@ -162,21 +162,17 @@
     -->
     
     <target name="air" depends="prepare, compile, stamp">
-        <adt-packager   app-filename="asciiroth"
-                        app-dir="dist/air"
-                        app-entry-class="us.asciiroth.Launch"/>
+        <adt-packager app-filename="asciiroth"
+                      app-dir="dist/air"
+                      app-entry-class="us.asciiroth.Launch"/>
     </target>
 
     <target name="stamp">
     	<copy file="src/application.xml" todir="dist/asciiroth"/>
-        <replace dir="dist" token="@app.version@" value="${app.version}">
-            <exclude name="api/**"/>
-            <include name="**/*.html"/>
-            <include name="**/*.xml"/>
-        </replace>
-        <replace dir="dist" token="@app.date@" value="${app.date}">
-            <exclude name="api/**"/>
-            <include name="**/*.html"/>
+        <replace dir="dist">
+            <replacefilter token="@app.date@" value="${app.date}"/>
+            <replacefilter token="@app.version@" value="${app.version}"/>
+            <include name="index.html"/>
             <include name="**/*.xml"/>
         </replace>
     </target>

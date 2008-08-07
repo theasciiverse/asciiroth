@@ -52,9 +52,9 @@ import us.asciiroth.client.ui.MessageManager;
 import us.asciiroth.client.ui.PlayerPalette;
 
 import com.google.gwt.core.client.GWT;
+import com.google.gwt.dom.client.Style;
 import com.google.gwt.user.client.Command;
 import com.google.gwt.user.client.DOM;
-import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.Timer;
 import com.google.gwt.user.client.ui.RootPanel;
 
@@ -311,14 +311,14 @@ public class Game implements HasBoard {
     public void gameOver(final String url, final boolean hasWon) {
         gameInProgress = false;
         Timer timer = new Timer() {
-            private Element body = RootPanel.getBodyElement();
+            private Style style = RootPanel.getBodyElement().getStyle();
             private int i=0;
             @Override
             public void run() {
-                body.getStyle().setProperty("background-color", Color.random().toString());
+                style.setProperty("backgroundColor", Color.random().toString());
                 if (!hasWon || i++ >= 20) {
                     cancel();
-                    body.getStyle().setProperty("background-color", Color.BLACK.toString());
+                    style.setProperty("backgroundColor", Color.BLACK.toString());
                     GameOverDialog dialog = new GameOverDialog();
                     dialog.setHTML(player.getScenarioURL()+url);
                     DialogManager.get().push(dialog);

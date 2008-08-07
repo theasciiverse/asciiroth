@@ -35,6 +35,7 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Flags;
+import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.PlayerBag;
@@ -42,6 +43,7 @@ import us.asciiroth.client.core.State;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.PurpleMushroom;
+import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
 
@@ -380,13 +382,18 @@ public class AgentUtils {
         if (next == null) {
             return false;
         }
+        if (agent.is(PLAYER)) {
+            Event e = Game.get().createEvent();
+            from.getTerrain().onExit(e, (Player)agent, from, dir);
+            next.getTerrain().onEnter(e, (Player)agent, next, dir);
+            return (!e.isCancelled());
+        }
         if (!from.getTerrain().canExit(agent, from, dir)) {
             return false;
         }
         if (!next.canEnter(next, agent, dir, targeting.getAttackPlayer())) {
             return false;
         }
-        
         // If avoiding LOF, and there's a target cell (Tumbleweed doesn't provide one), 
         // and the target cell's agent is the player... this is all pretty damn complicated.
         // We do want instanceof Player here... partly because we downcast but also because
