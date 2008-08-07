@@ -153,13 +153,20 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
 	 * to provide a simple, mouse-based interface for novice users
 	 */
     public void onMouseDown(Element td, Cell cell, boolean shifted) {
+        Log.get().debug("--");
         // Timer? Could do it periodically till mouseup...
-        
+        if (cell == null) {
+            Log.get().debug("Cell is null");
+            return;
+        }
+        Log.get().debug("0");
         Events.get().fireClearCurrentCell();
         clearActionBuffer();
         us.asciiroth.client.core.Event e = Game.get().createEvent();
         Cell current = e.getBoard().getCurrentCell();
         if (current == cell) {
+            Log.get().debug("1");
+            // Either move to the next board, or do pickup/use as relevant
             if (cell.getAdjacentCell(Direction.NORTH) == null) {
                 Game.get().move(Direction.NORTH);
             } else if (cell.getAdjacentCell(Direction.SOUTH) == null) {
@@ -172,14 +179,20 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
                 Game.get().pickupOrUseDepending();
             }
         } else {
+            Log.get().debug("2");
+            // Otherwise assume a fire/move action
             Direction dir = AgentUtils.getDirectionToCell(current, cell);
             if (shifted) {
+                Log.get().debug("3");
                 Game.get().fireWeapon(dir);
             } else {
+                Log.get().debug("4");
                 Cell next = current.getAdjacentCell(dir);
                 if (cell == next) { // always do the move, even into boulders, switches, etc.
+                    Log.get().debug("5");
                     Game.get().move(dir);
                 } else {
+                    Log.get().debug("6");
                     dir = AgentUtils.findPathInDirection(current, e.getPlayer(), cell, dir, new Targeting());
                     Game.get().move(dir);
                 }
