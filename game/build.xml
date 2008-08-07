@@ -58,6 +58,20 @@
         </sequential>
     </macrodef>
     
+
+    <macrodef name="stamp-output">
+        <attribute name="air-descriptor"/>
+        <sequential>
+            <copy file="src/application.xml" todir="@{air-descriptor}"/>
+            <replace dir="dist">
+                <replacefilter token="@app.date@" value="${app.date}"/>
+                <replacefilter token="@app.version@" value="${app.version}"/>
+                <include name="index.html"/>
+                <include name="**/*.xml"/>
+            </replace>
+        </sequential>
+    </macrodef>
+
     <target name="clean">
         <!-- GWT/Eclipse project temp directories. -->
         <delete dir="dist"/>
@@ -168,13 +182,7 @@
     </target>
 
     <target name="stamp">
-    	<copy file="src/application.xml" todir="dist/asciiroth"/>
-        <replace dir="dist">
-            <replacefilter token="@app.date@" value="${app.date}"/>
-            <replacefilter token="@app.version@" value="${app.version}"/>
-            <include name="index.html"/>
-            <include name="**/*.xml"/>
-        </replace>
+        <stamp-output air-descriptor="dist/asciiroth"/>
     </target>
 
     <!-- Stamp the files before bundling them into AIR app. -->    
