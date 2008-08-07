@@ -1,0 +1,33 @@
+<module>
+	<inherits name='com.google.gwt.user.User'/>
+	<inherits name="com.google.gwt.http.HTTP"/>
+	<inherits name="com.google.gwt.i18n.I18N"/>
+	<inherits name="com.google.gwt.json.JSON"/>
+	<inherits name="us.asciiroth.LaunchNoEntry"/>
+
+	<define-property name="editorPersistType" values="air,memory"/>
+	
+	<property-provider name="editorPersistType"><![CDATA[
+		return (typeof window.runtime != "undefined") ? "air" : "memory";
+	]]></property-provider>
+	
+	<replace-with class="us.asciiroth.editor.client.store.AirEditorStore">
+		<when-type-is class="us.asciiroth.editor.client.store.EditorStore"/>
+		<when-property-is name="editorPersistType" value="air"/>
+	</replace-with>
+	<replace-with class="us.asciiroth.editor.client.store.MemoryEditorStore">
+		<when-type-is class="us.asciiroth.editor.client.store.EditorStore"/>
+		<when-property-is name="editorPersistType" value="memory"/>
+	</replace-with>
+	
+	<!-- This is the only supported version... --> 
+	<set-property name="user.agent" 		value="safari"/>
+	<set-property name="editorPersistType" 	value="air"/>
+	<set-property name="os" 				value="win"/>
+	<replace-with class="us.asciiroth.client.core.NoEntityFallbacks">
+		<when-type-is class="us.asciiroth.client.core.EntityFallbacks"/>
+		<when-property-is name="user.agent" value="safari"/>
+	</replace-with>
+	
+	<entry-point class="us.asciiroth.editor.client.Launch"/>
+</module>
