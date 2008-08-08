@@ -27,7 +27,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
 /**
- * When this ring is worn, the player can see secret passages. 
+ * When item is wielded, the player can see secret passages. 
  */
 public class GlassEye extends AbstractItem {
 

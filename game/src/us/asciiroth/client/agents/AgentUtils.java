@@ -43,7 +43,6 @@ import us.asciiroth.client.core.State;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.PurpleMushroom;
-import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
 

@@ -58,7 +58,6 @@
         </sequential>
     </macrodef>
     
-
     <macrodef name="stamp-output">
         <attribute name="air-descriptor"/>
         <sequential>
@@ -67,6 +66,8 @@
                 <replacefilter token="@app.date@" value="${app.date}"/>
                 <replacefilter token="@app.version@" value="${app.version}"/>
                 <include name="index.html"/>
+                <include name="**/about.html"/>
+                <include name="**/help.html"/>
                 <include name="**/*.xml"/>
             </replace>
         </sequential>
