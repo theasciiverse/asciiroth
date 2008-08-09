@@ -151,6 +151,8 @@
         <copy todir="dist">
             <fileset dir="site"/>
         </copy>
+		<!-- It would be cool to write a doclet that collects annotated class
+		     documentation into a piece glossary, for players and map creators. -->
         <javadoc packagenames="*"   sourcepath="src"                       
                  destdir="dist/api" nodeprecated="true"
                  public="true"      nodeprecatedlist="true"
