@@ -156,7 +156,7 @@ public class Editor implements HasBoard {
     private final Command LOAD_TEST_BOARD = new Command() {
         public void execute() {
             if (board.getStartX() < 0 || board.getStartY() < 0) {
-                Util.showError("Player's starting X/Y not specified for board.");
+                Util.showError("Player's starting X/Y not specified for board.<br/>Shift-click on a cell to select position with cell editor.");
             } else {
                 // Yeah, copy it in there.
                 String s = "us.asciiroth.Launch/Game.html?"+URL.encode(boardFilePath);
@@ -214,8 +214,12 @@ public class Editor implements HasBoard {
         String json = boardWriter.write(board, false);
         store.saveBoardAs(json, new FilePathCallback() {
             public void execute(String filePath) {
-                setBoardFilePath(filePath);
-                setDirty(false);
+                if (!filePath.endsWith(".js")) {
+                    Util.showError("Board file name must end with '.js'.<br/>Please use 'save as' to rename the board with this file extension.");
+                } else {
+                    setBoardFilePath(filePath);
+                    setDirty(false);
+                }
             }
         });
     }
@@ -250,6 +254,8 @@ public class Editor implements HasBoard {
     public void saveBoard(Command command) {
         if (boardFilePath == null) {
             saveBoardAs();
+        } else if (!boardFilePath.endsWith(".js")) {
+            Util.showError("Board file name must end with '.js'");
         } else {
             // New and load use a more complicated command.
             if (command == null) {
