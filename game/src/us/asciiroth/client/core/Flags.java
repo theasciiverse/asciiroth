@@ -95,7 +95,7 @@ public class Flags {
     /** Just a marker, for use by scenarios. */
     public static final int ENLIGHTENED                     = 1 << 29;
     
-    /** A flag that can be set by an NPC to mark that the player has begun a quest. */
+    /**  */
     public static final int TRANSIENT                       = 1 << 30;
 
     private static final Map<Integer, String> labels = new LinkedHashMap<Integer, String>();
@@ -154,8 +154,10 @@ public class Flags {
         }
         return sb.toString();
     }
-    private static boolean is(int flag, int flags) {
+    public static boolean is(int flag, int flags) {
         return (flags & flag) == flag;
     }
-
+    public static boolean not(int flag, int flags) {
+        return (flags & flag) != flag;
+    }
 }

@@ -25,6 +25,7 @@ import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Piece;
@@ -61,11 +62,11 @@ public class InFlightItem extends AbstractEffect implements Animated {
     }
     @Override
     public boolean is(int flag) {
-        return item.is(flag);
+        return item.is(flag) || Flags.is(flag, flags);
     }
     @Override
     public boolean not(int flag) {
-        return item.not(flag);
+        return item.not(flag) && Flags.not(flag, flags);
     }
     /**
      * Set the item that is currently in flight.

@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.board;
 
+import static us.asciiroth.client.core.Flags.AMMUNITION;
 import static us.asciiroth.client.core.Flags.TRANSIENT;
 
 import java.util.ArrayList;
@@ -33,6 +34,7 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.ui.Log;
 
 /**
  * The main model object in the game, the board represents the 
@@ -217,14 +219,13 @@ public class Board {
                 if (!cell.hasNoEffects()) {
                     for (Bag.Entry<Effect> entry : cell.getEffects().asEntryList()) {
                         if (entry.getPiece().not(TRANSIENT)) {
-                            // Log.get().debug("Non-transient, waiting to save");
+                            Log.get().debug("Non-transient item: " + entry.getPiece().getName());
                             return true;
                         }
                     }
                 }
             }
         }
-        // Log.get().debug("Everything transient, saving");
         return false;
     }
     

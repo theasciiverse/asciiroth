@@ -47,6 +47,7 @@ import us.asciiroth.client.ui.InputManager;
 import us.asciiroth.client.ui.InventoryPalette;
 import us.asciiroth.client.ui.LinkBar;
 import us.asciiroth.client.ui.LoadingDialog;
+import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.ui.MainMenu;
 import us.asciiroth.client.ui.MessageManager;
 import us.asciiroth.client.ui.PlayerPalette;
@@ -263,6 +264,8 @@ public class Game implements HasBoard {
 
                     // Should be safe, we've copied everything over.
                     player.getUnsavedMaps().clear();
+                } else {
+                    Log.get().debug("Waiting for non-transient effect");
                 }                
             }
         };
@@ -684,7 +687,9 @@ public class Game implements HasBoard {
                     player.setStartXY(x, y);
 
                     loadBoard(player, LAND_PLAYER);
-                }                
+                } else {
+                    Log.get().debug("Waiting for non-transient effect");
+                }
             }
         };
         loadingTimer.scheduleRepeating(100);
@@ -736,7 +741,9 @@ public class Game implements HasBoard {
                             player.setStartXY(Board.COLUMNS-1, y);
                             loadBoard(player, LAND_PLAYER);
                         }
-                    }                    
+                    } else {
+                        Log.get().debug("Waiting for non-transient effect");
+                    }
                 }
             };
             loadingTimer.scheduleRepeating(100);

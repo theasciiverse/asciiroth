@@ -153,13 +153,11 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
 	 * to provide a simple, mouse-based interface for novice users
 	 */
     public void onMouseDown(Element td, Cell cell, boolean shifted) {
-        Log.get().debug("--");
         // Timer? Could do it periodically till mouseup...
         if (cell == null) {
             Log.get().debug("Cell is null");
             return;
         }
-        Log.get().debug("0");
         Events.get().fireClearCurrentCell();
         clearActionBuffer();
         us.asciiroth.client.core.Event e = Game.get().createEvent();
