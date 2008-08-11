@@ -48,8 +48,3 @@ public class BagJSON extends JavaScriptObject {
         return this.bag;
     }-*/;
 }
-/*
-public static final String BAG_KEY            = "bag";
-public static final String EMPTY_HANDED_KEY   = "EmptyHanded";
-public static final String FLAGS_KEY          = "flags";
-*/

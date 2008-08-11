@@ -31,7 +31,7 @@ public class Key extends AbstractItem {
      * @param color
      */
     private Key(Color color) {
-        super(color.getName()+" Key", 0, color, new Symbol("&sim;", color));
+        super(color.getName()+" Key", 0, color, new Symbol("&#126;", color));
     }
     @Override
     public void onUse(Event event) {
