@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.board;
 
-import static us.asciiroth.client.core.Flags.AMMUNITION;
 import static us.asciiroth.client.core.Flags.TRANSIENT;
 
 import java.util.ArrayList;
@@ -34,6 +33,7 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.ui.Log;
 
 /**
@@ -291,6 +291,14 @@ public class Board {
             }
         }
         return null;
+    }
+    
+    public void rerenderBoard() {
+        for (int y=0; y < Board.ROWS; ++y) {
+            for (int x=0; x < Board.COLUMNS; ++x) {
+                Events.get().fireCellChanged(cells[x][y]);
+            }
+        }
     }
     
     /**

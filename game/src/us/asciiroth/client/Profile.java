@@ -21,6 +21,7 @@ package us.asciiroth.client;
  */
 public class Profile {
     
+    private boolean useExtendedFonts;
     private boolean airProvided;
     private boolean gearsProvided;
     private String testURL;
@@ -49,7 +50,12 @@ public class Profile {
     }
     
     // As of GWT 1.5 m2, you can get at this with Window.Location...
-    
+    public boolean useExtendedFonts() {
+        return useExtendedFonts;
+    }
+    public void setExtendedFonts(boolean useExtendedFonts) {
+        this.useExtendedFonts = useExtendedFonts;
+    }
     private native String detectTestScenarioURL() /*-{
         if ($doc.location.search) {
             var s = unescape($doc.location.search.substring(1));

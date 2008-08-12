@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.ui;
 
+import us.asciiroth.client.Profile;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.core.Game;
 
@@ -51,6 +52,21 @@ public class LinkBar {
                     "");
             }
         });
+        Hyperlink fonts = new Hyperlink("Show extended fonts", "fonts");
+        fonts.addClickListener(new ClickListener() {
+            public void onClick(Widget sender) {
+                Hyperlink h = (Hyperlink)sender;
+                Profile p = Game.get().getProfile();
+                p.setExtendedFonts( !p.useExtendedFonts() );
+                if (p.useExtendedFonts()) {
+                    h.setText("Hide extended fonts");
+                } else {
+                    h.setText("Show extended fonts");
+                }
+                Game.get().getBoard().rerenderBoard();
+            }
+        });
+        
         Hyperlink mainMenu = new Hyperlink("Game Menu", "menu");
         mainMenu.addClickListener(new ClickListener() {
             public void onClick(Widget sender) {
@@ -86,6 +102,8 @@ public class LinkBar {
             }
             linkBar.add(new Label(" | "));
         }
+        linkBar.add(fonts);
+        linkBar.add(new Label(" | "));
         linkBar.add(mainMenu);
         linkBar.add(new Label(" | "));
         linkBar.add(help);

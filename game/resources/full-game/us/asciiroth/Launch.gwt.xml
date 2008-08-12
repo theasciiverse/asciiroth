@@ -28,20 +28,6 @@
 		<when-property-is name="persistType" value="memory"/>
 	</replace-with>
 
-	<define-property name="fancy" values="true,false"/>
-	
-	<property-provider name="fancy"><![CDATA[
-		return (window.location.search.substring(1) == "true") ? "true" : "false";
-	]]></property-provider>
-	
-	<replace-with class="us.asciiroth.client.core.NoEntityFallbacks">
-		<when-type-is class="us.asciiroth.client.core.EntityFallbacks"/>
-	</replace-with>
-	<replace-with class="us.asciiroth.client.core.FancyFallbacks">
-		<when-type-is class="us.asciiroth.client.core.EntityFallbacks"/>
-		<when-property-is name="fancy" value="true"/>
-	</replace-with>
-	
 	<entry-point class="us.asciiroth.client.Launch"/>
 	
 	<!-- For daily work, this much improves compile time. 

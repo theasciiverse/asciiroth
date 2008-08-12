@@ -16,6 +16,7 @@
 package us.asciiroth.client.core;
 
 import static us.asciiroth.client.core.Color.NONE;
+import us.asciiroth.client.Profile;
 import us.asciiroth.client.Util;
 
 import com.google.gwt.core.client.GWT;
@@ -34,13 +35,16 @@ import com.google.gwt.core.client.GWT;
  */
 public class Symbol {
     
-    final static private EntityFallbacks entityFallbacks = GWT.create(EntityFallbacks.class);
+    final static private Profile PROFILE = Game.get().getProfile();
     
     /** 
      * The glyph (usually an HTML entity) for this symbol. Use the non-breaking
      * space "&#160;" or "&nbsp;" for pieces that have no visible glyph.
      */
     final private String entity;
+    
+    /** A glyph for this symbol that may only work on some versions of windows and Mac. */
+    final private String advanced;
     /** The underground color of the glyph. */
     final private Color color;
     /** The outside color of the glyph. */
@@ -51,13 +55,24 @@ public class Symbol {
     final private Color outsideBackground;
     
     /**
-     * Constructor
+     * Constructor.
      * @param entity
      * @param color
      */
     public Symbol(String entity, Color color) {
-        this(entity, color, null);
+        this(entity, entity, color, null);
     }
+    
+    /**
+     * Constructor.
+     * @param entity
+     * @param advanced
+     * @param color
+     */
+    public Symbol(String entity, String advanced, Color color) {
+        this(entity, advanced, color, null);
+    }
+    
     /**
      * Constructor.
      * @param entity
@@ -65,7 +80,17 @@ public class Symbol {
      * @param background
      */
     public Symbol(String entity, Color color, Color background) {
-        this(entity, color, background, color, background);
+        this(entity, entity, color, background, color, background);
+    }
+    
+    /**
+     * Constructor.
+     * @param entity
+     * @param color
+     * @param background
+     */
+    public Symbol(String entity, String advanced, Color color, Color background) {
+        this(entity, advanced, color, background, color, background);
     }
     
     /**
@@ -77,9 +102,21 @@ public class Symbol {
      * @param obg
      */
     public Symbol(String entity, Color fg, Color bg, Color ofg, Color obg) {
-        // At this point, browser/os-specific substitutes are made for entities
-        // that don't render for that combo
-        this.entity = entityFallbacks.fallback(entity);
+        this(entity, entity, fg, bg, ofg, obg);
+    }
+    
+    /**
+     * Constructor.
+     * @param entity
+     * @param advanced
+     * @param fg
+     * @param bg
+     * @param ofg
+     * @param obg
+     */
+    public Symbol(String entity, String advanced, Color fg, Color bg, Color ofg, Color obg) {
+        this.entity = entity;
+        this.advanced = advanced;
         this.color = (fg == NONE) ? null : fg;
         this.background = bg;
         this.outsideColor = (ofg == NONE) ? null : ofg;
@@ -87,7 +124,7 @@ public class Symbol {
     }
     
     public String getEntity() {
-        return entity;
+        return (PROFILE.useExtendedFonts()) ? advanced : entity;
     }
     public Color getBackground(boolean outside) {
         return (outside) ? outsideBackground : background;
