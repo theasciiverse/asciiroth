@@ -126,6 +126,7 @@ public class MessageManager extends Timer implements GameListener, MessageListen
             if (current.getBag().size() > 10) {
                 sb.append("Use 'r' to rotate items in list<br/>");
             }
+            sb.append("Use 'p' or # to pick up item:<br/>");
             int len = (current.getBag().size() <= 10) ? current.getBag().size() : 10;
             for (int i=0; i < len; i++) {
                 int j = (i < 9) ? (i+1) : 0;

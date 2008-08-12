@@ -150,33 +150,20 @@ all the available pieces and how they work. I'm also happy to answer questions
 and/or fix the code if it's needed to create scenarios. </p>
 
 <table border="0">
-  <!--
-  <tr>
-  <td class="playType">
-  Online
-  </td>
-  <td>
-  <div class="playLink">
-  <a href="app/us.asciiroth.editor.Launch/Editor.html">Asciiroth Map Editor (Web Version)</a>
-  </div>
-  <div class="playFor">Not recommended, only because the ability to load and save maps is limited via the browser. You'll have to do some cutting-and-pasting, but it's better than creating maps in a text editor. </div>
-  </td>
-  </tr>
-  -->
-  <tbody>
-    <tr>
-      <td class="playType">Desktop </td>
-      <td>
-        <div class="playLink">
-        <a href="asciiroth-editor.air">Asciiroth Map Editor (Adobe AIR
-        Version)</a> </div>
-
-        <div class="playFor">
-        Only available as an AIR application, because it needs to load and 
-        save map files. </div>
-      </td>
-    </tr>
-  </tbody>
+    <tbody>
+        <tr>
+            <td class="playType">Desktop</td>
+            <td>
+            <div class="playLink">
+                <a href="asciiroth-editor.air">Asciiroth Map Editor (Adobe AIR Version)</a>
+            </div>
+            <div class="playFor">
+                Only available as an AIR application, because it needs to load and 
+                save map files. 
+            </div>
+            </td>
+        </tr>
+    </tbody>
 </table>
 
 <p><strong>WARNING:</strong> It's impossible to work on either the code or
@@ -198,15 +185,13 @@ Version</a>, <a href="dev/asciiroth.air">Adobe AIR Version</a> </p>
 
 <h3>The Code</h3>
 
-<p>SVN: <code>svn co svn://svn.icculus.org/asciiroth/trunk/
-asciiroth</code></p>
-
-<p>Web browsing: <a
-href="http://svn.icculus.org/asciiroth/"><code>http://svn.icculus.org/asciiroth/</code></a></p>
-
-<p><a href="api/index.html">JavaDocs (API documentation)</a></p>
-
-<p><a href="testing.html">Cross-Browser Test Status</a></p>
+<ul>
+    <li><a href="http://svn.icculus.org/asciiroth/">Source</a> (<code>svn co
+    svn://svn.icculus.org/asciiroth/trunk/asciiroth</code>)</li>
+    <li><a href="defects.html">Defects</a></li>
+    <li><a href="api/index.html">JavaDocs</a> (API documentation, but also good for looking up pieces)</li>
+    <li><a href="testing.html">Cross-Browser Test Status</a></li>
+</ul>
 
 <p>The game has been made with the Google Web Toolkit, Eclipse, and Ant. The
 Ant script also bundles the game using Adobe AIR for distribution to end
@@ -223,16 +208,11 @@ valuable to everyone's overall enjoyment of the game.  </p>
 
 <ul>
     <li>There are GWT wrappers for Adobe AIR and Gears, which I did not use, and which would make the persistence more robust. </li>
-    <li>IE has the ability to embed fonts, I am wondering if I can embed Liberation Mono and fix IE's poor support for the extended set of symbols the game uses: 
+    <li>IE has the ability to embed fonts, <s>I am wondering if I can embed Liberation Mono and fix IE's poor support for the extended set of symbols the game uses</s> (no, that would require Arial Unicode which I can't distribute): 
         <ul>
             <li><a href="http://blogs.msdn.com/ie/archive/2008/07/21/font-embedding-on-the-web.aspx">Font Embedding on the Web</a></li>
             <li><a href="http://www.microsoft.com/typography/WEFT.mspx">WEFT</a></li>
             <li><a href="http://www.fontembedding.com/">Font Embedding</a></li>
-        </ul>
-    </li>
-    <li>Safari too, although I haven't had any issues with Safari's baked-in support:
-        <ul>
-            <li><a href="http://www.broken-links.com/2008/03/18/safari-31-introduces-web-fonts-for-all/">Safari Font support</a></li>
         </ul>
     </li>
     <li>Localization, if anyone wants to translate it (easy to do with GWT) </li>

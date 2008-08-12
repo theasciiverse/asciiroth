@@ -51,8 +51,8 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
 
 	public static final int KEY_RETURN = 	    13;
 	public static final int KEY_ESC = 		    27;
-	private static final int KEY_COMMA = 	    188;
-	private static final int KEY_PERIOD = 	    190;
+	// private static final int KEY_COMMA = 	    188;
+	// private static final int KEY_PERIOD = 	    190;
 
 	private static final int KEY_A =            65;
 	private static final int KEY_B =            66;
@@ -69,7 +69,7 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     // private static final int KEY_M =            77;
     private static final int KEY_N =            78;
     // private static final int KEY_O =            79;
-    // private static final int KEY_P =            80;
+    private static final int KEY_P =            80;
     // private static final int KEY_Q =            81;
     private static final int KEY_R =            82;
     private static final int KEY_S =            83;
@@ -79,7 +79,7 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     private static final int KEY_W =            87;
     // private static final int KEY_X =            88;
     private static final int KEY_Y =            89;
-    // private static final int KEY_Z =            90;
+    private static final int KEY_Z =            90;
 
     private static final int KEY_0 =            48;
     private static final int KEY_1 =            49;
@@ -115,10 +115,6 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     private static final int KEY_F10             = 121; // save & quit
     // private static final int KEY_F11             = 122;
     // private static final int KEY_F12             = 123;
-
-    // And then there's Opera. Not sure what's going on here.
-    private static final int KEY_COMMA_OPERA =   44;
-    private static final int KEY_PERIOD_OPERA =  46;
     
 	public InputManager() {
         super();
@@ -155,7 +151,6 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     public void onMouseDown(Element td, Cell cell, boolean shifted) {
         // Timer? Could do it periodically till mouseup...
         if (cell == null) {
-            Log.get().debug("Cell is null");
             return;
         }
         Events.get().fireClearCurrentCell();
@@ -163,7 +158,6 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
         us.asciiroth.client.core.Event e = Game.get().createEvent();
         Cell current = e.getBoard().getCurrentCell();
         if (current == cell) {
-            Log.get().debug("1");
             // Either move to the next board, or do pickup/use as relevant
             if (cell.getAdjacentCell(Direction.NORTH) == null) {
                 Game.get().move(Direction.NORTH);
@@ -174,7 +168,7 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
             } else if (cell.getAdjacentCell(Direction.WEST) == null) {
                 Game.get().move(Direction.WEST);   
             } else {
-                Game.get().pickupOrUseDepending();
+                Game.get().defaultForCurrentCell();
             }
         } else {
             // Otherwise assume a fire/move action
@@ -290,14 +284,6 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     
     private void handleSpecialCommand(int charCode) {
         switch(charCode) {
-        case KEY_COMMA: // less than
-        case KEY_COMMA_OPERA:
-            Game.get().move(Direction.UP);
-            break;
-        case KEY_PERIOD: // greater than
-        case KEY_PERIOD_OPERA: // greater than
-            Game.get().move(Direction.DOWN);
-            break;
         case KEY_K:
         case KEY_UP:
         case KEY_NUM_8:
@@ -347,11 +333,6 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
         case KEY_F5:
             Game.get().mainMenu();
             return;
-        /*
-        case KEY_F6:
-            Game.get().fixMe();
-            return;
-        */
         case KEY_F7:
             DialogManager.get().push(FontSpec.class);
             return;
@@ -384,8 +365,7 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
         case KEY_W:
             Game.get().selectFirstWeapon();
             break;
-        case KEY_PERIOD:
-        case KEY_PERIOD_OPERA:
+        case KEY_P:
             Game.get().pickupItem(0);
             break;
         case KEY_E:
@@ -402,7 +382,7 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
             Game.get().useSelectedItem();
             break;
         case KEY_NUM_5:
-            Game.get().pickupOrUseDepending();
+            Game.get().defaultForCurrentCell();
             break;
         case KEY_1:
         case KEY_2:
@@ -454,6 +434,9 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
         case KEY_N:
         case KEY_NUM_3:
             Game.get().move(Direction.SOUTHEAST);
+            break;
+        case KEY_Z:
+            Game.get().moveVertical();
             break;
 		}
 	}

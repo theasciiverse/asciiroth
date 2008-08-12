@@ -20,6 +20,7 @@ import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.WHITE;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.TRAVERSABLE;
+import static us.asciiroth.client.core.Flags.VERTICAL;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
@@ -34,11 +35,12 @@ public class StairsUp extends AbstractTerrain {
     
     /** Constructor. */
     private StairsUp() {
-        super("Stairs Up", (TRAVERSABLE | PENETRABLE), new Symbol("&lt;", WHITE, null, BLACK, BUILDING_FLOOR));
+        super("Stairs Up", (TRAVERSABLE | PENETRABLE | VERTICAL), 
+            new Symbol("&lt;", WHITE, null, BLACK, BUILDING_FLOOR));
     }
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
-        Events.get().fireMessage(cell, "Use '<' to go up");
+        Events.get().fireMessage(cell, "Use 'z' to go up");
     }
     @Override
     public void onExit(Event event, Player player, Cell cell, Direction dir) {

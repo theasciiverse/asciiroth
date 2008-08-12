@@ -17,6 +17,7 @@ package us.asciiroth.client.core;
 
 import static us.asciiroth.client.core.Flags.AMMUNITION;
 import static us.asciiroth.client.core.Flags.PLAYER;
+import static us.asciiroth.client.core.Flags.VERTICAL;
 
 import java.util.HashMap;
 import java.util.List;
@@ -37,6 +38,9 @@ import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.store.Store;
 import us.asciiroth.client.store.StoreLoadCallback;
+import us.asciiroth.client.terrain.CaveEntrance;
+import us.asciiroth.client.terrain.StairsDown;
+import us.asciiroth.client.terrain.StairsUp;
 import us.asciiroth.client.ui.BoardView;
 import us.asciiroth.client.ui.CellInfoPanel;
 import us.asciiroth.client.ui.ConfirmQuitDialog;
@@ -474,6 +478,22 @@ public class Game implements HasBoard {
         loadingTimer = null;
     }
     
+    public void moveVertical() {
+        // TODO: onVertical event...
+        Terrain current = board.getCurrentCell().getTerrain();
+        if (current instanceof StairsUp) {
+            move(Direction.UP);
+        } else if (current instanceof StairsDown) {
+            move(Direction.DOWN);
+        } else if (current instanceof CaveEntrance) {
+            if (board.isOutside()) {
+                move(Direction.DOWN);
+            } else {
+                move(Direction.UP);
+            }
+        }
+    }
+    
     public void move(Direction direction) {
         final Event event = createEvent();
         Cell origin = board.getCurrentCell();
@@ -653,12 +673,17 @@ public class Game implements HasBoard {
     /**
      * For those using the number pad, it's helpful to use "5" for default 
      * actions. Sometimes though, the action to take is ambiguous. Here, 
-     * we will pick up an item if it is underfoot, otherwise we'll use
-     * the currently selected item.
+     * we will pick up an item if it is underfoot, or move vertically if 
+     * that is possible, otherwise we'll use the currently selected item.
      */
-    public void pickupOrUseDepending() {
+    public void defaultForCurrentCell() {
         if (board.getCurrentCell().getBag().isEmpty()) {
-            useSelectedItem();
+            Terrain t = board.getCurrentCell().getTerrain();
+            if (t.is(VERTICAL)) {
+                moveVertical();
+            } else {
+                useSelectedItem();    
+            }
         } else {
             pickupItem(0);
         }

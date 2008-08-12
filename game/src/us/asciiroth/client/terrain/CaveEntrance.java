@@ -20,6 +20,7 @@ import static us.asciiroth.client.core.Color.NEARBLACK;
 import static us.asciiroth.client.core.Color.SILVER;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.TRAVERSABLE;
+import static us.asciiroth.client.core.Flags.VERTICAL;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
@@ -42,7 +43,7 @@ public class CaveEntrance extends AbstractTerrain {
 
     /** Constructor. */
     private CaveEntrance() {
-        super("Cave Entrance", (PENETRABLE | TRAVERSABLE),
+        super("Cave Entrance", (PENETRABLE | TRAVERSABLE | VERTICAL),
             new Symbol("&#8745;", SILVER, null, NEARBLACK, LOW_ROCKS));
     }
     @Override
@@ -57,9 +58,9 @@ public class CaveEntrance extends AbstractTerrain {
     @Override
     public void onEnter(final Event event, Player player, final Cell cell, final Direction dir) {
         if (event.getBoard().isOutside()) {
-            Events.get().fireMessage(cell, "Use '>' to enter the cave");    
+            Events.get().fireMessage(cell, "Use 'z' to enter the cave");    
         } else {
-            Events.get().fireMessage(cell, "Use '<' to exit the cave");
+            Events.get().fireMessage(cell, "Use 'z' to exit the cave");
         }
     }
     /** Type serializer. */

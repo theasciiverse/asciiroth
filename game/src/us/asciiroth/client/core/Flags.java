@@ -97,7 +97,9 @@ public class Flags {
     
     /**  */
     public static final int TRANSIENT                       = 1 << 30;
-
+    /** The terrain allows vertical movement. */
+    public static final int VERTICAL                        = 1 << 31;
+    
     private static final Map<Integer, String> labels = new LinkedHashMap<Integer, String>();
     static {
         labels.put(CURSED, "Cursed");
