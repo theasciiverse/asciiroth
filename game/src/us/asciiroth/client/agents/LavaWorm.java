@@ -48,7 +48,7 @@ public class LavaWorm extends AbstractAnimatedAgent implements Animated {
      */
     public LavaWorm(Color color) {
         super("Lava Worm", LAVITIC | CARNIVORE | FIRE_RESISTANT, color, 
-            CombatStats.LAVA_WORM_CTBH, new Symbol("&pound;", RED));
+            CombatStats.LAVA_WORM_CTBH, new Symbol("z", RED));
     }
     @Override
     public boolean canEnter(Direction direction, Cell from, Cell to) {

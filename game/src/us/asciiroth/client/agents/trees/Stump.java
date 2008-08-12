@@ -32,7 +32,7 @@ public class Stump extends ImmobileAgent {
 
     public Stump() {
         super("Stump", (ORGANIC | PENETRABLE), 
-            new Symbol("&perp;", SADDLEBROWN, null, BURNTWOOD, null));
+            new Symbol("&#9576;", SADDLEBROWN, null, BURNTWOOD, null));
     }
 
     /** Type serializer. */

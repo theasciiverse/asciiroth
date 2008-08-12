@@ -14,7 +14,7 @@ li ul { margin-top: 1em; }
 li li { margin-bottom: 0em; }
 /* .header { background: black url('banner.png') repeat-x; } */
 .version { font-size: smaller; }
-table, img { margin-top: 1.5em; margin-bottom: 1.5em; }
+table, img.screenshot { margin-top: 1.5em; margin-bottom: 1.5em; }
 .playType { width: 100px; font-weight: bold; font-size: larger; font-variant: small-caps; }
 .playExpl {  }
 .playFor { margin: .25em; color: #666; font-size: smaller; }
@@ -22,7 +22,7 @@ table, img { margin-top: 1.5em; margin-bottom: 1.5em; }
 .playDep { white-space: nowrap; width: 150px; text-align: right; }
 .footer { margin-top: 25px; border-top: 1px solid white; }
 
-p, li, img { color: #ddd; margin-left: 2em; }
+p, li, img.screenshot { color: #ddd; margin-left: 2em; }
 a { text-decoration: none; color: steelblue; font-weight: bold; }
 
 /* Lazy-ass auto-generated list CSS */
@@ -78,8 +78,9 @@ $(document).ready(function() {
   <li><a class="secLink selected" href="#play">Play</a></li>
   <li><a class="secLink" href="#create">Create</a></li>
   <li><a class="secLink" href="#dev">Develop</a></li>
+  <li><a class="secLink" href="#hints">Hints</a></li>
   <li><a class="secLink" href="#license">License</a></li>
-  <!-- <li><a class="secLink" href="#support">Support</a></li> -->
+  <li><a class="secLink" href="#support">Support</a></li>
 </ul>
 </div>
 </div>
@@ -87,7 +88,7 @@ $(document).ready(function() {
 <p class="version">Version @app.version@ released @app.date@.</p>
 
 <div class="section" id="play">
-<img alt="[Screenshot]" src="screenshot.png"
+<img class="screenshot" alt="[Screenshot]" src="screenshot.png"
 style="border: 1px solid #333; padding: 3px; width: 393px; height: 213px"> 
 
 <p>The Tombs of Asciiroth is a free, open source game you can play right now
@@ -140,7 +141,7 @@ have some fun with it. </p>
 
 <div class="section" id="create">
 
-<img alt="[Editor Screenshot]" src="screenshot-editor.png"
+<img class="screenshot" alt="[Editor Screenshot]" src="screenshot-editor.png"
 style="border: 1px solid #333; padding: 3px; width: 396px; height: 323px"> 
 
 <p>Asciiroth has a map editor that can be used to create maps. Read the
@@ -207,7 +208,8 @@ valuable to everyone's overall enjoyment of the game.  </p>
 <h4>Planned</h4>
 
 <ul>
-    <li>There are GWT wrappers for Adobe AIR and Gears, which I did not use, and which would make the persistence more robust. </li>
+    <li>A doclet that created a "cheat sheet" glossary of pieces would be useful to players, I think. </li>
+    <li>There are GWT wrappers for Adobe AIR and Gears, which I did not use, and which would make the persistence more robust. At this point, low priority. </li>
     <li>IE has the ability to embed fonts, <s>I am wondering if I can embed Liberation Mono and fix IE's poor support for the extended set of symbols the game uses</s> (no, that would require Arial Unicode which I can't distribute): 
         <ul>
             <li><a href="http://blogs.msdn.com/ie/archive/2008/07/21/font-embedding-on-the-web.aspx">Font Embedding on the Web</a></li>
@@ -221,6 +223,10 @@ valuable to everyone's overall enjoyment of the game.  </p>
     <li>More pieces as really worthwhile ideas come up. (If you have an idea, feel free to send it my way!)</li>
     <li>Maybe, just maybe, some music.</li>
 </ul>
+
+<h4>0.4.1</h4>
+
+<p>Fixed a bug that would cause saving to hang on boards where there's always something flying through the air. </p>
 
 <h4>0.4</h4>
 
@@ -276,24 +282,30 @@ source under various licenses. AIR isn't necessary to build the game and/or
 play it in a browser. </p>
 </div>
 
-<!-- 
 <div class="section" id="support">
 <h3>Support/FAQ</h3>
 
-<p><em>I see perfect little colored squares</em><br>
-Any perfect squares are an error (I know, it's hard to tell, it's all so
-abstract). The game has a system to try and prevent this but your browser/
-operating system may be different than any machine I've tested on. You could try installing a decent monospace font: </p>
+<p><em>I see junk like this: </em></p>
+
+<p>
+    <img height="20" width="11" src="bad1.gif"/> 
+    <img height="16" width="13" src="bad2.gif" style="padding-bottom: 2px"/>
+</p>
+
+<p>The game tries to accommodate font issues on various browser and operating systems, but the situation is rather dire on Windows. You are probably fine on the Mac, or if you're using Safari or Firefox. But on Windows, you really need the Arial Unicode or you've got no Unicode support to speak of. </p>
+
+<p>Now, I didn't tell you this, but you can install the demo version of Microsoft Office, and it'll install Arial Unicode (http://office.microsoft.com/en-us/default.aspx). </p>
+
+<p>The game has been tested on various browsers and operating systems, and has "fallback" symbols, but on Windows, it depends on the presence of the Arial Unicode font (I didn't know this until recently). It's bad Unicode support. Mac/Safari/Firefox users shouldn't experience many problems, but all variants on Windows will look like junk if you don't have this font installed. It's not a free font, it can (optionally) be installed as part of Microsoft Office. And even I don't think you should dig out your Word CDs to find this damn font. </p>
+
+<p><em>Keyboard doesn't work with international layouts</em></p>
+
 <ul>
-  <li><a
-    href="http://sourceforge.net/project/showfiles.php?group_id=34153">Download
-    the Courier New font</a> (courie32.exe). Originally created by Microsoft. </li>
-  <li><a href="https://bugzilla.redhat.com/attachment.cgi?id=295106">Download
-    the Liberation Mono font</a> which is similar and GNU GPL. Yee hah!</li>
+<li>Spanish keyboard: &lt; and &gt; don't work</li>
+<li>French keyboard, can't use "1" (and other numbers?)</li>
 </ul>
 
-<p><em>Making the game larger using font size screws up the display in
-Firefox 3</em><br>
+<p><em>Making the game larger using font size screws up the display in Firefox 3</em><br>
 To correctly resize the game using ctrl -/+, you must turn on <code>View &gt;
 Zoom &gt; Zoom Text Only</code>. This is a new feature in Firefox 3. In
 Firefox 2, text zooming works but only some sizes look correct. </p>
@@ -304,7 +316,7 @@ another font, and that font does not resize. This works using FF3 on
 Windows.</p>
 
 </div>
- -->
+ 
 <div class="footer">
 &copy; 2008 <a href="http://purl.org/net/alxdark">Alx Dark</a> - <a href="mailto:alxdark@icculus.org">alxdark@icculus.org</a> - All Rights
 Reserved </div>

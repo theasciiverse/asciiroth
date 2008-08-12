@@ -36,8 +36,8 @@ public class Smash extends AbstractEffect implements Animated {
         new Symbol("&lowast;", WHITE, null, BUILDING_WALL, null),
         new Symbol("%", WHITE, null, BUILDING_WALL, null),
         new Symbol("&permil;", WHITE, null, BUILDING_WALL, null),
-        new Symbol("&there4;", WHITE, null, BUILDING_WALL, null),
-        new Symbol("&there4;", LESSNEARBLACK, null, BUILDING_WALL, null),
+        new Symbol("&#4347;", WHITE, null, BUILDING_WALL, null),
+        new Symbol("&#4347;", LESSNEARBLACK, null, BUILDING_WALL, null),
     };
     
     public Smash() {

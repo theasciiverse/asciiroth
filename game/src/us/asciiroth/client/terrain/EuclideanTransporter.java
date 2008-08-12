@@ -26,10 +26,10 @@ import us.asciiroth.client.event.Events;
 public class EuclideanTransporter extends AbstractTerrain implements Animated {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
-        new Symbol("&otimes;", RED, null, RED, BUILDING_FLOOR),
-        new Symbol("&oplus;", RED, null, RED, BUILDING_FLOOR),
-        new Symbol("&otimes;", BLUE, null, BLUE, BUILDING_FLOOR),
-        new Symbol("&oplus;", BLUE, null, BLUE, BUILDING_FLOOR)
+        new Symbol("&Theta;", RED, null, RED, BUILDING_FLOOR),
+        new Symbol("O", RED, null, RED, BUILDING_FLOOR),
+        new Symbol("&Theta;", BLUE, null, BLUE, BUILDING_FLOOR),
+        new Symbol("O", BLUE, null, BLUE, BUILDING_FLOOR)
     };
     
     private final String boardID;

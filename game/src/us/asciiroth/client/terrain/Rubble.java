@@ -10,7 +10,7 @@ public class Rubble extends OpeningMarker {
 
     /** Constructor. */
     public Rubble() {
-        super("Rubble-Strewn Floor", "&there4;");
+        super("Rubble-Strewn Floor", "&#4347;");
     }
     /** Type serializer. */
     public static final Serializer<Rubble> SERIALIZER = new TypeOnlySerializer<Rubble>() {

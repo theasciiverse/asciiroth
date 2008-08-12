@@ -26,7 +26,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Willow extends Tree {
     /** Constructor. */
     private Willow() {
-        super("Willow Tree", new Symbol("&upsih;", BUSHES));
+        super("Willow Tree", new Symbol("Y", BUSHES));
     }
     /** Type serializer. */
     public static final Serializer<Willow> SERIALIZER = new TypeOnlySerializer<Willow>() {
