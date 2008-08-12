@@ -15,16 +15,14 @@
  */
 package us.asciiroth.client.core;
 
-/**
- * This is the only one that doesn't work. Pretty good. 
- */
-public class LinuxOperaEntityFallbacks extends NoEntityFallbacks {
-    public LinuxOperaEntityFallbacks() {
-        fallbacks.put("&#10048;", "&#969;"); // Flower
+public class FancyFallbacks extends NoEntityFallbacks {
+    public FancyFallbacks() {
+        fallbacks.put("&#970;", "&#10048;");
     }
     @Override
     public String fallback(String entity) {
         String fallback = fallbacks.get(entity);
         return (fallback == null) ? entity : fallback;
     }
+    
 }
