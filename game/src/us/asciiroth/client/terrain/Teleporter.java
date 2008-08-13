@@ -50,7 +50,7 @@ public class Teleporter extends AbstractTerrain implements Animated {
     }
     @Override
     public void onEnter(final Event event, Player player, final Cell cell, Direction dir) {
-        TerrainUtils.doTeleport(event, cell, dir, player, boardID, x, y);
+        player.teleport(event, dir, boardID, x, y);
     }
     public boolean randomSeed() {
     	return true;

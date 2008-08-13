@@ -49,7 +49,7 @@ public class Crate extends AbstractTerrain {
         event.cancel();
         Item sel = player.getBag().getSelected();
         if (sel instanceof Crowbar) {
-            TerrainUtils.openContainer(cell, "crate", item, Boards.class);
+            cell.openContainer("crate", item, Boards.class);
         } else {
             Events.get().fireMessage(cell, 
                 "A large crate. It can't be moved, but try prying it open");

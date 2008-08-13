@@ -22,7 +22,6 @@ import static us.asciiroth.client.core.Flags.FIRE_RESISTANT;
 import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Flags.TRANSIENT;
 import us.asciiroth.client.Registry;
-import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.trees.Stump;
 import us.asciiroth.client.agents.trees.Tree;
 import us.asciiroth.client.board.Cell;
@@ -80,7 +79,7 @@ public class Fire extends AbstractEffect implements Animated {
             Bomb bomb = (Bomb)Registry.get().getPiece(Bomb.class);
             if (cell.getBag().contains(bomb)) {
                 cell.getBag().remove(bomb);
-                Util.explosion(ctx.getPlayer(), cell);
+                cell.explosion(ctx.getPlayer());
             }
         }
     }

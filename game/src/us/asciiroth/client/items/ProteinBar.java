@@ -17,7 +17,6 @@ package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.BURLYWOOD;
 import static us.asciiroth.client.core.Color.PERU;
-import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -35,7 +34,7 @@ public class ProteinBar extends AbstractItem {
     }
     @Override
     public void onUse(Event event) {
-        AgentUtils.cureWeakness(event, this);
+        event.getPlayer().cureWeakness(event, this);
     }
     /** Type serializer. */
     public static final Serializer<ProteinBar> SERIALIZER = new TypeOnlySerializer<ProteinBar>() {

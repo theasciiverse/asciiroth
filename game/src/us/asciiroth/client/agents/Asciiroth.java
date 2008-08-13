@@ -108,7 +108,7 @@ public class Asciiroth extends AbstractAnimatedAgent implements ColorListener {
         Cell next = null;
         Direction dir = null;
         while (dir == null || next == null || !next.canEnter(cell, this, dir, false)) {
-            dir = TerrainUtils.getRandomDirection(Direction.getAdjacentDirections());
+            dir = TerrainUtils.getRandomDirection();
             next = cell.getAdjacentCell(dir);
         }
         Event event = Game.get().createEvent();

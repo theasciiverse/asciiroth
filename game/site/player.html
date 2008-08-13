@@ -1,0 +1,139 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>The Tombs of Asciiroth: Player's Guide</title>
+<link rel="stylesheet" type="text/css" href="asciiroth.css" />
+<script type="text/javascript" src="jquery-1.2.3.min.js"></script>
+<script type="text/javascript">
+$(document).ready(function() {
+    var section = (document.location.hash) ? document.location.hash.substring(1) : "general";
+    toggle(section);
+    $("a.secLink").click(function(event) {
+        // next two lines prevent scrolling in Firefox
+        event.preventDefault();
+        document.location.hash = this.href.split("#")[1];
+        toggle(this.href.split("#")[1]);
+    });
+    function toggle(id) {
+        $("a.secLink").removeClass("selected").each(function() {
+            if (this.href.split("#")[1] == id) {
+                $(this).addClass("selected");
+            }
+        });
+        $("div.section").hide();
+        $("div#"+id).show();
+    }
+});
+</script>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>The Tombs of Asciiroth</h1>
+    <h2>Player's Guide</h2>
+    <div class="navcontainer">
+        <ul class="navlist">
+            <li><a class="secLink selected" href="#general">General</a></li>
+            <li><a class="secLink" href="#items">Items</a></li>
+            <li><a class="secLink" href="#powerups">Power-Ups</a></li>
+            <li><a class="secLink" href="#weapons">Weapons</a></li>
+            <li><a class="secLink" href="#monsters">Monsters</a></li>
+        </ul>
+    </div>
+</div>
+
+<div class="section" id="general">
+
+<p>Each board typically stands alone. You may need some items from other boards to complete it. The trickiest aspect of this can be determining whether you have the right weapons or items to complete the board... it may be difficult or impossible to complete without specific items. </p>
+
+<p>If you save before you manipulate the board, you should be able to work through it without losing a lot of blood. You'll want to explore everything on the board, and ensure that at the end of the puzzle, it's still possible to return the way you came. You may have to restart the board a few times until you determine the best way through. </p>
+
+<p>Learn how to reorder your inventory and put your best weapon at the top of the list. Use "W" to switch to that weapon. </p>
+
+<p>Sometimes you'll need to use a key, throw a grenade or a bone, and then use a weapon right away. Order your inventory so the key or other item is right after your weapon. Then when you lose it, your inventory will automatically fall back to the previous item... which will be your weapon. </p>
+
+<p>Sometimes, dropping all your unnecessary items can be helpful as well. There are no monsters that will mess with stuff on the ground, so this is safe. </p>
+
+</div>
+
+<div class="section" id="items">
+
+<dl>
+<dt><span style="color: #BDB76B" class="s">&alpha; &prop;</span> Fish</dt>
+<dd>Some ponds and lakes have fish. If you have a fishing pole, you can go fishing by holding the pole and moving into the water when the fish appears next to shore. Fish can be eaten to heal 25 points, or they can be left on the ground, where they will distract some monsters and prevent them from attacking you. </dd>
+
+<dt><span style="color: #FFFFFF" class="s">&int;</span> Crowbar</dt>
+<dd>Can be used to pry open crates. It will also serve as a melee weapon, in a pinch. </dd>
+</dl>
+
+</div>
+
+<div class="section" id="powerups">
+
+<p><em>When we say "worn", we mean that the item is selected in your inventory. When we say "eaten", "drunk" or "used", we mean that you have pressed ENTER while the item is selected. </em></p>
+
+<dl>
+<dt><span style="color: rgb(255, 0, 0)" class="s">&#9829;</span> Healer</dt>
+<dd>When used, the healer will restore up to 50 of your 255 health points. </dd>
+
+<dt><span style="color: rgb(127, 255, 0)" class="s">¡</span> Kelp Smoothie</dt>
+<dd>When drunk, the kelp smoothie will make you impervious to poisoning. When you are poisoned, you cannot heal. However, each time this protection is used, there is a chance that it will wear off. </dd>
+
+<dt><span style="color: rgb(255, 218, 185)" class="s">¡</span> Peach Elixir</dt>
+<dd>When drunk, the peach elixir will make you impervious to attacks that turn you to stone. However, each time this protection is used, there is a chance that it will wear off. </dd>
+
+<dt><span style="color: rgb(205, 133, 63)" class="s">&theta;</span> Copper Pill</dt>
+<dd>When eaten, the copper pill will make you impervious to paralysis attacks. Paralysis prevents you from moving or changing inventory for a few seconds. However, each time this protection is used, there is a chance that it will wear off. </dd>
+
+<dt><span style="color: rgb(222, 184, 135)" class="s">=</span> Protein  Bar</dt>
+<dd>When eaten, a protein bar will cure weakness. (When you are weakened, you can only carry one item at a time, and you are unable to push things.)</dd>
+
+<dt><span style="color: rgb(128, 0, 128)" class="s">&#9824;</span> Purple Mushroom</dt>
+<dd>When eaten, this mushroom will cure poisoning. When you are poisoned, you cannot heal.</dd>
+
+<dt><span style="color: rgb(0, 0, 255)" class="s">o</span> Blue Ring</dt>
+<dd>While you wear the blue ring, you can walk through water. </dd>
+
+<dt><span style="color: rgb(255, 0, 0)" class="s">o</span> Red Ring</dt>
+<dd>While you wear this ring, you can walk through lava and you are resistant to fire attacks. </dd>
+</dl>
+
+</div>
+
+<div class="section" id="weapons">
+
+<p><em>When we say "wielded", we mean that the item is selected in your inventory.</em></p>
+
+<dl>
+<dt><span style="color: rgb(255, 255, 255)" class="s">&dagger;</span> Sword</dt>
+<dd>A melee weapon. Wielding it improves your chances of hitting a monster. </dd>
+
+<dt><span style="color: rgb(139, 69, 19)" class="s">)</span> Bow</dt>
+<dd>A ranged weapon. Hold shift (or control) and select a direction to fire it. </dd>
+
+<dt><span style="color: rgb(255, 255, 255)" class="s">&not;</span> Gun</dt>
+<dd>The best ranged weapon available. Hold shift (or control) and select a direction to fire it. </dd>
+
+<dt><span style="color: rgb(128, 128, 0)" class="s">&sigma;</span> Grenade</dt>
+<dd>A grenade can be thrown and it will explode when it hits something in a burst of flames. It is an effective weapon, but it can be somewhat hard to hit things. Be careful not to explode it near yourself! </dd>
+
+<dt><span style="color: rgb(255, 255, 255)" class="s">&delta;</span> Bomb</dt>
+<dd>These will explode if any monster walks on top of them (except for yourself). They are the safest way to very deadly monsters, and it is relatively easy to lure monsters across them. </dd>
+
+<dt><span style="color: rgb(148, 0, 211)" class="s">&not;</span> Paralyzer</dt>
+<dd>A ranged weapon that shoots paralyzing bullets. These temporarily disable monsters but do not kill them. They are effective against monsters that cannot otherwise be killed. </dd>
+</dl>
+
+</div>
+
+<div class="section" id="monsters">
+</div>
+
+<div class="footer">
+    &copy; 2008 <a href="http://purl.org/net/alxdark">Alx Dark</a> - 
+    <a href="mailto:alxdark@icculus.org">alxdark@icculus.org</a> - All Rights Reserved 
+</div>
+</body>
+</html>

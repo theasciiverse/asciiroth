@@ -16,7 +16,6 @@
 package us.asciiroth.client.terrain.triggers;
 
 import us.asciiroth.client.Util;
-import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
@@ -60,7 +59,7 @@ public class TriggerOnceIf extends TriggerOnce {
     }
     @Override
     public void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
-        if (AgentUtils.matchesPlayer(player, test)) {
+        if (player.matchesFlagOrItem(test)) {
             super.onEnterInternal(event, player, cell, dir);    
         }
     }

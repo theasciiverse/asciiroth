@@ -44,7 +44,7 @@ public class Chest extends AbstractTerrain {
     
     private Chest(Item item, Color color) {
         super(color.getName() + " Chest", PENETRABLE, color, 
-            new Symbol("&#9633;", color, null, color, BUILDING_FLOOR));
+            new Symbol("x", "&#9633;", color, null, color, BUILDING_FLOOR));
         this.item = item;
         if (color == NONE || color == null) {
             throw new RuntimeException("Chest must have a color");
@@ -56,7 +56,7 @@ public class Chest extends AbstractTerrain {
         Item sel = player.getBag().getSelected();
         if (sel instanceof Key) {
             if (sel.getColor() == this.color) {
-                TerrainUtils.openContainer(cell, "chest", item, EmptyChest.class);
+                cell.openContainer("chest", item, EmptyChest.class);
                 player.getBag().remove(sel);
             } else {
                 Events.get().fireMessage(cell, "The key is not the right color");

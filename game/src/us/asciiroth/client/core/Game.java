@@ -617,7 +617,7 @@ public class Game implements HasBoard {
         Cell cell = board.getCurrentCell();
         Item item = (Item)cell.getBag().get(index);
         if (item != null) {
-            if (!AgentUtils.enforceWeakness(event, cell, item)) {
+            if (!player.enforceWeakness(event, cell, item)) {
                 cell.getTerrain().onPickup(event, cell, player, item);
                 if (!event.isCancelled()) {
                     cell.getBag().remove(item);

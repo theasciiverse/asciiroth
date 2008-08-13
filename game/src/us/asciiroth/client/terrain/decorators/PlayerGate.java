@@ -1,7 +1,6 @@
 package us.asciiroth.client.terrain.decorators;
 
 import us.asciiroth.client.Util;
-import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Direction;
@@ -37,7 +36,7 @@ public class PlayerGate extends Decorator {
     }
     @Override
     public void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
-        if (!AgentUtils.matchesPlayer(player, flag)) {
+        if (!player.matchesFlagOrItem(flag)) {
             event.cancel();
             if (Util.isNotBlank(message)) {
                 Events.get().fireModalMessage(message);    

@@ -60,6 +60,7 @@ public class ResistancesCloud extends AbstractEffect implements Animated {
             Events.get().fireRerender(cell, this, currentSymbol);
             if (agent != null && agent.is(PLAYER)) {
                 Player player = ctx.getPlayer();
+                
                 if (player.is(THEFT_RESISTANT)) {
                     player.remove(THEFT_RESISTANT);
                     Events.get().fireMessage(cell, "Theft resistance is gone. ");

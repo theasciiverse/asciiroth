@@ -2,7 +2,6 @@ package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.OLIVE;
 import us.asciiroth.client.Registry;
-import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
@@ -38,7 +37,7 @@ public class Grenade extends AbstractItem {
     @Override
     public void onThrowEnd(final Event event, Cell cell) {
         event.cancel();
-        Util.explosion(event.getPlayer(), cell);
+        cell.explosion(event.getPlayer());
     }
     /** Type serializer. */
     public static final Serializer<Grenade> SERIALIZER = new TypeOnlySerializer<Grenade>() {

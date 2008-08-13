@@ -17,7 +17,6 @@ package us.asciiroth.client.terrain.decorators;
 
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Flags.DETECT_HIDDEN;
-import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
@@ -26,7 +25,10 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
+import us.asciiroth.client.effects.EnergyCloud;
 import us.asciiroth.client.effects.Open;
+import us.asciiroth.client.effects.PoisonCloud;
+import us.asciiroth.client.effects.ResistancesCloud;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.terrain.Chest;
 import us.asciiroth.client.terrain.Crate;
@@ -61,8 +63,7 @@ public abstract class TrapContainerBase extends Decorator {
             if (effect instanceof Open) {
                 final Open oldOpen = (Open)effect;
                 if (!(oldOpen.getCommand() instanceof TrappedOpenCommand)) {
-                    TrappedOpenCommand c = 
-                        new TrappedOpenCommand(player, cell, oldOpen.getCommand());
+                    TrappedOpenCommand c = new TrappedOpenCommand(cell, oldOpen.getCommand());
                     cell.getEffects().remove(effect);
                     cell.getEffects().add(new Open(c));
                     return;
@@ -82,24 +83,22 @@ public abstract class TrapContainerBase extends Decorator {
         Events.get().fireRerender(cell, this, terrain.getSymbol());
     }
     private class TrappedOpenCommand implements Command {
-        private Player player;
         private Cell cell;
         private Command command;
-        public TrappedOpenCommand(Player player, Cell cell, Command command) {
-            this.player = player;
+        public TrappedOpenCommand(Cell cell, Command command) {
             this.cell = cell;
             this.command = command;
         }
         public void execute() {
             if (trapType == POISON) {
                 Events.get().fireMessage(cell, "A poison trap!");
-                Util.poisonCloud(player, cell);
+                cell.createCloud(PoisonCloud.class);
             } else if (trapType == ENERGY){
                 Events.get().fireMessage(cell, "An energy trap!");
-                Util.energyCloud(player, cell);
+                cell.createCloud(EnergyCloud.class);
             } else if (trapType == RESISTANCES){
                 Events.get().fireMessage(cell, "A resistance trap!");
-                Util.resistanceCloud(player, cell);
+                cell.createCloud(ResistancesCloud.class);
             }
             command.execute();
         }

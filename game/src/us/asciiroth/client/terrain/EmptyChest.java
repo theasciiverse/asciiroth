@@ -10,7 +10,7 @@ public class EmptyChest extends OpeningMarker {
 
     /** Constructor. */
     public EmptyChest() {
-        super("Empty Chest", "&#9633;");
+        super("Empty Chest", "x", "&#9633;");
     }
     /** Type serializer. */
     public static final Serializer<EmptyChest> SERIALIZER = new TypeOnlySerializer<EmptyChest>() {

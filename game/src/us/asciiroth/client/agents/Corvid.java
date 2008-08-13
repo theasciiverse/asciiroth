@@ -84,7 +84,7 @@ public class Corvid extends AbstractAnimatedAgent {
         Player player = event.getPlayer();
         Item item = player.getBag().getSelected();
         if (item != PlayerBag.EMPTY_HANDED) {
-            if (AgentUtils.testResistance(player, THEFT_RESISTANT)) {
+            if (player.testResistance(THEFT_RESISTANT)) {
                 return;
             }
             Event e = Game.get().createEvent();

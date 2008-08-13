@@ -19,8 +19,6 @@ import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.Profile;
 import us.asciiroth.client.Util;
 
-import com.google.gwt.core.client.GWT;
-
 /**
  * An immutable, visual representation of a piece in the game. Game boards are 
  * marked as either outside or not (underground), which indicates that the 

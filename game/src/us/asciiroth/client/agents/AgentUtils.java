@@ -19,30 +19,24 @@ import static us.asciiroth.client.core.Flags.AMMUNITION;
 import static us.asciiroth.client.core.Flags.ORGANIC;
 import static us.asciiroth.client.core.Flags.PARALYSIS_RESISTANT;
 import static us.asciiroth.client.core.Flags.PLAYER;
-import static us.asciiroth.client.core.Flags.POISONED;
 import static us.asciiroth.client.core.Flags.RANGED_WEAPON;
 import static us.asciiroth.client.core.Flags.STONING_RESISTANT;
 import static us.asciiroth.client.core.Flags.TURNED_TO_STONE;
-import static us.asciiroth.client.core.Flags.WEAK;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Agent;
-import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Flags;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
-import us.asciiroth.client.core.PlayerBag;
 import us.asciiroth.client.core.State;
-import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Grenade;
-import us.asciiroth.client.items.PurpleMushroom;
+import us.asciiroth.client.terrain.TerrainUtils;
 
 import com.google.gwt.user.client.Random;
 
@@ -57,20 +51,6 @@ public class AgentUtils {
     // SFAICT, you never really get to the 3s.
     private static int[] LEFT_FIRST = new int[] {-1, 1, -2, 2, -3, 3};
     private static int[] RIGHT_FIRST = new int[] {1, -1, 2, -2, 3, -3};
-
-    /**
-     * Does the indicated token represent a flag on the player, or the name
-     * of an item in the player's possession? These are the criteria that 
-     * can cause a trigger or similar kind of piece to fire in the game. 
-     * 
-     * @param player    the player
-     * @param token     a flag or the name of an item
-     * @return          true if the player has the flag or item
-     */
-    public static boolean matchesPlayer(Player player, String token) {
-        return (player.getBag().getByName(token) != null) || 
-                Flags.matches(token, player.getFlags());
-    }
     
     /**
      * The player has done something that will change perception of the
@@ -102,8 +82,8 @@ public class AgentUtils {
         if (agent.is(ORGANIC) && !(agent instanceof AgentProxy)) {
             if (agent.is(PLAYER)) {
                 Player player = (Player)agent;
-                if (testResistance(player, PARALYSIS_RESISTANT) || 
-                    testResistance(player, STONING_RESISTANT)) {
+                if (player.testResistance(PARALYSIS_RESISTANT) ||
+                    player.testResistance(STONING_RESISTANT)) {
                     return;
                 }
                 // Wonder what this is used for...
@@ -113,135 +93,6 @@ public class AgentUtils {
             Statue s = new Statue(agent, color);
             agentLoc.setAgent(s);
         }
-    }
-    /**
-     * Weaken the player, which will also have the consequence that
-     * the player will drop everything except the currently equipped
-     * item.
-     * @param player
-     */
-    public static void weaken(Cell cell, Player player) {
-        if (player.not(WEAK)) {
-            player.add(WEAK);
-            PlayerBag bag = player.getBag();
-            for(int i=bag.size()-1; i >= 0; i--) {
-                Bag.Entry<Item> entry = bag.asEntryList().get(i);
-                if (!bag.isSelected(entry) && entry.getPiece() != PlayerBag.EMPTY_HANDED) {
-                    for (int j=0, len = entry.getCount(); j < len; j++) {
-                        bag.remove(entry.getPiece());
-                        cell.getBag().add(entry.getPiece());
-                    }
-                }
-            }
-            Events.get().fireMessage(cell, 
-                "You are weak; you can only hold one item at a time");
-        }
-    }
-    
-    /**
-     * 
-     * @param event
-     * @param loc
-     * @param item
-     * @return  true if one item inventory was enforced, false if nothing special happend
-     */
-    public static boolean enforceWeakness(Event event, Cell loc, Item item) {
-        if (event.getPlayer().is(WEAK)) { // only players get weakened
-            PlayerBag bag = event.getPlayer().getBag();
-            if (bag.size() > 1) {
-                // What a mess.
-                event.cancel("You're weak, you can only hold one thing at a time");
-                boolean emptyHanded = false;
-                if (bag.getSelected() == PlayerBag.EMPTY_HANDED) {
-                    emptyHanded = true;
-                    bag.select(1);
-                }
-                Item oldItem  = bag.exchange(item);
-                loc.getBag().remove(item);
-                loc.getBag().add(oldItem);
-                if (emptyHanded) {
-                    bag.selectEmptyHanded();
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-    
-    /**
-     * Heal the player. If healing occurs, the item doing the healing
-     * is consumed.
-     * @param event
-     * @param healer
-     * @param amount
-     */
-    public static void heal(Event event, Item healer, int amount) {
-        Player player = event.getPlayer();
-        int currentValue = player.changeHealth(0);
-        if (player.is(POISONED)) {
-            event.cancel("You can't heal, you're poisoned.");
-        } else if (currentValue == Player.MAX_HEALTH) {
-            event.cancel("You're at full health already; let's skip it.");
-        } else {
-            int newValue = player.changeHealth(-amount);
-            Events.get().fireMessage(event.getBoard().getCurrentCell(),
-                "Healed " + (newValue-currentValue) + " points.");
-            player.getBag().remove(healer);
-        }
-    }
-    /**
-     * Cure the player of poisoning. If the player is cured of poisoning, 
-     * the item is consumed.
-     * @param event
-     * @param healer
-     */
-    public static void curePoison(Event event, Item healer) {
-        Player player = event.getPlayer();
-        if (player.not(POISONED)) {
-            if (healer instanceof PurpleMushroom) {
-                event.cancel("Let's not eat strange fungus until we're really desperate, shall we?");    
-            } else {
-                event.cancel("If you were poisoned, this would have cured it");
-            }
-        } else {
-            player.remove(POISONED);
-            Events.get().fireModalMessage("The sick feeling goes away. ");
-            player.getBag().remove(healer);
-        }
-    }
-    /**
-     * Cure the player of weakness. If the player is cured of weakness, 
-     * the item is consumed.
-     * @param event
-     * @param healer
-     */
-    public static void cureWeakness(Event event, Item healer) {
-        Player player = event.getPlayer();
-        if (player.not(WEAK)) {
-            event.cancel("You feel pretty good right now, let's save it");
-        } else {
-            player.remove(WEAK);
-            Events.get().fireModalMessage("Your energy is restored.");
-            player.getBag().remove(healer);
-        }
-    }
-    /**
-     * Test the player against a flag that indicates resistance to an effect. 
-     * This test has a side effect that 5% of the time, the resistance itself
-     * is removed in the process of providing protection to the player.
-     * 
-     * @param player
-     * @param resistance
-     * @return  true if the player resists the effect, false otherwise.
-     */
-    public static boolean testResistance(Player player, int resistance) {
-        if (player.is(resistance)) {
-            if (Random.nextInt(100) < 15) {
-                player.remove(resistance);
-            }
-            return true;
-        }
-        return false;
     }
     /**
      * Convert the agent to the opposite state of the state that is provided
@@ -314,7 +165,7 @@ public class AgentUtils {
         }
         // If nothing else, move randomly.
         if (targeting.getMoveRandom()) {
-            dir = getRandomDirection();
+            dir = TerrainUtils.getRandomDirection();
             if (dir != null && isMoveViable(agentLoc, agent, targetCell, dir, targeting)) {
                 return dir;
             }
@@ -348,15 +199,6 @@ public class AgentUtils {
             }
         }
         return null;
-    }
-    
-    /**
-     * Select a random direction. Will not include up or down.
-     * @return  a randomly selected direction
-     */
-    private static Direction getRandomDirection() {
-        int i = Random.nextInt(Direction.getAdjacentDirections().size());
-        return (Direction)Direction.getAdjacentDirections().get(i);
     }
     
     /**

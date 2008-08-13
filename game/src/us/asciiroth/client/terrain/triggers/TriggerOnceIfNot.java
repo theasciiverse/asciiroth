@@ -16,7 +16,6 @@
 package us.asciiroth.client.terrain.triggers;
 
 import us.asciiroth.client.Util;
-import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
@@ -58,7 +57,7 @@ public class TriggerOnceIfNot extends TriggerOnce {
     }
     @Override
     public void onEnterInternal(Event event, Player player, Cell cell, Direction dir) {
-        if (!AgentUtils.matchesPlayer(player, test)) {
+        if (!player.matchesFlagOrItem(test)) {
             // Now only fire if the key for this trigger instance hasn't already
             // been added as an invisible flag.
             event.getBoard().fireColorEvent(event, color, cell);

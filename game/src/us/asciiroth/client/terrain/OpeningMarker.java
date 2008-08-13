@@ -33,21 +33,25 @@ public abstract class OpeningMarker extends AbstractTerrain {
         super(name, (PENETRABLE | TRAVERSABLE),
                 new Symbol(entity, NEARBLACK, null, BARELY_BUILDING_WALL, BUILDING_FLOOR));
     }
+    public OpeningMarker(String name, String entity, String fancy) {
+        super(name, (PENETRABLE | TRAVERSABLE),
+                new Symbol(entity, fancy, NEARBLACK, null, BARELY_BUILDING_WALL, BUILDING_FLOOR));
+    }
     @Override
     public boolean canEnter(Agent agent, Cell cell, Direction direction) {
-        return (super.canEnter(agent, cell, direction) && !TerrainUtils.isOpening(cell));
+        return (super.canEnter(agent, cell, direction) && !cell.hasOpeningEffect());
     }
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         super.onEnter(event, player, cell, dir);
-        if (TerrainUtils.isOpening(cell)) {
+        if (cell.hasOpeningEffect()) {
             event.cancel();
         }
     }
     @Override
     public void onAgentEnter(Event event, Agent agent, Cell cell, Direction dir) {
         super.onAgentEnter(event, agent, cell, dir);
-        if (TerrainUtils.isOpening(cell)) {
+        if (cell.hasOpeningEffect()) {
             event.cancel();
         }
     }

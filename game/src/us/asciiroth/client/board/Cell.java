@@ -15,12 +15,15 @@
  */
 package us.asciiroth.client.board;
 
+import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.PLAYER;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.Util;
+import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Bag;
@@ -30,11 +33,15 @@ import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.ModifiableSymbol;
 import us.asciiroth.client.core.Piece;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TerrainProxy;
+import us.asciiroth.client.effects.Fire;
+import us.asciiroth.client.effects.Open;
 import us.asciiroth.client.event.Events;
 
+import com.google.gwt.user.client.Command;
 import com.google.gwt.user.client.Element;
 
 public class Cell {
@@ -385,6 +392,70 @@ public class Cell {
             return false;
         }
         return true;
+    }
+
+    /**
+     * Animation and related behavior for opening a crate or chest.
+     * @param string    the name of the container
+     * @param item      the item in the container (can be null)
+     * @param c         the class of terrain being opened (Chest or Crate)
+     */
+    public void openContainer(final String string, final Item item, Class<?> c) {
+        // First we show the opening effect, then under it we immediately change 
+        // the terrain so the crate cannot be triggered multiple times. The 
+        // rubble terrain keeps the player out until the animation is done. 
+        // Then the item and a message are shown.
+        final Cell that = this;
+        effects.add(new Open(new Command() {
+            public void execute() {
+                if (item != null) {
+                    bag.add(item);
+                    Events.get().fireMessage(that, Util.indef("You find {0} inside", item));
+                } else {
+                    Events.get().fireMessage(that, "The "+string+" is empty"); 
+                }
+            }
+        }));
+        setTerrain((Terrain)Registry.get().getPiece(c));
+    }
+
+    public void explosion(final Player player) {
+        final Fire fire = (Fire)Registry.get().getPiece(Fire.class);
+        getAdjacentCells(new CellFilter() {
+            public boolean matches(Cell cell, Direction from) {
+                if (cell.getTerrain().canEnter(player, cell, from)) {
+                    cell.getEffects().add(fire);   
+                }
+                return false;
+            }
+        });
+        effects.add(fire);
+    }
+    
+    public void createCloud(Class c) {
+        final Effect cloud = (Effect)Registry.get().getPiece(c);
+        final Cell origin = this;
+        board.visitRange(this, 4, true, new CellVisitor() {
+            public boolean visit(Cell cell, int range) {
+                if (cell.getTerrain().is(PENETRABLE) && 
+                    AgentUtils.getDistance(origin,cell) <= 2.5) {
+                    cell.getEffects().add(cloud);
+                }
+                return true;
+            }
+        });
+    }
+    
+    public boolean hasOpeningEffect() {
+        if (!effects.isEmpty()) {
+            for (int i=0; i < effects.size(); i++) {
+                Effect e = effects.get(i);
+                if (e instanceof Open) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
     
     /**

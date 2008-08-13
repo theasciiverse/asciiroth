@@ -15,13 +15,12 @@
  */
 package us.asciiroth.client.items;
 
+import static us.asciiroth.client.core.Color.DARKVIOLET;
 import static us.asciiroth.client.core.Flags.AMMUNITION;
 import static us.asciiroth.client.core.Flags.PARALYSIS_RESISTANT;
 import static us.asciiroth.client.core.Flags.PARALYZED;
 import static us.asciiroth.client.core.Flags.PLAYER;
-import static us.asciiroth.client.core.Color.DARKVIOLET;
 import us.asciiroth.client.agents.AgentProxy;
-import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.agents.Paralyzed;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -56,7 +55,7 @@ public class Parabullet extends AbstractItem {
     	}
         if (agent.is(PLAYER)) {
             Player player = event.getPlayer();
-            if (AgentUtils.testResistance(player, PARALYSIS_RESISTANT)) {
+            if (player.testResistance(PARALYSIS_RESISTANT)) {
                 return;
             }
             player.add(PARALYZED);

@@ -18,12 +18,12 @@ package us.asciiroth.client.items;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.WHITE;
 import static us.asciiroth.client.core.Flags.AMMUNITION;
-import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
+import us.asciiroth.client.effects.EnergyCloud;
 
 /**
  * A form of ammo that will end with a weakness explosion. Used
@@ -38,7 +38,7 @@ public class Weakray extends AbstractItem {
     @Override
     public void onThrowEnd(final Event event, Cell cell) {
         event.cancel();
-        Util.energyCloud(event.getPlayer(), cell);
+        cell.createCloud(EnergyCloud.class);
     }
     /** Type serializer. */
     public static final Serializer<Weakray> SERIALIZER = new TypeOnlySerializer<Weakray>() {

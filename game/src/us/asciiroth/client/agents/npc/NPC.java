@@ -165,7 +165,7 @@ public abstract class NPC extends AbstractAnimatedAgent {
             turnOffColor(cell, 4);
         } 
         // Quest has been completed
-        else if (hasColor(doneColor) && AgentUtils.matchesPlayer(player, flag)) {
+        else if (hasColor(doneColor) && player.matchesFlagOrItem(flag)) {
             board.fireColorEvent(event, doneColor, cell);
             turnOffColor(cell, 5);
         }

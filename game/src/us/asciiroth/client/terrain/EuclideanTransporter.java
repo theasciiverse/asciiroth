@@ -54,7 +54,7 @@ public class EuclideanTransporter extends AbstractTerrain implements Animated {
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         if (state.isOn()) {
-            TerrainUtils.doTeleport(event, cell, dir, player, boardID, x, y);
+            player.teleport(event, dir, boardID, x, y);
         } else {
             Events.get().fireMessage(cell, "You're standing on a complex device");
         }

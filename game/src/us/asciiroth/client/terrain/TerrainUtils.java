@@ -15,29 +15,18 @@
  */
 package us.asciiroth.client.terrain;
 
-import static us.asciiroth.client.core.Flags.TRAVERSABLE;
-
 import java.util.List;
 
 import us.asciiroth.client.Registry;
-import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Direction;
-import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Game;
-import us.asciiroth.client.core.Item;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.State;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TerrainProxy;
-import us.asciiroth.client.effects.Fade;
-import us.asciiroth.client.effects.Open;
-import us.asciiroth.client.event.Events;
 
-import com.google.gwt.user.client.Command;
 import com.google.gwt.user.client.Random;
 
 /**
@@ -45,18 +34,6 @@ import com.google.gwt.user.client.Random;
  *
  */
 public class TerrainUtils {
-
-    public static void doTeleport(final Event event, Cell cell, Direction dir, 
-        Player player, final String boardID, final int x, final int y) {
-        event.cancel();
-        cell.getAdjacentCell(dir.getReverseDirection()).removeAgent(player);
-        Fade fade = new Fade(player.getSymbol(), new Command() {
-            public void execute() {
-                Game.get().teleport(boardID, x, y);
-            }
-        });
-        cell.getEffects().add(fade);
-    }
     
     public static void removeDecorator(final Event event, final TerrainProxy terrain) {
         event.getBoard().visit(new CellVisitor() {
@@ -69,24 +46,6 @@ public class TerrainUtils {
                 return false;
             }
         });
-    }
-    
-    /**
-     * Find a random cell that an item could be placed on that the player should 
-     * be able to enter in order to pick up the item (cells that have traversable
-     * terrain). Because this could include squares with agents that are not actually
-     * movable, we also avoid cells with agents on them at the time we look.
-     * @param board
-     * @return  a cell that can take an agent or item 
-     */
-    public static Cell findRandomCell(Board board) {
-        Cell found = null;
-        while (found == null || found.getTerrain().not(TRAVERSABLE) || found.getAgent() != null) {
-            int x = Random.nextInt(Board.COLUMNS);
-            int y = Random.nextInt(Board.ROWS);
-            found = board.getCellAt(x, y);
-        }
-        return found;
     }
     
     /**
@@ -144,12 +103,11 @@ public class TerrainUtils {
     
     /**
      * Given a list of directions, choose one at random.
-     * @param directions
      * @return  a randomly chosen direction taken from the list of directions
      */
-    public static Direction getRandomDirection(List<Direction> directions) {
-        return (directions.isEmpty()) ? 
-            null : (Direction)directions.get(Random.nextInt(directions.size()));
+    public static Direction getRandomDirection() {
+        int i = Random.nextInt(Direction.getAdjacentDirections().size());
+        return (Direction)Direction.getAdjacentDirections().get(i);
     }
     
     /**
@@ -198,39 +156,5 @@ public class TerrainUtils {
             key = key.replaceAll("\\boff\\b", "on");
         }
         return (Terrain)Registry.get().getPiece(key);
-    }
-
-    /**
-     * Animation and related behavior for opening a crate or chest.
-     * @param cell      the location of the container
-     * @param string    the name of the container
-     * @param item      the item in the container (can be null)
-     * @param c         the class of terrain being opened (Chest or Crate)
-     */
-    public static void openContainer(final Cell cell, final String string, final Item item, Class<?> c) {
-        // First we show the opening effect, then under it we immediately change 
-        // the terrain so the crate cannot be triggered multiple times. The 
-        // rubble terrain keeps the player out until the animation is done. 
-        // Then the item and a message are shown. 
-        cell.getEffects().add(new Open(new Command() {
-            public void execute() {
-                if (item != null) {
-                    cell.getBag().add(item);
-                    Events.get().fireMessage(cell, Util.indef("You find {0} inside", item));
-                } else {
-                    Events.get().fireMessage(cell, "The "+string+" is empty"); 
-                }
-            }
-        }));
-        cell.setTerrain((Terrain)Registry.get().getPiece(c));
-    }
-    public static boolean isOpening(Cell cell) {
-        for (int i=0; i < cell.getEffects().size(); i++) {
-            Effect e = cell.getEffects().get(i);
-            if (e instanceof Open) {
-                return true;
-            }
-        }
-        return false;
-    }
+    }    
 }

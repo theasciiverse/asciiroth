@@ -4,7 +4,6 @@ import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.YELLOW;
 import static us.asciiroth.client.core.Flags.AMMUNITION;
-import static us.asciiroth.client.core.Flags.TRANSIENT;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;

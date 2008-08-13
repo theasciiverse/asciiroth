@@ -34,7 +34,6 @@ import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.terrain.TerrainUtils;
 
 /**
  * Hooloovoos are a hyper-intelligent shade of the color blue (Douglas Adams). 
@@ -68,7 +67,7 @@ public class Hooloovoo extends AbstractAnimatedAgent {
         // Currently this is the only option
         Player player = event.getPlayer();
         if (player.getBag().size() > 1) {
-            if (AgentUtils.testResistance(player, THEFT_RESISTANT)) {
+            if (player.testResistance(THEFT_RESISTANT)) {
                 return;
             }
             while (player.getBag().size() > 1) {
@@ -79,7 +78,7 @@ public class Hooloovoo extends AbstractAnimatedAgent {
                     continue;
                 }
                 player.getBag().remove(item);
-                Cell cell = TerrainUtils.findRandomCell(event.getBoard());
+                Cell cell = event.getBoard().findRandomCell();
                 cell.getBag().add(item);
             }
             Events.get().fireModalMessage("The Hooloovoo teleports your stuff all over the place");

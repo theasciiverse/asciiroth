@@ -20,13 +20,11 @@ import static us.asciiroth.client.core.Color.YELLOWGREEN;
 import static us.asciiroth.client.core.Flags.PLAYER;
 import static us.asciiroth.client.core.Flags.TRANSIENT;
 import us.asciiroth.client.Util;
-import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -56,9 +54,7 @@ public class EnergyCloud extends AbstractEffect implements Animated {
             this.currentSymbol = new Symbol(symbol.getEntity(), NONE, newBg);
             Events.get().fireRerender(cell, this, currentSymbol);            
             if (agent != null && agent.is(PLAYER)) {
-                Player player = ctx.getPlayer();
-                // Currently there is no resistance to this.
-                AgentUtils.weaken(cell, player);
+                ctx.getPlayer().weaken(cell);
             }
         } else {
             cell.getEffects().remove(this);

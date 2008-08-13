@@ -1,45 +1,9 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
-  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-  <title>The Tombs of Asciiroth</title>
-  <style type="text/css">
-html { overflow-y: scroll; }
-body, td { background-color: black; color: white; font: 9pt Tahoma, sans-serif; margin: 5% 20%; }
-h1 { font: 13pt Tahoma, sans-serif; margin: 0px; }
-h2 { font: 9pt Tahoma, sans-serif; margin: 0px; margin-bottom: 25px; }
-td { vertical-align: top; padding: 1px 2px; }
-li { margin-bottom: 1em; }
-li ul { margin-top: 1em; }
-li li { margin-bottom: 0em; }
-/* .header { background: black url('banner.png') repeat-x; } */
-.version { font-size: smaller; }
-table, img.screenshot { margin-top: 1.5em; margin-bottom: 1.5em; }
-.playType { width: 100px; font-weight: bold; font-size: larger; font-variant: small-caps; }
-.playExpl {  }
-.playFor { margin: .25em; color: #666; font-size: smaller; }
-.playLink { white-space: nowrap; }
-.playDep { white-space: nowrap; width: 150px; text-align: right; }
-.footer { margin-top: 25px; border-top: 1px solid white; }
-
-p, li, img.screenshot { color: #ddd; margin-left: 2em; }
-a { text-decoration: none; color: steelblue; font-weight: bold; }
-
-/* Lazy-ass auto-generated list CSS */
-.navlist { margin: 0; padding: 0 0 20px 10px; border-bottom: 1px solid #FFF; }
-.navlist ul, .navlist li { margin: 0; padding: 0; display: inline; list-style-type: none; }
-.navlist a:link, .navlist a:visited { float: left; line-height: 14px; font-weight: bold;
-    margin: 0 10px 4px 10px; text-decoration: none; color: #999; }
-.navlist a:hover, .navlist a.selected {
-    border-bottom: 4px solid #FFF; padding-bottom: 2px; background: transparent; color: #FFF; }
-.navlist a:hover { color: #FFF; }
-
-em { font-style: normal; color: #FFF; font-weight: bold; text-decoration: underline; }
-h3 { border-bottom: 1px solid #333; }
-#status { background-color: lightyellow; border: 1px solid yellow; color: black; 
-    padding: .5em 1em; margin-bottom: 1.5em; }
-</style>
-
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>The Tombs of Asciiroth</title>
+<link rel="stylesheet" type="text/css" href="asciiroth.css" />
 <script type="text/javascript" src="gears.js"></script>
 <script type="text/javascript" src="jquery-1.2.3.min.js"></script>
 <script type="text/javascript">
@@ -63,7 +27,6 @@ $(document).ready(function() {
     }
 });
 </script>
-
 </head>
 
 <body>
@@ -132,10 +95,32 @@ have some fun with it. </p>
       <td class="playDep"><a href="http://get.adobe.com/air/"
         target="_blank">Install Adobe Air</a> </td>
     </tr>
+    <tr>
+      <td class="playType"></td>
+      <td>
+        <div class="playLink">
+        <a target="_blank" href="player.html">Player's Guide</a></div>
+        <div class="playFor">
+        The guide talks tactics and introduces many of the things you'll find in the game.
+        </div>
+      </td>
+      <td class="playDep"></td>
+    </tr>
   </tbody>
 </table>
 
 <p><b>Other browsers:</b> Safari works great, and Opera works well, but you cannot save your game at this time. IE works but it's too slow to be playable until you get to version 8 (and even then it's underwhelming). Also, the fonts installed on different variants of Windows means you're likely to see junk on the screen. But you can save your game in IE at least. </p>
+
+<p>HELP! The problem people most often encounter is using the keyboard. I can't fix this issue however, if I don't get some specifics about it. If you have an issues, could you tell me: </p>
+
+<ol>
+    <li>The browser you're using</li>
+    <li>The operating system</li>
+    <li>What's your keyboard layout if it isn't US?</li>
+    <li>Press F8, then the key that doesn't work. What number is reported?</li>
+</ol>
+
+<p>Thanks! </p>
 
 </div>
 
@@ -205,28 +190,13 @@ valuable to everyone's overall enjoyment of the game.  </p>
 
 <h3>Release Notes</h3>
 
-<h4>Planned</h4>
+<h4>0.4.2</h4>
 
-<ul>
-    <li>A doclet that created a "cheat sheet" glossary of pieces would be useful to players, I think. </li>
-    <li>There are GWT wrappers for Adobe AIR and Gears, which I did not use, and which would make the persistence more robust. At this point, low priority. </li>
-    <li>IE has the ability to embed fonts, <s>I am wondering if I can embed Liberation Mono and fix IE's poor support for the extended set of symbols the game uses</s> (no, that would require Arial Unicode which I can't distribute): 
-        <ul>
-            <li><a href="http://blogs.msdn.com/ie/archive/2008/07/21/font-embedding-on-the-web.aspx">Font Embedding on the Web</a></li>
-            <li><a href="http://www.microsoft.com/typography/WEFT.mspx">WEFT</a></li>
-            <li><a href="http://www.fontembedding.com/">Font Embedding</a></li>
-        </ul>
-    </li>
-    <li>Localization, if anyone wants to translate it (easy to do with GWT) </li>
-    <li>Implement WHAT 5 storage provider, so you can save games as this becomes available in browsers (particularly Safari). </li>
-    <li>Some way to load a scenario from disk so that they can be distributed independently of the game. I'll do this the moment someone besides me creates a scenario...</li>
-    <li>More pieces as really worthwhile ideas come up. (If you have an idea, feel free to send it my way!)</li>
-    <li>Maybe, just maybe, some music.</li>
-</ul>
+<p>Keyboard mapping revised to address issues on internal keyboard layouts (not every keyboard complaint can be addressed short of a mean to remap the keys, however); font symbols revised for better compatability and a "fancy symbols" option added. Mouse-based navigation improved a bit. </p>
 
 <h4>0.4.1</h4>
 
-<p>Fixed a bug that would cause saving to hang on boards where there's always something flying through the air. </p>
+<p>Fixed a bug that hanged saving when there's something continually flying through the air. </p>
 
 <h4>0.4</h4>
 
@@ -257,6 +227,17 @@ valuable to everyone's overall enjoyment of the game.  </p>
 <h4>0.2</h4>
 
 <p>Initial release on icculus.org. </p>
+
+<h4>Planned</h4>
+
+<ul>
+    <li>Keyboard customization... maybe. </li>
+    <li>Localization, if anyone wants to translate it (easy to do with GWT) </li>
+    <li>Implement WHAT 5 storage provider, so you can save games as this becomes available in browsers (particularly Safari). </li>
+    <li>Some way to load a scenario from disk so that they can be distributed independently of the game. I'll do this the moment someone besides me creates a scenario...</li>
+    <li>More pieces as really worthwhile ideas come up. (Should look over ZZT for relevant ideas.)</li>
+    <li>Maybe, just maybe, some music.</li>
+</ul>
 
 <h3>References</h3>
 

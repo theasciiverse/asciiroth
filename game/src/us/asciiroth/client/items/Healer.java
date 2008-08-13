@@ -16,7 +16,6 @@
 package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.RED;
-import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
@@ -33,7 +32,7 @@ public class Healer extends AbstractItem {
     }
     @Override
     public void onUse(Event event) {
-        AgentUtils.heal(event, this, 50);
+        event.getPlayer().heal(event, this, 50);
     }
     /** Type serializer. */
     public static final Serializer<Healer> SERIALIZER = new TypeOnlySerializer<Healer>() {

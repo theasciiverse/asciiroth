@@ -22,7 +22,6 @@ import static us.asciiroth.client.core.Flags.POISONED;
 import static us.asciiroth.client.core.Flags.POISON_RESISTANT;
 import static us.asciiroth.client.core.Flags.TRANSIENT;
 import us.asciiroth.client.Util;
-import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -60,7 +59,7 @@ public class PoisonCloud extends AbstractEffect implements Animated {
             Events.get().fireRerender(cell, this, currentSymbol);            
             if (agent != null && agent.is(PLAYER)) {
                 Player player = ctx.getPlayer();
-                if (!AgentUtils.testResistance(player, POISON_RESISTANT)) {
+                if (!player.testResistance(POISON_RESISTANT)) {
                     player.add(POISONED);
                 }
             }

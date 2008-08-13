@@ -62,7 +62,7 @@ public class Bomb extends AbstractItem implements Animated {
             agentLoc.removeAgent(agent);
         }
         agentLoc.getBag().remove(this);
-        Util.explosion(event.getPlayer(), agentLoc);
+        agentLoc.explosion(event.getPlayer());
     }
     /** Type serializer. */
     public static final Serializer<Bomb> SERIALIZER = new TypeOnlySerializer<Bomb>() {

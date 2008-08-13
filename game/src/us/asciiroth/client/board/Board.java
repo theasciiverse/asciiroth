@@ -16,6 +16,7 @@
 package us.asciiroth.client.board;
 
 import static us.asciiroth.client.core.Flags.TRANSIENT;
+import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -35,6 +36,8 @@ import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.ui.Log;
+
+import com.google.gwt.user.client.Random;
 
 /**
  * The main model object in the game, the board represents the 
@@ -291,6 +294,23 @@ public class Board {
             }
         }
         return null;
+    }
+    
+    /**
+     * Find a random cell that an item could be placed on that the player should 
+     * be able to enter in order to pick up the item (cells that have traversable
+     * terrain). Because this could include squares with agents that are not actually
+     * movable, we also avoid cells with agents on them at the time we look.
+     * @return  a cell that can take an agent or item 
+     */
+    public Cell findRandomCell() {
+        Cell found = null;
+        while (found == null || found.getTerrain().not(TRAVERSABLE) || found.getAgent() != null) {
+            int x = Random.nextInt(Board.COLUMNS);
+            int y = Random.nextInt(Board.ROWS);
+            found = getCellAt(x, y);
+        }
+        return found;
     }
     
     public void rerenderBoard() {

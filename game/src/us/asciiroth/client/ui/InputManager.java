@@ -17,6 +17,7 @@ package us.asciiroth.client.ui;
 
 import static us.asciiroth.client.core.Flags.PARALYZED;
 import static us.asciiroth.client.core.Flags.TURNED_TO_STONE;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.agents.Targeting;
 import us.asciiroth.client.board.Cell;
@@ -42,7 +43,7 @@ import com.google.gwt.user.client.ui.RootPanel;
  *
  */
 public class InputManager extends FocusPanel implements GameListener, FlagsListener, MouseCellListener {
-
+    
 	// Movement keys
     private static final int KEY_UP =           38;
     private static final int KEY_DOWN =         40;
@@ -110,7 +111,7 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     private static final int KEY_F5              = 116; // main menu
     // private static final int KEY_F6              = 117;
     private static final int KEY_F7              = 118;
-    // private static final int KEY_F8              = 119;
+    private static final int KEY_F8              = 119;
     // private static final int KEY_F9              = 120;
     private static final int KEY_F10             = 121; // save & quit
     // private static final int KEY_F11             = 122;
@@ -131,6 +132,7 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     private boolean isThrowCommand;
     private boolean limitedToGameCommands;
     private boolean processed;
+    private boolean reportKey;
 
     public void onGamePaused() {
         timer.cancel();
@@ -204,12 +206,14 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
         // when you press shift, you don't get the same charCode. So there, the control key is
         // necessary. Opera doesn't recognize the keys on the keypad as being 
         // any different at all, so no numpad support for Opera.
-        
         int type = event.getTypeInt();
         if (type == Event.ONKEYDOWN) {
             charCode = event.getKeyCode();
             isSpecialCommand = event.getShiftKey() || event.getCtrlKey();
             processed = false;
+            if (reportKey) {
+                Util.showError("Key #" + charCode);
+            }
         } else if (type == Event.ONKEYPRESS) {
             if (event.getKeyCode() != InputManager.KEY_ESC) {
                 event.preventDefault();
@@ -335,6 +339,10 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
             return;
         case KEY_F7:
             DialogManager.get().push(FontSpec.class);
+            return;
+        case KEY_F8:
+            reportKey = !reportKey;
+            Util.showError("Key reporting is " + ((reportKey) ? "on" : "off"));
             return;
         case KEY_F10:
             Game.get().saveGameAndQuit();

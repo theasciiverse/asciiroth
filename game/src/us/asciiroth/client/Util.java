@@ -15,22 +15,11 @@
  */
 package us.asciiroth.client;
 
-import static us.asciiroth.client.core.Flags.PENETRABLE;
-import us.asciiroth.client.agents.AgentUtils;
-import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.board.CellFilter;
-import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Color;
-import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Piece;
-import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TerrainProxy;
-import us.asciiroth.client.effects.EnergyCloud;
-import us.asciiroth.client.effects.Fire;
-import us.asciiroth.client.effects.PoisonCloud;
-import us.asciiroth.client.effects.ResistancesCloud;
 import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.ui.ErrorDialog;
 import us.asciiroth.client.ui.Log;
@@ -45,6 +34,8 @@ import com.google.gwt.user.client.Element;
  */
 public class Util {
          
+    private static ErrorDialog errorDialog;
+    
     private static final String INSTANCE_PALETTE_FORMAT = 
         "<span class='{0}' style='color: {1}; background-color: {2}'>{3}</span>";
     private static final String TYPE_PALETTE_FORMAT = 
@@ -82,58 +73,6 @@ public class Util {
         }
         String s = format(phrase, "the " + item.getName());
         return s.substring(0,1).toUpperCase() + s.substring(1).toLowerCase();
-    }
-
-    public static void explosion(final Player player, Cell cell) {
-        final Fire fire = (Fire)Registry.get().getPiece(Fire.class);
-        cell.getAdjacentCells(new CellFilter() {
-            public boolean matches(Cell cell, Direction from) {
-                if (cell.getTerrain().canEnter(player, cell, from)) {
-                    cell.getEffects().add(fire);        
-                }
-                return false;
-            }
-        });
-        cell.getEffects().add(fire);
-    }
-
-    public static void poisonCloud(final Player player, final Cell origin) {
-        final PoisonCloud cloud = (PoisonCloud)Registry.get().getPiece(PoisonCloud.class);
-        origin.getBoard().visitRange(origin, 4, true, new CellVisitor() {
-            public boolean visit(Cell cell, int range) {
-                if (cell.getTerrain().is(PENETRABLE) && 
-                    AgentUtils.getDistance(origin,cell) <= 2.5) {
-                    cell.getEffects().add(cloud);
-                }
-                return true;
-            }
-        });
-    }
-    
-    public static void energyCloud(final Player player, final Cell origin) {
-        final EnergyCloud cloud = (EnergyCloud)Registry.get().getPiece(EnergyCloud.class);
-        origin.getBoard().visitRange(origin, 4, true, new CellVisitor() {
-            public boolean visit(Cell cell, int range) {
-                if (cell.getTerrain().is(PENETRABLE) && 
-                    AgentUtils.getDistance(origin,cell) <= 2.5) {
-                    cell.getEffects().add(cloud);
-                }
-                return true;
-            }
-        });
-    }
-    
-    public static void resistanceCloud(final Player player, final Cell origin) {
-        final ResistancesCloud cloud = (ResistancesCloud)Registry.get().getPiece(ResistancesCloud.class);
-        origin.getBoard().visitRange(origin, 4, true, new CellVisitor() {
-            public boolean visit(Cell cell, int range) {
-                if (cell.getTerrain().is(PENETRABLE) && 
-                    AgentUtils.getDistance(origin,cell) <= 2.5) {
-                    cell.getEffects().add(cloud);
-                }
-                return true;
-            }
-        });
     }
     
     /**
@@ -289,14 +228,6 @@ public class Util {
         public void onUncaughtException(Throwable e) {
             Log.get().debug(e.getClass().getName() + ": " + e.getMessage());
             showError(e.getClass().getName() + ":<br>" + e.getMessage());
-            /*
-            if (e.getStackTrace() != null) {
-                for (int i=0; i < e.getStackTrace().length; i++) {
-                    StackTraceElement ste = e.getStackTrace()[i];
-                    logger.debug(ste.getClassName() + " " + ste.getMethodName() + " " + ste.getLineNumber());
-                }
-            }
-            */
         }
     };
     
@@ -306,14 +237,17 @@ public class Util {
      * @param error
      */
     public static void showError(String error) {
-        ErrorDialog errorDialog = new ErrorDialog(error);
+        if (errorDialog == null) {
+            errorDialog = new ErrorDialog(error);
+        } else {
+            errorDialog.setMessage(error);
+        }
         DialogManager.get().push(errorDialog);
     }
     
     public static void showError(String error, String... args) {
         String e = Util.format(error, args);
-        ErrorDialog errorDialog = new ErrorDialog(e);
-        DialogManager.get().push(errorDialog);
+        showError(e);
     }
     
     /**

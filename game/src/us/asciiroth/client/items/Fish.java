@@ -19,7 +19,6 @@ import static us.asciiroth.client.core.Color.DARKKHAKI;
 import static us.asciiroth.client.core.Flags.CARNIVORE;
 import static us.asciiroth.client.core.Flags.MEAT;
 import us.asciiroth.client.Registry;
-import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Event;
@@ -41,7 +40,7 @@ public class Fish extends AbstractItem {
     }
     @Override
     public void onUse(Event event) {
-        AgentUtils.heal(event, this, 25);
+        event.getPlayer().heal(event, this, 25);
     }
     @Override
     public void onSteppedOn(Event event, Cell agentLoc, Agent agent) {
