@@ -64,6 +64,14 @@ public class HelmOfTheAsciiroth extends AbstractItem implements Animated {
         Symbol s = new Symbol(symbol.getEntity(), symbol.getColor(false), nbg, symbol.getColor(true), nbg);
         Events.get().fireRerender(cell, this, s);
     }
+    @Override
+    public String getDefiniteNoun(String phrase) {
+        return Util.format(phrase, "the " + name);
+    }
+    @Override
+    public String getIndefiniteNoun(String phrase) {
+        return Util.format(phrase, "the " + name);
+    }
     /** Type serializer. */
     public static final Serializer<HelmOfTheAsciiroth> SERIALIZER = new TypeOnlySerializer<HelmOfTheAsciiroth>() {
         public HelmOfTheAsciiroth create(String[] args) {

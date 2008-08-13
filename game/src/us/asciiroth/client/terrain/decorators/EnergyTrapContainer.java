@@ -32,6 +32,8 @@ public class EnergyTrapContainer extends TrapContainerBase {
      */
     public EnergyTrapContainer(Terrain terrain) {
         super(terrain);
+        assert terrain != null : "EnergyTrapContainer: terrain is null";
+        
         trapType = ENERGY;
     }
     public Terrain proxy(Terrain terrain) {

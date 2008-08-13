@@ -52,6 +52,8 @@ public abstract class TrapContainerBase extends Decorator {
     
     public TrapContainerBase(Terrain terrain) {
         super(terrain, 0);
+        assert terrain != null  : "TrapContainerBase: terrain is null";
+        
         Symbol s = terrain.getSymbol();
         this.detected = new Symbol(s.getEntity(),s.getColor(false), RED,s.getColor(true), RED);
     }
@@ -86,6 +88,8 @@ public abstract class TrapContainerBase extends Decorator {
         private Cell cell;
         private Command command;
         public TrappedOpenCommand(Cell cell, Command command) {
+            assert cell != null     : "TrappedOpenCommand: cell is null";
+            assert command != null  : "TrappedOpenCommand: command is null";
             this.cell = cell;
             this.command = command;
         }

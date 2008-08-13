@@ -99,4 +99,18 @@ public interface Item extends Piece {
     public void onSteppedOn(Event event, Cell agentLoc, Agent agent);
     
     // onPickup
+    
+    /**
+     * Produce the phrase with the {0} token replaced with the 
+     * name of this item using a definite article.
+     * @param phrase
+     */
+    public String getDefiniteNoun(String phrase);
+    
+    /**
+     * Produce the phrase with the {0} token replaced with the 
+     * name of this item using an indefinite article.
+     * @param phrase
+     */
+    public String getIndefiniteNoun(String phrase);
 }

@@ -23,8 +23,9 @@
                     <path refid="classpath"/>
                     <pathelement location="@{gwt-module-classpath}"/>
                 </classpath>
+				<arg value="-ea"/>
                 <arg value="-style"/>
-                <arg value="OBF"/>
+                <arg value="DETAILED"/>
                 <arg value="-out"/>
                 <arg value="@{app-dir}"/>
                 <arg value="@{app-entry-class}"/>

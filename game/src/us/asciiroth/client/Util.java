@@ -33,7 +33,17 @@ import com.google.gwt.user.client.Element;
  *
  */
 public class Util {
-         
+    /**
+     * A generic uncaught exception handler that defers to the minimal logging
+     * implementation. Registered for both the game and the editor, currently.
+     */
+    public static final UncaughtExceptionHandler UNCAUGHT_EXCEPTION_HANDLER = new UncaughtExceptionHandler() {
+        public void onUncaughtException(Throwable e) {
+            Log.get().debug(e.getClass().getName() + ": " + e.getMessage());
+            showError(e.getClass().getName() + ":<br>" + e.getMessage());
+        }
+    };
+    
     private static ErrorDialog errorDialog;
     
     private static final String INSTANCE_PALETTE_FORMAT = 
@@ -55,25 +65,6 @@ public class Util {
     private static final String S8 = "; background-color: ";
     private static final String S9 = "'>";
     private static final String S10 = "</span>";
-    
-    public static String indef(String phrase, Item item) {
-        // It's just not worth building out mechanics for Terminus Est, the only 
-        // item in the game that's got a proper name that doesn't start with The
-        if (item.getName().startsWith("The ") || item.getName() == "Terminus Est") {
-            return format(phrase, item.getName());
-        }
-        String article = (item.getName().substring(0,1).matches("[aeiou]")) ? "an" : "a";
-        String s = format(phrase, article + " " + item.getName());
-        return s.substring(0,1).toUpperCase() + s.substring(1).toLowerCase();
-    }
-    
-    public static String def(String phrase, Item item) {
-        if (item.getName().startsWith("The ")) {
-            return format(phrase, item.getName());
-        }
-        String s = format(phrase, "the " + item.getName());
-        return s.substring(0,1).toUpperCase() + s.substring(1).toLowerCase();
-    }
     
     /**
      * Given a base color and an alternate, oscillate between them. I'm sure there's
@@ -221,17 +212,6 @@ public class Util {
     }
     
     /**
-     * A generic uncaught exception handler that defers to the minimal logging
-     * implementation. Registered for both the game and the editor, currently.
-     */
-    public static final UncaughtExceptionHandler UNCAUGHT_EXCEPTION_HANDLER = new UncaughtExceptionHandler() {
-        public void onUncaughtException(Throwable e) {
-            Log.get().debug(e.getClass().getName() + ": " + e.getMessage());
-            showError(e.getClass().getName() + ":<br>" + e.getMessage());
-        }
-    };
-    
-    /**
      * Show an error to the user. This could just as well be a Window.alert() 
      * dialog... 
      * @param error
@@ -315,10 +295,9 @@ public class Util {
     public static String format(String format, int... values) {
         return Util.format(format, convert(values));
     }
-
-    // Ext's String.format() method.
     
     private static native String format(String format, JavaScriptObject values) /*-{
+        // Ext's String.format() method.
         return format.replace(/\{(\d+)\}/g, function(m, i){
             return (values[i] == null) ? "" : values[i];
         });        

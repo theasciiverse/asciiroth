@@ -122,10 +122,10 @@ public class Game implements HasBoard {
      *
      */
     private Game() {
+        profile = new Profile();
     }
     
     public void init() {
-        profile = new Profile();
         store = GWT.create(Store.class);
         new LinkBar();
 
@@ -578,7 +578,15 @@ public class Game implements HasBoard {
         Event event = createEvent();
         agent.onDie(event, cell);
         if (!event.isCancelled()) {
-            cell.removeAgent(agent);
+            // There are cases where an agent is transformed just prior to being 
+            // killed. When this happens, removeAgent() cannot remove the agent 
+            // passed into this method from the array of animated pieces, because 
+            // the piece instance has changed. So we use both the agent actually 
+            // in the cell, and the agent passed in. There's no easy way to 
+            // address this, it's a side-effect of the approach taken here to 
+            // identity and immutability.
+            cell.removeAgent( cell.getAgent() );
+            cell.removeAgent( agent );
             cell.getEffects().add(new Hit(agent));
         }
     }

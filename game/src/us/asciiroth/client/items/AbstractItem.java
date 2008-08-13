@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.items;
 
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
@@ -67,5 +68,20 @@ public abstract class AbstractItem extends AbstractPiece implements Item {
     public void onSelect(Context context, Cell cell) {
     }
     public void onDeselect(Event event, Cell cell) {
+    }
+    public String getDefiniteNoun(String phrase) {
+        if (name.startsWith("The ")) {
+            return Util.format(phrase, name);
+        }
+        String s = Util.format(phrase, "the " + name);
+        return s.substring(0,1).toUpperCase() + s.substring(1).toLowerCase();
+    }
+    public String getIndefiniteNoun(String phrase) {
+        if (name.startsWith("The ")) {
+            return Util.format(phrase, name);
+        }
+        String article = (name.substring(0,1).matches("[aeiou]")) ? "an" : "a";
+        String s = Util.format(phrase, article + " " + name);
+        return s.substring(0,1).toUpperCase() + s.substring(1).toLowerCase();
     }
 }

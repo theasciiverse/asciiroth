@@ -41,7 +41,7 @@ public class Crate extends AbstractTerrain {
     
     public Crate(Item item) {
         super("Crate", PENETRABLE, 
-            new Symbol("x", "&#9633;", WHITE, null, BLACK, BUILDING_FLOOR));  // "x"
+            new Symbol("x", "&#9633;", WHITE, null, BLACK, BUILDING_FLOOR));
         this.item = item;
     }
     @Override

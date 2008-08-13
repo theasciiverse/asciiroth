@@ -15,11 +15,11 @@
  */
 package us.asciiroth.client.items;
 
-import static us.asciiroth.client.core.Flags.MELEE_WEAPON;
 import static us.asciiroth.client.core.Color.DARKORANGE;
 import static us.asciiroth.client.core.Color.DARKRED;
 import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
+import static us.asciiroth.client.core.Flags.MELEE_WEAPON;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
@@ -57,6 +57,14 @@ public class TerminusEst extends AbstractItem implements Animated {
             Util.oscillate(DARKRED, DARKORANGE, 8, frame);
         Symbol s = new Symbol(symbol.getEntity(), color);
         Events.get().fireRerender(cell, this, s);
+    }
+    @Override
+    public String getDefiniteNoun(String phrase) {
+        return Util.format(phrase, name);
+    }
+    @Override
+    public String getIndefiniteNoun(String phrase) {
+        return Util.format(phrase, name);
     }
     /** Type serializer. */
     public static final Serializer<TerminusEst> SERIALIZER = new TypeOnlySerializer<TerminusEst>() {

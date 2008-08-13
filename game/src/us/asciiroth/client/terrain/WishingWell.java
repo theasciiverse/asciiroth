@@ -60,7 +60,7 @@ public class WishingWell extends AbstractTerrain {
     }
     @Override
     public void onDrop(Event event, Cell itemLoc, Item item) {
-        event.cancel(itemLoc, Util.def("{0} falls into the well", item));
+        event.cancel(itemLoc, item.getDefiniteNoun("{0} falls into the well"));
     }
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {

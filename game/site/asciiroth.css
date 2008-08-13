@@ -33,5 +33,9 @@ h3 { border-bottom: 1px solid #333; }
 #status { background-color: lightyellow; border: 1px solid yellow; color: black; 
     padding: .5em 1em; margin-bottom: 1.5em; }
 dt span { display: block; width: 30px; float: left; }
-dd { margin-bottom: .5em; color: #999; }
+dd { margin-left: 30px; margin-bottom: .75em; color: #999; }
+
+.defects td { border: 1px solid silver; border-collapse: collapse; padding: 2px 5px; }
+.defects th { border: 1px solid silver; border-collapse: collapse; font-variant: small-caps; color: black;
+    text-align: left; padding: 2px 5px; white-space: pre; background-color: ghostwhite;  }
 

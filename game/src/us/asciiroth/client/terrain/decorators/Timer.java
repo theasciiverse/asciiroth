@@ -42,7 +42,7 @@ public class Timer extends Decorator implements Animated {
         this.frames = frames;
     }
     public void onFrame(Context ctx, Cell cell, int frame) {
-        if (frame%frames==0) {
+        if (frame%frames==0 && frame != 0) {
             ctx.getBoard().fireColorEvent(ctx, color, cell);
         }
     }

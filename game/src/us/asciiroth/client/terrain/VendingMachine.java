@@ -20,7 +20,6 @@ import static us.asciiroth.client.core.Color.GOLD;
 import static us.asciiroth.client.core.Color.GOLDENROD;
 import static us.asciiroth.client.core.Color.NEARBLACK;
 import us.asciiroth.client.Registry;
-import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Direction;
@@ -66,7 +65,7 @@ public class VendingMachine extends AbstractTerrain {
                 }
                 otherSide.getBag().remove(otherItem);
                 player.getBag().add(otherItem);
-                Events.get().fireMessage(cell, Util.def("You purchase {0}", otherItem));
+                Events.get().fireMessage(cell, otherItem.getDefiniteNoun("You purchase {0}"));
             }
         }
     }

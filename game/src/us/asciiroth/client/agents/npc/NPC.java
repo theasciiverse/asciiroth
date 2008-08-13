@@ -97,6 +97,7 @@ public abstract class NPC extends AbstractAnimatedAgent {
         if (message == null) {
             throw new RuntimeException("NPC must have talk message");
         }
+
         this.state = state;
         this.message = message;
         this.damage = damage;
@@ -121,9 +122,14 @@ public abstract class NPC extends AbstractAnimatedAgent {
         }
     }
     @Override
+    public int changeHealth(int delta) {
+        // Quest providers are indestructible
+        return (isQuestProvider()) ? 1 : super.changeHealth(delta);
+    }
+    @Override
     public void onHit(Event event, Cell attackerLoc, Cell agentLoc, Agent agent) {
         if (state.isOn()) {
-            Game.get().damage(agentLoc, agent, damage);    
+            Game.get().damage(agentLoc, agent, damage);
         }
     }
     protected void hostileTurn(Context ctx, Cell cell, int frame) {}
@@ -134,20 +140,24 @@ public abstract class NPC extends AbstractAnimatedAgent {
         super.onHitBy(event, agentLoc, agent, dir);
         if (state.isOff()) {
             Item item = event.getPlayer().getBag().getSelected();
-            if (item.is(MELEE_WEAPON)) {
-                alert(event);
+            if (item.is(MELEE_WEAPON) && !isQuestProvider()) {
+                alert(event.getBoard());
             } else {
                 talk(event, agentLoc.getAdjacentCell(dir));
             }
         }
     }
-    protected void alert(Event event) {
-        event.getBoard().visit(new CellVisitor() {
+    
+    private boolean isQuestProvider() {
+        return hasColor(questColor) || hasColor(doneColor);
+    }
+    
+    protected void alert(Board board) {
+        board.visit(new CellVisitor() {
             public boolean visit(Cell cell, int range) {
                 if (cell.getAgent() instanceof NPC) {
                     NPC agent = (NPC)cell.getAgent();
-                    if (agent.alertColor == alertColor && agent.state.isOff()) {
-                        cell.removeAgent(agent);
+                    if (!agent.isQuestProvider() && agent.state.isOff()) {
                         cell.setAgent( AgentUtils.getAgentOtherState(agent, State.OFF) );
                     }
                 }
@@ -155,6 +165,7 @@ public abstract class NPC extends AbstractAnimatedAgent {
             }
         });
     }
+    
     protected void talk(Event event, Cell cell) {
         Board board = event.getBoard();
         Player player = event.getPlayer();
@@ -181,8 +192,11 @@ public abstract class NPC extends AbstractAnimatedAgent {
     public void onHitBy(Event event, Cell itemLoc, Item item, Direction dir) {
         super.onHitBy(event, itemLoc, item, dir);
         if (state.isOff()) {
-            if (item.is(MELEE_WEAPON) || item.is(AMMUNITION)) {
-                event.getBoard().fireColorEvent(event, color, itemLoc);
+            // Melee weapon is already accounted for by the agent hit.
+            if (item.is(AMMUNITION)) {
+                // This absolutely does not work if the agent proceeds to die.
+                // It's been replaced by an agent that has already gotten mad.
+                alert(event.getBoard());
             }
         }
     }

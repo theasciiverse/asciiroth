@@ -22,7 +22,6 @@ import static us.asciiroth.client.core.Color.BURNTWOOD;
 import static us.asciiroth.client.core.Color.LIMEGREEN;
 import static us.asciiroth.client.core.Flags.DETECT_HIDDEN;
 import us.asciiroth.client.Registry;
-import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Context;
@@ -64,7 +63,7 @@ public class Bookshelf extends AbstractTerrain {
         }
         if (item != null) {
             Events.get().fireModalMessage( 
-                Util.indef("Searching the bookshelf, you find {0}", item));
+                item.getIndefiniteNoun("Searching the bookshelf, you find {0}"));
             player.getBag().add(item);
             cell.setTerrain((Terrain)Registry.get().getPiece("Bookshelf"));
         } else {

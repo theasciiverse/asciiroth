@@ -22,7 +22,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import us.asciiroth.client.Registry;
-import us.asciiroth.client.Util;
 import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Animated;
@@ -410,7 +409,7 @@ public class Cell {
             public void execute() {
                 if (item != null) {
                     bag.add(item);
-                    Events.get().fireMessage(that, Util.indef("You find {0} inside", item));
+                    Events.get().fireMessage(that, item.getIndefiniteNoun("You find {0} inside"));
                 } else {
                     Events.get().fireMessage(that, "The "+string+" is empty"); 
                 }
@@ -432,7 +431,7 @@ public class Cell {
         effects.add(fire);
     }
     
-    public void createCloud(Class c) {
+    public void createCloud(Class<? extends Effect> c) {
         final Effect cloud = (Effect)Registry.get().getPiece(c);
         final Cell origin = this;
         board.visitRange(this, 4, true, new CellVisitor() {

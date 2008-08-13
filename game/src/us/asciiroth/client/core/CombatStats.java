@@ -73,9 +73,7 @@ public class CombatStats {
     public static final int THERMADON_DAMAGE =          20;
     public static final int TRIFFID_DAMAGE =            20;
 
-    // I think a big hammer ought to do more than this...
     public static final int ARROW_DAMAGE =          15;
-    public static final int BIG_HAMMER_DAMAGE =     0;
     public static final int BOULDER_DAMAGE =        30;
     public static final int CROWBAR_DAMAGE =        0;
     public static final int BULLET_DAMAGE =         20;

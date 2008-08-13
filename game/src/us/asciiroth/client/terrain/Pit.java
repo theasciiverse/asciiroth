@@ -78,7 +78,7 @@ public class Pit extends AbstractTerrain {
     public void onDrop(Event event, Cell cell, Item item) {
         // Grenades just blow up.
         if (!(item instanceof Grenade)) {
-            event.cancel(cell, Util.def("{0} falls into the pit", item));
+            event.cancel(cell, item.getDefiniteNoun("{0} falls into the pit"));
         }
     }
     
