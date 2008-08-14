@@ -26,13 +26,11 @@ import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.event.FlagsListener;
-import us.asciiroth.client.event.GameListener;
 
+import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.Event;
-import com.google.gwt.user.client.Timer;
-import com.google.gwt.user.client.ui.FocusPanel;
-import com.google.gwt.user.client.ui.RootPanel;
+import com.google.gwt.user.client.EventPreview;
 
 /**
  * The key manager is a focus widget that processes keyboard events 
@@ -42,7 +40,7 @@ import com.google.gwt.user.client.ui.RootPanel;
  * GWT.
  *
  */
-public class InputManager extends FocusPanel implements GameListener, FlagsListener, MouseCellListener {
+public class InputManager implements EventPreview, FlagsListener, MouseCellListener {
     
 	// Movement keys
     private static final int KEY_UP =           38;
@@ -118,29 +116,18 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     // private static final int KEY_F12             = 123;
     
 	public InputManager() {
-        super();
+        // super();
         this.charCode = -1;
-        setStyleName("n-inputManager");
-        timer = new Timer() { @Override public void run() { setFocus(true); } };
-        sinkEvents( Event.ONKEYDOWN | Event.ONKEYPRESS ); 
-        RootPanel.get().add(this);
+        DOM.addEventPreview(this);
 	}
-
-    private Timer timer;
+	
     private int charCode;
     private boolean isSpecialCommand;
     private boolean isThrowCommand;
     private boolean limitedToGameCommands;
     private boolean processed;
     private boolean reportKey;
-
-    public void onGamePaused() {
-        timer.cancel();
-    }
-    public void onGameResumed() {
-        setFocus(true);
-        timer.scheduleRepeating(1000);
-    }
+    
 	public void onFlagsChanged(Agent agent) {
 		// The only issue is that when you start a new game, this isn't reset.
 		limitedToGameCommands = (agent.is(PARALYZED) || agent.is(TURNED_TO_STONE));
@@ -193,9 +180,8 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
     public void onMouseOver(Element td, Cell cell, boolean shifted) {}
     public void onMouseUp(Element td, Cell cell, boolean shifted) {}
     public void onMouseOut(Element td, Cell cell, boolean shifted) {}
-    
-    @Override
-	public void onBrowserEvent(Event event) {
+
+    public boolean onEventPreview(Event event) {
         // Capture key on keydown because that's most reliable, and process action on keypress
         // because that's the only event that reliably repeats. However, the way that escape 
         // works, with the event previewing going on, keypress events have to be avoided when
@@ -220,8 +206,9 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
                 processed = false;
             }
         }
-	}
-    
+        return true;
+    }
+
     public void clearActionBuffer() {
         processed = true;
     }

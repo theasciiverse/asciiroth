@@ -35,7 +35,6 @@ import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.event.Events;
-import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.user.client.Random;
 

@@ -19,6 +19,7 @@ import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Item;
 
+import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.Timer;
 import com.google.gwt.user.client.ui.HTML;
@@ -47,6 +48,11 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
         content = new HTML();
         content.setStyleName("n-info");
         add(content);
+    }
+    @Override
+    public void show() {
+        super.show();
+        DOM.removeEventPreview(this); // no, bad dialog
     }
     public void display() {
         content.setHTML( renderCellInfo(lastCell) );

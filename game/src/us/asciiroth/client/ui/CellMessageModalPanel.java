@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.ui;
 
-import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.Window;
@@ -40,16 +39,6 @@ public class CellMessageModalPanel extends CellPanel {
         this.label.setHTML(message);
     }
     @Override
-    public void show() {
-        DOM.addEventPreview(this);
-        super.show();
-    }
-    @Override
-    public void hide() {
-        DOM.removeEventPreview(this);
-        super.hide();
-    }
-    @Override
     public boolean onEventPreview(Event event) {
         if (event.getTypeInt() == Event.ONKEYDOWN) {
             int charCode = event.getKeyCode();
@@ -61,6 +50,7 @@ public class CellMessageModalPanel extends CellPanel {
         }
         return false;
     }
+    
     @Override
     public void center() {
         setPopupPositionAndShow(new PositionCallback() {

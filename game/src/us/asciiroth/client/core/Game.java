@@ -51,7 +51,6 @@ import us.asciiroth.client.ui.InputManager;
 import us.asciiroth.client.ui.InventoryPalette;
 import us.asciiroth.client.ui.LinkBar;
 import us.asciiroth.client.ui.LoadingDialog;
-import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.ui.MainMenu;
 import us.asciiroth.client.ui.MessageManager;
 import us.asciiroth.client.ui.PlayerPalette;
@@ -138,7 +137,6 @@ public class Game implements HasBoard {
         Events.get().addInventoryListener(new InventoryPalette());
         
         inputManager = new InputManager();
-        Events.get().addGameListener(inputManager);
         Events.get().addFlagsListener(inputManager);
         
         boardView = new BoardView(this);
