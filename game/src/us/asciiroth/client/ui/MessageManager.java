@@ -124,19 +124,19 @@ public class MessageManager extends Timer implements GameListener, MessageListen
         if (!current.isBagEmpty()) {
             StringBuilder sb = new StringBuilder();
             if (current.getBag().size() > 10) {
-                sb.append("Use 'r' to rotate items in list<br/>");
+                sb.append("Use 'r' to rotate items in list");
+            } else {
+                sb.append("Use 'p' or # to pick up item");    
             }
-            sb.append("Use 'p' or # to pick up item:<br/>");
             int len = (current.getBag().size() <= 10) ? current.getBag().size() : 10;
             for (int i=0; i < len; i++) {
                 int j = (i < 9) ? (i+1) : 0;
                 Bag.Entry<Item> entry = (Bag.Entry<Item>)current.getBag().asEntryList().get(i);
+                sb.append("<br/>");
                 sb.append(j + ". ");
                 sb.append(Util.renderSymbolAndLabel(
                     hasBoard.getBoard().isOutside(), (Item)entry.getPiece(), entry.getCount()));
-                if (i < (len-1)) {
-                    sb.append("<br/>");    
-                }
+                
             }
             message(current, sb.toString());
         }
@@ -181,14 +181,18 @@ public class MessageManager extends Timer implements GameListener, MessageListen
                 return false;
             }
         }
-        // This is a little better, but more often runs through all the
-        // possible positioners. More would be better. Okay for now.
+        // Only do this check when positioning messages off the current cell.
+        // Obviously, the positions all overlap adjacent cells to the current
+        // cell.
         Cell current = hasBoard.getBoard().getCurrentCell();
-        for (Cell cell : current.getAdjacentCells(null)) {
-            if (panel.overlaps(cell.getTd())) {
-                return false;
+        if (panel.getTd() != current.getTd()) {
+            for (Cell cell : current.getAdjacentCells(null)) {
+                if (panel.overlaps(cell.getTd())) {
+                    return false;
+                }
             }
         }
+        
         // Does it extend off the page? The panel's left is not less than 5 and 
         // it's top plus its height (and padding) are not greater than the window's height
         int bottom = (panel.getAbsoluteTop() + panel.getOffsetHeight() + 5);

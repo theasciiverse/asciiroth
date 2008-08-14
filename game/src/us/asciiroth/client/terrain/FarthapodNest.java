@@ -50,7 +50,7 @@ public class FarthapodNest extends AbstractTerrain implements ColorListener {
         // It looks like it's on grass, damn it. This is a recurring problem... what
         // if you want to go to the bushes.
         super("Farthapod Nest", 0, color, 
-            new Symbol("&equiv;", LIGHTSTEELBLUE, BLACK, DARKSLATEBLUE, GRASS));
+            new Symbol("&equiv;", "&#8779;", LIGHTSTEELBLUE, BLACK, DARKSLATEBLUE, GRASS));
         this.farthapod = (Farthapod)Registry.get().getPiece("Farthapod|"+color.getName());
     }
     @Override

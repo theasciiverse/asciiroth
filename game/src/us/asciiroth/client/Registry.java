@@ -596,8 +596,8 @@ public class Registry {
         for (Map.Entry<String, Serializer<?>> entry : sers.entrySet()) {
             Serializer<?> s = entry.getValue();
             sb.append("<tr><td class='s'>");
-            sb.append(s.example().getSymbol().getEntity()).append("</td><td class='s'>");
-            sb.append(s.example().getSymbol().getEntity().replaceAll("&", "&amp;")).append("</td><td>");
+            sb.append(s.example().getSymbol().getAdjustedEntity()).append("</td><td class='s'>");
+            sb.append(s.example().getSymbol().getAdvanced()).append("</td><td>");
             sb.append(s.example().getName());
             sb.append("</td></tr>");
         }

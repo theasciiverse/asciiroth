@@ -53,7 +53,7 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
 	public static final int KEY_RETURN = 	    13;
 	public static final int KEY_ESC = 		    27;
 	// private static final int KEY_COMMA = 	    188;
-	// private static final int KEY_PERIOD = 	    190;
+	private static final int KEY_PERIOD = 	    190;
 
 	private static final int KEY_A =            65;
 	private static final int KEY_B =            66;
@@ -152,7 +152,7 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
 	 */
     public void onMouseDown(Element td, Cell cell, boolean shifted) {
         // Timer? Could do it periodically till mouseup...
-        if (cell == null) {
+        if (cell == null || DialogManager.get().isPaused()) {
             return;
         }
         Events.get().fireClearCurrentCell();
@@ -374,6 +374,7 @@ public class InputManager extends FocusPanel implements GameListener, FlagsListe
             Game.get().selectFirstWeapon();
             break;
         case KEY_P:
+        case KEY_PERIOD:
             Game.get().pickupItem(0);
             break;
         case KEY_E:

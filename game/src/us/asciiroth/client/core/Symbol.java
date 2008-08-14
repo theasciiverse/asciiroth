@@ -121,8 +121,14 @@ public class Symbol {
         this.outsideBackground = obg;
     }
     
-    public String getEntity() {
+    public String getAdjustedEntity() {
         return (PROFILE.useExtendedFonts()) ? advanced : entity;
+    }
+    public String getEntity() {
+        return entity;
+    }
+    public String getAdvanced() {
+        return advanced;
     }
     public Color getBackground(boolean outside) {
         return (outside) ? outsideBackground : background;

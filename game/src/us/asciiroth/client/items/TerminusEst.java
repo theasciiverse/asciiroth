@@ -55,7 +55,7 @@ public class TerminusEst extends AbstractItem implements Animated {
         Color color = (!cell.getBoard().isOutside()) ?
             Util.oscillate(RED, ORANGE, 8, frame) :
             Util.oscillate(DARKRED, DARKORANGE, 8, frame);
-        Symbol s = new Symbol(symbol.getEntity(), color);
+        Symbol s = new Symbol(symbol.getAdjustedEntity(), color);
         Events.get().fireRerender(cell, this, s);
     }
     @Override

@@ -405,10 +405,10 @@ public class Cell {
         // rubble terrain keeps the player out until the animation is done. 
         // Then the item and a message are shown.
         final Cell that = this;
-        effects.add(new Open(new Command() {
+        getEffects().add(new Open(new Command() {
             public void execute() {
                 if (item != null) {
-                    bag.add(item);
+                    getBag().add(item);
                     Events.get().fireMessage(that, item.getIndefiniteNoun("You find {0} inside"));
                 } else {
                     Events.get().fireMessage(that, "The "+string+" is empty"); 
@@ -428,7 +428,7 @@ public class Cell {
                 return false;
             }
         });
-        effects.add(fire);
+        getEffects().add(fire);
     }
     
     public void createCloud(Class<? extends Effect> c) {
@@ -446,7 +446,7 @@ public class Cell {
     }
     
     public boolean hasOpeningEffect() {
-        if (!effects.isEmpty()) {
+        if (!getEffects().isEmpty()) {
             for (int i=0; i < effects.size(); i++) {
                 Effect e = effects.get(i);
                 if (e instanceof Open) {

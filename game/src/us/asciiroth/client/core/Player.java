@@ -51,6 +51,7 @@ import com.google.gwt.user.client.Random;
  *  
  */
 public class Player implements Agent, Animated {
+    public static final int DETECT_HIDDEN_RANGE = 3;
     public static final int MAX_HEALTH = 255;
 
     private String name;

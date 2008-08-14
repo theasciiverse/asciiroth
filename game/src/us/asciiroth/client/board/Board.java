@@ -222,7 +222,6 @@ public class Board {
                 if (!cell.hasNoEffects()) {
                     for (Bag.Entry<Effect> entry : cell.getEffects().asEntryList()) {
                         if (entry.getPiece().not(TRANSIENT)) {
-                            Log.get().debug("Non-transient item: " + entry.getPiece().getName());
                             return true;
                         }
                     }

@@ -35,10 +35,12 @@ import us.asciiroth.client.core.Symbol;
 public class Throne extends AbstractTerrain {
 
     private final Direction direction;
-    
+
     public Throne(Direction direction) { 
         super("Throne", (TRAVERSABLE | PENETRABLE), 
-            new Symbol("&plusmn;", SILVER, BLACK, BUILDING_WALL, BUILDING_FLOOR));
+            new Symbol("&plusmn;",
+                (direction == Direction.NORTH) ? "&#9691;" : "&#9690;",
+                SILVER, BLACK, BUILDING_WALL, BUILDING_FLOOR));
         if (direction != Direction.NORTH && direction != Direction.SOUTH) {
             throw new RuntimeException("Throne must be north/south");
         }

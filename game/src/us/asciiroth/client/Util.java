@@ -127,7 +127,7 @@ public class Util {
         String bgcolor = (symbol.getBackground(false) != null) ? symbol.getBackground(false).toString() : "inherit";
         return Util.format(TYPE_PALETTE_FORMAT,
             (piece instanceof TerrainProxy) ? "sc" : "s",
-            color, bgcolor, symbol.getEntity(), Util.getType(piece) );
+            color, bgcolor, symbol.getAdjustedEntity(), Util.getType(piece) );
     }
     
     /**
@@ -141,7 +141,7 @@ public class Util {
         String bgcolor = (symbol.getBackground(false) != null) ? symbol.getBackground(false).toString() : "inherit";
         return Util.format(INSTANCE_PALETTE_FORMAT,
             (piece instanceof TerrainProxy) ? "sc" : "s",
-            color, bgcolor, symbol.getEntity());
+            color, bgcolor, symbol.getAdjustedEntity());
     }
     
     public static native String renderSymbol(String className, String entity, String color, String bgcolor) /*-{
@@ -174,7 +174,7 @@ public class Util {
         Symbol symbol = piece.getSymbol();
         String color = (symbol.getColor(outside) != null) ? symbol.getColor(outside).toString() : "inherit";
         String bgcolor = (symbol.getBackground(outside) != null) ? symbol.getBackground(outside).toString() : "inherit";
-        return renderSymbolAndLabel(symbol.getEntity(), color, bgcolor, piece.getName(), count);
+        return renderSymbolAndLabel(symbol.getAdjustedEntity(), color, bgcolor, piece.getName(), count);
     }
     
     public static String renderSymbolAndLabel(String entity, String color, String bgcolor, String name, int count) {

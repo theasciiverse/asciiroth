@@ -56,12 +56,14 @@ public class InventoryPalette extends Palette implements InventoryListener {
         focuser = new FocusPanel(inventory);
         focuser.addMouseWheelListener(new MouseWheelListener() {
             public void onMouseWheel(Widget sender, MouseWheelVelocity velocity) {
-                // Necessary for FF3 not to move selection twice...
-                DOM.eventPreventDefault(DOM.eventGetCurrentEvent());
-                if (velocity.isNorth()) {
-                    Game.get().selectUp();
-                } else if (velocity.isSouth()){
-                    Game.get().selectDown();
+                if (!DialogManager.get().isPaused()) {
+                    // Necessary for FF3 not to move selection twice...
+                    DOM.eventPreventDefault(DOM.eventGetCurrentEvent());
+                    if (velocity.isNorth()) {
+                        Game.get().selectUp();
+                    } else if (velocity.isSouth()){
+                        Game.get().selectDown();
+                    }
                 }
             }
         });
@@ -100,23 +102,29 @@ public class InventoryPalette extends Palette implements InventoryListener {
             html.setStyleName(bag.isSelected(entry) ? "selectedItem" : "notSelectedItem");
             html.addClickListener(new ClickListener() {
                 public void onClick(Widget sender) {
-                    if (bag.getSelected() == bag.get(j)) {
-                        Events.get().fireClearCurrentCell();
-                        Game.get().useSelectedItem();
-                        Events.get().fireHandleInventoryMessaging();
-                    } else {
-                        bag.select(j);
+                    if (!DialogManager.get().isPaused()) {
+                        if (bag.getSelected() == bag.get(j)) {
+                            Events.get().fireClearCurrentCell();
+                            Game.get().useSelectedItem();
+                            Events.get().fireHandleInventoryMessaging();
+                        } else {
+                            bag.select(j);
+                        }
                     }
                 }
             });
             html.addMouseListener(new MouseListenerAdapter() {
                 @Override
                 public void onMouseEnter(Widget sender) {
-                    sender.addStyleName("hover");
+                    if (!DialogManager.get().isPaused()) {
+                        sender.addStyleName("hover");
+                    }
                 }
                 @Override
                 public void onMouseLeave(Widget sender) {
-                    sender.removeStyleName("hover");
+                    if (!DialogManager.get().isPaused()) {
+                        sender.removeStyleName("hover");
+                    }
                 }
             });
             inventory.add(html);

@@ -33,7 +33,7 @@ public class Weakray extends AbstractItem {
     
     /** Constructor. */
     public Weakray() {
-        super("Weakray", AMMUNITION, new Symbol("&#4347;", WHITE, null, BLACK, null));
+        super("Weakray", AMMUNITION, new Symbol("&#4347;", "&there4;", WHITE, null, BLACK, null));
     }
     @Override
     public void onThrowEnd(final Event event, Cell cell) {

@@ -58,8 +58,8 @@ public class AgentUtils {
      * 
      * @param context
      */
-    public static void updateAdjacent(final Context context) {
-        context.getBoard().visitRange(context.getBoard().getCurrentCell(), 3, true, new CellVisitor() {
+    public static void updateAdjacent(final Context context, int range) {
+        context.getBoard().visitRange(context.getBoard().getCurrentCell(), range, true, new CellVisitor() {
             public boolean visit(Cell cell, int range) {
                 cell.getTerrain().onNotAdjacentTo(context, cell);
                 cell.getTerrain().onAdjacentTo(context, cell);

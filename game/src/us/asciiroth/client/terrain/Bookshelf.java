@@ -42,14 +42,14 @@ import us.asciiroth.client.event.Events;
 public class Bookshelf extends AbstractTerrain {
     
     private static final Symbol MARKED = 
-        new Symbol("&equiv;", LIMEGREEN, BLACK, LIMEGREEN, BUILDING_FLOOR);
+        new Symbol("&equiv;", "&#8803;", LIMEGREEN, BLACK, LIMEGREEN, BUILDING_FLOOR);
     private final Item item;
     
     /**
      * Constructor.
      */
     public Bookshelf(Item item) {
-        super("Bookshelf", 0, new Symbol("&equiv;", BURLYWOOD, BLACK, BURNTWOOD, BUILDING_FLOOR));
+        super("Bookshelf", 0, new Symbol("&equiv;", "&#8803;", BURLYWOOD, BLACK, BURNTWOOD, BUILDING_FLOOR));
         this.item = item;
         
     }

@@ -51,7 +51,7 @@ public class EnergyCloud extends AbstractEffect implements Animated {
         
         Agent agent = cell.getAgent();
         if (frame < 7) {
-            this.currentSymbol = new Symbol(symbol.getEntity(), NONE, newBg);
+            this.currentSymbol = new Symbol(symbol.getAdjustedEntity(), NONE, newBg);
             Events.get().fireRerender(cell, this, currentSymbol);            
             if (agent != null && agent.is(PLAYER)) {
                 ctx.getPlayer().weaken(cell);

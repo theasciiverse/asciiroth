@@ -36,7 +36,7 @@ import com.google.gwt.user.client.Random;
 public class Fish extends AbstractItem {
 
     Fish() {
-        super("Fish", MEAT, new Symbol("&alpha;", DARKKHAKI));
+        super("Fish", MEAT, new Symbol("&alpha;", "&prop;", DARKKHAKI));
     }
     @Override
     public void onUse(Event event) {

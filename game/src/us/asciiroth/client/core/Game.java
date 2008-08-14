@@ -200,6 +200,11 @@ public class Game implements HasBoard {
     /* --------------------------------------------------------------------- */
     /* Game start/stop/save. If feels pretty darn messy.
     /* --------------------------------------------------------------------- */
+
+    public void changeFonts() {
+        board.rerenderBoard();
+        Events.get().fireInventoryChanged(player.getBag());
+    }
     
     public void mainMenu() {
         DialogManager.get().push(MainMenu.class);
@@ -268,8 +273,6 @@ public class Game implements HasBoard {
 
                     // Should be safe, we've copied everything over.
                     player.getUnsavedMaps().clear();
-                } else {
-                    Log.get().debug("Waiting for non-transient effect");
                 }                
             }
         };
@@ -531,14 +534,14 @@ public class Game implements HasBoard {
             adj.getTerrain().onNotAdjacentTo(event, adj);    
         }
         
-        board.visitRange(origin, 3, true, new CellVisitor() {
+        board.visitRange(origin, Player.DETECT_HIDDEN_RANGE, true, new CellVisitor() {
             public boolean visit(Cell cell, int range) {
                 cell.getTerrain().onNotAdjacentTo(event, cell);
                 return true;
             }
         });
         origin.moveAgentTo(target, player);
-        board.visitRange(target, 3, true, new CellVisitor() {
+        board.visitRange(target, Player.DETECT_HIDDEN_RANGE, true, new CellVisitor() {
             public boolean visit(Cell cell, int range) {
                 cell.getTerrain().onAdjacentTo(event, cell);
                 return true;
@@ -720,8 +723,6 @@ public class Game implements HasBoard {
                     player.setStartXY(x, y);
 
                     loadBoard(player, LAND_PLAYER);
-                } else {
-                    Log.get().debug("Waiting for non-transient effect");
                 }
             }
         };
@@ -774,8 +775,6 @@ public class Game implements HasBoard {
                             player.setStartXY(Board.COLUMNS-1, y);
                             loadBoard(player, LAND_PLAYER);
                         }
-                    } else {
-                        Log.get().debug("Waiting for non-transient effect");
                     }
                 }
             };

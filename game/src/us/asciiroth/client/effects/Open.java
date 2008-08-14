@@ -35,7 +35,7 @@ public class Open extends AbstractEffect implements Animated {
 
     private static final Symbol[] SYMBOLS = {
         new Symbol("_", WHITE, null, BUILDING_WALL, null),
-        new Symbol("<", WHITE, null, BUILDING_WALL, null),
+        new Symbol("<", "&ang;", WHITE, null, BUILDING_WALL, null),
         new Symbol("&#8735;", WHITE, null, BUILDING_WALL, null),
     };
 

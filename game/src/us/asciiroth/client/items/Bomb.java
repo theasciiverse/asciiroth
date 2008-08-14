@@ -51,7 +51,7 @@ public class Bomb extends AbstractItem implements Animated {
     public void onFrame(Context ctx, Cell cell, int frame) {
         Color nfg = Util.oscillate(ctx.getBoard().isOutside() ? 
             Color.BLACK : Color.WHITE, Color.RED, 5, frame);
-        Symbol s = new Symbol(symbol.getEntity(), nfg, null);
+        Symbol s = new Symbol(symbol.getAdjustedEntity(), nfg, null);
         Events.get().fireRerender(cell, this, s);
     }
     @Override

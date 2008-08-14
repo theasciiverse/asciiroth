@@ -22,8 +22,8 @@ public class ModifiableSymbol {
         if (sym == null) {
             return;
         }
-        if (sym.getEntity() != null) {
-            this.entity = sym.getEntity();
+        if (sym.getAdjustedEntity() != null) {
+            this.entity = sym.getAdjustedEntity();
         }
         if (sym.getColor(outside) != null) {
             this.color = sym.getColor(outside);
@@ -46,8 +46,8 @@ public class ModifiableSymbol {
         if (sym == null) {
             return;
         }
-        if (sym.getEntity() != null) {
-            this.entity = sym.getEntity();
+        if (sym.getAdjustedEntity() != null) {
+            this.entity = sym.getAdjustedEntity();
         }
         if (sym.getColor(outside) != null) {
             this.color = sym.getColor(outside);

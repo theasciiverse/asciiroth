@@ -53,7 +53,7 @@ public class Statue extends AgentProxy implements ColorListener {
         super(agent, 0);
         this.color = color;
         this.name = agent.getName() + " Statue";
-        this.symbol = new Symbol(agent.getSymbol().getEntity(), LESSNEARBLACK, null, BUILDING_WALL, null);
+        this.symbol = new Symbol(agent.getSymbol().getAdjustedEntity(), LESSNEARBLACK, null, BUILDING_WALL, null);
     }
     @Override
     public int changeHealth(int value) {

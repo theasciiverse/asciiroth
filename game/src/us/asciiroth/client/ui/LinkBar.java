@@ -18,6 +18,7 @@ package us.asciiroth.client.ui;
 import us.asciiroth.client.Profile;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.core.Game;
+import us.asciiroth.client.event.Events;
 
 import com.google.gwt.user.client.Window;
 import com.google.gwt.user.client.ui.ClickListener;
@@ -63,7 +64,7 @@ public class LinkBar {
                 } else {
                     h.setText("Show extended fonts");
                 }
-                Game.get().getBoard().rerenderBoard();
+                Game.get().changeFonts();
             }
         });
         

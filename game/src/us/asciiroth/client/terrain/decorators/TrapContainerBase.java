@@ -55,7 +55,7 @@ public abstract class TrapContainerBase extends Decorator {
         assert terrain != null  : "TrapContainerBase: terrain is null";
         
         Symbol s = terrain.getSymbol();
-        this.detected = new Symbol(s.getEntity(),s.getColor(false), RED,s.getColor(true), RED);
+        this.detected = new Symbol(s.getEntity(),s.getAdvanced(),s.getColor(false), RED,s.getColor(true), RED);
     }
     
     @Override

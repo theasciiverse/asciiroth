@@ -27,7 +27,7 @@ public class Paralyzed extends AgentProxy {
     public Paralyzed(Agent agent) {
         super(agent, NOT_EDITABLE);
         Symbol sym = agent.getSymbol();
-        this.symbol = new Symbol(sym.getEntity(), sym.getColor(false), 
+        this.symbol = new Symbol(sym.getAdjustedEntity(), sym.getColor(false), 
             DARKVIOLET, sym.getColor(true), DARKVIOLET);
     }
     @Override

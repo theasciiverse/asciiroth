@@ -37,7 +37,7 @@ public class Hit extends AbstractEffect implements Animated {
      * @param agent
      */
     public Hit(Agent agent) {
-        super("Hit", TRANSIENT, new Symbol(agent.getSymbol().getEntity(), Color.BLACK, Color.RED));
+        super("Hit", TRANSIENT, new Symbol(agent.getSymbol().getAdjustedEntity(), Color.BLACK, Color.RED));
     }
     @Override
     public boolean isAboveAgent() {

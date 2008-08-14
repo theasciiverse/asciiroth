@@ -22,6 +22,7 @@ import us.asciiroth.client.agents.AgentUtils;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -38,20 +39,20 @@ public class GlassEye extends AbstractItem {
     @Override
     public void onSelect(Context context, Cell cell) {
         context.getPlayer().add(DETECT_HIDDEN);
-        AgentUtils.updateAdjacent(context);
+        AgentUtils.updateAdjacent(context, Player.DETECT_HIDDEN_RANGE);
     }
     @Override
     public void onDeselect(Event event, Cell cell) {
         event.getPlayer().remove(DETECT_HIDDEN);
-        AgentUtils.updateAdjacent(event);
+        AgentUtils.updateAdjacent(event, Player.DETECT_HIDDEN_RANGE);
     }
     @Override
     public void onDrop(Event event, Cell cell) {
-        AgentUtils.updateAdjacent(event);
+        AgentUtils.updateAdjacent(event, Player.DETECT_HIDDEN_RANGE);
     }
     @Override
     public void onThrow(Event event, Cell cell) {
-        AgentUtils.updateAdjacent(event);
+        AgentUtils.updateAdjacent(event, Player.DETECT_HIDDEN_RANGE);
     }
     @Override
     public void onUse(Event event) {
