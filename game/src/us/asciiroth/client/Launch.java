@@ -18,7 +18,6 @@ package us.asciiroth.client;
 import us.asciiroth.client.core.Game;
 
 import com.google.gwt.core.client.EntryPoint;
-import com.google.gwt.core.client.GWT;
 
 /**
  * Entry point for the application.
@@ -28,7 +27,8 @@ public class Launch implements EntryPoint {
      * Load the application.
      */
 	public void onModuleLoad() {
-		GWT.setUncaughtExceptionHandler(Util.UNCAUGHT_EXCEPTION_HANDLER);
+	    // The things you see in Opera when this is enabled, are truly frightening
+		// GWT.setUncaughtExceptionHandler(Util.UNCAUGHT_EXCEPTION_HANDLER);
         
         Game game = Game.get();
         game.init();

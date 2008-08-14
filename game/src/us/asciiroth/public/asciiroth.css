@@ -156,9 +156,3 @@ button {
 .s { font: 11pt/10.5pt "Liberation Mono", "Courier New", "Courier", monospace; }
 /* The color white is immediately overridden by the explicit color. */
 .sc { font: 11pt/10.5pt "Liberation Mono", "Courier New", "Courier", monospace; background: transparent url(icons/decorator.gif) bottom right no-repeat; }
-
-#entityTester { font-family: "Liberation Mono", "Courier New", "Courier", monospace;
-	font-size: 600pt; position: absolute; top: -2000px; right: -1000px; }
-    
-/* Hides the GWT iframe in Opera. */
-.n-inputManager { position: absolute; left: -10px; }

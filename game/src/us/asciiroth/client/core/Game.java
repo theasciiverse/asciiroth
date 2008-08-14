@@ -555,9 +555,7 @@ public class Game implements HasBoard {
      * the agent from the cell (it'll be in a different cell), and it'll 
      * simultaneously die and move away. Rare but annoying. This basically 
      * means changeHealth should never be called anywhere but here, how 
-     * to enforce? There's just generally this tension between the animation
-     * timeline and the keyboard-triggered events, I don't have a robust solution
-     * for this yet.
+     * to enforce? 
      *  
      * @param cell
      * @param agent

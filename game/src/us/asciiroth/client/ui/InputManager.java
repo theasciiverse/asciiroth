@@ -113,7 +113,7 @@ public class InputManager implements EventPreview, FlagsListener, MouseCellListe
     // private static final int KEY_F9              = 120;
     private static final int KEY_F10             = 121; // save & quit
     // private static final int KEY_F11             = 122;
-    // private static final int KEY_F12             = 123;
+    private static final int KEY_F12             = 123;
     
 	public InputManager() {
         // super();
@@ -200,9 +200,17 @@ public class InputManager implements EventPreview, FlagsListener, MouseCellListe
             if (reportKey) {
                 Util.showError("Key #" + charCode);
             }
+            if (charCode >= KEY_F1 && charCode <= KEY_F12) {
+                event.preventDefault(); 
+            }
         } else if (type == Event.ONKEYPRESS) {
+            // int c = ;
             if (event.getKeyCode() != InputManager.KEY_ESC) {
-                event.preventDefault();
+                /*
+                if (c >= KEY_F1 && c <= KEY_F12) {
+                    event.preventDefault(); 
+                }
+                */
                 processed = false;
             }
         }
