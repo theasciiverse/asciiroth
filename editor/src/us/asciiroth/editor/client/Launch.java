@@ -15,16 +15,14 @@
  */
 package us.asciiroth.editor.client;
 
-import us.asciiroth.client.Util;
-
 import com.google.gwt.core.client.EntryPoint;
-import com.google.gwt.core.client.GWT;
 
 /** Entry point for the application. */
 public class Launch implements EntryPoint {
 
     public void onModuleLoad() {
-        GWT.setUncaughtExceptionHandler(Util.UNCAUGHT_EXCEPTION_HANDLER);
+        // The things you see in Opera when this is enabled, are truly frightening
+        // GWT.setUncaughtExceptionHandler(Util.UNCAUGHT_EXCEPTION_HANDLER);
         
         Editor.get().init();
         Editor.get().newBoard();
