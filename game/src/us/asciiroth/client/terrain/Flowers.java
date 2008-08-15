@@ -33,7 +33,7 @@ public class Flowers extends AbstractTerrain {
 
     private Flowers(Color color) {
         super("Flowers", (TRAVERSABLE | PENETRABLE), color, 
-            new Symbol("&#970;", "&#10048;", color, GRASS));
+            new Symbol("&#970;", "&#10049;", color, GRASS));
     }
     /** Type serializer. */
     public static final Serializer<Flowers> SERIALIZER = new Serializer<Flowers>() {
