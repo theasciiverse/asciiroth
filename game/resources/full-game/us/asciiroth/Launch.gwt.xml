@@ -4,15 +4,6 @@
 	<inherits name="com.google.gwt.i18n.I18N"/>
 	<inherits name="com.google.gwt.json.JSON"/>
 	
-	<!-- The IE implementation creates a shim and the shim is slow, 
-		and unnecessary in this game. Now if only the table re-rendering
-		could be sped up.
-	 -->	
-	<replace-with class="com.google.gwt.user.client.ui.impl.PopupImpl">
-		<when-type-is class="com.google.gwt.user.client.ui.impl.PopupImpl"/>
-		<when-property-is name="user.agent" value="ie6"/>
-	</replace-with>
-
 	<define-property name="persistType" values="gears,air,memory"/>
 	
 	<property-provider name="persistType"><![CDATA[

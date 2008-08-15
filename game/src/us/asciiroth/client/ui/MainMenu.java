@@ -55,7 +55,7 @@ public class MainMenu extends CenteredPopupPanel {
         if (hasPersistence && !isTestGame) {
             saveGame = addMainButton("Save Game", new ClickListener() {
                 public void onClick(Widget sender) {
-                    Game.get().confirmSaveGame();
+                    Game.get().selectSaveGameName();
                 }
             });
             loadGame = addMainButton("Load Game", new ClickListener() {

@@ -44,7 +44,6 @@ import us.asciiroth.client.terrain.StairsUp;
 import us.asciiroth.client.ui.BoardView;
 import us.asciiroth.client.ui.CellInfoPanel;
 import us.asciiroth.client.ui.ConfirmQuitDialog;
-import us.asciiroth.client.ui.ConfirmSaveDialog;
 import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.ui.GameOverDialog;
 import us.asciiroth.client.ui.InputManager;
@@ -54,6 +53,7 @@ import us.asciiroth.client.ui.LoadingDialog;
 import us.asciiroth.client.ui.MainMenu;
 import us.asciiroth.client.ui.MessageManager;
 import us.asciiroth.client.ui.PlayerPalette;
+import us.asciiroth.client.ui.SaveGameDialog;
 
 import com.google.gwt.core.client.GWT;
 import com.google.gwt.dom.client.Style;
@@ -181,6 +181,10 @@ public class Game implements HasBoard {
     public Board getBoard() {
         return board;
     }
+    
+    public Player getPlayer() {
+        return player;
+    }
 
     public Profile getProfile() {
         return profile;
@@ -229,9 +233,9 @@ public class Game implements HasBoard {
         loadBoard(player, LAND_PLAYER);
     }
     
-    public void confirmSaveGame() {
+    public void selectSaveGameName() {
         if (!Game.get().isTestGame()) {
-            DialogManager.get().push(ConfirmSaveDialog.class);    
+            DialogManager.get().push(SaveGameDialog.class);
         } else {
             Util.showError("There is no save game support.");
         }
@@ -271,6 +275,8 @@ public class Game implements HasBoard {
 
                     // Should be safe, we've copied everything over.
                     player.getUnsavedMaps().clear();
+                    
+                    Events.get().firePlayerChanged(player);
                 }                
             }
         };

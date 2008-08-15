@@ -327,7 +327,7 @@ public class InputManager implements EventPreview, FlagsListener, MouseCellListe
             DialogManager.get().pushSystemDialog("help.html");
             return;
         case KEY_F3:
-            Game.get().confirmSaveGame();
+            Game.get().selectSaveGameName();
             return;
         case KEY_F5:
             Game.get().mainMenu();

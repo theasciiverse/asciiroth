@@ -25,7 +25,7 @@ public class ConfirmDeleteGameDialog extends CenteredPopupPanel {
     
     private final MousyButton deleteButton;
     
-    public ConfirmDeleteGameDialog(final LoadGameDialog dialog, final String gameName) {
+    public ConfirmDeleteGameDialog(final GameListingDialog dialog, final String gameName) {
         super();
         addLabel("Really delete this game?");
         deleteButton = addButton("Delete", new ClickListener() {

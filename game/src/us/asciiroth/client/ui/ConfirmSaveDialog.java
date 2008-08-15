@@ -24,14 +24,13 @@ public class ConfirmSaveDialog extends CenteredPopupPanel {
 
     private final MousyButton saveButton;
     
-    public ConfirmSaveDialog() {
+    public ConfirmSaveDialog(final String name) {
         super();
-        addLabel("Are you sure you want to save?");
-        addLabel("You're not trapped or anything?");
-        
+        addLabel("Save over existing game?");
         saveButton = addButton("Save", new ClickListener() {
             public void onClick(Widget sender) {
-                DialogManager.get().pop();
+                Game.get().getPlayer().setName(name);
+                DialogManager.get().popAll();
                 Game.get().saveGame();
             }
         });

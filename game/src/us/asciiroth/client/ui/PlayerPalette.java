@@ -53,10 +53,8 @@ public class PlayerPalette extends AttributesPalette implements PlayerListener, 
         updateFlags(player.getFlags());
     }
     public void onFlagsChanged(Agent agent) {
-        
         updateFlags(((Player)agent).getFlags());
     }
-    
     public void updateName(String name) {
         setTitle(name);
     }

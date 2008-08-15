@@ -51,8 +51,8 @@ public class DialogManager implements PopupListener {
     private MainMenu mainMenu;
     private LoadGameDialog loadGameDialog;
     private NewGameDialog newGameDialog;
+    private GameListingDialog saveGameDialog;
     private ConfirmQuitDialog confirmQuitDialog;
-    private ConfirmSaveDialog confirmSaveDialog;
     private HTMLDialog messageDialog;
     
     public void push(Class<?> c) {
@@ -76,16 +76,16 @@ public class DialogManager implements PopupListener {
                 newGameDialog = new NewGameDialog();
             }
             push(newGameDialog);
+        } else if (SaveGameDialog.class == c) {
+            if (saveGameDialog == null) {
+                saveGameDialog = new SaveGameDialog();
+            }
+            push(saveGameDialog);
         } else if (ConfirmQuitDialog.class == c) {
             if (confirmQuitDialog == null) {
                 confirmQuitDialog = new ConfirmQuitDialog();
             }
             push(confirmQuitDialog);
-        } else if (ConfirmSaveDialog.class == c) {
-            if (confirmSaveDialog == null) {
-                confirmSaveDialog = new ConfirmSaveDialog();
-            }
-            push(confirmSaveDialog);
         } else if (FontSpec.class == c) {
             push(new FontSpec());
         }
