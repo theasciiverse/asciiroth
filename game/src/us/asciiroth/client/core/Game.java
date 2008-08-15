@@ -620,8 +620,10 @@ public class Game implements HasBoard {
         player.getBag().getSelected().onUse(createEvent());
     }
     public void pickupItem(int index) {
+        pickupItem(board.getCurrentCell(), index);
+    }
+    public void pickupItem(Cell cell, int index) {
         Event event = createEvent();
-        Cell cell = board.getCurrentCell();
         Item item = (Item)cell.getBag().get(index);
         if (item != null) {
             if (!player.enforceWeakness(event, cell, item)) {

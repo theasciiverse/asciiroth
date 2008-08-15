@@ -15,11 +15,13 @@ import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.effects.InFlightItem;
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Grenade;
 
 /**
@@ -77,6 +79,16 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
         }
         if (not(TRAVERSABLE)) {
             event.cancel();
+            
+            if (is(PENETRABLE) && !cell.isBagEmpty()) {
+                String s = (cell.getBag().size() == 1) ?
+                    cell.getBag().get(0).getDefiniteNoun("You pick up {0}") :
+                    "You pick up your stuff"; // a little dangerous, but currently true. Player threw it there.
+                while (!cell.isBagEmpty()) {
+                    Game.get().pickupItem(cell, 0);
+                }
+                Events.get().fireMessage(cell, s);
+            }
         }
     }
     public void onExit(Event event, Player player, Cell cell, Direction dir) {

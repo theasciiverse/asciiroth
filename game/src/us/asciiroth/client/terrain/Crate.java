@@ -46,14 +46,16 @@ public class Crate extends AbstractTerrain {
     }
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
-        event.cancel();
-        Item sel = player.getBag().getSelected();
-        if (sel instanceof Crowbar) {
-            cell.openContainer("crate", item, Boards.class);
-        } else {
-            Events.get().fireMessage(cell, 
-                "A large crate. It can't be moved, but try prying it open");
+        if (cell.isBagEmpty()) {
+            Item sel = player.getBag().getSelected();
+            if (sel instanceof Crowbar) {
+                cell.openContainer("crate", item, Boards.class);
+            } else {
+                Events.get().fireMessage(cell, 
+                    "A large crate. It can't be moved, but try prying it open");
+            }
         }
+        super.onEnter(event, player, cell, dir);
     }
     
     /** Type serializer. */

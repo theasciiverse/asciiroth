@@ -33,6 +33,7 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.GoldCoin;
+import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.Rock;
 
 /**
@@ -60,7 +61,10 @@ public class WishingWell extends AbstractTerrain {
     }
     @Override
     public void onDrop(Event event, Cell itemLoc, Item item) {
-        event.cancel(itemLoc, item.getDefiniteNoun("{0} falls into the well"));
+        // Grenades just blow up.
+        if (!(item instanceof Grenade)) {
+            event.cancel(itemLoc, item.getDefiniteNoun("{0} falls into the well"));
+        }
     }
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {

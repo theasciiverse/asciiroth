@@ -52,18 +52,20 @@ public class Chest extends AbstractTerrain {
     }
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
-        event.cancel();
-        Item sel = player.getBag().getSelected();
-        if (sel instanceof Key) {
-            if (sel.getColor() == this.color) {
-                cell.openContainer("chest", item, EmptyChest.class);
-                player.getBag().remove(sel);
+        if (cell.isBagEmpty()) {
+            Item sel = player.getBag().getSelected();
+            if (sel instanceof Key) {
+                if (sel.getColor() == this.color) {
+                    cell.openContainer("chest", item, EmptyChest.class);
+                    player.getBag().remove(sel);
+                } else {
+                    Events.get().fireMessage(cell, "The key is not the right color");
+                }
             } else {
-                Events.get().fireMessage(cell, "The key is not the right color");
+                Events.get().fireMessage(cell, "A large locked chest blocks your way");
             }
-        } else {
-            Events.get().fireMessage(cell, "A large locked chest blocks your way");
         }
+        super.onEnter(event, player, cell, dir);
     }
     /** Type serializer. */
     public static final Serializer<Chest> SERIALIZER = new BaseSerializer<Chest>() {
