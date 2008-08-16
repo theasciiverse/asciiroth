@@ -67,6 +67,10 @@ public class Scroll extends AbstractItem {
         return "Scroll: &ldquo;"+name+"&rdquo;";
     }
     @Override
+    public String getIndefiniteNoun(String phrase) {
+        return Util.format(phrase, "a scroll: &ldquo;"+name+"&rdquo;");
+    }
+    @Override
     public void onUse(Event event) {
         if (url != null) {
             DialogManager.get().pushScenarioDialog(event.getPlayer().getScenarioURL(), url);    

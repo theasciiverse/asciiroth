@@ -27,8 +27,8 @@ public class EuclideanTransporter extends AbstractTerrain implements Animated {
 
     private static final Symbol[] SYMBOLS = new Symbol[] {
         new Symbol("&Theta;", RED, null, RED, BUILDING_FLOOR),
-        new Symbol("O", RED, null, RED, BUILDING_FLOOR),
-        new Symbol("&Theta;", BLUE, null, BLUE, BUILDING_FLOOR),
+        new Symbol("O", BLUE, null, BLUE, BUILDING_FLOOR),
+        new Symbol("&Theta;", RED, null, RED, BUILDING_FLOOR),
         new Symbol("O", BLUE, null, BLUE, BUILDING_FLOOR)
     };
     

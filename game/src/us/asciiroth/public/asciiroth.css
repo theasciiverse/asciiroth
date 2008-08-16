@@ -16,49 +16,43 @@ small { color: steelblue; }
 	text-align: center; }
 
 #layout { visibility: hidden; }
+#title { font: 13pt Georgia, serif; padding-top: 10px; }
+#boardPanel { border-space: collapse; border: 3px double #333333; }
 
 /* --------------------------------------------------- */
 /* Dialogs */
 /* --------------------------------------------------- */
 
-.n-dialog { background-color: silver; padding: 1em 1em .5em 1em;
+.n-dialog { background-color: silver; padding: .5em 1em;
     border: 2px groove rgb(246,227,188); border-radius: 6px;
     -moz-border-radius: 6px; -webkit-border-radius: 6px; }
-.n-dialog td { font-size: 10pt; color: black; margin-bottom: 1em; }
-.n-dialog td a { font-size: 10pt; }
-.n-dialog .gwt-Label, .n-dialog .gwt-ListBox, .n-dialog .gwt-TextBox, .n-dialog .gwt-HTML {
-    margin-bottom: .5em; cursor: url("cursor.png"), auto; }
-.n-dialog .gwt-HTML { padding: .5em 1em; cursor: url("cursor.png"), auto; }
-.n-dialog .scroller { margin-bottom: .5em; border: 1px solid #666; background-color: #E5E5E5; }
-.n-scrollDialog { margin: -.25em; }
-.n-scrollDialog button { margin-left: .5em; }
+.n-mainMenu { padding-top: 1em; }
+.scroller
 
-button {
-    padding: 2px 0em 0em 0em;
-    margin-bottom: .5em;
-    margin-right: .5em;
-    text-align: center;
-    border: 1px outset black;
-    background: #666 url("gradient.png") top repeat-x;
-    cursor: url("cursor.png"), auto;
-    font: 11pt serif;
-    color: black;
-    white-space: pre;
-    letter-spacing: 3px;
-}
+.n-dialog a, .n-dialog td, .n-dialog div { font-size: 10pt; color: black; }
+.n-dialog .gwt-Label, .n-dialog .gwt-ListBox, .n-dialog .gwt-TextBox, .n-dialog .gwt-HTML {
+    cursor: url("cursor.png"), auto; }
+.n-dialog .gwt-HTML { cursor: url("cursor.png"), auto; }
+.n-dialog .scroller { border: 1px solid #666; background-color: #E5E5E5; padding: 0 .75em; margin-top: .5em}
 .n-hover { border: 1px solid black; background: #666 url("gradient.png") bottom repeat-x;
     cursor: url("cursor.png"), auto; }
 .n-button-selected { font-weight: bold; }
+.n-buttonBar button { margin: .75em 0 .5em 0; }
+.n-buttonBar { clear: both; }
 
-#title { font: 13pt Georgia, serif; padding-top: 10px; }
-#boardPanel { border-space: collapse; border: 3px double #333333; }
+button { padding: 2px 0em 0em 0em; text-align: center; border: 1px outset black;
+    background: #666 url("gradient.png") top repeat-x; cursor: url("cursor.png"), auto;
+    font: 11pt serif; color: black; white-space: pre; letter-spacing: 3px; }
+td .n-button { margin-right: .5em; }
 
+.n-mainMenu button { display: block; margin-bottom: .5em; margin-right: .5em; }
+    
 .n-grid td { text-align: center; }
 /* The 10.5pt line-spacing makes almost no difference except on IE it fixes the vertical 
     spacing when certain characters are rendered in the cells. Right now IE does not 
     show some of the letters... presume there's a differen font being used. */
-.n-grid td span { display: block; font: 11pt/10.5pt "Liberation Mono", "Courier New", "Courier", monospace;
-	width: 1em; cursor: default; cursor: url("cursor.png"), auto; } /* 8pt */
+.n-grid td span { display: block; font: 11pt/10.5pt "Liberation Mono", "Courier New", 
+    "Courier", monospace; width: 1em; cursor: default; cursor: url("cursor.png"), auto; } /* 8pt */
 
 #sideViews { width: 17em; vertical-align: top; }
 .paddingTable { padding: 2px 4px; }
@@ -105,7 +99,6 @@ button {
     -webkit-border-radius: 2px; border: 1px solid #222;
 }
 .n-arrow { font: 11pt/10pt "Liberation Mono", "Courier New", "Courier", monospace; opacity: .9; }
-.n-error { color: #B22222; margin: 0em .5em; padding: 0em .25em; }
 .n-message {
     border: 1px solid #FFFFFF;
     padding: 2px 4px;
@@ -147,10 +140,14 @@ button {
     -webkit-border-radius: 4px;
     opacity: 1.0;
 }
-.n-details { width: 200px; margin: 0em .5em; padding: 0em .25em; height: 170px; }
+.n-dialog .gwt-ListBox { float: left; }
+.n-dialog .gwt-Label { margin: .5em 0em 2px 0em; }
+.n-details { width: 200px; margin: 0em .5em; padding: 0em .25em; float: right; float: left; }
 .n-details .n-name { font-weight: bold; border-bottom: 1px dotted black; }
 .n-details .n-creator { font-style: italic; margin: .25em 0em; }
 .n-details .n-description {}
+div.n-error { color: #B22222; font-weight: bold; padding-top: .25em; }
+.n-errorDialog { margin-top: .5em; }
 
 /* Used to mark (or not) the terrain as rendered on the grid. */
 .s { font: 11pt/10.5pt "Liberation Mono", "Courier New", "Courier", monospace; }

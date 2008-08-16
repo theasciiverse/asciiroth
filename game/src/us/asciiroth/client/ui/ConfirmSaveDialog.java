@@ -18,6 +18,7 @@ package us.asciiroth.client.ui;
 import us.asciiroth.client.core.Game;
 
 import com.google.gwt.user.client.ui.ClickListener;
+import com.google.gwt.user.client.ui.HTML;
 import com.google.gwt.user.client.ui.Widget;
 
 public class ConfirmSaveDialog extends CenteredPopupPanel {
@@ -26,7 +27,7 @@ public class ConfirmSaveDialog extends CenteredPopupPanel {
     
     public ConfirmSaveDialog(final String name) {
         super();
-        addLabel("Save over existing game?");
+        addComponent(new HTML("Save over &ldquo;" +name+ "&rdquo;?"));
         saveButton = addButton("Save", new ClickListener() {
             public void onClick(Widget sender) {
                 Game.get().getPlayer().setName(name);

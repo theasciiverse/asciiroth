@@ -10,7 +10,7 @@
         <!-- Works but won't be correct in final .air file. -->
         <content>Game.html</content>
         <visible>true</visible>
-        <width>800</width>
+        <width>810</width>
         <height>470</height>
 		<minimizable>true</minimizable>
 		<maximizable>false</maximizable>

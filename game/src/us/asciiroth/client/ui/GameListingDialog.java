@@ -30,8 +30,7 @@ import com.google.gwt.user.client.ui.Widget;
  * Base class for load and save game dialogs, both of which allow you 
  * to browse saved games and delete them.
  */
-public abstract class GameListingDialog extends CenteredPopupPanel 
-    implements ChangeListener, ClickListener{
+public abstract class GameListingDialog extends CenteredPopupPanel {
 
     protected final ListBox list;
     protected final Button primary;
@@ -43,25 +42,37 @@ public abstract class GameListingDialog extends CenteredPopupPanel
         list.setVisibleItemCount(5);
         list.setWidth("230px");
         list.setHeight("170px");
-        list.addChangeListener(this);
-        updateSavedGamesList();
-        onChange(list);
+        list.addChangeListener(new ChangeListener() {
+            public void onChange(Widget sender) { onListUpdated(); }
+        });
+        list.addClickListener(new ClickListener() {
+            public void onClick(Widget sender) { onListUpdated(); }
+        });
         addComponent(list);
-        final GameListingDialog that = this;
-        primary = addButton(primaryAction, this);
+        updateSavedGamesList();
+        primary = addButton(primaryAction, new ClickListener() {
+            public void onClick(Widget sender) { onPrimaryAction(); }
+        });
         addButton("Delete", new ClickListener() {
-            public void onClick(Widget sender) {
-                int index = list.getSelectedIndex();
-                if (index != -1) {
-                    ConfirmDeleteGameDialog confirmDelete = 
-                        new ConfirmDeleteGameDialog(that, list.getItemText(index));
-                    DialogManager.get().push(confirmDelete);
-                }
-            }
+            public void onClick(Widget sender) { deleteGame(); }
         });
         addCancelButton();
     }
+    
     protected abstract void createDialog();
+    
+    public void onListUpdated() {};
+    
+    public void onPrimaryAction() {};
+    
+    protected void deleteGame() {
+        int index = list.getSelectedIndex();
+        if (index != -1) {
+            ConfirmDeleteGameDialog confirmDelete = 
+                new ConfirmDeleteGameDialog(this, list.getItemText(index));
+            DialogManager.get().push(confirmDelete);
+        }
+    }
     protected void updateSavedGamesList() {
         Player player = Game.get().getPlayer();
         list.clear();
@@ -77,9 +88,8 @@ public abstract class GameListingDialog extends CenteredPopupPanel
         if (list.getSelectedIndex() == -1 && !games.isEmpty()) {
             list.setItemSelected(0, true);
         }
+        onListUpdated();
     }
 
-    public abstract void onChange(Widget sender);
-    public abstract void onClick(Widget sender);
 
 }

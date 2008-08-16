@@ -90,17 +90,6 @@ public class BoardReader {
                 // This is the only place that a cell should ever be created.
                 cell = board.cells[mapX][mapY] = (exists) ? 
                     cell.init(board) : new Cell(board, view.getElementAt(mapX, mapY), mapX, mapY);
-                /*
-                if (exists) {
-                    cell = board.cells[mapX][mapY] = cell.init(board);
-                } else if (view != null) {
-                    cell = board.cells[mapX][mapY] = 
-                        new Cell(board, view.getElementAt(mapX, mapY), mapX, mapY);
-                } else {
-                    Element td = DOM.createElement("td");
-                    cell = board.cells[mapX][mapY] = new Cell(board, td, mapX, mapY);
-                }
-                */
                 addTerrainToBoard(board, cell, key);
             }
         }

@@ -62,12 +62,11 @@ public class Bookshelf extends AbstractTerrain {
             super.onEnter(event, player, cell, dir);
         }
         if (item != null) {
-            Events.get().fireModalMessage( 
-                item.getIndefiniteNoun("Searching the bookshelf, you find {0}"));
+            Events.get().fireModalMessage(item.getIndefiniteNoun("Searching the bookshelf, you find {0}"));
             player.getBag().add(item);
             cell.setTerrain((Terrain)Registry.get().getPiece("Bookshelf"));
         } else {
-            Events.get().fireMessage(cell, "The bookshelf holds nothing interesting.");
+            Events.get().fireMessage(cell, "You find nothing on the bookshelf.");
         }
     }
     @Override

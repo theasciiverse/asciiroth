@@ -166,4 +166,7 @@ public class GearsStore implements Store {
             $wnd.alert("doGetSavedGames error message:" + e.message);
         }
     }-*/;
+    public void loadScenario(StoreLoadCallback callback) {
+        throw new UnsupportedOperationException("Can't load scenarios using Gears store");
+    }
 }

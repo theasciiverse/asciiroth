@@ -40,7 +40,7 @@ public class ImpassableCliffs extends AbstractTerrain {
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         // Just adding an explanatory message here.
-        event.cancel(cell, "The rocks are just too steep to climb here.");
+        event.cancel(cell, "The rocks are too steep to climb here.");
     }
     /** Type serializer. */
     public static final Serializer<ImpassableCliffs> SERIALIZER = new TypeOnlySerializer<ImpassableCliffs>() {

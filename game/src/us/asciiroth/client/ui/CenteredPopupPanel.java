@@ -17,10 +17,10 @@ package us.asciiroth.client.ui;
 
 import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.ui.ClickListener;
+import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.HorizontalPanel;
 import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.PopupPanel;
-import com.google.gwt.user.client.ui.VerticalPanel;
 import com.google.gwt.user.client.ui.Widget;
 
 /**
@@ -32,7 +32,7 @@ import com.google.gwt.user.client.ui.Widget;
 public abstract class CenteredPopupPanel extends PopupPanel {
 
     private HorizontalPanel hpanel;
-    private VerticalPanel panel;
+    private FlowPanel panel;
     
     /**
      * Constructor.
@@ -48,8 +48,7 @@ public abstract class CenteredPopupPanel extends PopupPanel {
     protected CenteredPopupPanel(boolean autoHide, boolean modal) {
         super(autoHide, modal);
         setStyleName("n-dialog");
-        panel = new VerticalPanel();
-        panel.setSpacing(0);
+        panel = new FlowPanel();
         add(panel);
         addPopupListener(DialogManager.get());
     }
@@ -64,8 +63,10 @@ public abstract class CenteredPopupPanel extends PopupPanel {
      * Add a label component to the dialog.
      * @param text
      */
-    protected void addLabel(String text) {
-        panel.add(new Label(text));
+    protected Label addLabel(String text) {
+        Label label = new Label(text);
+        panel.add(label);
+        return label;
     }
     /**
      * Add a button to the dialog. You should add these last, after
@@ -76,6 +77,7 @@ public abstract class CenteredPopupPanel extends PopupPanel {
     protected void addButton(Widget button) {
         if (hpanel == null) {
             hpanel = new HorizontalPanel();
+            hpanel.setStyleName("n-buttonBar");
             panel.add(hpanel);
         }
         hpanel.add(button);

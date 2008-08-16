@@ -9,6 +9,7 @@ import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.TRAVERSABLE;
 import static us.asciiroth.client.core.Flags.WATER_RESISTANT;
 import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.board.ItemBag;
 import us.asciiroth.client.core.AbstractPiece;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
@@ -81,9 +82,10 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
             event.cancel();
             
             if (is(PENETRABLE) && !cell.isBagEmpty()) {
-                String s = (cell.getBag().size() == 1) ?
-                    cell.getBag().get(0).getDefiniteNoun("You pick up {0}") :
-                    "You pick up your stuff"; // a little dangerous, but currently true. Player threw it there.
+                ItemBag bag = cell.getBag();
+                String s = (bag.size() > 1 || bag.asEntryList().get(0).getCount() > 1) ? 
+                    "You pick up some stuff" :
+                     bag.get(0).getDefiniteNoun("You pick up {0}");
                 while (!cell.isBagEmpty()) {
                     Game.get().pickupItem(cell, 0);
                 }

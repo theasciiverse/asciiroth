@@ -36,14 +36,17 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
     private HTML content;
     private Cell lastCell;
     private Timer cellShow;
+    private Timer cellHide;
     
     public CellInfoPanel() {
         super(true, false);
         cellShow = new Timer() {
             @Override
-            public void run() {
-                display();
-            }
+            public void run() {display();}
+        };
+        cellHide = new Timer() {
+            @Override
+            public void run() {hide();}
         };
         content = new HTML();
         content.setStyleName("n-info");
@@ -73,16 +76,19 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
             cellShow.cancel();
             lastCell = cell;
             cellShow.schedule(600);
+            cellHide.schedule(2100);
         }
     }
     public void onMouseDown(Element td, Cell cell, boolean shifted) {
         cellShow.cancel();
+        cellHide.cancel();
         hide();
     }
     public void onMouseUp(Element td, Cell cell, boolean shifted) {
     }
     public void onMouseOut(Element td, Cell cell, boolean shifted) {
         cellShow.cancel();
+        cellHide.cancel();
         hide();
     }
     protected String renderCellInfo(Cell cell) {

@@ -35,20 +35,23 @@ public class BoardLoader {
 	}
     public void load(final BoardView view, final Player player, final Board board, final Command command) {
         try {
-            // Must be an absolute URL, or FF3b5 will not load it.
-            /*
-            String url = Game.get().getProfile().getLocation() + 
-                player.getScenarioURL() + player.getBoardID() + ".js";
-            */
             String url = player.getScenarioURL() + player.getBoardID() + ".js";
-            // Log.get().debug("Loading: " + url);
             RequestBuilder builder = new RequestBuilder(RequestBuilder.GET, url);
             builder.sendRequest(null, new RequestCallback() {
                 public void onError(Request request, Throwable e) {
                     Util.showError(e.getMessage());
                 }
                 public void onResponseReceived(Request request, Response response) {
-                    reader.read(view, player, board, response.getText(), command);
+                    try {
+                        reader.read(view, player, board, response.getText(), command);
+                    } catch(Exception e) {
+                        // Certainly the most likely possibility is that the distribution was
+                        // tampered with, it has been removed at the web site, or it was
+                        // loaded locally and then the scenario folder was moved or 
+                        // deleted.
+                        Util.showError("Couldn't load map. Could it have been moved/deleted?<br/>"+
+                                       "This saved game cannot be played further, unfortunately.");
+                    }
                 }
             });
         } catch(RequestException e) {

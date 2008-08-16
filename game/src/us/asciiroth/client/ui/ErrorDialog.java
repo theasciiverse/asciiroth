@@ -24,6 +24,7 @@ public class ErrorDialog extends CenteredPopupPanel {
     
     public ErrorDialog(String message) {
         super();
+        addStyleName("n-errorDialog");
         html = new HTML(message);
         addComponent(html);
         cancelButton = addCloseButton();

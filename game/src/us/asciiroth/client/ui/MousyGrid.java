@@ -42,14 +42,6 @@ public class MousyGrid extends Grid implements SourcesMouseCellEvents {
     public MousyGrid(HasBoard hasBoard, int rows, int columns) {
         super(rows, columns);
         this.hasBoard = hasBoard;
-        /*
-        Element tableEl = getElement();
-        for (int y=0; y < Board.ROWS; ++y) {
-            for (int x=0; x < Board.COLUMNS; ++x) {
-                addSpan(tableEl, x, y);
-            }
-        }
-         */  
         sinkEvents(Event.ONMOUSEOUT | Event.ONMOUSEDOWN | Event.ONMOUSEUP | Event.ONMOUSEOVER);
     }
     
@@ -58,7 +50,7 @@ public class MousyGrid extends Grid implements SourcesMouseCellEvents {
     }-*/;
     @Override
     public void onBrowserEvent(Event event) {
-        event.preventDefault();
+        // event.preventDefault();
         super.onBrowserEvent(event);
         if (listeners != null) {
             Element td = getEventTargetCell(event);

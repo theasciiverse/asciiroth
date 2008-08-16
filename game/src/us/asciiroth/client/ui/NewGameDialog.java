@@ -15,16 +15,14 @@
  */
 package us.asciiroth.client.ui;
 
-import static com.google.gwt.user.client.ui.HasVerticalAlignment.ALIGN_TOP;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.json.JsArray;
 import us.asciiroth.client.json.ScenarioJSON;
 
-import com.google.gwt.dom.client.DivElement;
-import com.google.gwt.dom.client.Document;
 import com.google.gwt.user.client.ui.ChangeListener;
 import com.google.gwt.user.client.ui.ClickListener;
-import com.google.gwt.user.client.ui.Grid;
+import com.google.gwt.user.client.ui.FlowPanel;
+import com.google.gwt.user.client.ui.HTML;
 import com.google.gwt.user.client.ui.KeyboardListenerAdapter;
 import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.ListBox;
@@ -36,17 +34,14 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener,
     private final TextBox name;
     private final Label error;
     private final ListBox list;
-    private final DivElement details;
+    private final FlowPanel details;
     JsArray<ScenarioJSON> scenarios;
     
     public NewGameDialog() {
         super();
         scenarios = ScenarioJSON.getScenarios();
         
-        Grid grid = new Grid(4,2);
-        
-        grid.setText(0, 0, "Your name, adventurer?");
-        
+        addLabel("What is your name, adventurer?");
         name = new TextBox();
         name.setWidth("200px");
         name.addKeyboardListener(new KeyboardListenerAdapter() {
@@ -55,19 +50,20 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener,
                 error.setVisible(false);
             }
         });
-        grid.setWidget(1, 0, name);
+        addComponent(name);
         
         error = new Label("Please enter a name.");
         error.setStyleName("n-error");
         error.setVisible(false);
-        grid.setWidget(1, 1, error);
+        addComponent(error);
         
-        grid.setText(2, 0, "Select a scenario");
+        addLabel("Select a scenario");
         
         list = new ListBox(false);
         list.setVisibleItemCount(5);
         list.setWidth("200px");
         list.setHeight("170px");
+        list.addStyleName("n-newGameList");
         for (int i=0; i < scenarios.size(); i++) {
             ScenarioJSON scenario = scenarios.get(i);
             list.addItem(scenario.name(), scenario.url());
@@ -76,39 +72,50 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener,
         // There has to be at least one scenario...
         list.setItemSelected(0, true);
         
-        grid.setWidget(3, 0, list);
+        addComponent(list);
         
-        details = Document.get().createDivElement();
-        details.setClassName("n-details");
-        grid.getCellFormatter().setVerticalAlignment(0, 1, ALIGN_TOP);
-        grid.getCellFormatter().getElement(3,1).appendChild(details);
+        details = new FlowPanel();
+        details.addStyleName("n-details");
+        addComponent(details);
         
-        addComponent(grid);
         onChange(list);
         
         addButton("Play", this);
+        if (Game.get().getProfile().isAirProvided()) {
+            addButton("Load", new ClickListener() {
+                public void onClick(Widget sender) {
+                    promptForScenario();
+                }
+            });
+        }
         addCancelButton();
+    }
+    private void promptForScenario() {
+        Game.get().promptForScenario(this);
+    }
+    public void showLoadedScenario(ScenarioJSON scenario) {
+        list.clear();
+        list.addItem(scenario.name(), scenario.url());
+        list.setSelectedIndex(0);
+        onChange(list);
     }
     public void onChange(Widget sender) {
         ListBox list = (ListBox)sender;
         ScenarioJSON scenario = scenarios.get( list.getSelectedIndex() );
 
-        details.setInnerHTML("");
+        details.clear();
         
-        DivElement div = Document.get().createDivElement();
-        div.setInnerText(scenario.name());
-        div.setClassName("n-name");
-        details.appendChild(div);
+        HTML div = new HTML(scenario.name());
+        div.addStyleName("n-name");
+        details.add(div);
 
-        div = Document.get().createDivElement();
-        div.setInnerText("by " + scenario.creator());
-        div.setClassName("n-creator");
-        details.appendChild(div);
+        div = new HTML("by " + scenario.creator());
+        div.addStyleName("n-creator");
+        details.add(div);
         
-        div = Document.get().createDivElement();
-        div.setInnerText(scenario.description());
-        div.setClassName("n-description");
-        details.appendChild(div);
+        div = new HTML(scenario.description());
+        div.addStyleName("n-description");
+        details.add(div);
     }
     public void onClick(Widget sender) {
         if (name.getText() == null || name.getText().length() == 0) {
@@ -128,6 +135,12 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener,
     @Override
     public void center() {
         name.setText("");
+        list.clear();
+        for (int i=0; i < scenarios.size(); i++) {
+            ScenarioJSON scenario = scenarios.get(i);
+            list.addItem(scenario.name(), scenario.url());
+        }
+        list.setSelectedIndex(0);
         error.setVisible(false);
         super.center();
     }

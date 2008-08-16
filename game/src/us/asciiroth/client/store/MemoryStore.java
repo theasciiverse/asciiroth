@@ -100,4 +100,7 @@ public class MemoryStore implements Store {
             mapData.put(url, data);
         }
     }
+    public void loadScenario(StoreLoadCallback callback) {
+        throw new UnsupportedOperationException("Can't load scenarios using memory store");
+    }
 }

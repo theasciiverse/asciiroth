@@ -132,6 +132,7 @@ public class InputManager implements EventPreview, FlagsListener, MouseCellListe
 		// The only issue is that when you start a new game, this isn't reset.
 		limitedToGameCommands = (agent.is(PARALYZED) || agent.is(TURNED_TO_STONE));
 	}
+	
 	/**
 	 * This is a complicated method that attempts to do what would be the most
 	 * obvious action indicated by clicking on a cell on the board, in order 

@@ -44,6 +44,7 @@ public class MainMenu extends CenteredPopupPanel {
     
     public MainMenu() {
         super();
+        addStyleName("n-mainMenu");
         setAnimationEnabled(false);
         
         isTestGame = Game.get().isTestGame();

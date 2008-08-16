@@ -70,4 +70,12 @@ public interface Store {
      * @param callback
      */
     public void loadBoard(String name, String url, StoreLoadCallback callback);
+    
+    /**
+     * A bit of a hack... in AIR, this presents a directory browsing dialog, and
+     * the callback is passed not JSON, but a file path to a directory which can 
+     * then be used to attempt to load a scenario from disk. 
+     * @param callback  will be passed the file path to a directory, not a JSON blob
+     */
+    public void loadScenario(StoreLoadCallback callback);
 }

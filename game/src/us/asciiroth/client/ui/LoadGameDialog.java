@@ -17,8 +17,6 @@ package us.asciiroth.client.ui;
 
 import us.asciiroth.client.core.Game;
 
-import com.google.gwt.user.client.ui.Widget;
-
 public class LoadGameDialog extends GameListingDialog {
 
     public LoadGameDialog() {
@@ -29,15 +27,13 @@ public class LoadGameDialog extends GameListingDialog {
         addLabel("Select a game to load");
     }
     @Override
-    public void onClick(Widget sender) {
+    public void onPrimaryAction() {
         int index = list.getSelectedIndex();
         if (index != -1) {
             DialogManager.get().popAll();
             Game.get().loadGame(list.getItemText(index));
         }
     }
-    @Override
-    public void onChange(Widget sender) {}
     @Override
     public void center() {
         updateSavedGamesList();

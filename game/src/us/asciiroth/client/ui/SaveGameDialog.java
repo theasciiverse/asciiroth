@@ -20,7 +20,6 @@ import us.asciiroth.client.core.Game;
 
 import com.google.gwt.user.client.ui.KeyboardListenerAdapter;
 import com.google.gwt.user.client.ui.Label;
-import com.google.gwt.user.client.ui.ListBox;
 import com.google.gwt.user.client.ui.TextBox;
 import com.google.gwt.user.client.ui.Widget;
 
@@ -34,7 +33,7 @@ public class SaveGameDialog extends GameListingDialog {
     }
     @Override
     protected void createDialog() {
-        addComponent(new Label("Save game as"));
+        addLabel("Save game as");
         name = new TextBox();
         name.setWidth("230px");
         name.addKeyboardListener(new KeyboardListenerAdapter() {
@@ -45,24 +44,20 @@ public class SaveGameDialog extends GameListingDialog {
         });
         addComponent(name);
         
-        error = new Label("Please enter a name.");
+        error = addLabel("Please enter a name.");
         error.setStyleName("n-error");
         error.setVisible(false);
-        addComponent(error);
         
-        addComponent(new Label("Saved games"));
+        addLabel("Saved games");
     }
     @Override
-    public void onChange(Widget sender) {
-        ListBox list = (ListBox)sender;
-        // Not sure why this gets fired before name is initialized, I
-        // don't see it being manipulated...
+    public void onListUpdated() {
         if (list.getItemCount() > 0) {
             name.setText(list.getItemText(list.getSelectedIndex()));    
         }
     }
     @Override
-    public void onClick(Widget sender) {
+    public void onPrimaryAction() {
         if (name.getText() == null || name.getText().length() == 0) {
             error.setText("Please enter a name.");
             error.setVisible(true);

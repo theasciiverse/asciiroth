@@ -9,7 +9,7 @@
     <initialWindow>
         <content>dist/air/us.asciiroth.Launch/Game.html</content>
         <visible>true</visible>
-        <width>800</width>
+        <width>810</width>
         <height>465</height>
 		<minimizable>true</minimizable>
 		<maximizable>false</maximizable>

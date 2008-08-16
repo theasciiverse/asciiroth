@@ -246,4 +246,12 @@ public class AirStore implements Store {
             $wnd.air.trace("doGetSavedGames error message:", e.message, e.details);
         }
     }-*/;
+    public native void loadScenario(StoreLoadCallback callback) /*-{
+        var file = $wnd.air.File.documentsDirectory;
+        file.addEventListener($wnd.air.Event.SELECT, dirSelected);
+        file.browseForDirectory("Select the scenario's directory");
+        function dirSelected(event) {
+            callback.@us.asciiroth.client.store.StoreLoadCallback::load(Ljava/lang/String;)(file.nativePath);
+        }        
+    }-*/;
 }

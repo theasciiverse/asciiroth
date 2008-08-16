@@ -26,6 +26,10 @@ import com.google.gwt.core.client.JavaScriptObject;
  */
 public class ScenarioJSON extends JavaScriptObject {
 
+    public static final native ScenarioJSON getScenario(String json) /*-{
+        return eval('('+json+')');
+    }-*/;
+    
     public static final native JsArray<ScenarioJSON> getScenarios() /*-{
         return $wnd.scenarios;
     }-*/;
@@ -37,6 +41,9 @@ public class ScenarioJSON extends JavaScriptObject {
     }-*/;
     public final native String url() /*-{
         return this.url;
+    }-*/;
+    public final native void setUrl(String url) /*-{
+        this.url = url;
     }-*/;
     public final native String creator() /*-{
         return this.creator;
