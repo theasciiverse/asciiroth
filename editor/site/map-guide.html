@@ -26,14 +26,13 @@ h3 { border-bottom: 1px dotted white; }</style>
 <div class="section" id="guide">
 <h3>Guide to Creating Asciiroth Maps</h3>
 
-<p>Maps are described in text files using the JavaScript Object Notation
-language (JSON for short). It's a simple way to mark-up a map, and you don't
-need to know anything about JavaScript to create a map file. Although there's
-a perfectly good map editor that will even allow you to preview and play your
-maps, we'll describe map-making without it.</p>
+<p>Although there's a perfectly good map editor and you should use that (it will even allow you to preview and play your maps), this guide will start by describing the game file format, because it provides some context as to what you're doing in the editor. </p>
 
-<p>It's best to show an example file right up front, and we can then spend
-the rest of this article describing how it works.</p>
+<p>The maps are described in text files using the JavaScript Object Notation
+language (JSON for short). It's a simple way to mark-up a map, and you don't
+need to know anything about JavaScript to create a map file. It's best to show 
+an example file right up front, and we can then spend the rest of this guide 
+describing how it works.</p>
 <pre>{
     north: "test2", 
     east: "forest-test", 
@@ -70,23 +69,23 @@ the rest of this article describing how it works.</p>
         "########################################"
     ], 
     terrain: {
-        "#":"Wall", 
-        "$":"Shooter|southeast|Black|on", 
-        "%":"Floor", 
-        "&amp;":"Shooter|east|Black|on", 
-        "'":"Shooter|west|Black|on", 
-        "(":"StairsUp", 
-        ")":"Door|Steel Blue|on", 
-        "*":"Pit", 
-        "+":"Door|Red|off", 
-        ",":"StairsDown", 
-        "-":"Turnstile|east|Maroon", 
-        ".":"Turnstile|west|Maroon", 
-        "/":"ColorTransformer|Orange|Purple", 
-        "0":"Switch|Maroon|off", 
-        "1":"KeySwitch|Orange|off", 
-        "2":"ColorRelay|Wall|Orange|Steel Blue", 
-        "3":"Crate|Bow"
+        "#": "Wall", 
+        "$": "Shooter|southeast|Black|on", 
+        "%": "Floor", 
+        "&amp;": "Shooter|east|Black|on", 
+        "'": "Shooter|west|Black|on", 
+        "(": "StairsUp", 
+        ")": "Door|Steel Blue|on", 
+        "*": "Pit", 
+        "+": "Door|Red|off", 
+        ",": "StairsDown", 
+        "-": "Turnstile|east|Maroon", 
+        ".": "Turnstile|west|Maroon", 
+        "/": "ColorTransformer|Orange|Purple", 
+        "0": "Switch|Maroon|off", 
+        "1": "KeySwitch|Orange|off", 
+        "2": "ColorRelay|Wall|Orange|Steel Blue", 
+        "3": "Crate|Bow"
     }, 
     pieces: [
         {x:4, y:10, "key":"Key|Orange"},
@@ -102,7 +101,7 @@ the rest of this article describing how it works.</p>
     ]
 }</pre>
 
-<p>A map has several components: </p>
+<p>The key thing to note is that a map has several components: </p>
 <ol>
   <li>There's some metadata about the map's connection to other maps, where
     the player should be started on the map for debugging, and whether the
@@ -113,6 +112,11 @@ the rest of this article describing how it works.</p>
   <li>There's a collection of pieces on the map (both agents and items),
     described by their X/Y coordinate and a "key".</li>
 </ol>
+
+<p>The map editor provides a visual means of laying out all the pieces, as well as a 
+dialog for linking the maps and providing the other metadata. But the keys for all the 
+terrain, agents and items are still entered by hand in the map editor, so I'll 
+describe those in more detail. </p>
 
 <h3>Game Pieces</h3>
 
@@ -188,14 +192,25 @@ terrain types tend to be for one or the other setting, and don't mix well
 (e.g. outside terrain tends to be light, and expects the player's symbol will
 be black).</p>
 
-<h3>The Map Editor</h3>
+<h3>Creating Scenarios</h3>
 
-<p>The map file format and the piece keys are designed to be editable by
-hand. However, it's tedious. It is easier to use the map editor. You will 
-see that the editor still requires you to edit the piece "keys"
-described in this document, but it is easier to open, draw, and save the
-maps. It also has the ability to open your map in game mode to preview it.
-See the help document available from within the map editor.</p>
+<p>All of the maps in a scenario go into a single folder, along with any HTML files you wish to refer to through scrolls. </p>
+
+<p>To complete a scenario you need to add one more file in that same directory, named <code>scenario.js</code>, that contains the following information: </p>
+
+<pre>{
+    name: "Chalice Quest",
+    url: "scenarios/chalicequest/",
+    creator: "Corwin Dark, Alx Dark",
+    description: "A small quest written by myself and my son, very much in progress."
+}</pre>
+
+<p>Of course, substitute your own game's information. </p>
+
+<p>The AIR version of the game can load this scenario from file. In the game, from the new game dialog, you'll see a <code>Load</code> button. Using that, you can select the <u>folder</u> that contains your scenario, and play it from there. The only restriction is that you cannot move the folder or you'll invalidate any saved games using that scenario. </p> 
+
+<p>The web version must have the scenario included in the game distribution in order to work... which I'm more than happy to do, just let me know if you've got a scenario to include. </p>
+
 </div>
 </body>
 </html>
