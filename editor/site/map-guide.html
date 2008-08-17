@@ -194,20 +194,17 @@ be black).</p>
 
 <h3>Creating Scenarios</h3>
 
-<p>All of the maps in a scenario go into a single folder, along with any HTML files you wish to refer to through scrolls. </p>
+<p>All of the maps in a scenario go into a single folder, along with any HTML files you wish to refer to through scrolls. One of these maps, the starting map for the scenario, must be saved as the file <code>start.js</code>. In the map editor, there are a number of fields that are required for a start map that you can edit in the metadata editor: </p>
 
-<p>To complete a scenario you need to add one more file in that same directory, named <code>scenario.js</code>, that contains the following information: </p>
+<ul>
+    <li>The player's initial starting X/Y position; </li>
+    <li>Any initial inventory you'd like the player to have; </li>
+    <li>The name of the scenario; </li>
+    <li>The creator of the scenario; </li>
+    <li>A brief description of the scenario; </li>
+</ul>
 
-<pre>{
-    name: "Chalice Quest",
-    url: "scenarios/chalicequest/",
-    creator: "Corwin Dark, Alx Dark",
-    description: "A small quest written by myself and my son, very much in progress."
-}</pre>
-
-<p>Of course, substitute your own game's information. </p>
-
-<p>The AIR version of the game can load this scenario from file. In the game, from the new game dialog, you'll see a <code>Load</code> button. Using that, you can select the <u>folder</u> that contains your scenario, and play it from there. The only restriction is that you cannot move the folder or you'll invalidate any saved games using that scenario. </p> 
+<p>In the AIR version of the game, from the new game dialog, you'll see a <code>Load</code> button. Using that, you can select the <u>folder</u> that contains your scenario, and play it from there. The only restriction is that you cannot move the folder or you'll invalidate any saved games using that scenario. </p> 
 
 <p>The web version must have the scenario included in the game distribution in order to work... which I'm more than happy to do, just let me know if you've got a scenario to include. </p>
 

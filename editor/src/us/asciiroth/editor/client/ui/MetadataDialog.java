@@ -24,7 +24,6 @@ import us.asciiroth.client.ui.MousyButton;
 import us.asciiroth.editor.client.Editor;
 
 import com.google.gwt.user.client.ui.ClickListener;
-import com.google.gwt.user.client.ui.FlexTable;
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.RadioButton;
 import com.google.gwt.user.client.ui.TextBox;
@@ -46,57 +45,54 @@ public class MetadataDialog extends CenteredPopupPanel {
     private TextBox up;
     private TextBox down;
     
-    private FlexTable table;
-    private int rowCount;
-    private void addRow(String text, Widget widget) {
-        table.setText(rowCount, 0, text);
-        table.setWidget(rowCount, 1, widget);
-        rowCount++;
-    }
+    private TextBox name;
+    private TextBox creator;
+    private TextBox description;
     
     public MetadataDialog() {
         super();
-        setWidth("300px");
+        setWidth("400px");
         
-        table = new FlexTable();
-        addComponent(table);
-        
+        Fieldset fs = new Fieldset("Board");
         outside = new RadioButton("outside", "Yes");
         notOutside = new RadioButton("outside", "No");
         FlowPanel panel = new FlowPanel();
         panel.add(outside);
         panel.add(notOutside);
-        addRow("Is the map outside?", panel);
-        
-        startX = new TextBox();
-        addRow("Player starts at X", startX);
-        
-        startY = new TextBox();
-        addRow("Player starts at Y", startY);
-        
-        startInventory = new TextBox();
-        addRow("Player starts with items", startInventory);
-        
-        music = new TextBox();
-        addRow("Music", music);
-        
+        fs.add("Is the map outside?", panel);
         north = new TextBox();
-        addRow("North map", north);
-        
+        fs.add("North map", north);
         south = new TextBox();
-        addRow("South map", south);
-        
+        fs.add("South map", south);
         east = new TextBox();
-        addRow("East map", east);
-        
+        fs.add("East map", east);
         west = new TextBox();
-        addRow("West map", west);
-        
+        fs.add("West map", west);
         up = new TextBox();
-        addRow("Up map", up);
-        
+        fs.add("Up map", up);
         down = new TextBox();
-        addRow("Down map", down);
+        fs.add("Down map", down);        
+        music = new TextBox();
+        fs.add("Music", music);
+        addComponent(fs);
+        
+        fs = new Fieldset("Start board (start.js) and/or editor preview");
+        startX = new TextBox();
+        fs.add("Player starts at X", startX);
+        startY = new TextBox();
+        fs.add("Player starts at Y", startY);
+        startInventory = new TextBox();
+        fs.add("Player starts with items", startInventory);
+        addComponent(fs);
+
+        fs = new Fieldset("Start board scenario info (start.js only)");
+        name = new TextBox();
+        fs.add("Scenario name", name);
+        creator = new TextBox();
+        fs.add("Creator", creator);
+        description = new TextBox();
+        fs.add("Description", description);
+        addComponent(fs);
         
         addButton(new MousyButton("5em", "OK", new ClickListener() {
             public void onClick(Widget sender) {
@@ -112,6 +108,11 @@ public class MetadataDialog extends CenteredPopupPanel {
                 board.setAdjacentBoard(Direction.DOWN.getName(), down.getText());
                 board.setStartInventory(startInventory.getText());
                 board.setMusic(music.getText());
+
+                board.setScenarioName(name.getText());
+                board.setCreator(creator.getText());
+                board.setDescription(description.getText());
+                
                 DialogManager.get().pop();
             }
         }));
