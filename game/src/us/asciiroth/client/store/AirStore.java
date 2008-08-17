@@ -43,30 +43,52 @@ public class AirStore implements Store {
         doGetSavedGames();
         return names;
     }
-    public void saveGame(String name, String player,
-            Map<String, String> boards, Command callback) {
+    
+    public void saveGame(final String newName, final String currentName, final String player,
+            final Map<String, String> boards, final Command callback) {
 
-        deletePlayer(name);
-        doSavePlayer(name, player);
-        for (String boardID : boards.keySet()) {
-            deleteBoard(name, boardID);
-            String boardJSON = boards.get(boardID);
-            doSaveBoard(name, boardID, boardJSON);
+        if (!newName.equals(currentName)) {
+            deleteGame(newName, new Command() {
+                public void execute() {
+                    // copy all existing boards under old game
+                    copyBoards(currentName, newName);
+                    saveIncrementalUpdate(newName, player, boards, callback);
+                }
+            });
+        } else {
+            deletePlayer(currentName);
+            saveIncrementalUpdate(newName, player, boards, callback);
         }
-        /*
-        deleteGame(name, callback);
-        doSavePlayer(name, player);
+    }
+    private void saveIncrementalUpdate(String newName, String player, Map<String, String> boards, Command callback) {
+        doSavePlayer(newName, player);
         for (String boardID : boards.keySet()) {
+            deleteBoard(newName, boardID);
             String boardJSON = boards.get(boardID);
-            doSaveBoard(name, boardID, boardJSON);
+            doSaveBoard(newName, boardID, boardJSON);
         }
-        */
-
         // Here it really needs to be done outside the native methods.
         if (callback != null) {
             callback.execute();
         }
     }
+    private native void copyBoards(String currentName, String newName) /*-{
+        try {
+            if (!$wnd.copyBoards) {
+                $wnd.copyBoards = new $wnd.air.SQLStatement();
+                $wnd.copyBoards.sqlConnection = $wnd.conn;
+                $wnd.copyBoards.text = "INSERT INTO boards (name, boardID, boardJSON) SELECT ?, boardID, boardJSON FROM boards WHERE name = ?;";
+            }
+            $wnd.conn.begin();
+            $wnd.copyBoards.parameters[0] = newName;
+            $wnd.copyBoards.parameters[1] = currentName;
+            $wnd.copyBoards.execute();
+            $wnd.conn.commit();
+        } catch (e) {
+            $wnd.air.trace("copyBoards error message:", e.message, e.details);
+            $wnd.conn.rollback();
+        }
+    }-*/;
     
     private native void createTables() /*-{
         $wnd.conn = new $wnd.air.SQLConnection();

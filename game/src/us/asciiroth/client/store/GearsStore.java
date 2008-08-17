@@ -40,31 +40,43 @@ public class GearsStore implements Store {
         doGetSavedGames();
         return names;
     }
-    public void saveGame(String name, String player,
-            Map<String, String> boards, Command callback) {
-        
-        // Delete old version of the game.
-        deletePlayer(name);
-        doSavePlayer(name, player);
-        for (String boardID : boards.keySet()) {
-            deleteBoard(name, boardID);
-            String boardJSON = boards.get(boardID);
-            doSaveBoard(name, boardID, boardJSON);
+    public void saveGame(final String newName, final String currentName, final String player,
+            final Map<String, String> boards, final Command callback) {
+
+        if (!newName.equals(currentName)) {
+            deleteGame(newName, new Command() {
+                public void execute() {
+                    // copy all existing boards under old game
+                    copyBoards(currentName, newName);
+                    saveIncrementalUpdate(newName, player, boards, callback);
+                }
+            });
+        } else {
+            deletePlayer(currentName);
+            saveIncrementalUpdate(newName, player, boards, callback);
         }
-        
-        /*
-        deleteGame(name, null);
-        doSavePlayer(name, player);
+    }
+    private void saveIncrementalUpdate(String newName, String player, Map<String, String> boards, Command callback) {
+        doSavePlayer(newName, player);
         for (String boardID : boards.keySet()) {
+            deleteBoard(newName, boardID);
             String boardJSON = boards.get(boardID);
-            doSaveBoard(name, boardID, boardJSON);
+            doSaveBoard(newName, boardID, boardJSON);
         }
-        */
         // Here it really needs to be done outside the native methods.
         if (callback != null) {
             callback.execute();
         }
     }
+    private native void copyBoards(String currentName, String newName) /*-{
+        try {
+            var result = $wnd.db.execute(
+                "INSERT INTO boards (name, boardID, boardJSON) SELECT ?, boardID, boardJSON FROM boards WHERE name = ?;",
+                [newName, currentName]);
+        } catch (e) {
+            $wnd.alert("copyBoards error message:" + e.message);
+        }
+    }-*/;
     private native void createTables() /*-{
         try {
             $wnd.db = $wnd.google.gears.factory.create('beta.database');

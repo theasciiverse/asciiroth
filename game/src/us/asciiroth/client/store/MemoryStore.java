@@ -47,11 +47,13 @@ public class MemoryStore implements Store {
         return list;
     }
     
-    public void saveGame(String name, String playerData, Map<String, String> boards, Command callback) {
-        GameData data = games.get(name);
+    public void saveGame(String saveUnderName, String currentName, String playerData, 
+        Map<String, String> boards, Command callback) {
+        
+        GameData data = games.get(currentName);
         if (data == null) {
             data = new GameData();
-            games.put(name, data);
+            games.put(currentName, data);
         }
         data.setPlayerData(playerData);
         for (String url : boards.keySet()) {

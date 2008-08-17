@@ -44,12 +44,14 @@ public interface Store {
     /**
      * Save the game, including the player and any changed but unsaved maps. Once
      * the save is completed, the optional callback instance will be executed. 
-     * @param name      the name of the game
-     * @param player    the player instance for this game
-     * @param boards    a map of boards keyed by their URLs that have changed
-     * @param callback  an optional callback command
+     * @param saveUnderName     the name of the game
+     * @param currentName       the current name of the player
+     * @param player            the player instance for this game
+     * @param boards            a map of boards keyed by their URLs that have changed
+     * @param callback          an optional callback command
      */
-    public void saveGame(String name, String player, Map<String, String> boards, Command callback);
+    public void saveGame(String saveUnderName, String currentName, 
+        String player, Map<String, String> boards, Command callback);
     /**
      * Loads the player's JSON data from persistence and provides it to the callback
      * instance. 

@@ -1,6 +1,11 @@
 <?xml version="1.0"?>
 <project name="The Tombs of Asciiroth" basedir="." default="compile">
     <description>The Tombs of Asciiroth</description>
+	<!--
+		ant compile-air; adl src/adl.xml .       to build and run AIR version
+		ant compile                              compile the web version (takes longer)
+		ant dist; cd ../editor/; ant dist        to create entire dist in game/dist
+	-->
     
     <property file="build.properties"/>
 

@@ -45,10 +45,7 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener,
         name = new TextBox();
         name.setWidth("200px");
         name.addKeyboardListener(new KeyboardListenerAdapter() {
-            @Override
-            public void onKeyUp(Widget sender, char keyCode, int modifiers) {
-                error.setVisible(false);
-            }
+            @Override public void onKeyUp(Widget sender, char keyCode, int modifiers) { validate(); }
         });
         addComponent(name);
         
@@ -100,11 +97,9 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener,
         onChange(list);
     }
     public void onChange(Widget sender) {
-        ListBox list = (ListBox)sender;
         ScenarioJSON scenario = scenarios.get( list.getSelectedIndex() );
 
         details.clear();
-        
         HTML div = new HTML(scenario.name());
         div.addStyleName("n-name");
         details.add(div);
@@ -117,17 +112,19 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener,
         div.addStyleName("n-description");
         details.add(div);
     }
-    public void onClick(Widget sender) {
+    private void validate() {
         if (name.getText() == null || name.getText().length() == 0) {
             error.setText("Please enter a name.");
             error.setVisible(true);
-            return;
-        }
-        if (Game.get().getSavedGames().contains(name.getText())) {
+        } else if (Game.get().getSavedGames().contains(name.getText())) {
             error.setText("That name is aleady taken.");
             error.setVisible(true);
-            return;
+        } else {
+            error.setVisible(false);
         }
+    }
+    public void onClick(Widget sender) {
+        validate();
         DialogManager.get().pop();
         Game.get().newGame(
             name.getText(), list.getValue(list.getSelectedIndex()));

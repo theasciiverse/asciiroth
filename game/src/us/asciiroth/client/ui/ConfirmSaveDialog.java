@@ -30,9 +30,8 @@ public class ConfirmSaveDialog extends CenteredPopupPanel {
         addComponent(new HTML("Save over &ldquo;" +name+ "&rdquo;?"));
         saveButton = addButton("Save", new ClickListener() {
             public void onClick(Widget sender) {
-                Game.get().getPlayer().setName(name);
                 DialogManager.get().popAll();
-                Game.get().saveGame();
+                Game.get().saveGame(name);
             }
         });
         addCancelButton();

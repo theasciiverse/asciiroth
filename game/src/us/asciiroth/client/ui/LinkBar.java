@@ -112,7 +112,7 @@ public class LinkBar {
         if (Game.get().getProfile().isAirProvided()) {
             linkBar.add(new Label(" | "));
             linkBar.add(quit);
-        }        
-        linkBar.add(new HTML(" | &copy; 2008 Alx Dark "));
+        }
+        linkBar.add(new HTML("&nbsp;| &copy; 2008 Alx Dark ")); // nbsp fixes IE bug
     }
 }

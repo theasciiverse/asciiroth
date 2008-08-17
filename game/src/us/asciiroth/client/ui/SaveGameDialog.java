@@ -37,10 +37,7 @@ public class SaveGameDialog extends GameListingDialog {
         name = new TextBox();
         name.setWidth("230px");
         name.addKeyboardListener(new KeyboardListenerAdapter() {
-            @Override
-            public void onKeyUp(Widget sender, char keyCode, int modifiers) {
-                error.setVisible(false);
-            }
+            @Override public void onKeyUp(Widget sender, char keyCode, int modifiers) { validate(); }
         });
         addComponent(name);
         
@@ -56,20 +53,23 @@ public class SaveGameDialog extends GameListingDialog {
             name.setText(list.getItemText(list.getSelectedIndex()));    
         }
     }
-    @Override
-    public void onPrimaryAction() {
+    private void validate() {
         if (name.getText() == null || name.getText().length() == 0) {
             error.setText("Please enter a name.");
             error.setVisible(true);
-            return;
+        } else {
+            error.setVisible(false);
         }
+    }
+    @Override
+    public void onPrimaryAction() {
+        validate();
         if (Game.get().getSavedGames().contains(name.getText())) {
             ConfirmSaveDialog confirm = new ConfirmSaveDialog(name.getText());
             DialogManager.get().push(confirm);
         } else {
-            Game.get().getPlayer().setName(name.getText());
             DialogManager.get().popAll();
-            Game.get().saveGame();
+            Game.get().saveGame(name.getText());
         }
     }
     @Override

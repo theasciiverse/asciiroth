@@ -134,8 +134,7 @@ public class MessageManager extends Timer implements GameListener, MessageListen
                 Bag.Entry<Item> entry = (Bag.Entry<Item>)current.getBag().asEntryList().get(i);
                 sb.append("<br/>");
                 sb.append(j + ". ");
-                sb.append(Util.renderSymbolAndLabel(
-                    hasBoard.getBoard().isOutside(), (Item)entry.getPiece(), entry.getCount()));
+                sb.append(Util.renderSymbolAndLabel(false, (Item)entry.getPiece(), entry.getCount()));
                 
             }
             message(current, sb.toString());

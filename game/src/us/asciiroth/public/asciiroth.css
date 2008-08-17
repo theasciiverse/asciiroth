@@ -27,7 +27,6 @@ small { color: steelblue; }
     border: 2px groove rgb(246,227,188); border-radius: 6px;
     -moz-border-radius: 6px; -webkit-border-radius: 6px; }
 .n-mainMenu { padding-top: 1em; }
-.scroller
 
 .n-dialog a, .n-dialog td, .n-dialog div { font-size: 10pt; color: black; }
 .n-dialog .gwt-Label, .n-dialog .gwt-ListBox, .n-dialog .gwt-TextBox, .n-dialog .gwt-HTML {
@@ -37,7 +36,7 @@ small { color: steelblue; }
 .n-hover { border: 1px solid black; background: #666 url("gradient.png") bottom repeat-x;
     cursor: url("cursor.png"), auto; }
 .n-button-selected { font-weight: bold; }
-.n-buttonBar button { margin: .75em 0 .5em 0; }
+.n-buttonBar button { margin: .75em .5em .5em 0; }
 .n-buttonBar { clear: both; }
 
 button { padding: 2px 0em 0em 0em; text-align: center; border: 1px outset black;
@@ -148,6 +147,10 @@ td .n-button { margin-right: .5em; }
 .n-details .n-description {}
 div.n-error { color: #B22222; font-weight: bold; padding-top: .25em; }
 .n-errorDialog { margin-top: .5em; }
+
+input, select { border: 1px solid #333; }
+input, option { padding: 2px 3px; }
+
 
 /* Used to mark (or not) the terrain as rendered on the grid. */
 .s { font: 11pt/10.5pt "Liberation Mono", "Courier New", "Courier", monospace; }

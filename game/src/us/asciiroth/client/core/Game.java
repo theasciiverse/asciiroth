@@ -243,19 +243,19 @@ public class Game implements HasBoard {
         }
     }
     
-    public void saveGame() {
-        saveGame(LAND_WITHOUT_EVENTS);
+    public void saveGame(String saveUnderName) {
+        saveGame(saveUnderName, LAND_WITHOUT_EVENTS);
     }
     
     public void saveGameAndQuit() {
         if (!Game.get().isTestGame()) {
-            saveGame(QUIT);    
+            saveGame(player.getName(), QUIT);
         } else {
             Util.showError("There is no save game support.");
         }
     }
     
-    private void saveGame(final Command callback) {
+    private void saveGame(final String saveUnderName, final Command callback) {
         if (loadingTimer != null) {
             return;
         }
@@ -272,12 +272,14 @@ public class Game implements HasBoard {
                     boards.put(player.getBoardID(), boardWriter.write(board, true));
                     
                     Cell current = board.getCurrentCell();
+                    
+                    String currentName = player.getName();
+                    player.setName(saveUnderName);
                     String playerJSON = playerWriter.write(player, current.getX(), current.getY());
-                    store.saveGame(player.getName(), playerJSON, boards, callback);
+                    store.saveGame(saveUnderName, currentName, playerJSON, boards, callback);
 
                     // Should be safe, we've copied everything over.
                     player.getUnsavedMaps().clear();
-                    
                     Events.get().firePlayerChanged(player);
                 }                
             }

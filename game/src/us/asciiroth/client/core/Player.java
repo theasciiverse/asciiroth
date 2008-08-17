@@ -107,7 +107,7 @@ public class Player implements Agent, Animated {
         return name;
     }
     public void setName(String name) {
-        this.name = name;
+        this.name = name.trim();
     }
     public Color getColor() {
         return Color.NONE;
