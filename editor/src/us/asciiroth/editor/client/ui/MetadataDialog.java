@@ -108,11 +108,9 @@ public class MetadataDialog extends CenteredPopupPanel {
                 board.setAdjacentBoard(Direction.DOWN.getName(), down.getText());
                 board.setStartInventory(startInventory.getText());
                 board.setMusic(music.getText());
-
                 board.setScenarioName(name.getText());
                 board.setCreator(creator.getText());
                 board.setDescription(description.getText());
-                
                 DialogManager.get().pop();
             }
         }));
@@ -141,6 +139,9 @@ public class MetadataDialog extends CenteredPopupPanel {
         down.setText(board.getAdjacentBoard(Direction.DOWN));
         startInventory.setText(board.getStartInventory());
         music.setText(board.getMusic());
+        name.setText(board.getScenarioName());
+        creator.setText(board.getCreator());
+        description.setText(board.getDescription());
         super.center();
     }
     @Override

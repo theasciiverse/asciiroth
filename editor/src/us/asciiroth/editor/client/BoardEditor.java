@@ -137,6 +137,7 @@ public class BoardEditor extends BoardView implements MouseCellListener {
         if (editor != null) {
             Piece piece = editor.getPiece();
             if (piece == null) {
+                dragging = false;
                 // This behavior is just mysterious to first time users. They select a piece
                 // in the editor and immediatly try and draw on the board and that works less
                 // and less often as pieces get more complicated.

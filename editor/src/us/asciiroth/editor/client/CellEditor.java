@@ -32,6 +32,7 @@ import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.FlexTable;
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.Hyperlink;
+import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.Widget;
 
 public class CellEditor extends CenteredPopupPanel {
@@ -41,11 +42,10 @@ public class CellEditor extends CenteredPopupPanel {
     
     public CellEditor(Cell cell) {
         super();
+        addStyleName("n-cellEditor");
         grid = new FlexTable();
-        grid.setStyleName("n-cellEditor");
         grid.setCellSpacing(0);
-        grid.setCellPadding(2);
-        grid.setWidth("100%");
+        grid.setCellPadding(3);
         grid.getColumnFormatter().setStyleName(0, "n-ceSymbol");
         grid.getColumnFormatter().setStyleName(0, "n-ceKey");
         grid.getColumnFormatter().setStyleName(0, "n-ceCommands");
@@ -96,6 +96,7 @@ public class CellEditor extends CenteredPopupPanel {
         String key = Registry.get().getKey(piece);
         grid.setText(currentRow, 1, key);
         
+        FlowPanel panel = new FlowPanel();
         // Commands.
         Hyperlink def = null;
         if (piece instanceof Terrain) {
@@ -107,7 +108,7 @@ public class CellEditor extends CenteredPopupPanel {
                     renderCell(cell);
                 }
             });
-            grid.setWidget(currentRow++, 2, def);
+            panel.add(def);
         } else if (piece instanceof Item) {
             def = new Hyperlink("Add", "add");
             def.addClickListener(new ClickListener() {
@@ -117,7 +118,7 @@ public class CellEditor extends CenteredPopupPanel {
                     renderCell(cell);
                 }
             });
-            grid.setWidget(currentRow, 2, def);
+            panel.add(def);
             def = new Hyperlink("Remove", "remove");
             def.addClickListener(new ClickListener() {
                 public void onClick(Widget sender) {
@@ -126,7 +127,7 @@ public class CellEditor extends CenteredPopupPanel {
                     renderCell(cell);
                 }
             });
-            grid.setWidget(currentRow++, 3, def);
+            panel.add(def);
         } else if (piece instanceof Agent) {
             def = new Hyperlink("Remove", "remove");
             def.addClickListener(new ClickListener() {
@@ -136,8 +137,9 @@ public class CellEditor extends CenteredPopupPanel {
                     renderCell(cell);
                 }
             });
-            grid.setWidget(currentRow++, 2, def);
+            panel.add(def);
         }
+        grid.setWidget(currentRow++, 2, panel);
     }
     @Override
     public void focus() {

@@ -6,14 +6,16 @@
 .n-typePalette { border: none; background-color: transparent; color: white; }
 .n-typePalette td { padding: 0px 2px; }
 
-#appBar { }
+.n-appBar button { padding-bottom: 4px; }
+.n-appBar { padding-right: 3px; }
 #instancePaletteHolder { margin-left: -3px; border: 3px double #333; width: 100%; height: 200px; overflow-y: scroll; }    
 
 .n-cellEditor .gwt-HTML, .n-cellEditor .gwt-Label { display: inline; }
-.n-cellEditor td {padding: 0px 2px; }
+.n-cellEditor td {padding: 2px 10px 2px 2px;}
+.n-cellEditor a { text-decoration: none; color: darkblue; }
 .n-cellEditor .n-ceSymbol { width: 10px; }
 .n-cellEditor .n-ceKey { width: 100%; }
-/*.n-cellEditor .n-ceCommands*/
+.n-cellEditor .gwt-Hyperlink { display: inline; margin-left: 5px; }
 
 .n-sideView .gwt-TextArea, .n-instanceEditor td .gwt-TextArea { border: 1px solid #333;
 	background-color: inherit; height: 18px; font-size: 9pt; color: white; letter-spacing: 2px; } 
