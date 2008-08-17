@@ -94,11 +94,13 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener,
         list.clear();
         list.addItem(scenario.name(), scenario.url());
         list.setSelectedIndex(0);
-        onChange(list);
+        updateDetailsFromScenario(scenario);
     }
     public void onChange(Widget sender) {
         ScenarioJSON scenario = scenarios.get( list.getSelectedIndex() );
-
+        updateDetailsFromScenario(scenario);
+    }
+    private void updateDetailsFromScenario(ScenarioJSON scenario) {
         details.clear();
         HTML div = new HTML(scenario.name());
         div.addStyleName("n-name");
@@ -112,22 +114,24 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener,
         div.addStyleName("n-description");
         details.add(div);
     }
-    private void validate() {
+    private boolean validate() {
         if (name.getText() == null || name.getText().length() == 0) {
             error.setText("Please enter a name.");
             error.setVisible(true);
+            return false;
         } else if (Game.get().getSavedGames().contains(name.getText())) {
             error.setText("That name is aleady taken.");
             error.setVisible(true);
-        } else {
-            error.setVisible(false);
+            return false;
         }
+        error.setVisible(false);
+        return true;
     }
     public void onClick(Widget sender) {
-        validate();
-        DialogManager.get().pop();
-        Game.get().newGame(
-            name.getText(), list.getValue(list.getSelectedIndex()));
+        if (validate()) {
+            DialogManager.get().pop();
+            Game.get().newGame(name.getText(), list.getValue(list.getSelectedIndex()));
+        }
     }
     @Override
     public void center() {

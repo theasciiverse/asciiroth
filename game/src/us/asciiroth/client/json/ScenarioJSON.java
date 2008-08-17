@@ -25,7 +25,7 @@ import com.google.gwt.core.client.JavaScriptObject;
  * scenario to the user and to load it.
  */
 public class ScenarioJSON extends JavaScriptObject {
-
+    
     public static final native ScenarioJSON getScenario(String json) /*-{
         return eval('('+json+')');
     }-*/;
@@ -48,8 +48,14 @@ public class ScenarioJSON extends JavaScriptObject {
     public final native String creator() /*-{
         return this.creator;
     }-*/;
+    public final native void setCreator(String creator) /*-{
+        this.creator = creator;
+    }-*/;
     public final native String description() /*-{
         return this.description;
+    }-*/;
+    public final native String setDescription(String description) /*-{
+        return this.description = description;
     }-*/;
     public final native int version() /*-{
         return this.version || 1;

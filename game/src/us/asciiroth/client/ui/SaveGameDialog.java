@@ -53,23 +53,25 @@ public class SaveGameDialog extends GameListingDialog {
             name.setText(list.getItemText(list.getSelectedIndex()));    
         }
     }
-    private void validate() {
+    private boolean validate() {
         if (name.getText() == null || name.getText().length() == 0) {
             error.setText("Please enter a name.");
             error.setVisible(true);
-        } else {
-            error.setVisible(false);
+            return false;
         }
+        error.setVisible(false);
+        return true;
     }
     @Override
     public void onPrimaryAction() {
-        validate();
-        if (Game.get().getSavedGames().contains(name.getText())) {
-            ConfirmSaveDialog confirm = new ConfirmSaveDialog(name.getText());
-            DialogManager.get().push(confirm);
-        } else {
-            DialogManager.get().popAll();
-            Game.get().saveGame(name.getText());
+        if (validate()) {
+            if (Game.get().getSavedGames().contains(name.getText())) {
+                ConfirmSaveDialog confirm = new ConfirmSaveDialog(name.getText());
+                DialogManager.get().push(confirm);
+            } else {
+                DialogManager.get().popAll();
+                Game.get().saveGame(name.getText());
+            }
         }
     }
     @Override

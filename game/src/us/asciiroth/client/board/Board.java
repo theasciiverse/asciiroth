@@ -60,6 +60,11 @@ public class Board {
     Map<String, String> adjacentBoards;
     int playerX;
     int playerY;
+    
+    String scenarioName;
+    String creator;
+    String description;
+    
     /**
      * An indicator of when the player last visited the cell. Each
      * time the player moves, this value is copied to the cell and
@@ -121,9 +126,6 @@ public class Board {
     public Board() {
         this.cells = new Cell[COLUMNS][ROWS];
         this.animated = new ArrayList<AnimationProxy>();
-        // this.items = new Matrix<ItemBag>();
-        // this.effects = new Matrix<EffectBag>();
-        // this.agents = new Matrix<Agent>();
         this.adjacentBoards = new HashMap<String, String>();
         this.startX = -1;
         this.startY = -1;
@@ -439,5 +441,14 @@ public class Board {
     }
     public String getMusic() {
         return music;
+    }
+    public void setScenarioName(String scenarioName) {
+        this.scenarioName = scenarioName;
+    }
+    public void setCreator(String creator) {
+        this.creator = creator;
+    }
+    public void setDescription(String description) {
+        this.description = description;
     }
 }

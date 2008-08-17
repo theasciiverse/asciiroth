@@ -30,7 +30,7 @@ public class ScenarioLoader {
     public void load(final String filePath, final NewGameDialog dialog) {
         try {
             final String scenarioURL = ("file:///" + filePath + "/").replaceAll("\\\\", "/");
-            final String url = scenarioURL + "scenario.js";
+            final String url = scenarioURL + "start.js";
             RequestBuilder builder = new RequestBuilder(RequestBuilder.GET, url);
             builder.sendRequest(null, new RequestCallback() {
                 public void onError(Request request, Throwable e) {

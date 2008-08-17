@@ -105,6 +105,20 @@ public class BoardWriter extends WriterBase {
      */
     public static final String Y_KEY       = "y";
     
+    /**
+     * If this is the start board, it can encode the name of the scenario
+     * for the load feature.
+     */
+    public static final String SCENARIO_NAME = "name";
+    /**
+     * If this is the start board, it can encode the creator of the scenario.
+     */
+    public static final String CREATOR = "creator";
+    /**
+     * If this is the start board, it can encode a description of the scenario.
+     */
+    public static final String DESCRIPTION = "description";
+    
     public String write(Board board, boolean preserveMetadata) {
         JSONObject b = new JSONObject();
         
@@ -118,6 +132,9 @@ public class BoardWriter extends WriterBase {
         addNumber(b, START_Y_KEY, board.startY);
         addString(b, START_INVENTORY, board.startInventory);
         addString(b, MUSIC, board.music);
+        addString(b, SCENARIO_NAME, board.scenarioName);
+        addString(b, CREATOR, board.creator);
+        addString(b, DESCRIPTION, board.description);
         
         Set<JSONObject> pieceSet = new HashSet<JSONObject>();
         Map<Terrain, String> terrain = new HashMap<Terrain, String>();

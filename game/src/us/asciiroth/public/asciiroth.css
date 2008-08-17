@@ -45,7 +45,10 @@ button { padding: 2px 0em 0em 0em; text-align: center; border: 1px outset black;
 td .n-button { margin-right: .5em; }
 
 .n-mainMenu button { display: block; margin-bottom: .5em; margin-right: .5em; }
-    
+.n-appBar button { padding-bottom: 4px; }
+.n-appBar { padding-right: 3px; }
+fieldset { margin-bottom: .5em; }
+
 .n-grid td { text-align: center; }
 /* The 10.5pt line-spacing makes almost no difference except on IE it fixes the vertical 
     spacing when certain characters are rendered in the cells. Right now IE does not 
@@ -58,6 +61,9 @@ td .n-button { margin-right: .5em; }
 
 .n-sideView { margin-bottom: .5em; }
 .n-sideView div.content td { font: 8pt/8.5pt Tahoma, serif; vertical-align: top; }
+
+.n-fieldLabel { display: block; float: left; width: 150px; clear: both; }
+.n-metadata input, .n-metadata label, .n-metadata div { margin-bottom: 5px; } 
 
 /*	May be too big at the expense of inventory; may revisit in order to make inv. 13 items 
 	Further, we might want to position absolute and show the whole thing on mouseover, 
