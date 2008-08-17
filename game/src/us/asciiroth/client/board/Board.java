@@ -442,11 +442,20 @@ public class Board {
     public String getMusic() {
         return music;
     }
+    public String getScenarioName() {
+        return scenarioName;
+    }
     public void setScenarioName(String scenarioName) {
         this.scenarioName = scenarioName;
     }
+    public String getCreator() {
+        return creator;
+    }
     public void setCreator(String creator) {
         this.creator = creator;
+    }
+    public String getDescription() {
+        return description;
     }
     public void setDescription(String description) {
         this.description = description;

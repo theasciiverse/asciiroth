@@ -49,6 +49,15 @@ public class BoardJSON extends JavaScriptObject {
     public final native JsArray<PieceJSON> pieces() /*-{
         return this.pieces;
     }-*/;
+    public final native String scenarioName() /*-{
+        return this.name;
+    }-*/;
+    public final native String creator() /*-{
+        return this.creator;
+    }-*/;
+    public final native String description() /*-{
+        return this.description;
+    }-*/;
     public final native String legend(String token) /*-{
         return this.terrain[token];
     }-*/;

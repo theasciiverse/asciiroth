@@ -57,6 +57,9 @@ public class BoardReader {
         BoardJSON bjson = BoardJSON.parseJSON(json);
         board.music = bjson.music();
         board.outside = bjson.outside();
+        board.scenarioName = bjson.scenarioName();
+        board.creator = bjson.creator();
+        board.description = bjson.description();
         for (int i=0, len = Direction.getMapDirections().size(); i < len; i++) {
             Direction dir = (Direction)Direction.getMapDirections().get(i);
             board.setAdjacentBoard(dir.getName(), bjson.adjacentBoard(dir.getName()));
