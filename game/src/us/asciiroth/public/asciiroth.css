@@ -32,7 +32,7 @@ small { color: steelblue; }
 .n-dialog .gwt-Label, .n-dialog .gwt-ListBox, .n-dialog .gwt-TextBox, .n-dialog .gwt-HTML {
     cursor: url("cursor.png"), auto; }
 .n-dialog .gwt-HTML { cursor: url("cursor.png"), auto; }
-.n-dialog .scroller { border: 1px solid #666; background-color: #E5E5E5; padding: 0 .75em; margin-top: .5em}
+.n-dialog .scroller { border: 1px solid #666; background-color: #E5E5E5; padding: 0 .75em; margin-top: .5em; }
 .n-hover { border: 1px solid black; background: #666 url("gradient.png") bottom repeat-x;
     cursor: url("cursor.png"), auto; }
 .n-button-selected { font-weight: bold; }
@@ -62,7 +62,7 @@ fieldset { margin-bottom: .5em; }
 .n-sideView { margin-bottom: .5em; }
 .n-sideView div.content td { font: 8pt/8.5pt Tahoma, serif; vertical-align: top; }
 
-.n-fieldLabel { display: block; float: left; width: 150px; clear: both; }
+.n-fieldLabel { display: block; float: left; width: 6em; clear: both; }
 .n-metadata input, .n-metadata label, .n-metadata div { margin-bottom: 5px; } 
 
 /*	May be too big at the expense of inventory; may revisit in order to make inv. 13 items 
@@ -147,7 +147,7 @@ fieldset { margin-bottom: .5em; }
 }
 .n-dialog .gwt-ListBox { float: left; }
 .n-dialog .gwt-Label { margin: .5em 0em 2px 0em; }
-.n-details { width: 200px; margin: 0em .5em; padding: 0em .25em; float: right; float: left; }
+.n-details { width: 14em; margin: 0em .5em; padding: 0em .25em; float: right; float: left; }
 .n-details .n-name { font-weight: bold; border-bottom: 1px dotted black; }
 .n-details .n-creator { font-style: italic; margin: .25em 0em; }
 .n-details .n-description {}

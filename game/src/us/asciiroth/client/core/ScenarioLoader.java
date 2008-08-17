@@ -43,7 +43,7 @@ public class ScenarioLoader {
                         dialog.showLoadedScenario(scenario);
                     } catch(Exception e) {
                         Util.showError("Couldn't load scenario. You're looking for an <br/>"+
-                                       "uncompressed folder that contains a <code>scenario.js</code> file.");
+                                       "uncompressed folder that contains a <code>start.js</code> file.");
                     }
                 }
             });

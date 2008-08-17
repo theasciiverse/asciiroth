@@ -40,8 +40,8 @@ public abstract class GameListingDialog extends CenteredPopupPanel {
         createDialog();
         list = new ListBox(false);
         list.setVisibleItemCount(5);
-        list.setWidth("230px");
-        list.setHeight("170px");
+        list.setWidth("14em");
+        list.setHeight("12em");
         list.addChangeListener(new ChangeListener() {
             public void onChange(Widget sender) { onListUpdated(); }
         });

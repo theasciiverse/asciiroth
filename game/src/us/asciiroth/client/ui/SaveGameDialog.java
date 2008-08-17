@@ -35,7 +35,7 @@ public class SaveGameDialog extends GameListingDialog {
     protected void createDialog() {
         addLabel("Save game as");
         name = new TextBox();
-        name.setWidth("230px");
+        name.setWidth("14em");
         name.addKeyboardListener(new KeyboardListenerAdapter() {
             @Override public void onKeyUp(Widget sender, char keyCode, int modifiers) { validate(); }
         });

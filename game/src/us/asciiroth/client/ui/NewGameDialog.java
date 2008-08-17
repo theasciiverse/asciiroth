@@ -43,7 +43,7 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener,
         
         addLabel("What is your name, adventurer?");
         name = new TextBox();
-        name.setWidth("200px");
+        name.setWidth("14em");
         name.addKeyboardListener(new KeyboardListenerAdapter() {
             @Override public void onKeyUp(Widget sender, char keyCode, int modifiers) { validate(); }
         });
@@ -58,8 +58,8 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener,
         
         list = new ListBox(false);
         list.setVisibleItemCount(5);
-        list.setWidth("200px");
-        list.setHeight("170px");
+        list.setWidth("14em");
+        list.setHeight("12em");
         list.addStyleName("n-newGameList");
         for (int i=0; i < scenarios.size(); i++) {
             ScenarioJSON scenario = scenarios.get(i);

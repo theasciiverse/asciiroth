@@ -30,9 +30,9 @@
 
 	<entry-point class="us.asciiroth.client.Launch"/>
 	
-	<!-- For daily work, this much improves compile time. 
+	<!-- For daily work, this much improves compile time.--> 
 	<set-property name="user.agent"		value="gecko"/>
 	<set-property name="persistType"	value="gears"/>
-    --> 
+     
 	
 </module>
