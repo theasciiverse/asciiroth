@@ -16,6 +16,8 @@
 .n-cellEditor .n-ceSymbol { width: 10px; }
 .n-cellEditor .n-ceKey { width: 100%; }
 .n-cellEditor .gwt-Hyperlink { display: inline; margin-left: 5px; }
+.n-fieldLabel { display: block; float: left; width: 12em; clear: both; }
+.n-metadata input, .n-metadata label, .n-metadata div { margin-bottom: 5px; } 
 
 .n-sideView .gwt-TextArea, .n-instanceEditor td .gwt-TextArea { border: 1px solid #333;
 	background-color: inherit; height: 18px; font-size: 9pt; color: white; letter-spacing: 2px; } 
