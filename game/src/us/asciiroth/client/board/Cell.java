@@ -138,7 +138,7 @@ public class Cell {
      * @return  the time in millis since the epoch (the higher
      *          the number, the more recently visited)
      */
-    public long getVisited() {
+    public double getVisited() {
         return visited;
     }
     /**

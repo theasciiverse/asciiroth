@@ -128,6 +128,9 @@ public class Game implements HasBoard {
     
     public void init() {
         store = GWT.create(Store.class);
+        
+        Log.get().debug(store.getClass().getName());
+        
         new LinkBar();
 
         animator = new AnimationManager();

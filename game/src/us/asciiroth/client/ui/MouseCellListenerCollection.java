@@ -22,7 +22,6 @@ import us.asciiroth.client.board.Cell;
 import com.google.gwt.user.client.Element;
 
 public class MouseCellListenerCollection extends ArrayList<MouseCellListener> {
-    private static final long serialVersionUID = 1L;
     
     public void fireMouseDown(Element td, Cell cell, boolean shifted) {
         MouseCellListener listener;

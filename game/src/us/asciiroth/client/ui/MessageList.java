@@ -18,7 +18,6 @@ package us.asciiroth.client.ui;
 import java.util.ArrayList;
 
 public class MessageList extends ArrayList<String> {
-    private static final long serialVersionUID = -7257365855375493447L;
 
     public String toBreakList() {
         StringBuilder sb = new StringBuilder();

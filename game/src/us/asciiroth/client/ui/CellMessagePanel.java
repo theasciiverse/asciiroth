@@ -15,14 +15,13 @@
  */
 package us.asciiroth.client.ui;
 
-import java.util.Date;
-
+import com.google.gwt.core.client.Duration;
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;
 
 public class CellMessagePanel extends CellPanel {
     
-    private long timeout;
+    private double timeout;
     private MessageList messages;
     private Element td;
     
@@ -67,7 +66,7 @@ public class CellMessagePanel extends CellPanel {
         messages.add(message);
         String s = messages.toBreakList();
         label.setHTML(s);
-        timeout = (new Date().getTime() + (s.length()*40));
+        timeout = (Duration.currentTimeMillis() + (s.length()*40.0));
     }
     /**
      * The length of time a message shows gets longer as the length of the 
@@ -77,7 +76,7 @@ public class CellMessagePanel extends CellPanel {
      *          be shown before it is automatically hidden. Moving or interacting
      *          with the board can cause the message to dismiss sooner. 
      */
-    public long getTimeout() {
+    public double getTimeout() {
         return timeout;
     }
     @Override

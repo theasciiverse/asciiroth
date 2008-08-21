@@ -82,10 +82,10 @@
 
     <target name="clean">
         <!-- GWT/Eclipse project temp directories. -->
-        <delete dir="dist"/>
-        <delete dir="bin"/>
-        <delete dir=".gwt-cache"/>
-        <delete dir="tomcat"/>
+        <delete dir="dist" quiet="true"/>
+        <delete dir="bin" quiet="true"/>
+        <delete dir=".gwt-cache" quiet="true"/>
+        <delete dir="tomcat" quiet="true"/>
     </target>
     
     <target name="prepare">

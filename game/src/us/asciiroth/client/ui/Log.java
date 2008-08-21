@@ -39,8 +39,8 @@ public class Log {
 	}
 	
 	private native void jsDebug(String message) /*-{
-	    if ($wnd.console && $wnd.console.firebug) {
-	        $wnd.console.debug(message);
+	    if ($wnd.console) {
+	        $wnd.console.log(message);
 	    } else if ($wnd.runtime) {
 	        $wnd.air.trace(message);
 	    } else if ($wnd.opera) {

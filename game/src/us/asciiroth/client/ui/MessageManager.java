@@ -16,7 +16,6 @@
 package us.asciiroth.client.ui;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 import us.asciiroth.client.Util;
@@ -27,6 +26,7 @@ import us.asciiroth.client.core.Item;
 import us.asciiroth.client.event.GameListener;
 import us.asciiroth.client.event.MessageListener;
 
+import com.google.gwt.core.client.Duration;
 import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.Timer;
 import com.google.gwt.user.client.Window;
@@ -58,7 +58,7 @@ public class MessageManager extends Timer implements GameListener, MessageListen
     }
     @Override
     public void run() {
-        long now = new Date().getTime();
+        double now = Duration.currentTimeMillis();
         
         for (int i = panels.size()-1; i >=0; i--) {
             CellMessagePanel panel = panels.get(i);

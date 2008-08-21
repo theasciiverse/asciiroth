@@ -84,19 +84,5 @@ public class Profile {
     private native boolean detectGearsProvided() /*-{
         return (typeof $wnd.google != "undefined" && typeof $wnd.google.gears != "undefined");
     }-*/;
-    
-    public native boolean isIE() /*-{
-        return ($wnd.navigator.userAgent.indexOf("MSIE") != -1);
-    }-*/;
-    public native boolean isGecko() /*-{
-        return ($wnd.navigator.userAgent.indexOf("Gecko") != -1);
-    }-*/;
-    public native boolean isOpera() /*-{
-        return ($wnd.navigator.userAgent.indexOf("opera") != -1);
-    }-*/;
-    public native boolean isWebKit() /*-{
-        var ua = $wnd.navigator.userAgent.toLowerCase();
-        return (ua.indexOf("WebKit") != -1);
-    }-*/;
 }
 

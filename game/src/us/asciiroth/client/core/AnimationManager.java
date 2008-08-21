@@ -15,12 +15,12 @@
  */
 package us.asciiroth.client.core;
 
-import java.util.Date;
 import java.util.List;
 
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.event.GameListener;
 
+import com.google.gwt.core.client.Duration;
 import com.google.gwt.user.client.Timer;
 
 /**
@@ -33,16 +33,16 @@ import com.google.gwt.user.client.Timer;
  */
 public class AnimationManager extends Timer implements GameListener {
 
-    private long now;
-    private long timePassed;
-    private long lastTime;
+    private double now;
+    private double timePassed;
+    private double lastTime;
     // after speeding up the game, this turned out to be a little much
     // private long period = 70;
-    private long period = 80;
+    private double period = 80.0;
     
     /** Constructor. */
     public AnimationManager() {
-        this.lastTime = new Date().getTime();
+        this.lastTime = Duration.currentTimeMillis();
     }
     /**
      * The game has been paused. Pausess animation.
@@ -66,7 +66,7 @@ public class AnimationManager extends Timer implements GameListener {
             // We're polling faster than the framerate and using real time 
             // to measure fps. There's probably better ways, but I don't see
             // how to reset a timer's interval after it has been started.
-            now = new Date().getTime();
+            now = Duration.currentTimeMillis();
             timePassed = (now - lastTime);
             if (timePassed >= period) {
                 lastTime = now;
