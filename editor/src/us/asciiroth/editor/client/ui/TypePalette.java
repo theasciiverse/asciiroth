@@ -24,6 +24,8 @@ import java.util.Map;
 import us.asciiroth.client.Registry;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.core.Piece;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.ui.Palette;
 import us.asciiroth.editor.client.Editor;
 
@@ -37,6 +39,9 @@ import com.google.gwt.user.client.ui.Widget;
 
 public class TypePalette extends Palette {
 
+    private static final String TYPE_PALETTE_FORMAT = 
+        "<span class='{0}' style='color: {1}; background-color: {2}'>{3}</span>&emsp;{4}";
+    
     private HTML selectedType;
     private Map<Widget, String> widgetToTemplate;
     private Map<String, DisclosurePanel> tagToDpanel;
@@ -97,7 +102,7 @@ public class TypePalette extends Palette {
     
     private HTML createPaletteItem(String type, String template) {
         Piece piece = Registry.get().getExample(type);
-        String descr = Util.renderSymbolForTypePalette(piece);
+        String descr = renderSymbolForTypePalette(piece);
         
         HTML paletteItem = new HTML(descr);
         paletteItem.setStyleName("notSelectedItem");
@@ -111,4 +116,14 @@ public class TypePalette extends Palette {
         Collections.sort(keys);
         return keys;
     }
+    
+    public String renderSymbolForTypePalette(Piece piece) {
+        Symbol symbol = piece.getSymbol();
+        String color = (symbol.getColor(false) != null) ? symbol.getColor(false).toString() : "inherit";
+        String bgcolor = (symbol.getBackground(false) != null) ? symbol.getBackground(false).toString() : "inherit";
+        return Util.format(TYPE_PALETTE_FORMAT,
+            (piece instanceof TerrainProxy) ? "sc" : "s",
+            color, bgcolor, symbol.getAdjustedEntity(), Util.getType(piece) );
+    }
+    
 }

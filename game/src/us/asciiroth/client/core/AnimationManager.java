@@ -45,7 +45,7 @@ public class AnimationManager extends Timer implements GameListener {
         this.lastTime = Duration.currentTimeMillis();
     }
     /**
-     * The game has been paused. Pausess animation.
+     * The game has been paused. Pauses animation.
      */
     public void onGamePaused() {
         cancel();
@@ -63,7 +63,7 @@ public class AnimationManager extends Timer implements GameListener {
     public void run() {
         Event evt = Game.get().createEvent();
         if (evt.getBoard() != null) {
-            // We're polling faster than the framerate and using real time 
+            // We're polling faster than the frame rate and using real time 
             // to measure fps. There's probably better ways, but I don't see
             // how to reset a timer's interval after it has been started.
             now = Duration.currentTimeMillis();

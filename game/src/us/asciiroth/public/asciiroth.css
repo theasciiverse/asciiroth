@@ -56,6 +56,9 @@ fieldset { margin-bottom: .5em; }
 .n-grid td span { display: block; font: 11pt/10.5pt "Liberation Mono", "Courier New", 
     "Courier", monospace; width: 1em; cursor: default; cursor: url("cursor.png"), auto; } /* 8pt */
 
+.n-grid td { font: 11pt/10.5pt "Liberation Mono", "Courier New", 
+    "Courier", monospace; width: 1em; cursor: default; cursor: url("cursor.png"), auto; } /* 8pt */
+
 #sideViews { width: 17em; vertical-align: top; }
 .paddingTable { padding: 2px 4px; }
 

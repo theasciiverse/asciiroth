@@ -19,6 +19,8 @@ import us.asciiroth.client.Registry;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Piece;
+import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.editor.client.ui.InstancePalette;
 
 import com.google.gwt.user.client.ui.ClickListener;
@@ -42,6 +44,9 @@ import com.google.gwt.user.client.ui.Widget;
 public class InstanceEditor extends Composite implements ClickListener, FocusListener, KeyboardListener {
 
     private static final String EMPTY = "<div style='font-family: monospace'>&#160;</div>";
+    
+    private static final String INSTANCE_PALETTE_FORMAT = 
+        "<span class='{0}' style='color: {1}; background-color: {2}'>{3}</span>";
     
     private String template;
     private Piece piece;
@@ -155,7 +160,7 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
             }
 
             status.setUrl("icons/bullet_green.png");
-            symbol.setHTML(Util.renderSymbolForInstancePalette(piece));
+            symbol.setHTML(renderSymbolForInstanceEditor(piece));
             if (piece.getColor() != Color.NONE) {
                 color.setHTML("<div style='font-family: monospace; width:1em; background-color: "+(piece.getColor().toString())+"'>&#160;</div>");    
             }
@@ -211,4 +216,20 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
     public void onKeyUp(Widget sender, char keyCode, int modifiers) {
         update();
     }
+    
+    /**
+     * Render the symbol for a piece. This would be the fourth way this happens, always in a span, too.
+     * @param piece
+     * @return  an HTML string rendering the terrain with a frame if it has been augmented
+     */
+    private String renderSymbolForInstanceEditor(Piece piece) {
+        Symbol symbol = piece.getSymbol();
+        String color = (symbol.getColor(false) != null) ? symbol.getColor(false).toString() : "inherit";
+        String bgcolor = (symbol.getBackground(false) != null) ? symbol.getBackground(false).toString() : "inherit";
+        return Util.format(INSTANCE_PALETTE_FORMAT,
+            (piece instanceof TerrainProxy) ? "sc" : "s",
+            color, bgcolor, symbol.getAdjustedEntity());
+    }
+    
+    
 }

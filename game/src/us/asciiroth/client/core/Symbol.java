@@ -17,7 +17,6 @@ package us.asciiroth.client.core;
 
 import static us.asciiroth.client.core.Color.NONE;
 import us.asciiroth.client.Profile;
-import us.asciiroth.client.Util;
 
 /**
  * An immutable, visual representation of a piece in the game. Game boards are 
@@ -136,10 +135,12 @@ public class Symbol {
     public Color getColor(boolean outside) {
         return (outside) ? outsideColor : color;
     }
+    /*
     @Override
     public String toString() {
         String colorStr = (color != null) ? color.toString() : "";
         String bgcolorStr = (background != null) ? background.toString() : "";
         return Util.renderSymbol(entity, colorStr, bgcolorStr);
     }
+    */
 }

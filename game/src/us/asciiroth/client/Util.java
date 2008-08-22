@@ -19,13 +19,13 @@ import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Symbol;
-import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.ui.ErrorDialog;
 import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.core.client.JavaScriptObject;
 import com.google.gwt.core.client.GWT.UncaughtExceptionHandler;
+import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;
 
 /**
@@ -33,6 +33,10 @@ import com.google.gwt.user.client.Element;
  *
  */
 public class Util {
+    
+    private static final String SYMBOL_WITH_DECORATOR_MARK = 
+        "<span class='{0}' style='color: {1}; background-color: {2}'>{3}</span>&emsp;";
+
     /**
      * A generic uncaught exception handler that defers to the minimal logging
      * implementation. Registered for both the game and the editor, currently.
@@ -46,11 +50,6 @@ public class Util {
     
     private static ErrorDialog errorDialog;
     
-    private static final String INSTANCE_PALETTE_FORMAT = 
-        "<span class='{0}' style='color: {1}; background-color: {2}'>{3}</span>";
-    private static final String TYPE_PALETTE_FORMAT = 
-        "<span class='{0}' style='color: {1}; background-color: {2}'>{3}</span>&emsp;{4}";
-    
     // This is frickin' insane, but used for performance reasons. Except someplaces we just
     // concatenate them, which is slower than array joins, or use the templates below, which
     // are actually comprehensible.
@@ -59,12 +58,48 @@ public class Util {
     private static final String S3 = "'>";
     private static final String S4 = "</span>";
     private static final String S5 = "&emsp;";
-
-    private static final String S6 = "<span class='";
-    private static final String S7 = "' style='color: ";
-    private static final String S8 = "; background-color: ";
-    private static final String S9 = "'>";
-    private static final String S10 = "</span>";
+    
+    
+    public static String renderSymbolWithMark(String className, String entity, String color, String bgcolor) {
+        return format(SYMBOL_WITH_DECORATOR_MARK, className, entity, color, bgcolor);
+    }
+    
+    // The next two methods: rs2 appears to be faster in IE (particularly when reloading map). but I'm not 
+    // sure, while profiling demonstrates rs is faster in FF, although you can't tell from looking at it 
+    // (both are fast). so These could be the point to branch per browser. What hasn't been tried is
+    // the use of Util.format().
+    
+    public static native void renderSymbol2(Element td, String entity, String color, String bgcolor) /*-{
+        td.innerHTML = entity;
+        td.style.color = color;
+        td.style.backgroundColor = bgcolor;
+    }-*/;
+    
+    public static void renderSymbol(Element td, String entity, String color, String bgcolor) {
+        String s = S1+color+S2+bgcolor+S3+entity+S4;
+        DOM.setInnerHTML(td, s);
+    };
+    
+    /**
+     * Render the symbol with a label and a count of items, in both the cell info panel 
+     * and the inventory palette. 
+     * 
+     * @param outside
+     * @param piece
+     * @param count
+     * @return  a string to render
+     */
+    public static String renderSymbolAndLabel(boolean outside, Piece piece, int count) {
+        Symbol symbol = piece.getSymbol();
+        String color = (symbol.getColor(outside) != null) ? symbol.getColor(outside).toString() : "inherit";
+        String bgcolor = (symbol.getBackground(outside) != null) ? symbol.getBackground(outside).toString() : "inherit";
+        
+        String p = (count > 1) ? (" (x"+count+")") : "";
+        return S1+color+S2+bgcolor+S3+symbol.getAdjustedEntity()+S4+S5+piece.getName()+p;
+        /*
+        return Util.format("<span class='s' style='color:{0}; background-color:{1}'>{2}</span>&emsp;{3}{4}", 
+            color, bgcolor, symbol.getAdjustedEntity(), piece.getName(), p);*/
+    }
     
     /**
      * Given a base color and an alternate, oscillate between them. I'm sure there's
@@ -119,67 +154,6 @@ public class Util {
             }
         }
         return true;
-    }
-        
-    public static String renderSymbolForTypePalette(Piece piece) {
-        Symbol symbol = piece.getSymbol();
-        String color = (symbol.getColor(false) != null) ? symbol.getColor(false).toString() : "inherit";
-        String bgcolor = (symbol.getBackground(false) != null) ? symbol.getBackground(false).toString() : "inherit";
-        return Util.format(TYPE_PALETTE_FORMAT,
-            (piece instanceof TerrainProxy) ? "sc" : "s",
-            color, bgcolor, symbol.getAdjustedEntity(), Util.getType(piece) );
-    }
-    
-    /**
-     * Render the symbol for a piece. This would be the fourth way this happens, always in a span, too.
-     * @param piece
-     * @return  an HTML string rendering the terrain with a frame if it has been augmented
-     */
-    public static String renderSymbolForInstancePalette(Piece piece) {
-        Symbol symbol = piece.getSymbol();
-        String color = (symbol.getColor(false) != null) ? symbol.getColor(false).toString() : "inherit";
-        String bgcolor = (symbol.getBackground(false) != null) ? symbol.getBackground(false).toString() : "inherit";
-        return Util.format(INSTANCE_PALETTE_FORMAT,
-            (piece instanceof TerrainProxy) ? "sc" : "s",
-            color, bgcolor, symbol.getAdjustedEntity());
-    }
-    
-    public static native String renderSymbol(String className, String entity, String color, String bgcolor) /*-{
-        return [
-            @us.asciiroth.client.Util::S6,
-            className,
-            @us.asciiroth.client.Util::S7,
-            color,
-            @us.asciiroth.client.Util::S8,
-            bgcolor,
-            @us.asciiroth.client.Util::S9,
-            entity,
-            @us.asciiroth.client.Util::S10
-        ].join("");
-    }-*/;    
-    
-    public static native String renderSymbol(String entity, String color, String bgcolor) /*-{
-        return [
-            @us.asciiroth.client.Util::S1,
-            color,
-            @us.asciiroth.client.Util::S2,
-            bgcolor,
-            @us.asciiroth.client.Util::S3,
-            entity,
-            @us.asciiroth.client.Util::S4
-        ].join("");
-    }-*/;
-    
-    public static String renderSymbolAndLabel(boolean outside, Piece piece, int count) {
-        Symbol symbol = piece.getSymbol();
-        String color = (symbol.getColor(outside) != null) ? symbol.getColor(outside).toString() : "inherit";
-        String bgcolor = (symbol.getBackground(outside) != null) ? symbol.getBackground(outside).toString() : "inherit";
-        return renderSymbolAndLabel(symbol.getAdjustedEntity(), color, bgcolor, piece.getName(), count);
-    }
-    
-    public static String renderSymbolAndLabel(String entity, String color, String bgcolor, String name, int count) {
-        String p = (count > 1) ? (" (x"+count+")") : "";
-        return S1+color+S2+bgcolor+S3+entity+S4+S5+name+p;
     }
     
     /**

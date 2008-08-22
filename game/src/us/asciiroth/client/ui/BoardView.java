@@ -59,13 +59,19 @@ public class BoardView implements CellListener {
     
     public void onCellChanged(Cell cell) {
         ModifiableSymbol sym = cell.getCurrentSymbol(null, null);
+        Util.renderSymbol(cell.getTd(), sym.getEntity(), sym.getColor(), sym.getBackground());
+        /*
         String html = Util.renderSymbol(sym.getEntity(), sym.getColor(), sym.getBackground());
         render(cell.getTd(), html);
+        */
     }
     public void onRerender(Cell cell, Piece piece, Symbol symbol) {
         ModifiableSymbol sym = cell.getCurrentSymbol(piece, symbol);
+        Util.renderSymbol(cell.getTd(), sym.getEntity(), sym.getColor(), sym.getBackground());
+        /*
         String html = Util.renderSymbol(sym.getEntity(), sym.getColor(), sym.getBackground());
         render(cell.getTd(), html);
+        */
     }
     
     // TODO: 46% of the time of the test.js page is spent here, rendering. There's not 
