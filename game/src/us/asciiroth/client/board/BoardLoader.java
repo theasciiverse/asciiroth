@@ -18,6 +18,7 @@ package us.asciiroth.client.board;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.ui.BoardView;
+import us.asciiroth.client.ui.Log;
 
 import com.google.gwt.http.client.Request;
 import com.google.gwt.http.client.RequestBuilder;
@@ -36,14 +37,17 @@ public class BoardLoader {
     public void load(final BoardView view, final Player player, final Board board, final Command command) {
         try {
             String url = player.getScenarioURL() + player.getBoardID() + ".js";
+            Log.get().debug(url);
             RequestBuilder builder = new RequestBuilder(RequestBuilder.GET, url);
             builder.sendRequest(null, new RequestCallback() {
                 public void onError(Request request, Throwable e) {
                     Util.showError(e.getMessage());
                 }
                 public void onResponseReceived(Request request, Response response) {
-                    try {
+                    Log.get().debug(response.getText());
+                    // try {
                         reader.read(view, player, board, response.getText(), command);
+                        /*
                     } catch(Exception e) {
                         // Certainly the most likely possibility is that the distribution was
                         // tampered with, it has been removed at the web site, or it was
@@ -52,6 +56,7 @@ public class BoardLoader {
                         Util.showError("Couldn't load map. Could it have been moved/deleted?<br/>"+
                                        "This saved game cannot be played further, unfortunately.");
                     }
+                    */
                 }
             });
         } catch(RequestException e) {

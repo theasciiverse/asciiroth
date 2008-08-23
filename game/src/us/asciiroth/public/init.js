@@ -9,6 +9,11 @@ var scenarios = [
 		url: "scenarios/toa/",
 		creator: "Alx Dark",
 		description: "Escape from the isles of Asciiroth with some proof of your archaeological prowess. A larger and more involved scenario, to be sure."
+	},{
+		name: "Test Maps",
+		url: "scenarios/test/",
+		creator: "Alx Dark",
+		description: "Maps for testing various kinds of pieces. Kind of a spoiler!!!"
 	}/*,{
 		name: "Chalice Quest",
 		url: "scenarios/chalicequest/",
@@ -19,11 +24,6 @@ var scenarios = [
 		url: "scenarios/temp/",
 		creator: "Alx Dark",
 		description: "Testing an odd bug with this scenario."
-	},{
-		name: "Test Maps",
-		url: "scenarios/test/",
-		creator: "Alx Dark",
-		description: "Maps for testing various kinds of pieces. Kind of a spoiler!!!"
 	}*/
 ];
 

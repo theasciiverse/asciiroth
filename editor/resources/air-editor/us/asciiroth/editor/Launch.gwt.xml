@@ -20,6 +20,17 @@
 		<when-property-is name="editorPersistType" value="memory"/>
 	</replace-with>
 	
+	<!-- Firefox 2 had some odd rendering behavior, but it no longer
+		appears to be true. So for the moment, everyone is using
+		the faster DOM rendering implementation. 
+	<replace-with class="us.asciiroth.client.ui.SpanRenderer">
+		<when-type-is class="us.asciiroth.client.ui.Renderer"/>
+	</replace-with>
+	 -->
+	<replace-with class="us.asciiroth.client.ui.DomRenderer">
+		<when-type-is class="us.asciiroth.client.ui.Renderer"/>
+	</replace-with>
+	
 	<!-- This is the only supported version...-->  
 	<set-property name="user.agent" 		value="safari"/>
 	<set-property name="editorPersistType" 	value="air"/>

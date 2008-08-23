@@ -28,6 +28,17 @@
 		<when-property-is name="persistType" value="memory"/>
 	</replace-with>
 
+	<!-- Firefox 2 had some odd rendering behavior, but it no longer
+		appears to be true. So for the moment, everyone is using
+		the faster DOM rendering implementation. 
+	<replace-with class="us.asciiroth.client.ui.SpanRenderer">
+		<when-type-is class="us.asciiroth.client.ui.Renderer"/>
+	</replace-with>
+	 -->
+	<replace-with class="us.asciiroth.client.ui.DomRenderer">
+		<when-type-is class="us.asciiroth.client.ui.Renderer"/>
+	</replace-with>
+
 	<entry-point class="us.asciiroth.client.Launch"/>
 	
 	<!-- For daily work, this much improves compile time. 

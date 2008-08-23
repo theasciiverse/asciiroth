@@ -31,7 +31,9 @@ import us.asciiroth.client.json.BoardJSON;
 import us.asciiroth.client.json.PieceJSON;
 import us.asciiroth.client.ui.BoardView;
 
+import com.google.gwt.core.client.Duration;
 import com.google.gwt.user.client.Command;
+import com.google.gwt.user.client.DOM;
 
 /**
  * The board reader is used by the editor which does not need the player
@@ -81,6 +83,7 @@ public class BoardReader {
         // just can't do that (as is the case when we use the reader in tests)
         boolean exists = (board.cells[0][0] != null);
         
+        //Duration d = new Duration();
         for (int mapY=0; mapY < Board.ROWS; mapY++) {
             String row = bjson.diagram().get(mapY);
             for (int mapX=0; mapX < Board.COLUMNS; mapX++) {
@@ -96,6 +99,8 @@ public class BoardReader {
                 addTerrainToBoard(board, cell, key);
             }
         }
+        //Enabling this will break the editor, BTW
+        //DOM.setInnerText(DOM.getElementById("time"), ""+d.elapsedMillis());
     }
     private void parsePieces(Board board, BoardJSON bjson) {
         if (bjson.pieces() != null && bjson.pieces().size() > 0) {

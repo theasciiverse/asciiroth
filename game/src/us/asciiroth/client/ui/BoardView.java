@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.ui;
 
-import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.HasBoard;
@@ -24,6 +23,7 @@ import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.event.CellListener;
 
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.ui.RootPanel;
 
@@ -32,6 +32,7 @@ public class BoardView implements CellListener {
     protected HasBoard hasBoard;
     protected MousyGrid grid;
     protected Element tableEl;
+    protected Renderer renderer = GWT.create(Renderer.class);
 	
 	public BoardView(HasBoard hasBoard) {
         this.hasBoard = hasBoard;
@@ -59,16 +60,18 @@ public class BoardView implements CellListener {
     
     public void onCellChanged(Cell cell) {
         ModifiableSymbol sym = cell.getCurrentSymbol(null, null);
-        Util.renderSymbol(cell.getTd(), sym.getEntity(), sym.getColor(), sym.getBackground());
+        renderer.render(cell.getTd(), sym.getEntity(), sym.getColor(), sym.getBackground());
         /*
+        Util.renderSymbol(cell.getTd(), sym.getEntity(), sym.getColor(), sym.getBackground());
         String html = Util.renderSymbol(sym.getEntity(), sym.getColor(), sym.getBackground());
         render(cell.getTd(), html);
         */
     }
     public void onRerender(Cell cell, Piece piece, Symbol symbol) {
         ModifiableSymbol sym = cell.getCurrentSymbol(piece, symbol);
-        Util.renderSymbol(cell.getTd(), sym.getEntity(), sym.getColor(), sym.getBackground());
+        renderer.render(cell.getTd(), sym.getEntity(), sym.getColor(), sym.getBackground());
         /*
+        Util.renderSymbol(cell.getTd(), sym.getEntity(), sym.getColor(), sym.getBackground());
         String html = Util.renderSymbol(sym.getEntity(), sym.getColor(), sym.getBackground());
         render(cell.getTd(), html);
         */

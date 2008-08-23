@@ -39,6 +39,9 @@ import com.google.gwt.user.client.Element;
 
 public class BoardEditor extends BoardView implements MouseCellListener {
     
+    private static final String SYMBOL_WITH_DECORATOR_MARK = 
+        "<span class='{0}' style='color: {1}; background-color: {2}'>{3}</span>";
+    
     private Cell lastCell;
     private boolean dragging;
     private BrushPalette brushPalette;
@@ -197,14 +200,28 @@ public class BoardEditor extends BoardView implements MouseCellListener {
     public void onCellChanged(Cell cell) {
         ModifiableSymbol sym = cell.getCurrentSymbol(null, null);
         String className = (cell.getTerrain() instanceof TerrainProxy) ? "sc" : "s";
-        String html = Util.renderSymbolWithMark(className, sym.getEntity(), sym.getColor(), sym.getBackground());
+        String html = renderSymbolWithMark(className, sym.getEntity(), sym.getColor(), sym.getBackground());
         renderWithoutCache(tableEl, cell.getX(), cell.getY(), html);
     }
     @Override
     public void onRerender(Cell cell, Piece piece, Symbol symbol) {
         ModifiableSymbol sym = cell.getCurrentSymbol(piece, symbol);
         String className = (cell.getTerrain() instanceof TerrainProxy) ? "sc" : "s";
-        String html = Util.renderSymbolWithMark(className, sym.getEntity(), sym.getColor(), sym.getBackground());
+        String html = renderSymbolWithMark(className, sym.getEntity(), sym.getColor(), sym.getBackground());
         renderWithoutCache(tableEl, cell.getX(), cell.getY(), html);
     }
+
+    /**
+     * For the editor, render a symbol with a mark if it is a decorator. 
+     * @param className
+     * @param entity
+     * @param color
+     * @param bgcolor
+     * @return  string of HTML to render the symbol
+     */
+    public String renderSymbolWithMark(String className, String entity, String color, String bgcolor) {
+        return Util.format(SYMBOL_WITH_DECORATOR_MARK, className, color, bgcolor, entity);
+    }
+    
+    
 }
