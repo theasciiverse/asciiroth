@@ -32,7 +32,8 @@ small { color: steelblue; }
 .n-dialog .gwt-Label, .n-dialog .gwt-ListBox, .n-dialog .gwt-TextBox, .n-dialog .gwt-HTML {
     cursor: url("cursor.png"), auto; }
 .n-dialog .gwt-HTML { cursor: url("cursor.png"), auto; }
-.n-dialog .scroller { border: 1px solid #666; background-color: #E5E5E5; padding: 0 .75em; margin-top: .5em; }
+.n-dialog .scroller { border: 1px solid #666; background-color: #E5E5E5; margin-top: .5em; }
+.n-dialog .scroller .gwt-HTML { padding: .25em .75em; }
 .n-hover { border: 1px solid black; background: #666 url("gradient.png") bottom repeat-x;
     cursor: url("cursor.png"), auto; }
 .n-button-selected { font-weight: bold; }
