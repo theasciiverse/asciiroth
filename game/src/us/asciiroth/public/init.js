@@ -5,16 +5,21 @@ var scenarios = [
 		creator: "Alx Dark",
 		description: "A short tutorial that demonstrates everything you need to know in order to play."
 	},{
+        name:"The Chalice of Goldcastle",
+		url: "scenarios/goldcastle/",
+        creator:"anna anthropy", 
+        description:"It's the stuff of legends. But now, your pilgrimage complete, you may get the chance to touch with your own hands the holy relic itself: the Chalice of Goldcastle!"
+    },{
 		name: "The Tombs of Asciiroth",
 		url: "scenarios/toa/",
 		creator: "Alx Dark",
 		description: "Escape from the isles of Asciiroth with some proof of your archaeological prowess. A larger and more involved scenario, to be sure."
-	},{
+	}/*,{
 		name: "Test Maps",
 		url: "scenarios/test/",
 		creator: "Alx Dark",
 		description: "Maps for testing various kinds of pieces. Kind of a spoiler!!!"
-	}/*,{
+	},{
 		name: "Chalice Quest",
 		url: "scenarios/chalicequest/",
 		creator: "Corwin Dark, Alx Dark",

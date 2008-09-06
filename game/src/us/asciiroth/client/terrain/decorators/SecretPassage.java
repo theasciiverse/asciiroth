@@ -16,7 +16,10 @@
 package us.asciiroth.client.terrain.decorators;
 
 import us.asciiroth.client.Registry;
+import us.asciiroth.client.board.Cell;
+import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Color;
+import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -24,8 +27,9 @@ import us.asciiroth.client.terrain.Floor;
 import us.asciiroth.client.terrain.Wall;
 
 /**
- * A very common kind of mimic, it looks like wall 
- * but actually it's a corridor. 
+ * A very common kind of mimic, it looks like wall but actually it's a corridor. 
+ * In addition, agents are fooled by its appearance and they will not walk into
+ * a secret passage. 
  */
 public class SecretPassage extends Mimic {
 
@@ -39,6 +43,20 @@ public class SecretPassage extends Mimic {
             (Terrain)Registry.get().getPiece(Floor.class),
             Color.NONE
         );
+    }
+    /**
+     * Agents are fooled and treat terrain as it appears.
+     */
+    @Override
+    public boolean canEnter(Agent agent, Cell cell, Direction direction) {
+        return appearsAs.canEnter(agent, cell, direction);
+    }
+    /**
+     * Agents are fooled and treat terrain as it appears.
+     */
+    @Override
+    public boolean canExit(Agent agent, Cell cell, Direction direction) {
+        return appearsAs.canExit(agent, cell, direction);
     }
     /** Type serializer. */
     public static final Serializer<SecretPassage> SERIALIZER = new TypeOnlySerializer<SecretPassage>() {

@@ -31,9 +31,7 @@ import us.asciiroth.client.json.BoardJSON;
 import us.asciiroth.client.json.PieceJSON;
 import us.asciiroth.client.ui.BoardView;
 
-import com.google.gwt.core.client.Duration;
 import com.google.gwt.user.client.Command;
-import com.google.gwt.user.client.DOM;
 
 /**
  * The board reader is used by the editor which does not need the player

@@ -18,11 +18,9 @@ package us.asciiroth.client.terrain.decorators;
 import static us.asciiroth.client.core.Flags.DETECT_HIDDEN;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
-import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
-import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.Terrain;
@@ -33,7 +31,7 @@ import us.asciiroth.client.terrain.Wall;
 
 /**
  * A mimic looks like one kind of terrain, but is entirely another kind
- * of terrain in behavior. Hidden passageways fall into this category.
+ * of terrain in behavior. Agents are not fooled by the appearance of mimics.
  *
  */
 public class Mimic extends Decorator implements TerrainProxy {
@@ -57,20 +55,16 @@ public class Mimic extends Decorator implements TerrainProxy {
     public Terrain proxy(Terrain terrain) {
         return new Mimic(terrain, this.terrain, color);
     }
-    /**
-     * Agents are fooled and treat terrain as it appears.
-     */
+    /*
     @Override
     public boolean canEnter(Agent agent, Cell cell, Direction direction) {
         return appearsAs.canEnter(agent, cell, direction);
     }
-    /**
-     * Agents are fooled and treat terrain as it appears.
-     */
     @Override
     public boolean canExit(Agent agent, Cell cell, Direction direction) {
         return appearsAs.canExit(agent, cell, direction);
     }
+    */
     @Override
     public Terrain getProxiedTerrain() {
         return appearsAs;

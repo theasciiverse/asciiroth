@@ -181,6 +181,7 @@ public class InputManager implements EventPreview, FlagsListener, MouseCellListe
     public void onMouseOver(Element td, Cell cell, boolean shifted) {}
     public void onMouseUp(Element td, Cell cell, boolean shifted) {}
     public void onMouseOut(Element td, Cell cell, boolean shifted) {}
+    public void onContextMenu(Element td, Cell cell, boolean shifted) {}
 
     public boolean onEventPreview(Event event) {
         // Capture key on keydown because that's most reliable, and process action on keypress

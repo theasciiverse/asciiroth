@@ -86,6 +86,8 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
     }
     public void onMouseUp(Element td, Cell cell, boolean shifted) {
     }
+    public void onContextMenu(Element td, Cell cell, boolean shifted) {
+    }
     public void onMouseOut(Element td, Cell cell, boolean shifted) {
         cellShow.cancel();
         cellHide.cancel();

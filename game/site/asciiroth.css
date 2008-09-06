@@ -40,4 +40,4 @@ dd { margin-left: 30px; margin-bottom: .75em; color: #999; }
 .defects td { border: 1px solid silver; border-collapse: collapse; padding: 2px 5px; }
 .defects th { border: 1px solid silver; border-collapse: collapse; font-variant: small-caps; color: black;
     text-align: left; padding: 2px 5px; white-space: pre; background-color: ghostwhite;  }
-
+.news { font-size: larger; color: lime; font-variant: small-caps; font-weight: bold; }

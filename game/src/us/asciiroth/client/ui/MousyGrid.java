@@ -63,7 +63,11 @@ public class MousyGrid extends Grid implements SourcesMouseCellEvents {
             case Event.ONMOUSEDOWN:
                 cell = findCell(event);
                 if (cell != null) {
-                    listeners.fireMouseDown(td, cell, shifted);
+                    if (event.getButton() == Event.BUTTON_LEFT) {
+                        listeners.fireMouseDown(td, cell, shifted);    
+                    } else {
+                        listeners.fireContextMenu(td, cell, shifted);
+                    }
                 }
                 break;
             case Event.ONMOUSEUP:

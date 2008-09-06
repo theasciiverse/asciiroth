@@ -52,30 +52,31 @@ import us.asciiroth.client.items.EmptyHanded;
  *
  */
 public class ForceField extends AbstractTerrain implements ColorListener, Animated {
-
-    private static final Symbol[] NORTH_SYMBOLS = new Symbol[] {
-        new Symbol("|", RED),
-        new Symbol("|", YELLOW),
-        new Symbol("|", ORANGE),
-        new Symbol("|", VIOLET)
-    };
-    private static final Symbol[] EAST_SYMBOLS = new Symbol[] {
-        new Symbol("&mdash;", RED),
-        new Symbol("&mdash;", YELLOW),
-        new Symbol("&mdash;", ORANGE),
-        new Symbol("&mdash;", VIOLET)
+    private static final Color[] COLORS = new Color[] {
+        RED, YELLOW, ORANGE, VIOLET
     };
     
     private final Direction direction;
     private final State state;
+    private final Terrain terrain;
     
     public ForceField(Direction direction, Color color, State state) {
-        super("Force Field", (TRAVERSABLE | PENETRABLE), color, state.isOn() ?
-                ((direction == Direction.NORTH) ? NORTH_SYMBOLS[0] : EAST_SYMBOLS[0]) :
-                ((Terrain)Registry.get().getPiece(Floor.class)).getSymbol());
+        this(((Terrain)Registry.get().getPiece(Floor.class)), direction, color, state);
+    }
+    public ForceField(Terrain terrain, Direction direction, Color color, State state) {
+        // Only show the off-state because that's simpler, to start. This is 
+        // immediately re-rendered correctly by the animation timeline.
+        super("Force Field", (TRAVERSABLE | PENETRABLE), color, state.isOff() ? 
+            terrain.getSymbol(): 
+            (direction == Direction.NORTH) ? 
+                new Symbol("|", RED, terrain.getSymbol().getBackground(false), RED, terrain.getSymbol().getBackground(true)) : 
+                new Symbol("&mdash;", RED, terrain.getSymbol().getBackground(false), RED, terrain.getSymbol().getBackground(true))
+        );
         this.direction = direction;
+        this.terrain = terrain;
         this.state = state;
     }
+
     public void onColorEvent(Context ctx, Cell cell, Cell origin) {
         TerrainUtils.toggleCellState(cell, state);
     }
@@ -86,11 +87,10 @@ public class ForceField extends AbstractTerrain implements ColorListener, Animat
         if (state.isOff()) {
             return;
         }
-        if (direction == Direction.NORTH) {
-            Events.get().fireRerender(cell, this, NORTH_SYMBOLS[frame%4]);        
-        } else {
-            Events.get().fireRerender(cell, this, EAST_SYMBOLS[frame%4]);
-        }
+        boolean outside = ctx.getBoard().isOutside();
+        Symbol s = new Symbol((direction == Direction.NORTH) ? "|" : "&mdash;",
+            COLORS[frame%4], terrain.getSymbol().getBackground(outside));
+        Events.get().fireRerender(cell, this, s);
     }
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
@@ -124,18 +124,19 @@ public class ForceField extends AbstractTerrain implements ColorListener, Animat
     /** Type serializer. */
     public static final Serializer<ForceField> SERIALIZER = new BaseSerializer<ForceField>() {
         public ForceField create(String[] args) {
-            return new ForceField(Direction.byName(args[1]), Color.byName(args[2]), 
-                State.byName(args[3]));
+            return (args.length == 4) ? 
+                new ForceField(Direction.byName(args[1]), Color.byName(args[2]), State.byName(args[3])) : 
+                new ForceField(unescTerrain(args[1]), Direction.byName(args[2]), Color.byName(args[3]), State.byName(args[4]));
         }
         public ForceField example() {
             return new ForceField(Direction.NORTH, STEELBLUE, State.ON);
         }
         public String store(ForceField ff) {
-            return Util.format("ForceField|{0}|{1}|{2}", ff.direction.getName(), 
+            return Util.format("ForceField|{0}|{1}|{2}|{3}", esc(ff.terrain), ff.direction.getName(), 
                 ff.color.getName(), ff.state.getName());
         }
         public String template(String type) {
-            return "ForceField|{direction}|{color}|{state}";
+            return "ForceField|{terrain?}|{direction}|{color}|{state}";
         }
         public String getTag() {
             return "Room Features";

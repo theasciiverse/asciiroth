@@ -24,4 +24,5 @@ public class MouseCellListenerAdapter implements MouseCellListener {
     public void onMouseOver(Element td, Cell cell, boolean shifted) {}
     public void onMouseUp(Element td, Cell cell, boolean shifted) {}
     public void onMouseOut(Element td, Cell cell, boolean shifted) {}
+    public void onContextMenu(Element td, Cell cell, boolean shifted) {}
 }

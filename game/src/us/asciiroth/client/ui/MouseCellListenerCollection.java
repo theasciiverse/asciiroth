@@ -51,4 +51,11 @@ public class MouseCellListenerCollection extends ArrayList<MouseCellListener> {
             listener.onMouseOut(td, cell, shifted);
         }
     }
+    public void fireContextMenu(Element td, Cell cell, boolean shifted) {
+        MouseCellListener listener;
+        for (int i=0, len = size(); i < len; i++) {
+            listener = (MouseCellListener)get(i);
+            listener.onContextMenu(td, cell, shifted);
+        }
+    }
 }
