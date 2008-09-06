@@ -20,6 +20,7 @@ import us.asciiroth.client.board.Board;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Item;
+import us.asciiroth.client.core.Piece;
 import us.asciiroth.editor.client.InstanceEditor;
 
 import com.google.gwt.user.client.Element;
@@ -62,6 +63,20 @@ public class InstancePalette extends VerticalPanel {
         }
         editor.selected(true);
         this.selectedEditor = editor;
+    }
+    public void selectPiece(Piece piece) {
+        if (this.selectedEditor != null) {
+            this.selectedEditor.selected(false);
+        }
+        String key = Registry.get().getKey(piece);
+        for (int i=0; i < getWidgetCount(); i++) {
+            InstanceEditor editor = (InstanceEditor)getWidget(i);
+            if (editor.getCurrentValue().equals(key)) {
+                editor.selected(true);
+                this.selectedEditor = editor;
+                return;
+            }
+        }
     }
     public void resetToBoard(Board board) {
         // Try and preserve the selection based on value;

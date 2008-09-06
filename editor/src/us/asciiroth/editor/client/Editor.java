@@ -215,11 +215,10 @@ public class Editor implements HasBoard {
         store.saveBoardAs(json, new FilePathCallback() {
             public void execute(String filePath) {
                 if (!filePath.endsWith(".js")) {
-                    Util.showError("Board file name must end with '.js'.<br/>Please use 'save as' to rename the board with this file extension.");
-                } else {
-                    setBoardFilePath(filePath);
-                    setDirty(false);
+                    filePath += ".js";
                 }
+                setBoardFilePath(filePath);
+                setDirty(false);
             }
         });
     }

@@ -31,6 +31,7 @@ import us.asciiroth.client.ui.MousyButton;
 import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.FlexTable;
 import com.google.gwt.user.client.ui.FlowPanel;
+import com.google.gwt.user.client.ui.HTML;
 import com.google.gwt.user.client.ui.Hyperlink;
 import com.google.gwt.user.client.ui.Widget;
 
@@ -118,6 +119,7 @@ public class CellEditor extends CenteredPopupPanel {
                 }
             });
             panel.add(def);
+            panel.add(new HTML(" &bull; "));
             def = new Hyperlink("Remove", "remove");
             def.addClickListener(new ClickListener() {
                 public void onClick(Widget sender) {
@@ -138,6 +140,16 @@ public class CellEditor extends CenteredPopupPanel {
             });
             panel.add(def);
         }
+        panel.add(new HTML(" &bull; "));
+        def = new Hyperlink("Select", "select");
+        def.addClickListener(new ClickListener() {
+            public void onClick(Widget sender) {
+                Editor.get().getInstancePalette().selectPiece(piece);
+                Editor.get().setDirty(true);
+                DialogManager.get().pop();
+            }
+        });
+        panel.add(def);
         grid.setWidget(currentRow++, 2, panel);
     }
     @Override

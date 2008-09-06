@@ -72,6 +72,10 @@ public class BoardEditor extends BoardView implements MouseCellListener {
     public void onMouseUp(Element td, Cell cell, boolean shifted) {
         dragging = false;
     }
+    public void onContextMenu(Element td, Cell cell, boolean shifted) {
+        Terrain terrain = cell.getTerrain();
+        Editor.get().getInstancePalette().selectPiece(terrain);
+    }
     public void onMouseOut(Element td, Cell cell, boolean shifted) {}
     
     public Terrain getDefaultTerrain() {

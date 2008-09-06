@@ -100,12 +100,12 @@ public class MetadataDialog extends CenteredPopupPanel {
                 Board board = Editor.get().getBoard();
                 board.setOutside(outside.isChecked());
                 board.setStartXY(parseInt(startX.getText()), parseInt(startY.getText()));
-                board.setAdjacentBoard(Direction.NORTH.getName(), north.getText());
-                board.setAdjacentBoard(Direction.SOUTH.getName(), south.getText());
-                board.setAdjacentBoard(Direction.EAST.getName(), east.getText());
-                board.setAdjacentBoard(Direction.WEST.getName(), west.getText());
-                board.setAdjacentBoard(Direction.UP.getName(), up.getText());
-                board.setAdjacentBoard(Direction.DOWN.getName(), down.getText());
+                board.setAdjacentBoard(Direction.NORTH.getName(), stripJsExt(north));
+                board.setAdjacentBoard(Direction.SOUTH.getName(), stripJsExt(south));
+                board.setAdjacentBoard(Direction.EAST.getName(), stripJsExt(east));
+                board.setAdjacentBoard(Direction.WEST.getName(), stripJsExt(west));
+                board.setAdjacentBoard(Direction.UP.getName(), stripJsExt(up));
+                board.setAdjacentBoard(Direction.DOWN.getName(), stripJsExt(down));
                 board.setStartInventory(startInventory.getText());
                 board.setMusic(music.getText());
                 board.setScenarioName(name.getText());
@@ -115,6 +115,14 @@ public class MetadataDialog extends CenteredPopupPanel {
             }
         }));
         addButton(new MousyButton("5em", "Cancel", DialogManager.POP_LISTENER));
+    }
+    private String stripJsExt(TextBox field) {
+        String value = field.getText();
+        if (value.endsWith(".js")) {
+            value = value.substring(0, value.length()-3);
+            field.setText(value);
+        }
+        return value;
     }
     private int parseInt(String value) {
         Log.get().debug("Value to parse: " + value);
