@@ -78,7 +78,7 @@ public class ForceField extends AbstractTerrain implements ColorListener, Animat
     }
 
     public void onColorEvent(Context ctx, Cell cell, Cell origin) {
-        TerrainUtils.toggleCellState(cell, state);
+        TerrainUtils.toggleCellState(cell, this, state);
     }
     public boolean randomSeed() {
     	return true;

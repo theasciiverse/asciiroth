@@ -69,7 +69,7 @@ public class Shooter extends AbstractTerrain implements Animated, ColorListener 
         this.ammo = ammo;
     }
     public void onColorEvent(Context ctx, Cell cell, Cell origin) {
-        TerrainUtils.toggleCellState(cell, state);
+        TerrainUtils.toggleCellState(cell, this, state);
     }
     @Override
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {

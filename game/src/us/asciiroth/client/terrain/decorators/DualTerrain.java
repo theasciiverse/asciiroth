@@ -99,16 +99,13 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
     }
     public void onColorEvent(Context ctx, Cell cell, Cell origin) {
         // First, trigger the current cell, then flip them
-        switchTerrains(cell);
-        if (state.isOn()) {
-            if (terrain1 instanceof ColorListener) {
-                ((ColorListener)terrain1).onColorEvent(ctx, cell, origin);
-            }
-        } else {
-            if (terrain2 instanceof ColorListener) {
-                ((ColorListener)terrain2).onColorEvent(ctx, cell, origin);
-            }
-        }
+        DualTerrain t = new DualTerrain(terrain2, terrain1, state, color);
+        cell.setTerrain( Registry.get().cache(t) );
+        // This will turn off an embedded piece with a state string like "on/off"
+        // as well...  
+        // TerrainUtils.toggleCellState(cell, state);
+        // The board then handles examining the currently visible piece
+        // as a separate step
     }
     public Terrain getProxiedTerrain() {
         return (state.isOn()) ? terrain1 : terrain2;
@@ -187,13 +184,6 @@ public class DualTerrain implements TerrainProxy, Terrain, ColorListener {
         } else {
             terrain2.onNotAdjacentTo(context, cell);
         }
-    }
-    public void switchTerrains(Cell cell) {
-        DualTerrain t = new DualTerrain(terrain2, terrain1, state, color);
-        cell.setTerrain( Registry.get().cache(t) );
-        // This will turn off an embedded piece with a state string like "on/off"
-        // as well...  
-        // TerrainUtils.toggleCellState(cell, state);
     }
     public String getName() {
         if (state.isOn()) {

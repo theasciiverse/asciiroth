@@ -141,7 +141,7 @@ public class FishPool extends AbstractTerrain implements Animated {
     }
     
     private void turnOn(Cell cell) {
-        TerrainUtils.toggleCellState(cell, state);
+        TerrainUtils.toggleCellState(cell, this, state);
     }
     
     /** Type serializer. */

@@ -68,7 +68,7 @@ public class KeySwitch extends AbstractTerrain {
         Item item = player.getBag().getSelected();
         if (item instanceof Key) {
             if (item.getColor() == color) {
-                TerrainUtils.toggleCellState(cell, state);
+                TerrainUtils.toggleCellState(cell, this, state);
                 event.getBoard().fireColorEvent(event, color, cell);
                 player.getBag().remove(item);
             } else {

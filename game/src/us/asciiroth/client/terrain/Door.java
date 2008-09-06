@@ -59,7 +59,7 @@ public class Door extends AbstractTerrain implements ColorListener {
         this.state = state;
     }
     public void onColorEvent(Context ctx, Cell cell, Cell origin) {
-        TerrainUtils.toggleCellState(cell, state);
+        TerrainUtils.toggleCellState(cell, this, state);
     }
     /** Get state of door
      * 

@@ -35,6 +35,7 @@ import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.terrain.decorators.DualTerrain;
 
 import com.google.gwt.user.client.Random;
 
@@ -399,6 +400,23 @@ public class Board {
                     if (terrain.getColor() == color) {
                         ColorListener cl = (ColorListener)terrain;
                         cl.onColorEvent(ctx, cell, origin);
+                    }
+                    // Now that dual terrain is showing a particular piece, we want
+                    // it to behave normally, including receiving color events, if
+                    // appropriate. TODO: By creating a method like isOfColor(), the
+                    // pieces could encapsulate whether or not they want to receive
+                    // a color event, which would pull this into DualTerrain. This
+                    // is the only case of such behavior in what turns out to be a 
+                    // frequently used utility terrain, however. 
+                    if (terrain instanceof DualTerrain) {
+                        // Not all proxied terrains receive color events.
+                        Terrain proxied = ((DualTerrain)terrain).getProxiedTerrain();
+                        if (proxied instanceof ColorListener) {
+                            if (proxied.getColor() == color) {
+                                ColorListener cl = (ColorListener)proxied;
+                                cl.onColorEvent(ctx, cell, origin);
+                            }
+                        }
                     }
                 }
                 Agent agent = cell.getAgent();

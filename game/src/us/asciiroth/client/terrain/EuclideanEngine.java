@@ -71,7 +71,7 @@ public class EuclideanEngine extends AbstractTerrain implements Animated {
             if (item instanceof EuclideanShard) {
                 if (item.getColor() == color) {
                     player.getBag().remove(item);
-                    TerrainUtils.toggleCellState(cell, state);
+                    TerrainUtils.toggleCellState(cell, this, state);
                     powerEuclideanTransporter(event, cell);
                 } else {
                     Events.get().fireMessage(cell, "The shard is not the right color for this engine");
@@ -101,7 +101,7 @@ public class EuclideanEngine extends AbstractTerrain implements Animated {
             });
             Events.get().fireMessage(lastActivated, 
                 "As the last engine starts, the Euclidean Transporter also powers up.");
-            TerrainUtils.toggleCellState(cell, State.OFF);
+            TerrainUtils.toggleCellState(cell, this, State.OFF);
         }
     }
     

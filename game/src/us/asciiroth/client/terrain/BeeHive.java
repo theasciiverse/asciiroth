@@ -94,7 +94,7 @@ public class BeeHive extends AbstractTerrain implements ColorListener {
             for (Cell cell : cells) {
                 cell.setAgent(this.bee);
             }
-            TerrainUtils.toggleCellState(to, state);
+            TerrainUtils.toggleCellState(to, this, state);
         }
     }
     /**

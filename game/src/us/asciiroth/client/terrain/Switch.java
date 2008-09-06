@@ -67,7 +67,7 @@ public class Switch extends AbstractTerrain {
             Events.get().fireMessage(cell, "You must use it square on");
             return;
         }
-        TerrainUtils.toggleCellState(cell, state);
+        TerrainUtils.toggleCellState(cell, this, state);
         event.getBoard().fireColorEvent(event, color, cell);
     }
     /**
@@ -81,7 +81,7 @@ public class Switch extends AbstractTerrain {
     public void onFlyOver(Event event, Cell cell, InFlightItem flier) {
         event.cancel();
         if (flier.getItem().not(AMMUNITION)) {
-            TerrainUtils.toggleCellState(cell, state);
+            TerrainUtils.toggleCellState(cell, this, state);
             event.getBoard().fireColorEvent(event, color, cell);
         }
     }

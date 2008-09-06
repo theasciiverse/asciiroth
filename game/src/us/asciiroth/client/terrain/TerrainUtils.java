@@ -121,7 +121,7 @@ public class TerrainUtils {
     }
     
     /**
-     * Assuming the indicated cell has a terrain type with  state, this method
+     * Assuming the indicated cell has a terrain type with state, this method
      * toggles the state on/off and then changes the terrain for that cell. 
      * This method does change the board. <em>This method will not toggle the
      * state while an agent is in the cell.</em> That's almost never what you
@@ -129,10 +129,10 @@ public class TerrainUtils {
      * @param cell
      * @param state
      */
-    public static void toggleCellState(Cell cell, State state) {
+    public static void toggleCellState(Cell cell, Terrain terrain, State state) {
         if (cell.getAgent() == null) {
-            Terrain other = getTerrainOtherState(cell.getTerrain(), state);
-            cell.setTerrain(other);
+            Terrain other = getTerrainOtherState(terrain, state);
+            cell.setTerrain(other, false);
         }
     }
     
