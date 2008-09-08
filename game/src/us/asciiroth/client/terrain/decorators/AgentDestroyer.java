@@ -9,6 +9,7 @@ import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Terrain;
 import us.asciiroth.client.terrain.Floor;
@@ -41,12 +42,13 @@ public class AgentDestroyer extends Decorator {
     protected void onAgentEnterInternal(Event event, Agent agent, Cell cell, Direction dir) {
         if (color == NONE) {
             cell.getAdjacentCell(dir.getReverseDirection()).removeAgent(agent);
+            Game.get().die(cell, agent);
         }
     }
     @Override
     public void onColorEventInternal(Context ctx, Cell cell, Cell origin) {
         if (cell.getAgent() != null) {
-            cell.removeAgent(cell.getAgent());
+            Game.get().die(cell, cell.getAgent());
         }
     }
     
@@ -59,7 +61,7 @@ public class AgentDestroyer extends Decorator {
             return new AgentDestroyer(new Floor(), Color.STEELBLUE);
         }
         public String store(AgentDestroyer ac) {
-            return Util.format("AgentDestroyer|{0}|{1}|{2}", esc(ac.terrain), ac.color.getName());
+            return Util.format("AgentDestroyer|{0}|{1}", esc(ac.terrain), ac.color.getName());
         }
         public String template(String type) {
             return "AgentDestroyer|{terrain}|{color}";
