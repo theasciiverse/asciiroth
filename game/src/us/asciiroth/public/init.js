@@ -14,6 +14,11 @@ var scenarios = [
 		url: "scenarios/toa/",
 		creator: "Alx Dark",
 		description: "Escape from the isles of Asciiroth with some proof of your archaeological prowess. A larger and more involved scenario, to be sure."
+	},{
+		name: "Malloc Wizard",
+		url: "scenarios/malloc-wizard/",
+		creator: "sade777x (3rd grader)",
+		description: "Kill the Malloc Wizard and bring his head back to the villagers."
 	}/*,{
 		name: "Test Maps",
 		url: "scenarios/test/",
