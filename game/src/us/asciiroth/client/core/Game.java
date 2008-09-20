@@ -128,27 +128,27 @@ public class Game implements HasBoard {
     
     public void init() {
         store = GWT.create(Store.class);
-        
         Log.get().debug(store.getClass().getName());
         
         new LinkBar();
 
+        Events events = Events.get();
         animator = new AnimationManager();
-        Events.get().addGameListener(animator);
+        events.addGameListener(animator);
         
         PlayerPalette playerPalette = new PlayerPalette();
-        Events.get().addPlayerListener(playerPalette);
-        Events.get().addFlagsListener(playerPalette);
-        Events.get().addInventoryListener(new InventoryPalette());
+        events.addPlayerListener(playerPalette);
+        events.addFlagsListener(playerPalette);
+        events.addInventoryListener(new InventoryPalette());
         
         inputManager = new InputManager();
-        Events.get().addFlagsListener(inputManager);
+        events.addFlagsListener(inputManager);
         
         boardView = new BoardView(this);
         boardView.addMouseCellListener(new CellInfoPanel());
         boardView.addMouseCellListener(inputManager);
-        Events.get().addCellListener(boardView);
-        Events.get().addMessageListener(new MessageManager(this));
+        events.addCellListener(boardView);
+        events.addMessageListener(new MessageManager(this));
         
         boardReader = new BoardReader();
         boardWriter = new BoardWriter();

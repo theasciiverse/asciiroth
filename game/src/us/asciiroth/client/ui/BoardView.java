@@ -61,35 +61,18 @@ public class BoardView implements CellListener {
     public void onCellChanged(Cell cell) {
         ModifiableSymbol sym = cell.getCurrentSymbol(null, null);
         renderer.render(cell.getTd(), sym.getEntity(), sym.getColor(), sym.getBackground());
-        /*
-        Util.renderSymbol(cell.getTd(), sym.getEntity(), sym.getColor(), sym.getBackground());
-        String html = Util.renderSymbol(sym.getEntity(), sym.getColor(), sym.getBackground());
-        render(cell.getTd(), html);
-        */
     }
     public void onRerender(Cell cell, Piece piece, Symbol symbol) {
         ModifiableSymbol sym = cell.getCurrentSymbol(piece, symbol);
         renderer.render(cell.getTd(), sym.getEntity(), sym.getColor(), sym.getBackground());
-        /*
-        Util.renderSymbol(cell.getTd(), sym.getEntity(), sym.getColor(), sym.getBackground());
-        String html = Util.renderSymbol(sym.getEntity(), sym.getColor(), sym.getBackground());
-        render(cell.getTd(), html);
-        */
     }
-    
-    // TODO: 46% of the time of the test.js page is spent here, rendering. There's not 
-    // really anything I can do about, either... I don't believe the code gets any more efficient.
-    protected native void renderWithoutCache(Element table, int x, int y, String html) /*-{
-        table.rows[y].cells[x].innerHTML = html;
-    }-*/;
-    
-    // TODO: I don't have a lot of proof this is faster, because GWT compiles the app very differently
-    // depending on which render method you use. It feels a little less jerky, however.
-    protected native void render(Element td, String html) /*-{
-        td.innerHTML = html;
-    }-*/;
 
     public Element getElementAt(int mapX, int mapY) {
         return grid.getCellFormatter().getElement(mapY, mapX);
     }
+    
+    // Used by the editor.
+    protected native void renderWithoutCache(Element table, int x, int y, String html) /*-{
+        table.rows[y].cells[x].innerHTML = html;
+    }-*/;
 }
