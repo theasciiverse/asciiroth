@@ -101,7 +101,8 @@ public class EuclideanEngine extends AbstractTerrain implements Animated {
             });
             Events.get().fireMessage(lastActivated, 
                 "As the last engine starts, the Euclidean Transporter also powers up.");
-            TerrainUtils.toggleCellState(cell, this, State.OFF);
+            TerrainUtils.toggleCellState(cell, cell.getTerrain(), State.OFF);
+            // TerrainUtils.toggleCellState(cell, this, State.OFF);
         }
     }
     

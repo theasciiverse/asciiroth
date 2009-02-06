@@ -70,9 +70,9 @@ have some fun with it. </p>
                 <a href="web/us.asciiroth.Launch/Game.html">The Tombs of Asciiroth (Web Version)</a>
             </div>
             <div class="playFor">
-                Play Asciiroth using <span style="color:white">Firefox.</span> There's no 
-                registration or server account needed. After you try it, install 
-                Google Gears so you can save your game. 
+                Play Asciiroth using <span style="color:white">Firefox</span> or <span style="color:white">Safari.</span> 
+                IE8 works, but it's slow. There's no registration or server account 
+                needed. After you try it, install Google Gears so you can save your game. 
             </div>
         </td>
         <td class="playDep" id="gearsInstalled"></td>
@@ -84,7 +84,8 @@ have some fun with it. </p>
                 <a href="asciiroth.air">The Tombs of Asciiroth (Adobe AIR Version)</a> 
             </div>
             <div class="playFor">
-                Install Asciiroth using Adobe AIR. Windows, Mac or Linux. This is the 
+                Install Asciiroth using Adobe AIR. <span style="color:white">But see hopefully temporary warning below.</span> 
+                Windows, Mac or Linux. This is the 
                 "works everywhere" way to play. 
             </div>
         </td>
@@ -106,13 +107,23 @@ have some fun with it. </p>
     </tr>
 </table>
 
-<p><b class="news">News:</b> &ldquo;The Chalice of Goldcaste&rdquo; has been updated. </p>
+<p><b class="news">News:</b> This game is done, and has no bugs, and is a cross between Zelda 
+and NetHack, so what are you waiting for, dig right in. No wait... actually there 
+was this bug where <em>right at the end of the friggin' TOA scenario</em>, you couldn't activate the 
+transporter and finish the scenario. So that sucked for the two people who have finished the 
+game. Dude! That's fixed now. </p>
 
-<p><b>Other browsers:</b> Safari works great. IE works but it's only really fast enough to play in IE 8. Opera works, but you cannot save your game at this time. </p>
+<p><b>The game doesn't work in Adobe AIR 1.5.</b> Some sort of cryptic JavaScript 
+error. It's their new, fast, doesn't-work-entirely-the-same interpreter, Squirrelfish. 
+I'm too busy to fix bugs introduced by the platform like this. Also I 
+can't reproduce it in WebKit nightlies. Maybe if I wait long enough, it will just go away.  
+Play it in a web browser. </p>
 
-<p>I see reports that the game can be slow... the local version (Adobe AIR) runs faster than the web version (you're not loading maps over the Internet). Firefox 3 is much faster than Firefox 2, which is must faster than IE. And so on. </p>
+<p>The only thing I plan to do for this game is either add music or bridges, or both, because some 
+map authors have struggled to make decent-looking bridges. </p>
 
-<p>Thanks to everyone who has written in with comments, bug reports, and suggestions! </p>
+<p>Thanks to everyone who has written in with comments, bug reports, and suggestions! It makes 
+it all worthwhile to hear someone finished the game. </p>
 
 </div>
 
@@ -137,7 +148,7 @@ and/or fix the code if it's needed to create scenarios. </p>
             </div>
             <div class="playFor">
                 Only available as an AIR application, because it needs to load and 
-                save map files. 
+                save map files. <b>You must use <a href="http://airdownload.adobe.com/air/win/download/1.1/AdobeAIRInstaller.exe">Adobe AIR 1.1</a>, the 1.5 version doesn't work.</b>
             </div>
             </td>
         </tr>
@@ -172,7 +183,18 @@ Version</a>, <a href="dev/asciiroth.air">Adobe AIR Version</a> </p>
     <li><a href="testing.html">Cross-Browser Test Status</a></li>
 </ul>
 
-<p>The game has been made with the Google Web Toolkit, Eclipse, and Ant. The
+<p>The game has been made with the Google Web Toolkit, Eclipse, and Ant. Currently you
+must use Adobe AIR 1.1 for that version of the game/editor, as the 1.5 version has a new 
+WebKit JavaScript engine that doesn't work: </p>
+
+<ul>
+	<li><a href="http://airdownload.adobe.com/air/win/download/1.1/AdobeAIRInstaller.exe">Adobe AIR 1.1 Runtime</a> (Windows)</li>
+	<li><a href="http://airdownload.adobe.com/air/win/download/1.1/AdobeAIRSDK.zip">Adobe AIR 1.1 SDK</a> (Windows)</li>
+</ul>
+
+<p>If I can ever figure out why... I'll fix it. </p>
+
+<p>The
 Ant script also bundles the game using Adobe AIR for distribution to end
 users. If you retrieve the code and can't get set up to work by looking at
 the <code>build.properties</code> file, please email me. </p>
@@ -182,6 +204,12 @@ scenarios</a> which doesn't require any programming, and is probably more
 valuable to everyone's overall enjoyment of the game.  </p>
 
 <h3>Release Notes</h3>
+
+<h4>0.6.3</h4>
+
+<p>Fixed bug where you couldn't finish TOA scenario, a but that users would not find until being literally
+one step away from victory. Easily the meanest thing I've ever done as a programmer, if not 
+the Hooloovo. </p>
 
 <h4>0.6.2</h4>
 
