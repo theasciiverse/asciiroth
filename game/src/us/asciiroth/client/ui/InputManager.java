@@ -170,8 +170,7 @@ public class InputManager implements EventPreview, FlagsListener, MouseCellListe
                 if (cell == next) { // always do the move, even into boulders, switches, etc.
                     Game.get().move(dir);
                 } else {
-                    dir = AgentUtils.findPathInDirection(
-                        current, e.getPlayer(), cell, dir, new Targeting());
+                    dir = AgentUtils.findPathInDirection(current, e.getPlayer(), cell, dir, new Targeting());
                     Game.get().move(dir);
                 }
             }
@@ -206,13 +205,7 @@ public class InputManager implements EventPreview, FlagsListener, MouseCellListe
                 event.preventDefault(); 
             }
         } else if (type == Event.ONKEYPRESS) {
-            // int c = ;
             if (event.getKeyCode() != InputManager.KEY_ESC) {
-                /*
-                if (c >= KEY_F1 && c <= KEY_F12) {
-                    event.preventDefault(); 
-                }
-                */
                 processed = false;
             }
         }

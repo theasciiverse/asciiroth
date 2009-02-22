@@ -72,7 +72,7 @@ public class Optilisk extends AbstractAnimatedAgent {
             if (!disabled && !(ctx.getPlayer().getBag().getSelected() instanceof MirrorShield)) {
                 Game.get().shoot(cell, this, bullet, FIRING_TARGETING);
             }
-        } else if (frame % 10 == 0) {
+        } else if (frame % 8 == 0) {
             Game.get().agentMove(cell, this, MOVE_TARGETING);
         }
     }

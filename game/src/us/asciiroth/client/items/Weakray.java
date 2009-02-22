@@ -18,6 +18,7 @@ package us.asciiroth.client.items;
 import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.WHITE;
 import static us.asciiroth.client.core.Flags.AMMUNITION;
+import static us.asciiroth.client.core.Flags.NOT_EDITABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Serializer;
@@ -33,7 +34,7 @@ public class Weakray extends AbstractItem {
     
     /** Constructor. */
     public Weakray() {
-        super("Weakray", AMMUNITION, new Symbol("&#4347;", "&there4;", WHITE, null, BLACK, null));
+        super("Weakray", AMMUNITION | NOT_EDITABLE, new Symbol("&#4347;", "&there4;", WHITE, null, BLACK, null));
     }
     @Override
     public void onThrowEnd(final Event event, Cell cell) {

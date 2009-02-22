@@ -36,7 +36,7 @@ public class Water extends AbstractTerrain {
             return new Water();
         }
         public String getTag() {
-            return "Water Terrain";
+            return "Outside Terrain";
         }
     };
 }

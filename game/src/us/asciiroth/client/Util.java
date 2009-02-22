@@ -15,10 +15,12 @@
  */
 package us.asciiroth.client;
 
+import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Piece;
 import us.asciiroth.client.core.Symbol;
+import us.asciiroth.client.items.ConsumesAmmo;
 import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.ui.ErrorDialog;
 import us.asciiroth.client.ui.Log;
@@ -50,6 +52,49 @@ public class Util {
         "<span class='s' style='color:{0}; background-color:{1}'>{2}</span>&emsp;{3}{4}";
 
     /**
+     * Renders ammunition next to its associated weapon, rather than rendering it separately.
+     * What a piece of work. I just never marked any of this out.
+     * @param outside
+     * @param bag
+     * @param piece
+     * @param count
+     * @return
+     */
+    /*
+    public static String renderSymbolAndLabel2(boolean outside, PlayerBag bag, Piece piece, int count) {
+        Symbol symbol = piece.getSymbol();
+        String color = (symbol.getColor(outside) != null) ? symbol.getColor(outside).toString() : "inherit";
+        String bgcolor = (symbol.getBackground(outside) != null) ? symbol.getBackground(outside).toString() : "inherit";
+        String p = (count > 1) ? (" (x"+count+")") : "";
+        if (piece.is(RANGED_WEAPON)) {
+            int c = 0;
+            if (piece instanceof AmmoGun) {
+                c = bag.getCount( bag.getByName("Bullet") );
+            } else if (piece instanceof AmmoBow) {
+                c = bag.getCount( bag.getByName("Arrow") );
+            } else if (piece instanceof AmmoParalyzer) {
+                c = bag.getCount( bag.getByName("Parabullet") );
+            } else if (piece instanceof AmmoSling) {
+                c = bag.getCount( bag.getByName("Rock") );
+            } else {
+                c = -1;
+            }
+            if (c > -1) {
+                p += (" " + c + " shots");
+            }
+        } else if (piece.is(AMMUNITION)) {
+            if ((piece instanceof Bullet        && bag.getByName("AmmoGun") != null) ||
+                (piece instanceof Arrow         && bag.getByName("AmmoBow") != null) ||
+                (piece instanceof Parabullet    && bag.getByName("AmmoParalyzer") != null) ||
+                (piece instanceof Rock          && bag.getByName("AmmoSling") != null)) {
+                return null;
+            }
+        }
+        return format(PIECE_DESCRIPTION, color, bgcolor, symbol.getAdjustedEntity(), piece.getName(), p);
+    }
+    */
+    
+    /**
      * Render the symbol with a label and a count of items, in both the cell info panel 
      * and the inventory palette. 
      * 
@@ -62,9 +107,29 @@ public class Util {
         Symbol symbol = piece.getSymbol();
         String color = (symbol.getColor(outside) != null) ? symbol.getColor(outside).toString() : "inherit";
         String bgcolor = (symbol.getBackground(outside) != null) ? symbol.getBackground(outside).toString() : "inherit";
-        
+
         String p = (count > 1) ? (" (x"+count+")") : "";
         return format(PIECE_DESCRIPTION, color, bgcolor, symbol.getAdjustedEntity(), piece.getName(), p);
+    }
+
+    public static String renderSymbolAndLabel2(boolean outside, Bag.Entry<Item> entry) {
+        Piece piece = entry.getPiece();
+        Symbol symbol = entry.getPiece().getSymbol();
+        String color = (symbol.getColor(outside) != null) ? 
+            symbol.getColor(outside).toString() : "inherit";
+        String bgcolor = (symbol.getBackground(outside) != null) ? 
+            symbol.getBackground(outside).toString() : "inherit";
+        
+        int count = entry.getCount();
+        boolean ca = (piece instanceof ConsumesAmmo);
+        String p = "";
+        if (count > 1 || ca)    p += " (";
+        if (count > 1)          p += "x" + count;
+        if (count > 1 && ca)    p += "; ";
+        if (ca)                 p += entry.getAmmo() + " shots";
+        if (count > 1 || ca)    p += ")";
+        return format(PIECE_DESCRIPTION, color, bgcolor, 
+            symbol.getAdjustedEntity(), piece.getName(), p);
     }
     
     /**
@@ -72,6 +137,7 @@ public class Util {
      * better ways to do this, but this works (== looks cool).
      * @param from
      * @param to
+     * @param rate
      * @param frame
      * @return  new color
      */
@@ -80,7 +146,7 @@ public class Util {
             from = Color.BLACK;
         }
         if (to == null) {
-            from = Color.BLACK;
+            to = Color.BLACK;
         }
         int red = oscillateComponent(from.getRed(), to.getRed(), rate, frame);
         int green = oscillateComponent(from.getGreen(), to.getGreen(), rate, frame);

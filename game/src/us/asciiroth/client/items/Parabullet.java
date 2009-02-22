@@ -20,33 +20,27 @@ import static us.asciiroth.client.core.Flags.AMMUNITION;
 import static us.asciiroth.client.core.Flags.PARALYSIS_RESISTANT;
 import static us.asciiroth.client.core.Flags.PARALYZED;
 import static us.asciiroth.client.core.Flags.PLAYER;
+import us.asciiroth.client.Registry;
 import us.asciiroth.client.agents.AgentProxy;
 import us.asciiroth.client.agents.Paralyzed;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Event;
+import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
 
-import com.google.gwt.user.client.Random;
-
 /**
  * A bullet that will paralyze an agent when hit, if the agent isn't resistant
  * to paralysis. 
  */
-public class Parabullet extends AbstractItem {
+public class Parabullet extends AbstractItem implements ProvidesAmmo {
 
-    private static final Symbol[] SYMBOLS = new Symbol[] {
-        new Symbol("&#8901;", DARKVIOLET),
-        new Symbol("&#183;", DARKVIOLET),
-        new Symbol("&#8226;", DARKVIOLET)
-    };
-    
     /** Constructor. */
     Parabullet() {
-        super("Paralysis Bullet", AMMUNITION, SYMBOLS[0]);
+        super("Paralysis Bullet", AMMUNITION, new Symbol("*", DARKVIOLET));
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
@@ -62,9 +56,8 @@ public class Parabullet extends AbstractItem {
         }
         agentLoc.setAgent(new Paralyzed(agent));
     }
-    @Override
-    public Symbol getSymbol() {
-        return SYMBOLS[Random.nextInt(3)];
+    public Item providesAmmoFor() {
+        return (Item)Registry.get().getPiece(AmmoParalyzer.class);
     }
 
     /** Type serializer. */

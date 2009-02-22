@@ -98,7 +98,8 @@ public class InventoryPalette extends Palette implements InventoryListener {
         for (int i=start; i < end; i++) {
             final int j = i;
             Bag.Entry<Item> entry = entries.get(i);
-            HTML html = new HTML(Util.renderSymbolAndLabel(false, entry.getPiece(), entry.getCount()));
+            
+            HTML html = new HTML( Util.renderSymbolAndLabel2(false, entry) );
             html.setStyleName(bag.isSelected(entry) ? "selectedItem" : "notSelectedItem");
             html.addClickListener(new ClickListener() {
                 public void onClick(Widget sender) {

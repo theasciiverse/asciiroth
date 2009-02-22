@@ -18,7 +18,9 @@ package us.asciiroth.client.core;
 import static us.asciiroth.client.core.Flags.WEAPON;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.items.ConsumesAmmo;
 import us.asciiroth.client.items.EmptyHanded;
+import us.asciiroth.client.items.ProvidesAmmo;
 
 /**
  * A bag that tracks the player's inventory. What makes the inventory
@@ -94,6 +96,7 @@ public class PlayerBag extends Bag<Item> {
     @Override
     public void add(Item item) {
         super.add(item);
+        combineAmmoIfNecessary(item);
         Events.get().fireInventoryChanged(this);
     }
     @Override
@@ -102,8 +105,46 @@ public class PlayerBag extends Bag<Item> {
             if (selected != null && selected.getPiece() == item && selected.getCount() <= 1) {
                 selectUp(); // It's safe because empty-handed can't be removed.
             }
+            splitAmmoIfNecessary(item);
             super.remove(item);
             Events.get().fireInventoryChanged(this);
+        }
+    }
+    private void combineAmmoIfNecessary(Item item) {
+        Item weapon = null;
+        Item ammo = null;
+        if (item instanceof ConsumesAmmo) {
+            weapon = item;
+            ammo = ((ConsumesAmmo)item).getAmmoType();
+        } else if (item instanceof ProvidesAmmo) {
+            weapon = ((ProvidesAmmo)item).providesAmmoFor();
+            ammo = item;
+        }
+        if (weapon != null && ammo != null) {
+            Bag.Entry<Item> weaponEntry = findEntry(weapon);
+            Bag.Entry<Item> ammoEntry = findEntry(ammo);
+            if (weaponEntry != null && ammoEntry != null) {
+                weaponEntry.changeAmmo(ammoEntry.getCount());
+                for (int i=0, len = ammoEntry.getCount(); i < len; i++) {
+                    super.remove(ammo);
+                }
+            }
+        }
+    }
+    private void splitAmmoIfNecessary(Item item) {
+        if (item instanceof ConsumesAmmo) {
+            Bag.Entry<Item> itemEntry = findEntry(item);
+            // There's only one so after removal there will be no reason to 
+            // keep the ammunition grouped; and there is ammunition to split off
+            if (itemEntry.getCount() == 1 && itemEntry.getAmmo() > 0) {
+                // We want the ammo to go where the item is about to be removed
+                int index = getIndex(item);
+                Item ammo = ((ConsumesAmmo)item).getAmmoType();
+                for (int i=0; i < itemEntry.getAmmo(); i++) {
+                    // Call super or add will combine ammo back with weapon, ad nauseum 
+                    super.add(index, ammo);
+                }
+            }
         }
     }
     /**

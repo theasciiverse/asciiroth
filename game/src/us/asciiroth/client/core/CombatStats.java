@@ -80,9 +80,12 @@ public class CombatStats {
     public static final int DART_DAMAGE =           10;
     public static final int FIRE_DAMAGE =           30;
     public static final int FIREBALL_DAMAGE =       20;
-    public static final int FISH_DAMAGE =           0;
+    public static final int FISH_DAMAGE =           -10;
     public static final int HOOLOOVOO_DAMAGE =      20;
-    public static final int ROCK_DAMAGE =           5;
+    public static final int ROCK_DAMAGE =           -5;
+    public static final int SLING_ROCK_DAMAGE =     5;
+    public static final int DAGGER_DAMAGE =         10;
+    public static final int HAMMER_DAMAGE =         10;
     public static final int SWORD_DAMAGE =          15;
     public static final int TERMINUS_EST_DAMAGE =   50;
 }

@@ -40,15 +40,20 @@ import us.asciiroth.client.items.Key;
  */
 public class Chest extends AbstractTerrain {
 
-    private final Item item;
+    protected final Item item;
+    protected final int count;
     
-    private Chest(Item item, Color color) {
+    protected Chest(Item item, int count, Color color) {
         super(color.getName() + " Chest", PENETRABLE, color, 
             new Symbol("x", "&#8864;", color, null, color, BUILDING_FLOOR));
         this.item = item;
+        this.count = count;
         if (color == NONE || color == null) {
             throw new RuntimeException("Chest must have a color");
         }
+    }
+    protected Chest(Item item, Color color) {
+        this(item, 1, color);
     }
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
@@ -56,7 +61,7 @@ public class Chest extends AbstractTerrain {
             Item sel = player.getBag().getSelected();
             if (sel instanceof Key) {
                 if (sel.getColor() == this.color) {
-                    cell.openContainer("chest", item, EmptyChest.class);
+                    cell.openContainer("chest", item, count, EmptyChest.class);
                     player.getBag().remove(sel);
                 } else {
                     Events.get().fireMessage(cell, "The key is not the right color");
@@ -70,9 +75,12 @@ public class Chest extends AbstractTerrain {
     /** Type serializer. */
     public static final Serializer<Chest> SERIALIZER = new BaseSerializer<Chest>() {
         public Chest create(String[] args) {
-            return (args.length == 2) ?
-                new Chest(null, Color.byName(args[1])) :
-                new Chest(unescItem(args[1]), Color.byName(args[2]));
+            if (args.length == 2) {
+                return new Chest(null, Color.byName(args[1]));
+            } else if (args.length == 3) {
+                return new Chest(unescItem(args[1]), Color.byName(args[2]));
+            }
+            return new Chest(unescItem(args[1]), Integer.parseInt(args[2]), Color.byName(args[3]));
         }
         public Chest example() {
             return new Chest(null, Color.STEELBLUE);
@@ -80,10 +88,10 @@ public class Chest extends AbstractTerrain {
         public String store(Chest c) {
             return (c.item == null) ?
                 "Chest|" + c.color.getName() :
-                Util.format("Chest|{0}|{1}", esc(c.item), c.color.getName());
+                Util.format("Chest|{0}|{1}|{2}", esc(c.item), Integer.toString(c.count), c.color.getName());
         }
         public String template(String type) {
-            return "Chest|{item?}|{color}";
+            return "Chest|{item?}|{count?}|{color}";
         }
         public String getTag() {
             return "Room Features";

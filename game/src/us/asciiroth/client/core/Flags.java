@@ -90,10 +90,12 @@ public class Flags {
     /** This item is meat, and CARNIVORES will chase after it rather than the player. */
     public static final int MEAT                            = 1 << 27;
     
-    /** Just a marker, for use by scenarios. */
-    public static final int CURSED                          = 1 << 28;
-    /** Just a marker, for use by scenarios. */
-    public static final int ENLIGHTENED                     = 1 << 29;
+    /** A kind of terrain that hides the items that are located on it. */
+    public static final int HIDES_ITEMS                     = 1 << 28;
+    /** A ranged weapon that wants to consume some kind of ammo. There is also an 
+     * interface for this behavior, so this flag could go.
+     */
+    public static final int REQUIRES_AMMO                   = 1 << 29;
     
     /**  */
     public static final int TRANSIENT                       = 1 << 30;
@@ -102,9 +104,7 @@ public class Flags {
     
     private static final Map<Integer, String> labels = new LinkedHashMap<Integer, String>();
     static {
-        labels.put(CURSED, "Cursed");
         labels.put(DETECT_HIDDEN, "Detect Hidden");
-        labels.put(ENLIGHTENED, "Enlightened");
         labels.put(FIRE_RESISTANT, "Fire Resistant");
         labels.put(POISONED, "Poisoned");
         labels.put(PARALYSIS_RESISTANT, "Paralysis Resistant");

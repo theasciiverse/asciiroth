@@ -15,7 +15,8 @@
  */
 package us.asciiroth.client.terrain.grasses;
 
-import us.asciiroth.client.core.Color;
+import static us.asciiroth.client.core.Color.BUSHES;
+import static us.asciiroth.client.core.Color.GRASS;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -26,8 +27,8 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class TallGrass extends Grass {
     /** Constructor. */
-    private TallGrass() {
-        super("Tall Grass", new Symbol("&#8230;", Color.BUSHES, Color.GRASS));
+    protected TallGrass() {
+        super("Tall Grass", new Symbol("&#8230;", BUSHES, GRASS));
     }
     /** Type serializer. */
     public final static Serializer<TallGrass> SERIALIZER = new TypeOnlySerializer<TallGrass>() {

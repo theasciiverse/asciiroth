@@ -15,14 +15,16 @@
  */
 package us.asciiroth.client.items;
 
-import static us.asciiroth.client.core.Color.BLACK;
-import static us.asciiroth.client.core.Color.WHITE;
+import static us.asciiroth.client.core.Color.DARKSLATEBLUE;
+import static us.asciiroth.client.core.Color.LIGHTSTEELBLUE;
 import static us.asciiroth.client.core.Flags.AMMUNITION;
+import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
+import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -30,15 +32,18 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /**
  * A bullet.
  */
-public class Bullet extends AbstractItem {
+public class Bullet extends AbstractItem implements ProvidesAmmo {
 
     /** Constructor. */
     public Bullet() {
-        super("Bullet", AMMUNITION, new Symbol("&bull;", WHITE, null, BLACK, null));
+        super("Bullet", AMMUNITION, new Symbol("&bull;", LIGHTSTEELBLUE, null, DARKSLATEBLUE, null));
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.BULLET_DAMAGE);
+    }
+    public Item providesAmmoFor() {
+        return (Item)Registry.get().getPiece(AmmoGun.class);
     }
     /** Type serializer. */
     public static final Serializer<Bullet> SERIALIZER = new TypeOnlySerializer<Bullet>() {

@@ -62,7 +62,7 @@ public class Sleestak extends AbstractAnimatedAgent {
         Game.get().damage(agentLoc, agent, CombatStats.SLEESTAK_DAMAGE);
     }
     public void onFrame(Context ctx, Cell cell, int frame) {
-        if (frame % 8 == 0) {
+        if (frame % 7 == 0) {
             Game.get().agentMove(cell, this, MOVING_TARGETING);
         } else if (frame % 6 == 0) {
             Game.get().shoot(cell, this, arrow, FIRING_TARGETING);

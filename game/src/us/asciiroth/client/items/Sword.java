@@ -20,7 +20,7 @@ public class Sword extends AbstractItem {
 
     /** Constructor. */
     private Sword() {
-        super("Sword", MELEE_WEAPON, new Symbol("&dagger;", WHITE, null, BLACK, null));
+        super("Sword", MELEE_WEAPON, new Symbol("&dagger;", "&#1006;", WHITE, null, BLACK, null));
     }
 
     @Override

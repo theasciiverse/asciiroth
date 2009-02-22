@@ -16,6 +16,7 @@
 package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Flags.AMMUNITION;
+import static us.asciiroth.client.core.Flags.NOT_EDITABLE;
 import static us.asciiroth.client.core.Color.BLUE;
 import static us.asciiroth.client.core.Color.LIGHTBLUE;
 import static us.asciiroth.client.core.Color.NONE;
@@ -43,7 +44,7 @@ public class Stoneray extends AbstractItem {
     
     /** Constructor. */
     Stoneray() {
-        super("Stoning Bullet", AMMUNITION, SYMBOLS[0]);
+        super("Stoning Bullet", AMMUNITION | NOT_EDITABLE, SYMBOLS[0]);
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {

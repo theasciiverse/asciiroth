@@ -37,7 +37,7 @@ public class Bow extends AbstractItem {
         this.arrow = (Arrow)Registry.get().getPiece(Arrow.class);
     }
     @Override
-    public Item onFire() {
+    public Item onFire(Event event) {
         return arrow;
     }
     @Override

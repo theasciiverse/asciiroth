@@ -17,6 +17,7 @@ package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.SADDLEBROWN;
 import static us.asciiroth.client.core.Flags.AMMUNITION;
+import static us.asciiroth.client.core.Flags.NOT_EDITABLE;
 import static us.asciiroth.client.core.Flags.PLAYER;
 import static us.asciiroth.client.core.Flags.POISONED;
 import static us.asciiroth.client.core.Flags.POISON_RESISTANT;
@@ -38,7 +39,7 @@ public class PoisonDart extends AbstractItem {
 
     /** Constructor. */
     private PoisonDart() {
-        super("Poison Dart", AMMUNITION, new Symbol("&#39;", SADDLEBROWN));
+        super("Poison Dart", AMMUNITION | NOT_EDITABLE, new Symbol("&#39;", SADDLEBROWN));
     }
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {

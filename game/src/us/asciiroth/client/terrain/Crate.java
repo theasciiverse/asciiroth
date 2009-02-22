@@ -19,6 +19,7 @@ import static us.asciiroth.client.core.Color.BLACK;
 import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
 import static us.asciiroth.client.core.Color.WHITE;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
+import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.BaseSerializer;
 import us.asciiroth.client.core.Direction;
@@ -37,19 +38,26 @@ import us.asciiroth.client.items.Crowbar;
  */
 public class Crate extends AbstractTerrain {
 
-    private final Item item;
+    protected final Item item;
+    protected final int count;
     
     public Crate(Item item) {
+        this(item, 1);
+    }
+    
+    public Crate(Item item, int count) {
         super("Crate", PENETRABLE, 
             new Symbol("x", "&#8864;", WHITE, null, BLACK, BUILDING_FLOOR));
         this.item = item;
+        this.count = count;
     }
+    
     @Override
     public void onEnter(Event event, Player player, Cell cell, Direction dir) {
         if (cell.isBagEmpty()) {
             Item sel = player.getBag().getSelected();
             if (sel instanceof Crowbar) {
-                cell.openContainer("crate", item, Boards.class);
+                cell.openContainer("crate", item, count, Boards.class);
             } else {
                 Events.get().fireMessage(cell, 
                     "A large crate. It can't be moved, but try prying it open");
@@ -61,17 +69,22 @@ public class Crate extends AbstractTerrain {
     /** Type serializer. */
     public static final Serializer<Crate> SERIALIZER = new BaseSerializer<Crate>() {
         public Crate create(String[] args) {
-            return (args.length == 1) ?
-                new Crate(null) : new Crate(unescItem(args[1])); 
+            if (args.length == 1) {
+                return new Crate(null);
+            } else if (args.length == 2) {
+                return new Crate(unescItem(args[1]));
+            }
+            return new Crate(unescItem(args[1]), Integer.parseInt(args[2]));
         }
         public Crate example() {
             return new Crate(null);
         }
         public String store(Crate c) {
-            return (c.item == null) ? "Crate" : ("Crate|"+esc(c.item)); 
+            return (c.item == null) ? 
+                "Crate" : Util.format("Crate|{0}|{1}", esc(c.item), Integer.toString(c.count)); 
         }
         public String template(String type) {
-            return "Crate|{item}";
+            return "Crate|{item}|{count?}";
         }
         public String getTag() {
             return "Room Features";

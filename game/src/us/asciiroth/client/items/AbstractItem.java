@@ -50,7 +50,7 @@ public abstract class AbstractItem extends AbstractPiece implements Item {
     public AbstractItem(String name, int flags, Color color, Symbol symbol) {
         super(name, flags, color, symbol);
     }
-    public Item onFire() {
+    public Item onFire(Event event) {
         return null;
     }
     public void onDrop(Event event, Cell cell) {

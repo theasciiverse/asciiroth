@@ -4,6 +4,7 @@ import static us.asciiroth.client.core.Color.ORANGE;
 import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.YELLOW;
 import static us.asciiroth.client.core.Flags.AMMUNITION;
+import static us.asciiroth.client.core.Flags.NOT_EDITABLE;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -26,7 +27,7 @@ public class Fireball extends Grenade {
     
     /** Constructor. */
     public Fireball() {
-        super("Fireball", AMMUNITION, SYMBOLS[0]);
+        super("Fireball", AMMUNITION | NOT_EDITABLE, SYMBOLS[0]);
     }
     @Override
     public Symbol getSymbol() {
@@ -38,7 +39,7 @@ public class Fireball extends Grenade {
             return new Fireball();
         }
         public String getTag() {
-            return "Weapon";
+            return "Ammunition";
         }
     };
 }

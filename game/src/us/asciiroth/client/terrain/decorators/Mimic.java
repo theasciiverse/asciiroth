@@ -55,16 +55,6 @@ public class Mimic extends Decorator implements TerrainProxy {
     public Terrain proxy(Terrain terrain) {
         return new Mimic(terrain, this.terrain, color);
     }
-    /*
-    @Override
-    public boolean canEnter(Agent agent, Cell cell, Direction direction) {
-        return appearsAs.canEnter(agent, cell, direction);
-    }
-    @Override
-    public boolean canExit(Agent agent, Cell cell, Direction direction) {
-        return appearsAs.canExit(agent, cell, direction);
-    }
-    */
     @Override
     public Terrain getProxiedTerrain() {
         return appearsAs;

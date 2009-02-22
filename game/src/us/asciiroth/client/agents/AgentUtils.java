@@ -26,15 +26,17 @@ import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.core.Agent;
+import us.asciiroth.client.core.Bag;
 import us.asciiroth.client.core.Color;
 import us.asciiroth.client.core.Context;
 import us.asciiroth.client.core.Direction;
 import us.asciiroth.client.core.Effect;
 import us.asciiroth.client.core.Event;
-import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Player;
+import us.asciiroth.client.core.PlayerBag;
 import us.asciiroth.client.core.State;
+import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.terrain.TerrainUtils;
 
@@ -51,6 +53,19 @@ public class AgentUtils {
     // SFAICT, you never really get to the 3s.
     private static int[] LEFT_FIRST = new int[] {-1, 1, -2, 2, -3, 3};
     private static int[] RIGHT_FIRST = new int[] {1, -1, 2, -2, 3, -3};
+    
+    public static Item assessAmmo(Event event, Item weaponType, Item returnType) {
+        PlayerBag inv = event.getPlayer().getBag();
+        Bag.Entry<Item> weaponEntry = inv.findEntry(weaponType);
+        int ammoCount = weaponEntry.getAmmo();
+        if (ammoCount > 0) {
+            weaponEntry.changeAmmo(-1);
+            Events.get().fireInventoryChanged(inv);
+            return returnType;
+        }
+        Events.get().fireMessage(event.getBoard().getCurrentCell(), "Out of ammo");
+        return null;    
+    }
     
     /**
      * The player has done something that will change perception of the
@@ -223,12 +238,16 @@ public class AgentUtils {
         if (next == null) {
             return false;
         }
+        /* The problem with this is that it can change the board before
+         * any move has been decided. This isn't good. It's not been exhaustively 
+         * tested that canEnter/canExit account for the player in all circumstances.
         if (agent.is(PLAYER)) {
             Event e = Game.get().createEvent();
             from.getTerrain().onExit(e, (Player)agent, from, dir);
             next.getTerrain().onEnter(e, (Player)agent, next, dir);
             return (!e.isCancelled());
         }
+        */
         if (!from.getTerrain().canExit(agent, from, dir)) {
             return false;
         }

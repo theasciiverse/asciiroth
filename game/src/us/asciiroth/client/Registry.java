@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client;
 
-import static us.asciiroth.client.core.Flags.AMMUNITION;
 import static us.asciiroth.client.core.Flags.NOT_EDITABLE;
 
 import java.util.HashMap;
@@ -73,16 +72,25 @@ import us.asciiroth.client.effects.Fire;
 import us.asciiroth.client.effects.PoisonCloud;
 import us.asciiroth.client.effects.ResistancesCloud;
 import us.asciiroth.client.items.Agentray;
+import us.asciiroth.client.items.AmmoBow;
+import us.asciiroth.client.items.AmmoGun;
+import us.asciiroth.client.items.AmmoParalyzer;
+import us.asciiroth.client.items.AmmoSling;
+import us.asciiroth.client.items.Apple;
 import us.asciiroth.client.items.Arrow;
 import us.asciiroth.client.items.BlueRing;
 import us.asciiroth.client.items.Bomb;
 import us.asciiroth.client.items.Bone;
 import us.asciiroth.client.items.Bow;
+import us.asciiroth.client.items.Bread;
 import us.asciiroth.client.items.Bullet;
+import us.asciiroth.client.items.Campfire;
 import us.asciiroth.client.items.Chalice;
 import us.asciiroth.client.items.Chalk;
 import us.asciiroth.client.items.CopperPill;
 import us.asciiroth.client.items.Crowbar;
+import us.asciiroth.client.items.Crystal;
+import us.asciiroth.client.items.Dagger;
 import us.asciiroth.client.items.EuclideanShard;
 import us.asciiroth.client.items.Fireball;
 import us.asciiroth.client.items.Fish;
@@ -92,12 +100,15 @@ import us.asciiroth.client.items.GoldCoin;
 import us.asciiroth.client.items.GoldenHarp;
 import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.items.Gun;
+import us.asciiroth.client.items.Hammer;
 import us.asciiroth.client.items.Head;
 import us.asciiroth.client.items.Healer;
 import us.asciiroth.client.items.HelmOfTheAsciiroth;
 import us.asciiroth.client.items.KelpSmoothie;
 import us.asciiroth.client.items.Key;
+import us.asciiroth.client.items.Kiwi;
 import us.asciiroth.client.items.MirrorShield;
+import us.asciiroth.client.items.Mushroom;
 import us.asciiroth.client.items.Parabullet;
 import us.asciiroth.client.items.Paralyzer;
 import us.asciiroth.client.items.PeachElixir;
@@ -108,6 +119,8 @@ import us.asciiroth.client.items.RedRing;
 import us.asciiroth.client.items.Rock;
 import us.asciiroth.client.items.Scroll;
 import us.asciiroth.client.items.SilverAnkh;
+import us.asciiroth.client.items.Sling;
+import us.asciiroth.client.items.SlingRock;
 import us.asciiroth.client.items.Stoneray;
 import us.asciiroth.client.items.Sword;
 import us.asciiroth.client.items.TerminusEst;
@@ -116,6 +129,7 @@ import us.asciiroth.client.terrain.Altar;
 import us.asciiroth.client.terrain.BeeHive;
 import us.asciiroth.client.terrain.Boards;
 import us.asciiroth.client.terrain.Bookshelf;
+import us.asciiroth.client.terrain.Bridge;
 import us.asciiroth.client.terrain.BubblingLava;
 import us.asciiroth.client.terrain.Bushes;
 import us.asciiroth.client.terrain.CaveEntrance;
@@ -124,6 +138,7 @@ import us.asciiroth.client.terrain.Chest;
 import us.asciiroth.client.terrain.Cliff;
 import us.asciiroth.client.terrain.Cloud;
 import us.asciiroth.client.terrain.Crate;
+import us.asciiroth.client.terrain.Crevasse;
 import us.asciiroth.client.terrain.Dirt;
 import us.asciiroth.client.terrain.Door;
 import us.asciiroth.client.terrain.EmptyChest;
@@ -140,6 +155,7 @@ import us.asciiroth.client.terrain.ForceField;
 import us.asciiroth.client.terrain.Forest;
 import us.asciiroth.client.terrain.Fountain;
 import us.asciiroth.client.terrain.Gate;
+import us.asciiroth.client.terrain.Haystack;
 import us.asciiroth.client.terrain.HighRocks;
 import us.asciiroth.client.terrain.ImpassableCliffs;
 import us.asciiroth.client.terrain.KeySwitch;
@@ -149,10 +165,15 @@ import us.asciiroth.client.terrain.Mud;
 import us.asciiroth.client.terrain.Ocean;
 import us.asciiroth.client.terrain.Pier;
 import us.asciiroth.client.terrain.Pit;
+import us.asciiroth.client.terrain.PressurePlate;
+import us.asciiroth.client.terrain.Pylon;
+import us.asciiroth.client.terrain.PyramidWall;
+import us.asciiroth.client.terrain.Raft;
 import us.asciiroth.client.terrain.Reflector;
 import us.asciiroth.client.terrain.Rubble;
 import us.asciiroth.client.terrain.RustyGate;
 import us.asciiroth.client.terrain.Sand;
+import us.asciiroth.client.terrain.ShallowSwamp;
 import us.asciiroth.client.terrain.ShallowWater;
 import us.asciiroth.client.terrain.Shooter;
 import us.asciiroth.client.terrain.Sign;
@@ -160,14 +181,17 @@ import us.asciiroth.client.terrain.Sky;
 import us.asciiroth.client.terrain.StairsDown;
 import us.asciiroth.client.terrain.StairsUp;
 import us.asciiroth.client.terrain.Surf;
+import us.asciiroth.client.terrain.Swamp;
 import us.asciiroth.client.terrain.Switch;
 import us.asciiroth.client.terrain.Teleporter;
 import us.asciiroth.client.terrain.Throne;
+import us.asciiroth.client.terrain.TrashPile;
 import us.asciiroth.client.terrain.Turnstile;
 import us.asciiroth.client.terrain.Urn;
 import us.asciiroth.client.terrain.VendingMachine;
 import us.asciiroth.client.terrain.Wall;
 import us.asciiroth.client.terrain.Water;
+import us.asciiroth.client.terrain.Waterfall;
 import us.asciiroth.client.terrain.Weeds;
 import us.asciiroth.client.terrain.WishingWell;
 import us.asciiroth.client.terrain.WoodPiling;
@@ -330,12 +354,9 @@ public class Registry {
         for (Map.Entry<String, Serializer<?>> entry : sers.entrySet()) {
             String key = entry.getKey();
             Serializer<?> s = entry.getValue();
-            if ((s.example().is(AMMUNITION)) || 
-                (s.example().is(NOT_EDITABLE)) || 
-                (s.example() instanceof Effect)) {
+            if (s.example().is(NOT_EDITABLE) || s.example() instanceof Effect) {
                     continue; 
             }
-            
             Map<String, String> entries = map.get(s.getTag());
             if (entries == null) {
                 entries = new HashMap<String, String>();
@@ -361,17 +382,27 @@ public class Registry {
         /* --------------------------------------------------------------------- */
         /* ITEMS */
         /* --------------------------------------------------------------------- */
+        add(AmmoBow.class, AmmoBow.SERIALIZER);
+        add(AmmoGun.class, AmmoGun.SERIALIZER);
+        add(AmmoParalyzer.class, AmmoParalyzer.SERIALIZER);
+        add(AmmoSling.class, AmmoSling.SERIALIZER);
+        
         add(Agentray.class, Agentray.SERIALIZER);
+        add(Apple.class, Apple.SERIALIZER);
         add(Arrow.class, Arrow.SERIALIZER);
         add(BlueRing.class, BlueRing.SERIALIZER);
         add(Bomb.class, Bomb.SERIALIZER);
         add(Bone.class, Bone.SERIALIZER);
         add(Bow.class, Bow.SERIALIZER);
+        add(Bread.class, Bread.SERIALIZER);
+        add(Bridge.class, Bridge.SERIALIZER);
         add(Bullet.class, Bullet.SERIALIZER);
         add(Chalice.class, Chalice.SERIALIZER);
         add(Chalk.class, Chalk.SERIALIZER);
         add(CopperPill.class, CopperPill.SERIALIZER);
         add(Crowbar.class, Crowbar.SERIALIZER);
+        add(Crystal.class, Crystal.SERIALIZER);
+        add(Dagger.class, Dagger.SERIALIZER);
         add(EnergyCloud.class, EnergyCloud.SERIALIZER);
         add(EuclideanShard.class, EuclideanShard.SERIALIZER);
         add(Fireball.class, Fireball.SERIALIZER);
@@ -381,13 +412,16 @@ public class Registry {
         add(GoldenHarp.class, GoldenHarp.SERIALIZER);
         add(Grenade.class, Grenade.SERIALIZER);
         add(Gun.class, Gun.SERIALIZER);
+        add(Hammer.class, Hammer.SERIALIZER);
         add(Head.class, Head.SERIALIZER);
         add(Healer.class, Healer.SERIALIZER);
         add(HelmOfTheAsciiroth.class, HelmOfTheAsciiroth.SERIALIZER);
         add(KelpSmoothie.class, KelpSmoothie.SERIALIZER);
         add(GlassEye.class, GlassEye.SERIALIZER);
         add(Key.class, Key.SERIALIZER);
+        add(Kiwi.class, Kiwi.SERIALIZER);
         add(MirrorShield.class, MirrorShield.SERIALIZER);
+        add(Mushroom.class, Mushroom.SERIALIZER);
         add(Parabullet.class, Parabullet.SERIALIZER);
         add(Paralyzer.class, Paralyzer.SERIALIZER);
         add(PeachElixir.class, PeachElixir.SERIALIZER);
@@ -399,6 +433,8 @@ public class Registry {
         add(Rock.class, Rock.SERIALIZER);
         add(Scroll.class, Scroll.SERIALIZER);
         add(SilverAnkh.class, SilverAnkh.SERIALIZER);
+        add(Sling.class, Sling.SERIALIZER);
+        add(SlingRock.class, SlingRock.SERIALIZER);
         add(Stoneray.class, Stoneray.SERIALIZER);
         add(Sword.class, Sword.SERIALIZER);
         add(TerminusEst.class, TerminusEst.SERIALIZER);
@@ -416,6 +452,7 @@ public class Registry {
         add(Bookshelf.class, Bookshelf.SERIALIZER);
         add(BubblingLava.class, BubblingLava.SERIALIZER);
         add(Bushes.class, Bushes.SERIALIZER);
+        add(Campfire.class, Campfire.SERIALIZER);
         add(CaveEntrance.class, CaveEntrance.SERIALIZER);
         add(ChalkedFloor.class, ChalkedFloor.SERIALIZER);
         add(Chest.class, Chest.SERIALIZER);
@@ -423,6 +460,7 @@ public class Registry {
         add(Cloud.class, Cloud.SERIALIZER);
         add(ColorRelay.class, ColorRelay.SERIALIZER);
         add(Crate.class, Crate.SERIALIZER);
+        add(Crevasse.class, Crevasse.SERIALIZER);
         add(Dirt.class, Dirt.SERIALIZER);
         add(Door.class, Door.SERIALIZER);
         add(DualTerrain.class, DualTerrain.SERIALIZER);
@@ -444,6 +482,7 @@ public class Registry {
         add(Forest.class, Forest.SERIALIZER);
         add(Gate.class, Gate.SERIALIZER);
         add(Grass.class, Grass.SERIALIZER);
+        add(Haystack.class, Haystack.SERIALIZER);
         add(HighRocks.class, HighRocks.SERIALIZER);
         add(ImpassableCliffs.class, ImpassableCliffs.SERIALIZER);
         add(KeySwitch.class, KeySwitch.SERIALIZER);
@@ -454,11 +493,15 @@ public class Registry {
         add(Ocean.class, Ocean.SERIALIZER);
         add(Pier.class, Pier.SERIALIZER);
         add(Pit.class, Pit.SERIALIZER);
+        add(PressurePlate.class, PressurePlate.SERIALIZER);
+        add(Pylon.class, Pylon.SERIALIZER);
+        add(PyramidWall.class, PyramidWall.SERIALIZER);
         add(Reflector.class, Reflector.SERIALIZER);
         add(Rubble.class, Rubble.SERIALIZER);
         add(RustyGate.class, RustyGate.SERIALIZER);
         add(Sand.class, Sand.SERIALIZER);
         add(Scrub.class, Scrub.SERIALIZER);
+        add(ShallowSwamp.class, ShallowSwamp.SERIALIZER);
         add(ShallowWater.class, ShallowWater.SERIALIZER);
         add(Shooter.class, Shooter.SERIALIZER);
         add(Sign.class, Sign.SERIALIZER);
@@ -466,11 +509,14 @@ public class Registry {
         add(StairsDown.class, StairsDown.SERIALIZER);
         add(StairsUp.class, StairsUp.SERIALIZER);
         add(Surf.class, Surf.SERIALIZER);
+        add(Swamp.class, Swamp.SERIALIZER);
         add(Switch.class, Switch.SERIALIZER);
         add(Teleporter.class, Teleporter.SERIALIZER);
+        add(TrashPile.class, TrashPile.SERIALIZER);
         add(PitTrap.class, PitTrap.SERIALIZER);
         add(EnergyTrapContainer.class, EnergyTrapContainer.SERIALIZER);
         add(PoisonTrapContainer.class, PoisonTrapContainer.SERIALIZER);
+        add(Raft.class, Raft.SERIALIZER);
         add(ResistancesCloud.class, ResistancesCloud.SERIALIZER);
         add(ResistancesTrapContainer.class, ResistancesTrapContainer.SERIALIZER);
         add(Throne.class, Throne.SERIALIZER);
@@ -482,6 +528,7 @@ public class Registry {
         add(VendingMachine.class, VendingMachine.SERIALIZER);
         add(Wall.class, Wall.SERIALIZER);
         add(Water.class, Water.SERIALIZER);
+        add(Waterfall.class, Waterfall.SERIALIZER);
         add(Weeds.class, Weeds.SERIALIZER);
         add(WishingWell.class, WishingWell.SERIALIZER);
         add(WoodPiling.class, WoodPiling.SERIALIZER);

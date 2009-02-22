@@ -136,7 +136,7 @@ public class Bag<T extends Piece> {
     public int size() {
         return entries.size();
     }
-    private Entry<T> findEntry(T piece) {
+    public Entry<T> findEntry(T piece) {
         for (int i=0, len = entries.size(); i < len; ++i) {
             Entry<T> entry = (Entry<T>)entries.get(i);
             if (entry.getPiece() == piece) {
@@ -157,6 +157,7 @@ public class Bag<T extends Piece> {
     public static class Entry<T extends Piece> {
         private T piece;
         private int count;
+        private int ammo;
         
         /** Constructor.
          * 
@@ -169,6 +170,8 @@ public class Bag<T extends Piece> {
             this.piece = piece;
             this.count = 1;
         }
+        public int getAmmo() { return ammo; }
+        public void changeAmmo(int delta) { ammo += delta; }
         /**
          * Get the item.
          * @return      the item.

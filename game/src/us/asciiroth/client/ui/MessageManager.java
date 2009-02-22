@@ -15,6 +15,8 @@
  */
 package us.asciiroth.client.ui;
 
+import static us.asciiroth.client.core.Flags.HIDES_ITEMS;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -123,10 +125,12 @@ public class MessageManager extends Timer implements GameListener, MessageListen
         Cell current = hasBoard.getBoard().getCurrentCell();
         if (!current.isBagEmpty()) {
             StringBuilder sb = new StringBuilder();
-            if (current.getBag().size() > 10) {
+            if (current.getTerrain().is(HIDES_ITEMS)){
+                sb.append("Some items are hidden here...");
+            } else if (current.getBag().size() > 10) { 
                 sb.append("Use 'r' to rotate items in list");
             } else {
-                sb.append("Use 'p' or # to pick up item");    
+                sb.append("Use 'p' or # to pick up item");
             }
             int len = (current.getBag().size() <= 10) ? current.getBag().size() : 10;
             for (int i=0; i < len; i++) {

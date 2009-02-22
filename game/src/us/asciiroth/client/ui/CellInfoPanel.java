@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.ui;
 
+import static us.asciiroth.client.core.Flags.HIDES_ITEMS;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Item;
@@ -100,7 +101,7 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
             sb.append("<br/>");
             sb.append(Util.renderSymbolAndLabel(false, cell.getAgent(), 1));
         }
-        if (!cell.getBag().isEmpty()) {
+        if (!cell.getBag().isEmpty() && cell.getTerrain().not(HIDES_ITEMS)) {
             Item item = cell.getBag().last();
             int count = cell.getBag().getCount(item); 
             sb.append("<br/>");

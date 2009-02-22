@@ -50,7 +50,13 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
         super(name, flags, color, symbol);
     }
     
-    public boolean canEnter(Agent agent, Cell cell, Direction direction) {
+    public boolean canEnter(Agent agent, Cell cell, Direction dir) {
+        if (cell.getTerrain().is(AQUATIC)) {
+            Cell from = cell.getAdjacentCell(dir.getReverseDirection());
+            if (from.getTerrain() instanceof Raft) {
+                return true;
+            }
+        }
         return (
              is(TRAVERSABLE) ||
             (is(PENETRABLE) && agent.is(FLIER)) ||     
@@ -68,6 +74,10 @@ public abstract class AbstractTerrain extends AbstractPiece implements Terrain {
     }
     public void onDrop(Event event, Cell itemLoc, Item item) {
         if (itemLoc.getTerrain().is(ETHEREAL) && !(item instanceof Grenade)) {
+            event.cancel();
+        } else if (itemLoc.getAgent() != null && itemLoc.getAgent().is(ETHEREAL)) {
+            // It's easiest to model the campfire as an agent... but it should
+            // also prevent things from landing there.
             event.cancel();
         }
     }

@@ -16,12 +16,14 @@
 package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Color.NEARBLACK;
-import static us.asciiroth.client.core.Color.SILVER;
+import static us.asciiroth.client.core.Color.WHITE;
+import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
+import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -30,16 +32,19 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  * A rock. It is a weapon, but more useful as a throwable. 
  *
  */
-public class Rock extends AbstractItem {
+public class Rock extends AbstractItem implements ProvidesAmmo {
 
     /** Constructor. */
     public Rock() {
-        super("Rock", 0, new Symbol("&bull;", SILVER, null, NEARBLACK, null));
+        super("Rock", 0, new Symbol("&bull;", WHITE, null, NEARBLACK, null));
     }
 
     @Override
     public void onHit(Event event, Cell cell, Agent agent) {
         Game.get().damage(cell, agent, CombatStats.ROCK_DAMAGE);
+    }
+    public Item providesAmmoFor() {
+        return (Item)Registry.get().getPiece(AmmoSling.class);
     }
     /** Type serializer. */
     public static final Serializer<Rock> SERIALIZER = new TypeOnlySerializer<Rock>() {
@@ -47,7 +52,7 @@ public class Rock extends AbstractItem {
             return new Rock();
         }
         public String getTag() {
-            return "Mundane Items";
+            return "Ammunition";
         }
     };
 }

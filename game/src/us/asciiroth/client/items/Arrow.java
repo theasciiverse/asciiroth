@@ -15,13 +15,15 @@
  */
 package us.asciiroth.client.items;
 
-import static us.asciiroth.client.core.Flags.AMMUNITION;
 import static us.asciiroth.client.core.Color.SADDLEBROWN;
+import static us.asciiroth.client.core.Flags.AMMUNITION;
+import us.asciiroth.client.Registry;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.CombatStats;
 import us.asciiroth.client.core.Event;
 import us.asciiroth.client.core.Game;
+import us.asciiroth.client.core.Item;
 import us.asciiroth.client.core.Serializer;
 import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TypeOnlySerializer;
@@ -29,7 +31,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 /**
  * An arrow.
  */
-public class Arrow extends AbstractItem {
+public class Arrow extends AbstractItem implements ProvidesAmmo {
 
     /** Constructor. */
     Arrow() {
@@ -38,6 +40,9 @@ public class Arrow extends AbstractItem {
     @Override
     public void onHit(Event event, Cell agentLoc, Agent agent) {
         Game.get().damage(agentLoc, agent, CombatStats.ARROW_DAMAGE);
+    }
+    public Item providesAmmoFor() {
+        return (Item)Registry.get().getPiece(AmmoBow.class);
     }
     /** Type serializer. */
     public static final Serializer<Arrow> SERIALIZER = new TypeOnlySerializer<Arrow>() {

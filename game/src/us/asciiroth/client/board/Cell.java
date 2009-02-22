@@ -15,6 +15,7 @@
  */
 package us.asciiroth.client.board;
 
+import static us.asciiroth.client.core.Flags.HIDES_ITEMS;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
 import static us.asciiroth.client.core.Flags.PLAYER;
 
@@ -399,6 +400,7 @@ public class Cell {
      * @param item      the item in the container (can be null)
      * @param c         the class of terrain being opened (Chest or Crate)
      */
+    /*
     public void openContainer(final String string, final Item item, Class<?> c) {
         // First we show the opening effect, then under it we immediately change 
         // the terrain so the crate cannot be triggered multiple times. The 
@@ -417,7 +419,35 @@ public class Cell {
         }));
         setTerrain((Terrain)Registry.get().getPiece(c));
     }
+    */
 
+    /**
+     * Animation and related behavior for opening a crate or chest.
+     * @param string    the name of the container
+     * @param item      the item in the container (can be null)
+     * @param count     the number of items in the container
+     * @param c         the class of terrain being opened (Chest or Crate)
+     */
+    public void openContainer(final String string, final Item item, final int count, Class<?> c) {
+        // First we show the opening effect, then under it we immediately change 
+        // the terrain so the crate cannot be triggered multiple times. The 
+        // rubble terrain keeps the player out until the animation is done. 
+        // Then the item and a message are shown.
+        final Cell that = this;
+        getEffects().add(new Open(new Command() {
+            public void execute() {
+                if (item != null) {
+                    for (int i=0; i < count; i++) {
+                        getBag().add(item);    
+                    }
+                } else {
+                    Events.get().fireMessage(that, "The "+string+" is empty"); 
+                }
+            }
+        }));
+        setTerrain((Terrain)Registry.get().getPiece(c));
+    }
+    
     public void explosion(final Player player) {
         final Fire fire = (Fire)Registry.get().getPiece(Fire.class);
         getAdjacentCells(new CellFilter() {
@@ -476,11 +506,14 @@ public class Cell {
             // It's the instanceof tests that won't work without getApparentTerrain().
             sym.addSymbol(getTerrain().getSymbol(), outside);
         }
-        if (piece instanceof Item) {
-            sym.addSymbol(symbol, outside);
-        } else {
-            Item item = (!isBagEmpty()) ? getBag().last() : null;
-            sym.addPiece(item, outside);
+        // Some terrains (e.g. hay) will hide anything that is on them.
+        if (getTerrain().not(HIDES_ITEMS)) {
+            if (piece instanceof Item) {
+                sym.addSymbol(symbol, outside);
+            } else {
+                Item item = (!isBagEmpty()) ? getBag().last() : null;
+                sym.addPiece(item, outside);
+            }
         }
         
         Effect effect = (!hasNoEffects()) ? getEffects().last() : null;

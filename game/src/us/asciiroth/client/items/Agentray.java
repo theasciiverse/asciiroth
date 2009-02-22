@@ -16,6 +16,7 @@
 package us.asciiroth.client.items;
 
 import static us.asciiroth.client.core.Flags.AMMUNITION;
+import static us.asciiroth.client.core.Flags.NOT_EDITABLE;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Agent;
 import us.asciiroth.client.core.Event;
@@ -33,7 +34,7 @@ public class Agentray extends AbstractItem {
     
     /** Constructor. */
     public Agentray(Agent agent) {
-        super("Agentray", AMMUNITION, new Symbol("&deg;", 
+        super("Agentray", AMMUNITION | NOT_EDITABLE, new Symbol("&deg;", 
             agent.getSymbol().getColor(false), null, agent.getSymbol().getColor(true), null));
         this.agent = agent;
     }

@@ -36,6 +36,7 @@ import us.asciiroth.client.board.CellVisitor;
 import us.asciiroth.client.effects.Hit;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
+import us.asciiroth.client.items.Grenade;
 import us.asciiroth.client.store.Store;
 import us.asciiroth.client.store.StoreLoadCallback;
 import us.asciiroth.client.terrain.CaveEntrance;
@@ -370,12 +371,17 @@ public class Game implements HasBoard {
     /* --------------------------------------------------------------------- */
     
     public void fireWeapon(Direction dir) {
+        Event event = createEvent();
         Item item = player.getBag().getSelected();
-        Item ammo = item.onFire();
-        if (ammo != null) {
-            Event event = createEvent();
-            Cell current = board.getCurrentCell();
-            shoot(event, current, player, ammo, dir);
+        // It's really common to want to fire a grenade...
+        if (item instanceof Grenade) {
+            throwItem(dir);
+        } else {
+            Item ammo = item.onFire(event);
+            if (ammo != null) {
+                Cell current = board.getCurrentCell();
+                shoot(event, current, player, ammo, dir);
+            }
         }
     }
     
@@ -411,10 +417,15 @@ public class Game implements HasBoard {
     public void throwItem(Direction direction) {
         Event event = createEvent();
         Item item = player.getBag().getSelected();
+        Cell current = board.getCurrentCell();
         if (item == PlayerBag.EMPTY_HANDED) {
             return;
+        } else if (item.is(AMMUNITION)) {
+            // It would disappear... it's ammo. And that's wierd. So let's just 
+            // not allow the player to throw it.
+            Events.get().fireMessage(current, "Uh, you don't throw ammo, you use it with a weapon...");
+            return;
         }
-        Cell current = board.getCurrentCell();
         InFlightItem flier = new InFlightItem(item, direction, player);
         current.getTerrain().onFlyOver(event, current, flier);
         if (event.isCancelled()) {
@@ -501,8 +512,7 @@ public class Game implements HasBoard {
     }
     
     public void moveVertical() {
-        // TODO: onVertical event...
-        Terrain current = board.getCurrentCell().getTerrain();
+        Terrain current = board.getCurrentCell().getApparentTerrain();
         if (current instanceof StairsUp) {
             move(Direction.UP);
         } else if (current instanceof StairsDown) {

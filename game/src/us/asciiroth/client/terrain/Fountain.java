@@ -57,7 +57,7 @@ public class Fountain extends AbstractTerrain implements Animated {
             return new Fountain();
         }
         public String getTag() {
-            return "Water Terrain";
+            return "Outside Terrain";
         }
     };
 }

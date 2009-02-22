@@ -36,9 +36,10 @@ public interface Item extends Piece {
     /**
      * If this item can fire any kind of projectile, it should return it 
      * when this method is executed.  
+     * @param event
      * @return  an item that is the ammunition for this item when fired.
      */
-    public Item onFire();
+    public Item onFire(Event event);
     
     /**
      * Item has touched an agent either as a result of being thrown against the 

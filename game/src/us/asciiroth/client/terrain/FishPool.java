@@ -159,7 +159,7 @@ public class FishPool extends AbstractTerrain implements Animated {
             return "FishPool|{terrain}|{state}";
         }
         public String getTag() {
-            return "Water Terrain";
+            return "Outside Terrain";
         }
     };
 }
