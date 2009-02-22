@@ -1,4 +1,4 @@
-package us.asciiroth.client.items;
+package us.asciiroth.client.agents;
 
 import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.ORANGE;
@@ -6,7 +6,6 @@ import static us.asciiroth.client.core.Color.RED;
 import static us.asciiroth.client.core.Color.YELLOW;
 import static us.asciiroth.client.core.Flags.ETHEREAL;
 import static us.asciiroth.client.core.Flags.PENETRABLE;
-import us.asciiroth.client.agents.AbstractAgent;
 import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.Animated;
 import us.asciiroth.client.core.CombatStats;

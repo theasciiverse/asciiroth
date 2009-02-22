@@ -22,6 +22,7 @@ import java.util.Map;
 
 import us.asciiroth.client.agents.Asciiroth;
 import us.asciiroth.client.agents.Boulder;
+import us.asciiroth.client.agents.Campfire;
 import us.asciiroth.client.agents.Cephalid;
 import us.asciiroth.client.agents.Corvid;
 import us.asciiroth.client.agents.Farthapod;
@@ -84,7 +85,6 @@ import us.asciiroth.client.items.Bone;
 import us.asciiroth.client.items.Bow;
 import us.asciiroth.client.items.Bread;
 import us.asciiroth.client.items.Bullet;
-import us.asciiroth.client.items.Campfire;
 import us.asciiroth.client.items.Chalice;
 import us.asciiroth.client.items.Chalk;
 import us.asciiroth.client.items.CopperPill;
