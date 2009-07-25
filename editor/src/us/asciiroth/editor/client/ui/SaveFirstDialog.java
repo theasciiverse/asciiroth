@@ -20,10 +20,10 @@ import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.ui.MousyButton;
 import us.asciiroth.editor.client.Editor;
 
+import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.event.dom.client.ClickHandler;
 import com.google.gwt.user.client.Command;
-import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.Label;
-import com.google.gwt.user.client.ui.Widget;
 
 public class SaveFirstDialog extends CenteredPopupPanel {
 
@@ -34,20 +34,20 @@ public class SaveFirstDialog extends CenteredPopupPanel {
         addComponent(new Label(prompt));
         
         saveButton = new MousyButton("6em", "Save");
-        saveButton.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
+        saveButton.addClickHandler(new ClickHandler() {
+        	public void onClick(ClickEvent event) {
                 Editor.get().saveBoard(command);
                 DialogManager.get().pop();
-            }
+        	}
         });
         addButton(saveButton);
         
         MousyButton cancelButton = new MousyButton("6em", "Continue");
-        cancelButton.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
+        cancelButton.addClickHandler(new ClickHandler() {
+        	public void onClick(ClickEvent event) {
                 command.execute();
                 DialogManager.get().pop();
-            }
+        	}
         });
         addButton(cancelButton);
     }

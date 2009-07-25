@@ -23,11 +23,11 @@ import us.asciiroth.client.ui.Log;
 import us.asciiroth.client.ui.MousyButton;
 import us.asciiroth.editor.client.Editor;
 
-import com.google.gwt.user.client.ui.ClickListener;
+import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.event.dom.client.ClickHandler;
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.RadioButton;
 import com.google.gwt.user.client.ui.TextBox;
-import com.google.gwt.user.client.ui.Widget;
 
 public class MetadataDialog extends CenteredPopupPanel {
     
@@ -94,11 +94,11 @@ public class MetadataDialog extends CenteredPopupPanel {
         fs.add("Description", description);
         addComponent(fs);
         
-        addButton(new MousyButton("5em", "OK", new ClickListener() {
-            public void onClick(Widget sender) {
+        addButton(new MousyButton("5em", "OK", new ClickHandler() {
+            public void onClick(ClickEvent event) {
                 Editor.get().setDirty(true);
                 Board board = Editor.get().getBoard();
-                board.setOutside(outside.isChecked());
+                board.setOutside( outside.getValue().booleanValue() );
                 board.setStartXY(parseInt(startX.getText()), parseInt(startY.getText()));
                 board.setAdjacentBoard(Direction.NORTH.getName(), stripJsExt(north));
                 board.setAdjacentBoard(Direction.SOUTH.getName(), stripJsExt(south));
@@ -114,7 +114,7 @@ public class MetadataDialog extends CenteredPopupPanel {
                 DialogManager.get().pop();
             }
         }));
-        addButton(new MousyButton("5em", "Cancel", DialogManager.POP_LISTENER));
+        addButton(new MousyButton("5em", "Cancel", DialogManager.POP_HANDLER));
     }
     private String stripJsExt(TextBox field) {
         String value = field.getText();
@@ -135,8 +135,8 @@ public class MetadataDialog extends CenteredPopupPanel {
     @Override
     public void center() {
         Board board = Editor.get().getBoard();
-        outside.setChecked(board.isOutside());
-        notOutside.setChecked(!board.isOutside());
+        outside.setValue( Boolean.valueOf(board.isOutside()) );
+        notOutside.setValue( !Boolean.valueOf(board.isOutside()) );
         startX.setText(Integer.toString(board.getStartX()));
         startY.setText(Integer.toString(board.getStartY()));
         north.setText(board.getAdjacentBoard(Direction.NORTH));

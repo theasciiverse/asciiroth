@@ -19,12 +19,12 @@ import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.ui.HTMLDialog;
 import us.asciiroth.editor.client.Editor;
 
+import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.event.dom.client.ClickHandler;
 import com.google.gwt.user.client.ui.Button;
-import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.HorizontalPanel;
 import com.google.gwt.user.client.ui.PopupPanel;
 import com.google.gwt.user.client.ui.RootPanel;
-import com.google.gwt.user.client.ui.Widget;
 
 public class ApplicationBar extends HorizontalPanel {
 
@@ -43,8 +43,8 @@ public class ApplicationBar extends HorizontalPanel {
     private void createBar() {
         final Button adjMapButton = new Button("<img src='icons/arrow_out.png'/>");
         adjMapButton.setTitle("Navigate to adjacent map");
-        adjMapButton.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
+        adjMapButton.addClickHandler(new ClickHandler() {
+			public void onClick(ClickEvent event) {
                 if (adjMapDialog == null) {
                     adjMapDialog = new AdjacentMapDialog();
                 }
@@ -55,86 +55,86 @@ public class ApplicationBar extends HorizontalPanel {
                         adjMapDialog.setPopupPosition(left, top);
                     }
                 });
-            }
+			}
         });
         add(adjMapButton);
         
         Button button = new Button("<img src='icons/table_edit.png'/>");
         button.setTitle("Edit map metadata");
-        button.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
-                Editor.get().showMetadataDialog();
-            }
+        button.addClickHandler(new ClickHandler() {
+			public void onClick(ClickEvent event) {
+				Editor.get().showMetadataDialog();
+			}
         });
         add(button);
         
         button = new Button("<img src='icons/add.png'/>");
         button.setTitle("New map");
-        button.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
-                Editor.get().newBoard();
-            }
+        button.addClickHandler(new ClickHandler() {
+			public void onClick(ClickEvent event) {
+				Editor.get().newBoard();
+			}
         });
         add(button);
         
         button = new Button("<img src='icons/folder.png'/>");
         button.setTitle("Load map");
-        button.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
-                Editor.get().loadBoard(null);
-            }
+        button.addClickHandler(new ClickHandler() {
+			public void onClick(ClickEvent event) {
+				Editor.get().loadBoard(null);
+			}
         });
         add(button);
         
         button = new Button("<img src='icons/disk.png'/>");
         button.setTitle("Save map");
-        button.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
-                Editor.get().saveBoard(null);
-            }
+        button.addClickHandler(new ClickHandler() {
+			public void onClick(ClickEvent event) {
+				Editor.get().saveBoard(null);
+			}
         });
         add(button);
         
         button = new Button("<img src='icons/disk_multiple.png'/>");
         button.setTitle("Save map as");
-        button.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
-                Editor.get().saveBoardAs();
-            }
+        button.addClickHandler(new ClickHandler() {
+			public void onClick(ClickEvent event) {
+				Editor.get().saveBoardAs();
+			}
         });
         add(button);
         
         // if (Editor.get().getProfile().isAirProvided()) {
             button = new Button("<img src='icons/control_play_blue.png'/>");
             button.setTitle("Play map");
-            button.addClickListener(new ClickListener() {
-                public void onClick(Widget sender) {
-                    Editor.get().testBoard();
-                }
+            button.addClickHandler(new ClickHandler() {
+            	public void onClick(ClickEvent event) {
+            		Editor.get().testBoard();
+            	}
             });
             add(button);
         // }
         
         button = new Button("<img src='icons/style_add.png'/>");
         button.setTitle("Make up name");
-        button.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
-                Editor.get().makeUpName();
-            }
+        button.addClickHandler(new ClickHandler() {
+        	public void onClick(ClickEvent event) {
+        		Editor.get().makeUpName();
+        	}
         });
         add(button);
         
         button = new Button("<img src='icons/help.png'/>");
         button.setTitle("Editor Help");
-        button.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
+        button.addClickHandler(new ClickHandler() {
+        	public void onClick(ClickEvent event) {
                 if (help == null) {
                     help = new HTMLDialog();
                     help.setWidth("400px");
                 }
                 help.setHTML("editor-help.html");
                 DialogManager.get().push(help);
-            }
+        	}
         });
         add(button);
     }

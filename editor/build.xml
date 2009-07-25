@@ -36,7 +36,7 @@
             <fileset dir="../game/dist/air/us.asciiroth.Launch"/>
         </copy>
     </target>
-	
+    
     <target name="stamp">
         <stamp-output air-descriptor="dist/asciiroth-editor"/>
     </target>
@@ -47,8 +47,8 @@
             <fileset dir="site"/>
         </copy>
         
-    	<!-- Delete the un-AIR'ed versions before copying over. -->
-    	<delete dir="dist/editor"/>
+        <!-- Delete the un-AIR'ed versions before copying over. -->
+        <delete dir="dist/editor"/>
         
         <!-- Now copy the editor code into the site dist. -->
         <copy todir="../game/dist">

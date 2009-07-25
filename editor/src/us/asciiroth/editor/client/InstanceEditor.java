@@ -23,9 +23,13 @@ import us.asciiroth.client.core.Symbol;
 import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.editor.client.ui.InstancePalette;
 
-import com.google.gwt.user.client.ui.ClickListener;
+import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.event.dom.client.ClickHandler;
+import com.google.gwt.event.dom.client.FocusEvent;
+import com.google.gwt.event.dom.client.FocusHandler;
+import com.google.gwt.event.dom.client.KeyUpEvent;
+import com.google.gwt.event.dom.client.KeyUpHandler;
 import com.google.gwt.user.client.ui.Composite;
-import com.google.gwt.user.client.ui.FocusListener;
 import com.google.gwt.user.client.ui.FocusPanel;
 import com.google.gwt.user.client.ui.Grid;
 import com.google.gwt.user.client.ui.HTML;
@@ -33,15 +37,13 @@ import com.google.gwt.user.client.ui.HasHorizontalAlignment;
 import com.google.gwt.user.client.ui.HorizontalPanel;
 import com.google.gwt.user.client.ui.Hyperlink;
 import com.google.gwt.user.client.ui.Image;
-import com.google.gwt.user.client.ui.KeyboardListener;
 import com.google.gwt.user.client.ui.TextArea;
-import com.google.gwt.user.client.ui.Widget;
 
 /**
  * An editor associated to a piece instance on the board, or available for addition to the board.
  *
  */
-public class InstanceEditor extends Composite implements ClickListener, FocusListener, KeyboardListener {
+public class InstanceEditor extends Composite implements ClickHandler, FocusHandler, KeyUpHandler {
 
     private static final String EMPTY = "<div style='font-family: monospace'>&#160;</div>";
     
@@ -71,7 +73,7 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
         this.template = template;
         panel = new FocusPanel();
         panel.setStyleName("n-instanceEditor");
-        panel.addClickListener(this);
+        panel.addClickHandler(this);
         createPanelContents(template);
         update();
         initWidget(panel);
@@ -115,19 +117,19 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
         field.setWidth("400px");
         field.setVisibleLines(1);
         field.setText(template);
-        field.addFocusListener(this);
-        field.addKeyboardListener(this);
+        field.addFocusHandler(this);
+        field.addKeyUpHandler(this);
         // hpanel.add(field);
         grid.setWidget(0, 3, field);
         
         final InstanceEditor that = this;
         Hyperlink hyperlink = new Hyperlink("Remove", "remove");
-        hyperlink.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
+        hyperlink.addClickHandler(new ClickHandler() {
+        	public void onClick(ClickEvent event) {
                 BoardEditor boardEditor = Editor.get().getBoardEditor();
                 boardEditor.removePiece(piece);
                 Editor.get().getInstancePalette().remove(that);
-            }
+        	}
         });
         // hpanel.add(hyperlink);
         grid.setWidget(0, 4, hyperlink);
@@ -197,23 +199,16 @@ public class InstanceEditor extends Composite implements ClickListener, FocusLis
     public void setLastPaintedPiece() {
         this.lastPainted = piece;
     }
-    public void onClick(Widget sender) {
+    public void onClick(ClickEvent event) {
         palette.setSelectedEditor(this);
         field.setFocus(true);
     }
-    public void onFocus(Widget sender) {
+    public void onFocus(FocusEvent event) {
         palette.setSelectedEditor(this);
         field.setFocus(true);
         adjustHeight();
     }
-    public void onLostFocus(Widget sender) {
-        // field.setHeight("20px");
-    }
-    public void onKeyDown(Widget sender, char keyCode, int modifiers) {
-    }
-    public void onKeyPress(Widget sender, char keyCode, int modifiers) {
-    }
-    public void onKeyUp(Widget sender, char keyCode, int modifiers) {
+    public void onKeyUp(KeyUpEvent event) {
         update();
     }
     

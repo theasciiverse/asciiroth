@@ -17,12 +17,12 @@ package us.asciiroth.editor.client.ui;
 
 import us.asciiroth.client.ui.AttributesPalette;
 
-import com.google.gwt.user.client.ui.ClickListener;
+import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.event.dom.client.ClickHandler;
 import com.google.gwt.user.client.ui.HorizontalPanel;
 import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.RadioButton;
 import com.google.gwt.user.client.ui.RootPanel;
-import com.google.gwt.user.client.ui.Widget;
 
 public class BrushPalette extends AttributesPalette {
 
@@ -53,11 +53,11 @@ public class BrushPalette extends AttributesPalette {
         final int s = Integer.parseInt(size);
         RadioButton radio = new RadioButton("brushSize");
         radio.setText(size);
-        radio.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) { brushSize = s; }
+        radio.addClickHandler(new ClickHandler() {
+            public void onClick(ClickEvent event) { brushSize = s; }
         });
         if ("1".equals(size)) {
-            radio.setChecked(true);
+        	radio.setValue(Boolean.TRUE);
             brushSize = 1;
         }
         hp.add(radio);

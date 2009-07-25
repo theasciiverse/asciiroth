@@ -28,12 +28,12 @@ import us.asciiroth.client.ui.CenteredPopupPanel;
 import us.asciiroth.client.ui.DialogManager;
 import us.asciiroth.client.ui.MousyButton;
 
-import com.google.gwt.user.client.ui.ClickListener;
+import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.event.dom.client.ClickHandler;
 import com.google.gwt.user.client.ui.FlexTable;
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.HTML;
 import com.google.gwt.user.client.ui.Hyperlink;
-import com.google.gwt.user.client.ui.Widget;
 
 public class CellEditor extends CenteredPopupPanel {
 
@@ -60,13 +60,13 @@ public class CellEditor extends CenteredPopupPanel {
         addCellCommands(panel, cell);
         addComponent(panel);
         
-        addButton(new MousyButton("5em", "Close", DialogManager.POP_LISTENER));
+        addButton(new MousyButton("5em", "Close", DialogManager.POP_HANDLER));
     }
     
     private void addCellCommands(final FlowPanel panel, final Cell cell) {
         Hyperlink startHere = new Hyperlink("Start Player Here", "starthere");
-        startHere.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
+        startHere.addClickHandler(new ClickHandler() {
+            public void onClick(ClickEvent event) {
                 Editor.get().setDirty(true);
                 Board board = Editor.get().getBoard();
                 board.setStartXY(cell.getX(), cell.getY());
@@ -101,8 +101,8 @@ public class CellEditor extends CenteredPopupPanel {
         Hyperlink def = null;
         if (piece instanceof Terrain) {
             def = new Hyperlink("Default", "def");
-            def.addClickListener(new ClickListener() {
-                public void onClick(Widget sender) {
+            def.addClickHandler(new ClickHandler() {
+                public void onClick(ClickEvent event) {
                     Editor.get().setDirty(true);
                     cell.setTerrain(Editor.get().getBoardEditor().getDefaultTerrain(), true);
                     renderCell(cell);
@@ -111,8 +111,8 @@ public class CellEditor extends CenteredPopupPanel {
             panel.add(def);
         } else if (piece instanceof Item) {
             def = new Hyperlink("Add", "add");
-            def.addClickListener(new ClickListener() {
-                public void onClick(Widget sender) {
+            def.addClickHandler(new ClickHandler() {
+                public void onClick(ClickEvent event) {
                     Editor.get().setDirty(true);
                     cell.getBag().add((Item)piece);
                     renderCell(cell);
@@ -121,8 +121,8 @@ public class CellEditor extends CenteredPopupPanel {
             panel.add(def);
             panel.add(new HTML(" &bull; "));
             def = new Hyperlink("Remove", "remove");
-            def.addClickListener(new ClickListener() {
-                public void onClick(Widget sender) {
+            def.addClickHandler(new ClickHandler() {
+                public void onClick(ClickEvent event) {
                     Editor.get().setDirty(true);
                     cell.getBag().remove((Item)piece);
                     renderCell(cell);
@@ -131,8 +131,8 @@ public class CellEditor extends CenteredPopupPanel {
             panel.add(def);
         } else if (piece instanceof Agent) {
             def = new Hyperlink("Remove", "remove");
-            def.addClickListener(new ClickListener() {
-                public void onClick(Widget sender) {
+            def.addClickHandler(new ClickHandler() {
+                public void onClick(ClickEvent event) {
                     Editor.get().setDirty(true);
                     cell.removeAgent((Agent)piece);
                     renderCell(cell);
@@ -142,8 +142,8 @@ public class CellEditor extends CenteredPopupPanel {
         }
         panel.add(new HTML(" &bull; "));
         def = new Hyperlink("Select", "select");
-        def.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
+        def.addClickHandler(new ClickHandler() {
+            public void onClick(ClickEvent event) {
                 Editor.get().getInstancePalette().selectPiece(piece);
                 Editor.get().setDirty(true);
                 DialogManager.get().pop();

@@ -29,7 +29,8 @@ import us.asciiroth.client.core.TerrainProxy;
 import us.asciiroth.client.ui.Palette;
 import us.asciiroth.editor.client.Editor;
 
-import com.google.gwt.user.client.ui.ClickListener;
+import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.event.dom.client.ClickHandler;
 import com.google.gwt.user.client.ui.DisclosurePanel;
 import com.google.gwt.user.client.ui.HTML;
 import com.google.gwt.user.client.ui.RootPanel;
@@ -46,12 +47,14 @@ public class TypePalette extends Palette {
     private Map<Widget, String> widgetToTemplate;
     private Map<String, DisclosurePanel> tagToDpanel;
     
-    private ClickListener listener = new ClickListener() {
-        public void onClick(Widget sender) {
+    private ClickHandler handler = new ClickHandler() {
+        public void onClick(ClickEvent event) {
             if (selectedType != null) {
                 selectedType.setStyleName("notSelectedItem");
             }
-            selectedType = (HTML)sender;
+            // selectedType = (HTML)sender;
+            // WARN: May not be correct;
+            selectedType = (HTML)event.getSource();
             selectedType.setStyleName("selectedItem");
             
             String template = (String)widgetToTemplate.get(selectedType);
@@ -106,7 +109,7 @@ public class TypePalette extends Palette {
         
         HTML paletteItem = new HTML(descr);
         paletteItem.setStyleName("notSelectedItem");
-        paletteItem.addClickListener(listener);
+        paletteItem.addClickHandler(handler);
         widgetToTemplate.put(paletteItem, template);
         return paletteItem;
     }
