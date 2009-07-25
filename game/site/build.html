@@ -19,21 +19,22 @@
 
 <ol>
 
-<li>Make sure you have the following software unzipped and available:
+<li>Make sure you have the following software unzipped and available (earlier versions of some of these might work, if you've got them installed, but you'll need the specific versions of GWT and Adobe AIR):
     <ul>
-        <li>Ant 1.6.5+ (add directory to your PATH)</li>
-        <li>Eclipse 3.2+</li>
+        <li>Ant 1.7.1 (add directory to your PATH)</li>
+        <li>Eclipse 3.4</li>
+        <li><a href="http://code.google.com/eclipse/">Google's GWT/AppEngine plug-in for Eclipse</a></li>
         <li>Subclipse (SVN plugin for Eclipse)</li>
-        <li>GWT 1.5.1 (doesn't actually have to be executable from the command line...)</li>
-        <li>Adobe AIR SDK 1.0+ (add directory to your PATH)</li>
+        <li>GWT 1.7 (doesn't actually have to be executable from the command line...)</li>
+        <li>Adobe AIR SDK 1.5.1 (add bin/ directory to your PATH)</li>
     </ul>
 </li>
 <li>Import the projects:
     <ul>
         <li>Use File > Import > Checkout Projects from SVN</li>
         <li>Create a new repository location: svn://svn.icculus.org/asciiroth</li>
-        <li>Select "trunk/game" and then finish the wizard.</li>
-        <li>Repeat and select "trunk/editor" to work on the editor</li>
+        <li>Select "trunk/game" and then finish the wizard (<em>project name should be "game" exactly</em>).</li>
+        <li>Repeat and select "trunk/editor" to work on the editor (<em>project name should be "editor" exactly</em>)</li>
     </ul>
 </li>
 <li>The projects won't build until you fix the GWT_HOME variable to point to the root directory of your GWT distribution.</li> 

@@ -19,17 +19,19 @@ import us.asciiroth.client.core.Game;
 import us.asciiroth.client.json.JsArray;
 import us.asciiroth.client.json.ScenarioJSON;
 
-import com.google.gwt.user.client.ui.ChangeListener;
-import com.google.gwt.user.client.ui.ClickListener;
+import com.google.gwt.event.dom.client.ChangeEvent;
+import com.google.gwt.event.dom.client.ChangeHandler;
+import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.event.dom.client.ClickHandler;
+import com.google.gwt.event.dom.client.KeyUpEvent;
+import com.google.gwt.event.dom.client.KeyUpHandler;
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.HTML;
-import com.google.gwt.user.client.ui.KeyboardListenerAdapter;
 import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.ListBox;
 import com.google.gwt.user.client.ui.TextBox;
-import com.google.gwt.user.client.ui.Widget;
 
-public class NewGameDialog extends CenteredPopupPanel implements ChangeListener, ClickListener {
+public class NewGameDialog extends CenteredPopupPanel implements ChangeHandler, ClickHandler {
     
     private final TextBox name;
     private final Label error;
@@ -44,8 +46,10 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener,
         addLabel("What is your name, adventurer?");
         name = new TextBox();
         name.setWidth("14em");
-        name.addKeyboardListener(new KeyboardListenerAdapter() {
-            @Override public void onKeyUp(Widget sender, char keyCode, int modifiers) { validate(); }
+        name.addKeyUpHandler(new KeyUpHandler() {
+			public void onKeyUp(KeyUpEvent event) {
+				validate();
+			}
         });
         addComponent(name);
         
@@ -65,7 +69,7 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener,
             ScenarioJSON scenario = scenarios.get(i);
             list.addItem(scenario.name(), scenario.url());
         }
-        list.addChangeListener(this);
+        list.addChangeHandler(this);
         // There has to be at least one scenario...
         list.setItemSelected(0, true);
         
@@ -74,13 +78,13 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener,
         details = new FlowPanel();
         details.addStyleName("n-details");
         addComponent(details);
-        
-        onChange(list);
+
+        changeInternal(list);
         
         addButton("Play", this);
         if (Game.get().getProfile().isAirProvided()) {
-            addButton("Load", new ClickListener() {
-                public void onClick(Widget sender) {
+            addButton("Load", new ClickHandler() {
+                public void onClick(ClickEvent event) {
                     promptForScenario();
                 }
             });
@@ -96,7 +100,11 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener,
         list.setSelectedIndex(0);
         updateDetailsFromScenario(scenario);
     }
-    public void onChange(Widget sender) {
+    public void onChange(ChangeEvent event) {
+    	// WARN: Here again, use of getSource() may be incorrect
+    	changeInternal( (ListBox)event.getSource() );
+    }
+    private void changeInternal(ListBox list) {
         ScenarioJSON scenario = scenarios.get( list.getSelectedIndex() );
         updateDetailsFromScenario(scenario);
     }
@@ -127,7 +135,7 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeListener,
         error.setVisible(false);
         return true;
     }
-    public void onClick(Widget sender) {
+    public void onClick(ClickEvent event) {
         if (validate()) {
             DialogManager.get().pop();
             Game.get().newGame(name.getText(), list.getValue(list.getSelectedIndex()));

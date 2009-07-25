@@ -17,9 +17,9 @@ package us.asciiroth.client.ui;
 
 import us.asciiroth.client.core.Game;
 
-import com.google.gwt.user.client.ui.ClickListener;
+import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.event.dom.client.ClickHandler;
 import com.google.gwt.user.client.ui.HTML;
-import com.google.gwt.user.client.ui.Widget;
 
 public class ConfirmSaveDialog extends CenteredPopupPanel {
 
@@ -28,8 +28,8 @@ public class ConfirmSaveDialog extends CenteredPopupPanel {
     public ConfirmSaveDialog(final String name) {
         super();
         addComponent(new HTML("Save over &ldquo;" +name+ "&rdquo;?"));
-        saveButton = addButton("Save", new ClickListener() {
-            public void onClick(Widget sender) {
+        saveButton = addButton("Save", new ClickHandler() {
+            public void onClick(ClickEvent event) {
                 DialogManager.get().popAll();
                 Game.get().saveGame(name);
             }

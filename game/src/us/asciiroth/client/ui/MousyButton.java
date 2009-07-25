@@ -15,9 +15,9 @@
  */
 package us.asciiroth.client.ui;
 
+import com.google.gwt.event.dom.client.ClickHandler;
 import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.ui.Button;
-import com.google.gwt.user.client.ui.ClickListener;
 
 public class MousyButton extends Button {
 
@@ -27,8 +27,8 @@ public class MousyButton extends Button {
         setWidth(width);
         sinkEvents(Event.ONMOUSEOVER | Event.ONMOUSEOUT);
     }
-    public MousyButton(String width, String html, ClickListener listener) {
-        super(html.replaceAll(" ", "&#160;"), listener);
+    public MousyButton(String width, String html, ClickHandler handler) {
+        super(html.replaceAll(" ", "&#160;"), handler);
         setStyleName("n-button");
         setWidth(width);
         sinkEvents(Event.ONMOUSEOVER | Event.ONMOUSEOUT);

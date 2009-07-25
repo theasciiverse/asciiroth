@@ -1,9 +1,6 @@
 package us.asciiroth.client.terrain;
 
 import static us.asciiroth.client.core.Color.BLACK;
-import static us.asciiroth.client.core.Color.BUILDING_FLOOR;
-import static us.asciiroth.client.core.Color.LESSNEARBLACK;
-import static us.asciiroth.client.core.Color.NEARBLACK;
 import static us.asciiroth.client.core.Color.NONE;
 import static us.asciiroth.client.core.Color.VERYBLACK;
 import static us.asciiroth.client.core.Flags.ETHEREAL;

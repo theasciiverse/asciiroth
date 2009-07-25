@@ -15,8 +15,8 @@
  */
 package us.asciiroth.client.ui;
 
+import com.google.gwt.event.dom.client.ClickHandler;
 import com.google.gwt.user.client.Event;
-import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.HorizontalPanel;
 import com.google.gwt.user.client.ui.Label;
@@ -50,7 +50,7 @@ public abstract class CenteredPopupPanel extends PopupPanel {
         setStyleName("n-dialog");
         panel = new FlowPanel();
         add(panel);
-        addPopupListener(DialogManager.get());
+        addCloseHandler(DialogManager.get());
     }
     /**
      * Add a component to the dialog.
@@ -83,16 +83,16 @@ public abstract class CenteredPopupPanel extends PopupPanel {
         hpanel.add(button);
     }
     
-    protected MousyButton addButton(String label, ClickListener listener) {
+    protected MousyButton addButton(String label, ClickHandler handler) {
         MousyButton btn = new MousyButton("5em", label);
-        btn.addClickListener(listener);
+        btn.addClickHandler(handler);
         addButton(btn);
         return btn;
     }
 
-    protected MousyButton addMainButton(String label, ClickListener listener) {
+    protected MousyButton addMainButton(String label, ClickHandler handler) {
         MousyButton btn = new MousyButton("10em", label);
-        btn.addClickListener(listener);
+        btn.addClickHandler(handler);
         addComponent(btn);
         return btn;
     }
@@ -116,7 +116,7 @@ public abstract class CenteredPopupPanel extends PopupPanel {
      */
     protected MousyButton addCancelButton(String label) {
         MousyButton cancelButton = new MousyButton("5em", label);
-        cancelButton.addClickListener(DialogManager.POP_LISTENER);
+        cancelButton.addClickHandler(DialogManager.POP_HANDLER);
         addButton(cancelButton);
         return cancelButton;
     }

@@ -56,6 +56,7 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
     @Override
     public void show() {
         super.show();
+        // WARN: This could be wrong
         DOM.removeEventPreview(this); // no, bad dialog
     }
     public void display() {

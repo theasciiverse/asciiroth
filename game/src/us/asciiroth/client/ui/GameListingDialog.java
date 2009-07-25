@@ -20,11 +20,12 @@ import java.util.List;
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Player;
 
+import com.google.gwt.event.dom.client.ChangeEvent;
+import com.google.gwt.event.dom.client.ChangeHandler;
+import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.event.dom.client.ClickHandler;
 import com.google.gwt.user.client.ui.Button;
-import com.google.gwt.user.client.ui.ChangeListener;
-import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.ListBox;
-import com.google.gwt.user.client.ui.Widget;
 
 /**
  * Base class for load and save game dialogs, both of which allow you 
@@ -42,19 +43,19 @@ public abstract class GameListingDialog extends CenteredPopupPanel {
         list.setVisibleItemCount(5);
         list.setWidth("14em");
         list.setHeight("12em");
-        list.addChangeListener(new ChangeListener() {
-            public void onChange(Widget sender) { onListUpdated(); }
+        list.addChangeHandler(new ChangeHandler() {
+            public void onChange(ChangeEvent event) { onListUpdated(); }
         });
-        list.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) { onListUpdated(); }
+        list.addClickHandler(new ClickHandler() {
+            public void onClick(ClickEvent event) { onListUpdated(); }
         });
         addComponent(list);
         updateSavedGamesList();
-        primary = addButton(primaryAction, new ClickListener() {
-            public void onClick(Widget sender) { onPrimaryAction(); }
+        primary = addButton(primaryAction, new ClickHandler() {
+            public void onClick(ClickEvent event) { onPrimaryAction(); }
         });
-        addButton("Delete", new ClickListener() {
-            public void onClick(Widget sender) { deleteGame(); }
+        addButton("Delete", new ClickHandler() {
+            public void onClick(ClickEvent event) { deleteGame(); }
         });
         addCancelButton();
     }

@@ -25,13 +25,17 @@ import us.asciiroth.client.core.PlayerBag;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.event.InventoryListener;
 
+import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.event.dom.client.ClickHandler;
+import com.google.gwt.event.dom.client.MouseOutEvent;
+import com.google.gwt.event.dom.client.MouseOutHandler;
+import com.google.gwt.event.dom.client.MouseOverEvent;
+import com.google.gwt.event.dom.client.MouseOverHandler;
+import com.google.gwt.event.dom.client.MouseWheelEvent;
+import com.google.gwt.event.dom.client.MouseWheelHandler;
 import com.google.gwt.user.client.DOM;
-import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.FocusPanel;
 import com.google.gwt.user.client.ui.HTML;
-import com.google.gwt.user.client.ui.MouseListenerAdapter;
-import com.google.gwt.user.client.ui.MouseWheelListener;
-import com.google.gwt.user.client.ui.MouseWheelVelocity;
 import com.google.gwt.user.client.ui.RootPanel;
 import com.google.gwt.user.client.ui.VerticalPanel;
 import com.google.gwt.user.client.ui.Widget;
@@ -54,18 +58,18 @@ public class InventoryPalette extends Palette implements InventoryListener {
         inventory.setWidth("100%");
 
         focuser = new FocusPanel(inventory);
-        focuser.addMouseWheelListener(new MouseWheelListener() {
-            public void onMouseWheel(Widget sender, MouseWheelVelocity velocity) {
+        focuser.addMouseWheelHandler(new MouseWheelHandler() {
+			public void onMouseWheel(MouseWheelEvent event) {
                 if (!DialogManager.get().isPaused()) {
                     // Necessary for FF3 not to move selection twice...
                     DOM.eventPreventDefault(DOM.eventGetCurrentEvent());
-                    if (velocity.isNorth()) {
+                    if (event.isNorth()) {
                         Game.get().selectUp();
-                    } else if (velocity.isSouth()){
+                    } else if (event.isSouth()){
                         Game.get().selectDown();
                     }
                 }
-            }
+			}
         });
         
         setBodyWidget(focuser);
@@ -101,8 +105,8 @@ public class InventoryPalette extends Palette implements InventoryListener {
             
             HTML html = new HTML( Util.renderSymbolAndLabel2(false, entry) );
             html.setStyleName(bag.isSelected(entry) ? "selectedItem" : "notSelectedItem");
-            html.addClickListener(new ClickListener() {
-                public void onClick(Widget sender) {
+            html.addClickHandler(new ClickHandler() {
+                public void onClick(ClickEvent event) {
                     if (!DialogManager.get().isPaused()) {
                         if (bag.getSelected() == bag.get(j)) {
                             Events.get().fireClearCurrentCell();
@@ -114,19 +118,23 @@ public class InventoryPalette extends Palette implements InventoryListener {
                     }
                 }
             });
-            html.addMouseListener(new MouseListenerAdapter() {
-                @Override
-                public void onMouseEnter(Widget sender) {
+            html.addMouseOverHandler(new MouseOverHandler() {
+				public void onMouseOver(MouseOverEvent event) {
                     if (!DialogManager.get().isPaused()) {
-                        sender.addStyleName("hover");
+                    	// WARN
+                    	Widget w = (Widget)event.getSource();
+                        w.addStyleName("hover");
                     }
-                }
-                @Override
-                public void onMouseLeave(Widget sender) {
+				}
+            });
+            html.addMouseOutHandler(new MouseOutHandler() {
+				public void onMouseOut(MouseOutEvent event) {
                     if (!DialogManager.get().isPaused()) {
-                        sender.removeStyleName("hover");
+                    	// WARN
+                    	Widget w = (Widget)event.getSource();
+                        w.removeStyleName("hover");
                     }
-                }
+				}
             });
             inventory.add(html);
         }

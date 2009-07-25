@@ -20,17 +20,18 @@ import java.util.Stack;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.event.Events;
 
+import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.event.dom.client.ClickHandler;
+import com.google.gwt.event.logical.shared.CloseEvent;
+import com.google.gwt.event.logical.shared.CloseHandler;
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;
-import com.google.gwt.user.client.ui.ClickListener;
-import com.google.gwt.user.client.ui.PopupListener;
 import com.google.gwt.user.client.ui.PopupPanel;
-import com.google.gwt.user.client.ui.Widget;
 
-public class DialogManager implements PopupListener {
+public class DialogManager implements CloseHandler<PopupPanel> {
 
-    public static final ClickListener POP_LISTENER = new ClickListener() {
-        public void onClick(Widget sender) {
+    public static final ClickHandler POP_HANDLER = new ClickHandler() {
+        public void onClick(ClickEvent event) {
             DialogManager.get().pop();
         }
     };
@@ -151,12 +152,13 @@ public class DialogManager implements PopupListener {
         return !stack.isEmpty();
     }
 
-    public void onPopupClosed(PopupPanel sender, boolean autoClosed) {
+	public void onClose(CloseEvent<PopupPanel> event) {
         if (!stack.isEmpty()) {
             PopupPanel panel = stack.peek();
             if (panel instanceof CenteredPopupPanel) {
                 ((CenteredPopupPanel)panel).focus();    
             }
         }
-    }
+	}
+    
 }

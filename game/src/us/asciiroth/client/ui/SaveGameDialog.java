@@ -18,10 +18,10 @@ package us.asciiroth.client.ui;
 
 import us.asciiroth.client.core.Game;
 
-import com.google.gwt.user.client.ui.KeyboardListenerAdapter;
+import com.google.gwt.event.dom.client.KeyUpEvent;
+import com.google.gwt.event.dom.client.KeyUpHandler;
 import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.TextBox;
-import com.google.gwt.user.client.ui.Widget;
 
 public class SaveGameDialog extends GameListingDialog {
     
@@ -36,8 +36,10 @@ public class SaveGameDialog extends GameListingDialog {
         addLabel("Save game as");
         name = new TextBox();
         name.setWidth("14em");
-        name.addKeyboardListener(new KeyboardListenerAdapter() {
-            @Override public void onKeyUp(Widget sender, char keyCode, int modifiers) { validate(); }
+        name.addKeyUpHandler(new KeyUpHandler() {
+			public void onKeyUp(KeyUpEvent event) {
+				validate();
+			}
         });
         addComponent(name);
         

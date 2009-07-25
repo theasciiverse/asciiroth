@@ -27,10 +27,11 @@ import us.asciiroth.client.core.Game;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.event.FlagsListener;
 
-import com.google.gwt.user.client.DOM;
+import com.google.gwt.dom.client.NativeEvent;
 import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.Event;
-import com.google.gwt.user.client.EventPreview;
+import com.google.gwt.user.client.Event.NativePreviewEvent;
+import com.google.gwt.user.client.Event.NativePreviewHandler;
 
 /**
  * The key manager is a focus widget that processes keyboard events 
@@ -40,7 +41,7 @@ import com.google.gwt.user.client.EventPreview;
  * GWT.
  *
  */
-public class InputManager implements EventPreview, FlagsListener, MouseCellListener {
+public class InputManager implements NativePreviewHandler, FlagsListener, MouseCellListener {
     
 	// Movement keys
     private static final int KEY_UP =           38;
@@ -115,10 +116,12 @@ public class InputManager implements EventPreview, FlagsListener, MouseCellListe
     // private static final int KEY_F11             = 122;
     private static final int KEY_F12             = 123;
     
+    // public final HandlerRegistration handlerRegistration;
+    
 	public InputManager() {
-        // super();
         this.charCode = -1;
-        DOM.addEventPreview(this);
+        // handlerRegistration = Event.addNativePreviewHandler(this);
+        Event.addNativePreviewHandler(this);
 	}
 	
     private int charCode;
@@ -182,7 +185,8 @@ public class InputManager implements EventPreview, FlagsListener, MouseCellListe
     public void onMouseOut(Element td, Cell cell, boolean shifted) {}
     public void onContextMenu(Element td, Cell cell, boolean shifted) {}
 
-    public boolean onEventPreview(Event event) {
+	public void onPreviewNativeEvent(NativePreviewEvent preview) {
+		NativeEvent event = preview.getNativeEvent();
         // Capture key on keydown because that's most reliable, and process action on keypress
         // because that's the only event that reliably repeats. However, the way that escape 
         // works, with the event previewing going on, keypress events have to be avoided when
@@ -193,7 +197,8 @@ public class InputManager implements EventPreview, FlagsListener, MouseCellListe
         // when you press shift, you don't get the same charCode. So there, the control key is
         // necessary. Opera doesn't recognize the keys on the keypad as being 
         // any different at all, so no numpad support for Opera.
-        int type = event.getTypeInt();
+		// WARN: This may be dead wrong, I'm not really sure.
+        int type = preview.getTypeInt();
         if (type == Event.ONKEYDOWN) {
             charCode = event.getKeyCode();
             isSpecialCommand = event.getShiftKey() || event.getCtrlKey();
@@ -209,8 +214,7 @@ public class InputManager implements EventPreview, FlagsListener, MouseCellListe
                 processed = false;
             }
         }
-        return true;
-    }
+	}
 
     public void clearActionBuffer() {
         processed = true;

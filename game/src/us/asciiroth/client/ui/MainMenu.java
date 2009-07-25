@@ -17,9 +17,9 @@ package us.asciiroth.client.ui;
 
 import us.asciiroth.client.core.Game;
 
+import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.event.dom.client.ClickHandler;
 import com.google.gwt.user.client.Event;
-import com.google.gwt.user.client.ui.ClickListener;
-import com.google.gwt.user.client.ui.Widget;
 
 /**
  * This menu is suprisingly hairy. It has to represent the following states:
@@ -51,35 +51,35 @@ public class MainMenu extends CenteredPopupPanel {
         isDesktopApp = Game.get().getProfile().isAirProvided();
         hasPersistence = Game.get().getProfile().isPersistenceProvided();
         
-        playGame = addMainButton("Play", DialogManager.POP_LISTENER);
+        playGame = addMainButton("Play", DialogManager.POP_HANDLER);
         
         if (hasPersistence && !isTestGame) {
-            saveGame = addMainButton("Save Game", new ClickListener() {
-                public void onClick(Widget sender) {
+            saveGame = addMainButton("Save Game", new ClickHandler() {
+                public void onClick(ClickEvent event) {
                     Game.get().selectSaveGameName();
                 }
             });
-            loadGame = addMainButton("Load Game", new ClickListener() {
-                public void onClick(Widget sender) {
+            loadGame = addMainButton("Load Game", new ClickHandler() {
+                public void onClick(ClickEvent eventi) {
                     DialogManager.get().push(LoadGameDialog.class);
                 }
             });
         }
         if (!isTestGame) {
-            newGame = addMainButton("New Game", new ClickListener() {
-                public void onClick(Widget sender) {
+            newGame = addMainButton("New Game", new ClickHandler() {
+                public void onClick(ClickEvent event) {
                     DialogManager.get().push(NewGameDialog.class);
                 }
             });
         }
-        addMainButton("About", new ClickListener() {
-            public void onClick(Widget sender) {
+        addMainButton("About", new ClickHandler() {
+            public void onClick(ClickEvent event) {
                 DialogManager.get().pushSystemDialog("about.html");
             }
         });
         if (isDesktopApp) {
-            addMainButton("Quit", new ClickListener() {
-                public void onClick(Widget sender) {
+            addMainButton("Quit", new ClickHandler() {
+                public void onClick(ClickEvent event) {
                     Game.get().confirmQuit();
                 }
             });

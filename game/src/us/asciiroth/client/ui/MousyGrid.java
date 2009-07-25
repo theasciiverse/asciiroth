@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.ui;
 
-import us.asciiroth.client.board.Cell;
 import us.asciiroth.client.core.HasBoard;
 
 import com.google.gwt.user.client.DOM;
@@ -58,7 +57,7 @@ public class MousyGrid extends Grid implements SourcesMouseCellEvents {
               return;
             }
             boolean shifted = event.getShiftKey();
-            Cell cell = null;
+            us.asciiroth.client.board.Cell cell = null;
             switch(event.getTypeInt()) {
             case Event.ONMOUSEDOWN:
                 cell = findCell(event);
@@ -92,7 +91,7 @@ public class MousyGrid extends Grid implements SourcesMouseCellEvents {
         }
     }
     
-    private Cell findCell(Event event) {
+    private us.asciiroth.client.board.Cell findCell(Event event) {
         // You run into the strangeness in this method of two competing
         // Element APIs. Not very slick.
         Element td = getEventTargetCell(event);

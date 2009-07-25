@@ -19,13 +19,13 @@ import us.asciiroth.client.Profile;
 import us.asciiroth.client.Util;
 import us.asciiroth.client.core.Game;
 
+import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.event.dom.client.ClickHandler;
 import com.google.gwt.user.client.Window;
-import com.google.gwt.user.client.ui.ClickListener;
 import com.google.gwt.user.client.ui.HTML;
 import com.google.gwt.user.client.ui.Hyperlink;
 import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.RootPanel;
-import com.google.gwt.user.client.ui.Widget;
 
 public class LinkBar {
 
@@ -36,26 +36,28 @@ public class LinkBar {
     
     public LinkBar() {
         Hyperlink saveGame = new Hyperlink("Save", "save");
-        saveGame.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
-                Game.get().selectSaveGameName();
-            }
+        saveGame.addClickHandler(new ClickHandler() {
+			public void onClick(ClickEvent event) {
+				Game.get().selectSaveGameName();
+			}
         });
         Hyperlink installGears = new Hyperlink("Install Google Gears to save game", "gears");
-        installGears.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
+        installGears.addClickHandler(new ClickHandler() {
+        	public void onClick(ClickEvent event) {
                 // Pauses the game included the focus behavior.
                 Game.get().mainMenu();
                 Window.open(
                     Util.format(GEARS_LINK, GEARS_MESSAGE, RETURN_URL),
                     "installGears", 
                     "");
-            }
+        	}
         });
         Hyperlink fonts = new Hyperlink("Show extended fonts", "fonts");
-        fonts.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
-                Hyperlink h = (Hyperlink)sender;
+        fonts.addClickHandler(new ClickHandler() {
+        	public void onClick(ClickEvent event) {
+        		Hyperlink h = (Hyperlink)event.getSource();
+        		// WARN: Translated to getSource(), might not be correct.
+                // Hyperlink h = (Hyperlink)sender;
                 Profile p = Game.get().getProfile();
                 p.setExtendedFonts( !p.useExtendedFonts() );
                 if (p.useExtendedFonts()) {
@@ -64,32 +66,32 @@ public class LinkBar {
                     h.setText("Show extended fonts");
                 }
                 Game.get().changeFonts();
-            }
+        	}
         });
         
         Hyperlink mainMenu = new Hyperlink("Game Menu", "menu");
-        mainMenu.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
-                Game.get().mainMenu();
-            }
+        mainMenu.addClickHandler(new ClickHandler() {
+        	public void onClick(ClickEvent event) {
+        		Game.get().mainMenu();
+        	}
         });
         Hyperlink help = new Hyperlink("Help", "help");
-        help.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
-                DialogManager.get().pushSystemDialog("help.html");
-            }
+        help.addClickHandler(new ClickHandler() {
+        	public void onClick(ClickEvent event) {
+        		DialogManager.get().pushSystemDialog("help.html");
+        	}
         });
         Hyperlink about = new Hyperlink("About", "about");
-        about.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
-                DialogManager.get().pushSystemDialog("about.html");
-            }
+        about.addClickHandler(new ClickHandler() {
+        	public void onClick(ClickEvent event) {
+        		DialogManager.get().pushSystemDialog("about.html");
+        	}
         });
         Hyperlink quit = new Hyperlink("Quit", "quit");
-        quit.addClickListener(new ClickListener() {
-            public void onClick(Widget sender) {
-                Game.get().confirmQuit();
-            }
+        quit.addClickHandler(new ClickHandler() {
+        	public void onClick(ClickEvent event) {
+        		Game.get().confirmQuit();
+        	}
         });
         
         // Create link bar
