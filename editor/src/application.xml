@@ -10,7 +10,7 @@
         <content>Editor.html</content>
         <visible>true</visible>
         <width>800</width>
-        <height>688</height>
+        <height>763</height>
 		<minimizable>true</minimizable>
 		<maximizable>false</maximizable>
 		<resizable>true</resizable>

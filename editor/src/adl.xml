@@ -10,7 +10,7 @@
         <content>dist/editor/us.asciiroth.editor.Launch/Editor.html</content>
         <visible>true</visible>
         <width>800</width>
-        <height>683</height>
+        <height>763</height>
 		<minimizable>true</minimizable>
 		<maximizable>false</maximizable>
 		<resizable>true</resizable>

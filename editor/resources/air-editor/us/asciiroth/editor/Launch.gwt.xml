@@ -4,6 +4,12 @@
 	<inherits name="com.google.gwt.i18n.I18N"/>
 	<inherits name="com.google.gwt.json.JSON"/>
 	<inherits name="us.asciiroth.LaunchNoEntry"/>
+    
+    <!-- Necessary to prevent JS error in Adobe AIR 1.5.1 involving text lines
+        that are too long for the JS parser, see: 
+        http://code.google.com/p/google-web-toolkit/issues/detail?id=3455
+        -->
+    <set-configuration-property name="compiler.max.vars.per.var" value="995"/>
 
 	<define-property name="editorPersistType" values="air,memory"/>
 	
