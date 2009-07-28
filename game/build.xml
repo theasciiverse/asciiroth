@@ -21,7 +21,7 @@
         <attribute name="app-dir"/>
         <attribute name="app-entry-class"/>
         <sequential>
-            <java className="com.google.gwt.dev.Compiler" fork="true">
+            <java className="com.google.gwt.dev.Compiler" fork="true" failonerror="true">
                 <jvmarg value="-Xmx1024m"/>
                 <jvmarg value="-Xms1024m"/>
                 <classpath>
@@ -35,11 +35,6 @@
                 <arg value="@{app-dir}"/>
                 <arg value="@{app-entry-class}"/>
             </java>
-        	<!-- No longer needed as of 1.7
-            <delete includeEmptyDirs="true">
-                <fileset dir="@{app-dir}/.gwt-tmp"/>
-            </delete>
-            -->
         </sequential>
     </macrodef>
     
@@ -73,6 +68,7 @@
             <replace dir="dist">
                 <replacefilter token="@app.date@" value="${app.date}"/>
                 <replacefilter token="@app.version@" value="${app.version}"/>
+                <exclude name="**/api/*"/>
                 <include name="index.html"/>
                 <include name="**/about.html"/>
                 <include name="**/help.html"/>
@@ -168,7 +164,7 @@
                  author="true"      version="true"
                  use="true"         windowtitle="Tombs of the Asciiroth API"
                  footer="${app.version}"
-                 doctitle="&lt;h1&gt;$Tombs of the Asciiroth API&lt;/h1&gt;"
+                 doctitle="&lt;h1&gt;Tombs of the Asciiroth API&lt;/h1&gt;"
                  bottom="&lt;p style=&quot;text-align:center&quot;&gt;&lt;i&gt;&#169; ${app.year} Alx Dark&lt;/i&gt;&lt;/p&gt;">
             <classpath refid="classpath"/>
         </javadoc>

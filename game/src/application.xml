@@ -11,7 +11,7 @@
         <content>Game.html</content>
         <visible>true</visible>
         <width>810</width>
-        <height>470</height>
+        <height>545</height>
 		<minimizable>true</minimizable>
 		<maximizable>false</maximizable>
 		<resizable>false</resizable>

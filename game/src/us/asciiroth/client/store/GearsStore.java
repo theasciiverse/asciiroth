@@ -74,7 +74,7 @@ public class GearsStore implements Store {
                 "INSERT INTO boards (name, boardID, boardJSON) SELECT ?, boardID, boardJSON FROM boards WHERE name = ?;",
                 [newName, currentName]);
         } catch (e) {
-            $wnd.alert("copyBoards error message:" + e.message);
+            // $wnd.alert("copyBoards error message:" + e.message);
         }
     }-*/;
     private native void createTables() /*-{
@@ -84,7 +84,7 @@ public class GearsStore implements Store {
             $wnd.db.execute("CREATE TABLE IF NOT EXISTS player(name TEXT, playerJSON TEXT)");
             $wnd.db.execute("CREATE TABLE IF NOT EXISTS boards(name TEXT, boardID TEXT, boardJSON TEXT)");
         } catch (e) {
-            $wnd.alert("createTables error message:" + e.message);
+            // $wnd.alert("createTables error message:" + e.message);
         }
         // Try not closing it.
     }-*/;
@@ -99,7 +99,7 @@ public class GearsStore implements Store {
             }
             callback.@us.asciiroth.client.store.StoreLoadCallback::load(Ljava/lang/String;)(json);
         } catch (e) {
-            $wnd.alert("doLoadGame error message:" + e.message);
+            // $wnd.alert("doLoadGame error message:" + e.message);
         }
     }-*/;
     public native void loadBoard(String name, String boardID, StoreLoadCallback callback) /*-{

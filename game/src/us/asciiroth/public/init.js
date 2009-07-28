@@ -14,27 +14,7 @@ var scenarios = [
 		url: "scenarios/toa/",
 		creator: "Alx Dark",
 		description: "Escape from the isles of Asciiroth with some proof of your archaeological prowess. A larger and more involved scenario, to be sure."
-	},{
-		name: "Malloc Wizard",
-		url: "scenarios/malloc-wizard/",
-		creator: "sade777x (3rd grader)",
-		description: "Kill the Malloc Wizard and bring his head back to the villagers."
-	}/*,{
-		name: "Test Maps",
-		url: "scenarios/test/",
-		creator: "Alx Dark",
-		description: "Maps for testing various kinds of pieces. Kind of a spoiler!!!"
-	},{
-		name: "Chalice Quest",
-		url: "scenarios/chalicequest/",
-		creator: "Corwin Dark, Alx Dark",
-		description: "A small quest written by myself and my son, very much in progress."
-	},{
-		name: "Temp",
-		url: "scenarios/temp/",
-		creator: "Alx Dark",
-		description: "Testing an odd bug with this scenario."
-	}*/
+	}
 ];
 
 // Copyright 2007-2008 Adobe Systems Incorporated.

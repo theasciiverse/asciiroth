@@ -20,6 +20,7 @@ table, img.screenshot { margin-top: 1.5em; margin-bottom: 1.5em; }
 
 p, li, img.screenshot { color: #ddd; margin-left: 2em; }
 a { text-decoration: none; color: steelblue; font-weight: bold; }
+dt { margin-left: 2em; }
 
 /* Lazy-ass auto-generated list CSS */
 .navlist { margin: 0; padding: 0 0 20px 10px; border-bottom: 1px solid #FFF; }

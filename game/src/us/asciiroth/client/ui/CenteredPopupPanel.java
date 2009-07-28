@@ -38,7 +38,7 @@ public abstract class CenteredPopupPanel extends PopupPanel {
      * Constructor.
      */
     protected CenteredPopupPanel() {
-        this(true, true);
+        this(false, true);
     }
     /**
      * Constructor.

@@ -10,7 +10,7 @@
         <content>dist/air/us.asciiroth.Launch/Game.html</content>
         <visible>true</visible>
         <width>810</width>
-        <height>465</height>
+        <height>540</height>
 		<minimizable>true</minimizable>
 		<maximizable>false</maximizable>
 		<resizable>false</resizable>

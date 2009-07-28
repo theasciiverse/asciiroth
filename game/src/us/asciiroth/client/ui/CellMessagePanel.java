@@ -89,7 +89,8 @@ public class CellMessagePanel extends CellPanel {
     @Override
     public void show() {
         super.show();
-        DOM.removeEventPreview(this); // no, bad dialog
+        setPreviewingAllNativeEvents(false);
+        // DOM.removeEventPreview(this); // no, bad dialog
     }
     public void display(final int left, final int top) {
         setPopupPositionAndShow(new PositionCallback() {
