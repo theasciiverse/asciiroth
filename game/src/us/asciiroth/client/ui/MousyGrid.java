@@ -45,7 +45,7 @@ public class MousyGrid extends Grid implements SourcesMouseCellEvents {
     }
     
     public native void addSpan(Element table, int x, int y) /*-{
-        table.rows[y].cells[x].innerHTML = "<span>&#160;</span>";
+        table.rows[y].cells[x].innerHTML = "<span>&emsp;</span>";
     }-*/;
     @Override
     public void onBrowserEvent(Event event) {

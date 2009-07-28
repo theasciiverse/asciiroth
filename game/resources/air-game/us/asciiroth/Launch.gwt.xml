@@ -33,18 +33,21 @@
 		<when-type-is class="us.asciiroth.client.store.Store"/>
 		<when-property-is name="persistType" value="memory"/>
 	</replace-with>
-	
-	<!-- Firefox 2 had some odd rendering behavior, but it no longer
-		appears to be true. So for the moment, everyone is using
-		the faster DOM rendering implementation. 
-	<replace-with class="us.asciiroth.client.ui.SpanRenderer">
-		<when-type-is class="us.asciiroth.client.ui.Renderer"/>
-	</replace-with>
-	 -->
+
 	<replace-with class="us.asciiroth.client.ui.DomRenderer">
 		<when-type-is class="us.asciiroth.client.ui.Renderer"/>
 	</replace-with>
 	
+    <!-- Adobe AIR 1.5.1 Windows, the cells grow wider/smaller as symbols change due to animation.
+        Table width not being properly respected @ 1em, so we have to add an additional span. This
+        is slower, but renders correctly An alternative would be use of emsp rather than #160, I 
+        believe, for all of the background-color-based pieces. 
+	<replace-with class="us.asciiroth.client.ui.SpanRenderer">
+		<when-type-is class="us.asciiroth.client.ui.Renderer"/>
+        <when-property-is name="persistType" value="air"/>
+	</replace-with>
+	-->
+    
 	<entry-point class="us.asciiroth.client.Launch"/>
 	
 	<!-- These are the only relevant settings when the game is within AIR. -->

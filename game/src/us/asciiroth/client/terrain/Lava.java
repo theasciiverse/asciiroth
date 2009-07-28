@@ -27,7 +27,7 @@ public class Lava extends AbstractTerrain {
     
     /** Constructor. */
     private Lava() {
-        super("Lava", LAVITIC, new Symbol("&#160;", NONE, LAVA));
+        super("Lava", LAVITIC, new Symbol("&emsp;", NONE, LAVA));
     }
     
     /** Type serializer. */

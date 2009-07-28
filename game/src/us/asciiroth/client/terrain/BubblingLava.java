@@ -53,7 +53,7 @@ public class BubblingLava extends AbstractTerrain implements Animated {
         new Symbol("&#8756;", LIGHTPINK, LAVA),
         new Symbol("&#8901;", LIGHTPINK, LAVA),
         new Symbol(".", LIGHTPINK, LAVA),
-        new Symbol("&#160;", NONE, LAVA)
+        new Symbol("&emsp;", NONE, LAVA)
     };
     
     /** Constructor. */

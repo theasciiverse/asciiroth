@@ -49,7 +49,7 @@ public class Util {
     private static ErrorDialog errorDialog;
     
     private static final String PIECE_DESCRIPTION = 
-        "<span class='s' style='color:{0}; background-color:{1}'>{2}</span>&emsp;{3}{4}";
+        "<span class='s' style='color:{0}; background-color:{1}'>{2}</span>&#160;{3}{4}";
 
     /**
      * Renders ammunition next to its associated weapon, rather than rendering it separately.

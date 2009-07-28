@@ -45,7 +45,7 @@ import com.google.gwt.user.client.ui.TextArea;
  */
 public class InstanceEditor extends Composite implements ClickHandler, FocusHandler, KeyUpHandler {
 
-    private static final String EMPTY = "<div style='font-family: monospace'>&#160;</div>";
+    private static final String EMPTY = "<div style='font-family: monospace'>&emsp;</div>";
     
     private static final String INSTANCE_PALETTE_FORMAT = 
         "<span class='{0}' style='color: {1}; background-color: {2}'>{3}</span>";
@@ -164,7 +164,7 @@ public class InstanceEditor extends Composite implements ClickHandler, FocusHand
             status.setUrl("icons/bullet_green.png");
             symbol.setHTML(renderSymbolForInstanceEditor(piece));
             if (piece.getColor() != Color.NONE) {
-                color.setHTML("<div style='font-family: monospace; width:1em; background-color: "+(piece.getColor().toString())+"'>&#160;</div>");    
+                color.setHTML("<div style='font-family: monospace; width:1em; background-color: "+(piece.getColor().toString())+"'>&emsp;</div>");    
             }
             
             // One serious issue here is if the piece changes type completely... that's

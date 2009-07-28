@@ -34,7 +34,7 @@ public class PyramidWall extends AbstractTerrain {
      * used to assembly decorator examples for the map editor.
      */
     protected PyramidWall(Color color) {
-        super("Wall", 0, new Symbol("&#160;", NONE, color, NONE, color));
+        super("Wall", 0, new Symbol("&emsp;", NONE, color, NONE, color));
         this.color = color;
     }
     

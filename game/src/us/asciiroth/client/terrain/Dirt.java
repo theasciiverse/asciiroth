@@ -31,7 +31,7 @@ public class Dirt extends AbstractTerrain {
 
     /** Constructor. */
     public Dirt() {
-        super("Dirt", (TRAVERSABLE | PENETRABLE), new Symbol("&#160;", NONE, TAN));
+        super("Dirt", (TRAVERSABLE | PENETRABLE), new Symbol("&emsp;", NONE, TAN));
     }
     /** Type serializer. */
     public static final Serializer<Dirt> SERIALIZER = new TypeOnlySerializer<Dirt>() {

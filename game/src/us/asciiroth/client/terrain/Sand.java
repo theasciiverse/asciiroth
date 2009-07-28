@@ -30,7 +30,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Sand extends AbstractTerrain {
     /** Constructor. */
     private Sand() {
-        super("Sand", (TRAVERSABLE | PENETRABLE), new Symbol("&#160;", NONE, SAND));
+        super("Sand", (TRAVERSABLE | PENETRABLE), new Symbol("&emsp;", NONE, SAND));
     }
     /** Type serializer. */
     public static final Serializer<Sand> SERIALIZER = new TypeOnlySerializer<Sand>() {

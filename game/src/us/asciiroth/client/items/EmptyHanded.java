@@ -25,6 +25,6 @@ import us.asciiroth.client.core.Symbol;
 public class EmptyHanded extends AbstractItem {
     /** Constructor. */
     public EmptyHanded() {
-        super("<i>Empty-Handed</i>", 0, new Symbol("&#160;", WHITE));
+        super("<i>Empty-Handed</i>", 0, new Symbol("&emsp;", WHITE));
     }
 }

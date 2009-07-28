@@ -31,7 +31,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class ShallowWater extends AbstractTerrain {
     
     ShallowWater(String name) {
-        super(name, (TRAVERSABLE | PENETRABLE), new Symbol("&#160;", NONE, SURF));
+        super(name, (TRAVERSABLE | PENETRABLE), new Symbol("&emsp;", NONE, SURF));
     }
     /** Constructor. */
     public ShallowWater() {

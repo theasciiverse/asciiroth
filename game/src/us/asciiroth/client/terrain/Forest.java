@@ -30,7 +30,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
 public class Forest extends AbstractTerrain {
     /** Constructor. */
     private Forest() {
-        super("Forest", (TRAVERSABLE | PENETRABLE), new Symbol("&#160;", NONE, FOREST));
+        super("Forest", (TRAVERSABLE | PENETRABLE), new Symbol("&emsp;", NONE, FOREST));
     }
     /** Type serializer. */
     public static final Serializer<Forest> SERIALIZER = new TypeOnlySerializer<Forest>() {

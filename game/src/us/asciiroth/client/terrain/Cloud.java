@@ -33,7 +33,7 @@ import us.asciiroth.client.core.TypeOnlySerializer;
  */
 public class Cloud extends AbstractTerrain {
     private Cloud() {
-        super("Cloud", (PENETRABLE | TRAVERSABLE), new Symbol("&#160;", NONE, GHOSTWHITE));
+        super("Cloud", (PENETRABLE | TRAVERSABLE), new Symbol("&emsp;", NONE, GHOSTWHITE));
     }
     @Override
     public void onDrop(Event event, Cell cell, Item item) {

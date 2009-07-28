@@ -26,7 +26,7 @@ import us.asciiroth.client.event.Events;
 public class Crevasse extends AbstractTerrain {
 
     private static final Symbol REVEALED = new Symbol("&asymp;", BLACK, VERYBLACK);
-    private static final Symbol NOT_REVEALED = new Symbol("&#160;", NONE, BLACK);
+    private static final Symbol NOT_REVEALED = new Symbol("&emsp;", NONE, BLACK);
     
     /** Constructor. */
     private Crevasse() {

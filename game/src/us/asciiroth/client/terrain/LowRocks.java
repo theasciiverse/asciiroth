@@ -31,7 +31,7 @@ public class LowRocks extends AbstractTerrain {
 
     /** Constructor. */
     private LowRocks() {
-        super("Low Rocks", (TRAVERSABLE | PENETRABLE), new Symbol("&#160;", NONE, LOW_ROCKS));
+        super("Low Rocks", (TRAVERSABLE | PENETRABLE), new Symbol("&emsp;", NONE, LOW_ROCKS));
     }
     /** Type serializer. */
     public static final Serializer<LowRocks> SERIALIZER = new TypeOnlySerializer<LowRocks>() {

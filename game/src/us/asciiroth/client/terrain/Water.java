@@ -27,7 +27,7 @@ public class Water extends AbstractTerrain {
     
     /** Constructor. Public so it can be used in examples. */
     public Water() {
-        super("Water", AQUATIC, new Symbol("&#160;", NONE, OCEAN));
+        super("Water", AQUATIC, new Symbol("&emsp;", NONE, OCEAN));
     }
     
     /** Type serializer. */

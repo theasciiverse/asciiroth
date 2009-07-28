@@ -36,7 +36,7 @@ public class Symbol {
     
     /** 
      * The glyph (usually an HTML entity) for this symbol. Use the non-breaking
-     * space "&#160;" or "&nbsp;" for pieces that have no visible glyph.
+     * space "&emsp;" or "&nbsp;" for pieces that have no visible glyph.
      */
     final private String entity;
     

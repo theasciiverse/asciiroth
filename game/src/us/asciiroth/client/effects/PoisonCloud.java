@@ -43,7 +43,7 @@ public class PoisonCloud extends AbstractEffect implements Animated {
     private Symbol currentSymbol;
     
     private PoisonCloud() {
-        super("Poison Cloud", TRANSIENT, new Symbol("&#160;", NONE, PURPLE));
+        super("Poison Cloud", TRANSIENT, new Symbol("&emsp;", NONE, PURPLE));
     }
     public boolean randomSeed() {
     	return false;

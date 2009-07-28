@@ -9,7 +9,7 @@
     <initialWindow>
         <content>dist/editor/us.asciiroth.editor.Launch/Editor.html</content>
         <visible>true</visible>
-        <width>800</width>
+        <width>810</width>
         <height>763</height>
 		<minimizable>true</minimizable>
 		<maximizable>false</maximizable>

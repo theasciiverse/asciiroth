@@ -44,7 +44,7 @@ public class ResistancesCloud extends AbstractEffect implements Animated {
     private Symbol currentSymbol;
     
     private ResistancesCloud() {
-        super("Resistances Cloud", TRANSIENT, new Symbol("&#160;", NONE, CORAL));
+        super("Resistances Cloud", TRANSIENT, new Symbol("&emsp;", NONE, CORAL));
     }
     public boolean randomSeed() {
     	return false;

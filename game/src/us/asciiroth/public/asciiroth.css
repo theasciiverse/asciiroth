@@ -50,14 +50,13 @@ td .n-button { margin-right: .5em; }
 .n-appBar { padding-right: 3px; }
 fieldset { margin-bottom: .5em; }
 
-.n-grid td { text-align: center; }
 /* The 10.5pt line-spacing makes almost no difference except on IE it fixes the vertical 
     spacing when certain characters are rendered in the cells. Right now IE does not 
     show some of the letters... presume there's a differen font being used. */
 .n-grid td span { display: block; font: 11pt/10.5pt "Liberation Mono", "Courier New", 
     "Courier", monospace; width: 1em; cursor: default; cursor: url("cursor.png"), auto; } /* 8pt */
 
-.n-grid td { font: 11pt/10.5pt "Liberation Mono", "Courier New", 
+.n-grid td { text-align: center; font: 11pt/10.5pt "Liberation Mono", "Courier New", 
     "Courier", monospace; width: 1em; cursor: default; cursor: url("cursor.png"), auto; } /* 8pt */
 
 #sideViews { width: 17em; vertical-align: top; }

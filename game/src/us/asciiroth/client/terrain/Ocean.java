@@ -35,7 +35,7 @@ public class Ocean extends AbstractTerrain {
     
     /** Constructor. */
     protected Ocean() {
-        super("Ocean", AQUATIC, new Symbol("&#160;", NONE, OCEAN));
+        super("Ocean", AQUATIC, new Symbol("&emsp;", NONE, OCEAN));
     }
     
     protected Ocean(Symbol symbol) {
