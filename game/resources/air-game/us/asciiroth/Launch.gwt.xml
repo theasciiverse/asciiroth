@@ -12,9 +12,12 @@
 
 	<define-property name="persistType" values="gears,air,memory"/>
 	
+    <!-- Um, this should always come up with the same answer: Adobe AIR. This is the AIR build. -->
 	<property-provider name="persistType"><![CDATA[
 		if (typeof window.runtime != "undefined") {
 			return "air";
+        } else if (window.openDatabase) {
+            return "html5";
 		} else if (typeof window.google != "undefined" && typeof window.google.gears != "undefined") {
             return "gears";
 		}
@@ -25,6 +28,10 @@
 		<when-type-is class="us.asciiroth.client.store.Store"/>
 		<when-property-is name="persistType" value="air"/>
 	</replace-with>
+    <replace-with class="us.asciiroth.client.store.HTML5Store">
+        <when-type-is class="us.asciiroth.client.store.Store"/>
+        <when-property-is name="persistType" value="html5"/>
+    </replace-with>
 	<replace-with class="us.asciiroth.client.store.GearsStore">
 		<when-type-is class="us.asciiroth.client.store.Store"/>
 		<when-property-is name="persistType" value="gears"/>

@@ -4,11 +4,13 @@
 	<inherits name="com.google.gwt.i18n.I18N"/>
 	<inherits name="com.google.gwt.json.JSON"/>
 	
-	<define-property name="persistType" values="gears,air,memory"/>
+	<define-property name="persistType" values="gears,html5,air,memory"/>
 	
 	<property-provider name="persistType"><![CDATA[
 		if (typeof window.runtime != "undefined") {
 			return "air";
+        } else if (window.openDatabase) {
+            return "html5";
 		} else if (typeof window.google != "undefined" && typeof window.google.gears != "undefined") {
             return "gears";
 		}
@@ -19,6 +21,10 @@
 		<when-type-is class="us.asciiroth.client.store.Store"/>
 		<when-property-is name="persistType" value="air"/>
 	</replace-with>
+    <replace-with class="us.asciiroth.client.store.HTML5Store">
+        <when-type-is class="us.asciiroth.client.store.Store"/>
+        <when-property-is name="persistType" value="html5"/>
+    </replace-with>
 	<replace-with class="us.asciiroth.client.store.GearsStore">
 		<when-type-is class="us.asciiroth.client.store.Store"/>
 		<when-property-is name="persistType" value="gears"/>
@@ -42,8 +48,8 @@
 	<entry-point class="us.asciiroth.client.Launch"/>
 	
 	<!-- For daily work, this much improves compile time. 
-	<set-property name="user.agent"		value="gecko"/>
-	<set-property name="persistType"	value="gears"/>
-     -->
+	<set-property name="user.agent"		value="safari"/>
+	<set-property name="persistType"	value="html5"/>
+    -->
 	
 </module>
