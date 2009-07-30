@@ -32,7 +32,7 @@
 .n-appBar td { text-align: center; }
 .n-appBar button.gwt-Button { border: none; background: none; }
 
-#makeName { color: blue; }
+#makeName { color: yellow; }
 
 .gwt-DisclosurePanel { width: 100%; }
 .gwt-DisclosurePanel a { width: 100%; background-color: #333; text-decoration: none;

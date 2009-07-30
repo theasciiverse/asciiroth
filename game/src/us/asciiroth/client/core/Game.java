@@ -37,6 +37,7 @@ import us.asciiroth.client.effects.Hit;
 import us.asciiroth.client.effects.InFlightItem;
 import us.asciiroth.client.event.Events;
 import us.asciiroth.client.items.Grenade;
+import us.asciiroth.client.store.NamesCallback;
 import us.asciiroth.client.store.Store;
 import us.asciiroth.client.store.StoreLoadCallback;
 import us.asciiroth.client.terrain.CaveEntrance;
@@ -334,8 +335,8 @@ public class Game implements HasBoard {
     public void deleteGame(String name, Command callback) {
         store.deleteGame(name, callback);
     }
-    public List<String> getSavedGames() {
-        return store.getSavedGames();
+    public void getSavedGames(NamesCallback callback) {
+        store.getSavedGames(callback);
     }
     
     public void gameOver(final String url, final boolean hasWon) {

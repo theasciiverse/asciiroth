@@ -32,13 +32,13 @@ public class GearsStore implements Store {
         createTables();
     }
 
-    public List<String> getSavedGames() {
+    public void getSavedGames(NamesCallback callback) {
         if (names == null) {
             names = new ArrayList<String>();
         }
         names.clear();
         doGetSavedGames();
-        return names;
+        callback.execute(names);
     }
     public void saveGame(final String newName, final String currentName, final String player,
             final Map<String, String> boards, final Command callback) {

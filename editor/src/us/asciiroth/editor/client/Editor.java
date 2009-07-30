@@ -162,7 +162,7 @@ public class Editor implements HasBoard {
                 String s = "us.asciiroth.Launch/Game.html?"+URL.encode(boardFilePath);
                 instancePalette.resetToBoard(board);
                 setDirty(false);
-                Window.open(s, "test", "width=800,height=465");
+                Window.open(s, "test", "width=820,height=545");
             }
         }
     };

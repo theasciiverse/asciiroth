@@ -15,7 +15,6 @@
  */
 package us.asciiroth.client.store;
 
-import java.util.List;
 import java.util.Map;
 
 import com.google.gwt.user.client.Command;
@@ -31,9 +30,9 @@ import com.google.gwt.user.client.Command;
 public interface Store {
     /**
      * Get a list of names for all the current saved games.
-     * @return  a list of the names of the currently saved games. 
+     * @param	callback to receive saved game names 
      */
-    public List<String> getSavedGames();
+    public void getSavedGames(NamesCallback callback);
     /**
      * Delete the game with this name.
      * 

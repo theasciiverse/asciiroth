@@ -38,13 +38,13 @@ public class MemoryStore implements Store {
         games = new HashMap<String, GameData>();
     }
 
-    public List<String> getSavedGames() {
+    public void getSavedGames(NamesCallback callback) {
         List<String> list = new ArrayList<String>();
         for (String game : games.keySet()) {
             list.add(game);
         }
         Collections.sort(list);
-        return list;
+        callback.execute(list);
     }
     
     public void saveGame(String saveUnderName, String currentName, String playerData, 

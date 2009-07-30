@@ -38,10 +38,10 @@ public class AirStore implements Store {
         createTables();
     }
 
-    public List<String> getSavedGames() {
+    public void getSavedGames(NamesCallback callback) {
         names.clear();
         doGetSavedGames();
-        return names;
+        callback.execute(names);
     }
     
     public void saveGame(final String newName, final String currentName, final String player,

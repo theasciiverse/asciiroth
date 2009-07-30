@@ -19,6 +19,7 @@ import java.util.List;
 
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.core.Player;
+import us.asciiroth.client.store.NamesCallback;
 
 import com.google.gwt.event.dom.client.ChangeEvent;
 import com.google.gwt.event.dom.client.ChangeHandler;
@@ -75,21 +76,25 @@ public abstract class GameListingDialog extends CenteredPopupPanel {
         }
     }
     protected void updateSavedGamesList() {
-        Player player = Game.get().getPlayer();
+        final Player player = Game.get().getPlayer();
         list.clear();
-        List<String> games = Game.get().getSavedGames();
-        for (int i=0; i < games.size(); i++) {
-            String game = games.get(i);
-            list.addItem(game);
-            if (player != null && player.getName().equals(game)) {
-                list.setItemSelected(i, true);
-            }
-        }
-        // Don't try and set to 0 unless there's at least one game.
-        if (list.getSelectedIndex() == -1 && !games.isEmpty()) {
-            list.setItemSelected(0, true);
-        }
-        onListUpdated();
+        
+        Game.get().getSavedGames(new NamesCallback() {
+			public void execute(List<String> games) {
+		        for (int i=0; i < games.size(); i++) {
+		            String game = games.get(i);
+		            list.addItem(game);
+		            if (player != null && player.getName().equals(game)) {
+		                list.setItemSelected(i, true);
+		            }
+		        }
+		        // Don't try and set to 0 unless there's at least one game.
+		        if (list.getSelectedIndex() == -1 && !games.isEmpty()) {
+		            list.setItemSelected(0, true);
+		        }
+		        onListUpdated();
+			}
+        });
     }
 
 

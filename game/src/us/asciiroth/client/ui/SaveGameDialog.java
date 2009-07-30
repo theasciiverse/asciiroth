@@ -16,10 +16,14 @@
 package us.asciiroth.client.ui;
 
 
+import java.util.List;
+
 import us.asciiroth.client.core.Game;
+import us.asciiroth.client.store.NamesCallback;
 
 import com.google.gwt.event.dom.client.KeyUpEvent;
 import com.google.gwt.event.dom.client.KeyUpHandler;
+import com.google.gwt.user.client.Command;
 import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.TextBox;
 
@@ -38,7 +42,7 @@ public class SaveGameDialog extends GameListingDialog {
         name.setWidth("14em");
         name.addKeyUpHandler(new KeyUpHandler() {
 			public void onKeyUp(KeyUpEvent event) {
-				validate();
+				validate(null);
 			}
         });
         addComponent(name);
@@ -55,26 +59,34 @@ public class SaveGameDialog extends GameListingDialog {
             name.setText(list.getItemText(list.getSelectedIndex()));    
         }
     }
-    private boolean validate() {
+    private void validate(Command command) {
         if (name.getText() == null || name.getText().length() == 0) {
             error.setText("Please enter a name.");
             error.setVisible(true);
-            return false;
+        } else {
+            error.setVisible(false);
+            if (command != null) {
+            	command.execute();
+            }
         }
-        error.setVisible(false);
-        return true;
     }
     @Override
     public void onPrimaryAction() {
-        if (validate()) {
-            if (Game.get().getSavedGames().contains(name.getText())) {
-                ConfirmSaveDialog confirm = new ConfirmSaveDialog(name.getText());
-                DialogManager.get().push(confirm);
-            } else {
-                DialogManager.get().popAll();
-                Game.get().saveGame(name.getText());
-            }
-        }
+    	validate(new Command() {
+			public void execute() {
+				Game.get().getSavedGames(new NamesCallback() {
+					public void execute(List<String> names) {
+			            if (names.contains(name.getText())) {
+			                ConfirmSaveDialog confirm = new ConfirmSaveDialog(name.getText());
+			                DialogManager.get().push(confirm);
+			            } else {
+			                DialogManager.get().popAll();
+			                Game.get().saveGame(name.getText());
+			            }
+					}
+				});
+			}
+    	});
     }
     @Override
     public void center() {

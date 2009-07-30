@@ -15,9 +15,12 @@
  */
 package us.asciiroth.client.ui;
 
+import java.util.List;
+
 import us.asciiroth.client.core.Game;
 import us.asciiroth.client.json.JsArray;
 import us.asciiroth.client.json.ScenarioJSON;
+import us.asciiroth.client.store.NamesCallback;
 
 import com.google.gwt.event.dom.client.ChangeEvent;
 import com.google.gwt.event.dom.client.ChangeHandler;
@@ -25,6 +28,7 @@ import com.google.gwt.event.dom.client.ClickEvent;
 import com.google.gwt.event.dom.client.ClickHandler;
 import com.google.gwt.event.dom.client.KeyUpEvent;
 import com.google.gwt.event.dom.client.KeyUpHandler;
+import com.google.gwt.user.client.Command;
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.HTML;
 import com.google.gwt.user.client.ui.Label;
@@ -48,7 +52,7 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeHandler, 
         name.setWidth("14em");
         name.addKeyUpHandler(new KeyUpHandler() {
 			public void onKeyUp(KeyUpEvent event) {
-				validate();
+				validate(null);
 			}
         });
         addComponent(name);
@@ -122,24 +126,31 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeHandler, 
         div.addStyleName("n-description");
         details.add(div);
     }
-    private boolean validate() {
-        if (name.getText() == null || name.getText().length() == 0) {
-            error.setText("Please enter a name.");
-            error.setVisible(true);
-            return false;
-        } else if (Game.get().getSavedGames().contains(name.getText())) {
-            error.setText("That name is aleady taken.");
-            error.setVisible(true);
-            return false;
-        }
-        error.setVisible(false);
-        return true;
+    private void validate(final Command command) {
+    	Game.get().getSavedGames(new NamesCallback() {
+			public void execute(List<String> games) {
+		        if (name.getText() == null || name.getText().length() == 0) {
+		            error.setText("Please enter a name.");
+		            error.setVisible(true);
+		        } else if (games.contains(name.getText())) {
+		            error.setText("That name is aleady taken.");
+		            error.setVisible(true);
+		        } else {
+			        error.setVisible(false);
+			        if (command != null) {
+			        	command.execute();
+			        }
+		        }
+			}
+    	});
     }
     public void onClick(ClickEvent event) {
-        if (validate()) {
-            DialogManager.get().pop();
-            Game.get().newGame(name.getText(), list.getValue(list.getSelectedIndex()));
-        }
+    	validate(new Command() {
+			public void execute() {
+	            DialogManager.get().pop();
+	            Game.get().newGame(name.getText(), list.getValue(list.getSelectedIndex()));
+			}
+    	});
     }
     @Override
     public void center() {
