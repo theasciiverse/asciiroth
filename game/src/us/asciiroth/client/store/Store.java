@@ -20,17 +20,25 @@ import java.util.Map;
 import com.google.gwt.user.client.Command;
 
 /**
- * An interface describing a persistence provider for the game. There are three providers
- * envisioned for 1.0: an in-memory test provider, an AIR provider, and a Google Gears 
- * provider. The latter two use Sqlite to store the game data. Eventually, if the WHAT 5
- * persistence specification is implemented more widely, that might be a more desirable 
- * peristence mechanism.
+ * An interface describing a persistence provider for the game. There are currently 
+ * four providers: <br/><br/>
+ * 
+ * <ul>
+ * <li>In memory: for testing (but rarely seen or used anymore);
+ * <li>HTML 5: uses HTML 5 database API, currently supported by Safari 4;
+ * <li>Gears: supported by IE, Firefox and Chrome, but you must install Gears;
+ * <li>AIR: Persistence is part of the AIR framework.
+ * </ul>
+ * 
+ * I am anticipating that HTML 5 will become better supported and that eventually,
+ * you'll just be able to play this game without any plug-ins. 
  *
  */
 public interface Store {
     /**
      * Get a list of names for all the current saved games.
-     * @param	callback to receive saved game names 
+     * 
+     * @param	callback to receive saved game names
      */
     public void getSavedGames(NamesCallback callback);
     /**

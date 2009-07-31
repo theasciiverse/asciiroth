@@ -13,7 +13,7 @@ li li { margin-bottom: 0em; }
 table, img.screenshot { margin-top: 1.5em; margin-bottom: 1.5em; }
 .playType { width: 100px; font-weight: bold; font-size: larger; font-variant: small-caps; }
 .playExpl { }
-.playFor { margin: .25em; margin-bottom: 1em; color: #666; font-size: smaller; }
+.playFor { margin: .25em; margin-bottom: 1em; color: #666; font-size: 11px; }
 .playLink { white-space: nowrap; }
 .playDep { white-space: nowrap; width: 150px; text-align: right; }
 .footer { margin-top: 25px; border-top: 1px solid white; }

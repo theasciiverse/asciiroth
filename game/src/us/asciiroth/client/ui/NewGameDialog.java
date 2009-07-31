@@ -28,7 +28,6 @@ import com.google.gwt.event.dom.client.ClickEvent;
 import com.google.gwt.event.dom.client.ClickHandler;
 import com.google.gwt.event.dom.client.KeyUpEvent;
 import com.google.gwt.event.dom.client.KeyUpHandler;
-import com.google.gwt.user.client.Command;
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.HTML;
 import com.google.gwt.user.client.ui.Label;
@@ -52,7 +51,7 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeHandler, 
         name.setWidth("14em");
         name.addKeyUpHandler(new KeyUpHandler() {
 			public void onKeyUp(KeyUpEvent event) {
-				validate(null);
+				validate(false);
 			}
         });
         addComponent(name);
@@ -126,7 +125,7 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeHandler, 
         div.addStyleName("n-description");
         details.add(div);
     }
-    private void validate(final Command command) {
+    private void validate(final boolean thenStartGame) {
     	Game.get().getSavedGames(new NamesCallback() {
 			public void execute(List<String> games) {
 		        if (name.getText() == null || name.getText().length() == 0) {
@@ -137,20 +136,16 @@ public class NewGameDialog extends CenteredPopupPanel implements ChangeHandler, 
 		            error.setVisible(true);
 		        } else {
 			        error.setVisible(false);
-			        if (command != null) {
-			        	command.execute();
+			        if (thenStartGame) {
+			            DialogManager.get().pop();
+			            Game.get().newGame(name.getText(), list.getValue(list.getSelectedIndex()));
 			        }
 		        }
 			}
     	});
     }
     public void onClick(ClickEvent event) {
-    	validate(new Command() {
-			public void execute() {
-	            DialogManager.get().pop();
-	            Game.get().newGame(name.getText(), list.getValue(list.getSelectedIndex()));
-			}
-    	});
+    	validate(true);
     }
     @Override
     public void center() {

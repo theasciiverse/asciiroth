@@ -23,7 +23,6 @@ import us.asciiroth.client.store.NamesCallback;
 
 import com.google.gwt.event.dom.client.KeyUpEvent;
 import com.google.gwt.event.dom.client.KeyUpHandler;
-import com.google.gwt.user.client.Command;
 import com.google.gwt.user.client.ui.Label;
 import com.google.gwt.user.client.ui.TextBox;
 
@@ -42,7 +41,7 @@ public class SaveGameDialog extends GameListingDialog {
         name.setWidth("14em");
         name.addKeyUpHandler(new KeyUpHandler() {
 			public void onKeyUp(KeyUpEvent event) {
-				validate(null);
+				validate(false);
 			}
         });
         addComponent(name);
@@ -59,21 +58,14 @@ public class SaveGameDialog extends GameListingDialog {
             name.setText(list.getItemText(list.getSelectedIndex()));    
         }
     }
-    private void validate(Command command) {
+    
+    private void validate(final boolean thenSaveGame) {
         if (name.getText() == null || name.getText().length() == 0) {
             error.setText("Please enter a name.");
             error.setVisible(true);
         } else {
             error.setVisible(false);
-            if (command != null) {
-            	command.execute();
-            }
-        }
-    }
-    @Override
-    public void onPrimaryAction() {
-    	validate(new Command() {
-			public void execute() {
+            if (thenSaveGame) {
 				Game.get().getSavedGames(new NamesCallback() {
 					public void execute(List<String> names) {
 			            if (names.contains(name.getText())) {
@@ -85,8 +77,12 @@ public class SaveGameDialog extends GameListingDialog {
 			            }
 					}
 				});
-			}
-    	});
+            }
+        }
+    }
+    @Override
+    public void onPrimaryAction() {
+    	validate(true);
     }
     @Override
     public void center() {

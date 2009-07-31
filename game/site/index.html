@@ -70,12 +70,13 @@ have some fun with it. </p>
                 <a href="web/us.asciiroth.Launch/Game.html">The Tombs of Asciiroth (Web Version)</a>
             </div>
             <div class="playFor">
-                Play Asciiroth using <span style="color:white">Firefox</span> or <span style="color:white">Safari.</span> 
-                IE8 works, but it's slow. There's no registration or server account 
-                needed. After you try it, install Google Gears so you can save your game. 
+                Play Asciiroth using <span style="color:white">Firefox</span>, <span style="color:white">Chrome</span> 
+                or <span style="color:white">Safari.</span> IE8 works, but it's slower. There's no 
+                registration or server account needed. After you try it, install Google Gears so 
+                you can save your game. 
             </div>
         </td>
-        <td class="playDep" id="gearsInstalled"></td>
+        <td class="playDep" id="persistence"></td>
     </tr>
     <tr>
         <td class="playType">Desktop </td>
@@ -332,9 +333,12 @@ play it in a browser. </p>
 </div>
 
 <script type="text/javascript">
-document.getElementById("gearsInstalled").innerHTML = (window.google && window.google.gears) ? 
-    "Google Gears is installed!" : 
-    '<a href="http://gears.google.com/?action=install&return=http://icculus.org/asciiroth/" target="_blank">Install Google Gears</a>';
+var persistence = document.getElementById("persistence");
+if (window.openDatabase || (window.google && window.google.gears)) {
+    persistence.innerHTML = "<b>Your browser supports<br/>saving games!</b>";
+} else {
+	persistence.innerHTML = '<a href="http://gears.google.com/?action=install&return=http://icculus.org/asciiroth/" target="_blank">Install Google Gears</a>';
+}
 </script>
 </body>
 </html>
