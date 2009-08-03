@@ -60,7 +60,7 @@ public class CellEditor extends CenteredPopupPanel {
         addCellCommands(panel, cell);
         addComponent(panel);
         
-        addButton(new MousyButton("5em", "Close", DialogManager.POP_HANDLER));
+        addButton(new MousyButton("5em", "Close", DialogManager.CLOSE_DIALOG_HANDLER));
     }
     
     private void addCellCommands(final FlowPanel panel, final Cell cell) {

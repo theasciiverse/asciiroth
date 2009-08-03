@@ -114,7 +114,7 @@ public class MetadataDialog extends CenteredPopupPanel {
                 DialogManager.get().pop();
             }
         }));
-        addButton(new MousyButton("5em", "Cancel", DialogManager.POP_HANDLER));
+        addButton(new MousyButton("5em", "Cancel", DialogManager.CLOSE_DIALOG_HANDLER));
     }
     private String stripJsExt(TextBox field) {
         String value = field.getText();

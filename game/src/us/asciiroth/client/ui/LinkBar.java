@@ -115,6 +115,6 @@ public class LinkBar {
             linkBar.add(new Label(" | "));
             linkBar.add(quit);
         }
-        linkBar.add(new HTML("&nbsp;| &copy; 2008 Alx Dark ")); // nbsp fixes IE bug
+        linkBar.add(new HTML("&nbsp;| &copy; 2009 Alx Dark ")); // nbsp fixes IE bug
     }
 }

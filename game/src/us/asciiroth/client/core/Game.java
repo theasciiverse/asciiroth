@@ -172,13 +172,20 @@ public class Game implements HasBoard {
         return (pauseCalls >0);
     }
     */
+    
     public boolean isGameInProgress() {
         return gameInProgress;
     }
-    public native void quitApplication() /*-{
-        $wnd.close();
-    }-*/;
     
+	public void quitApplication() {
+		if (profile.isAirProvided()) {
+			closeWindow();
+		}
+	}
+
+    private native void closeWindow() /*-{
+	    $wnd.close();
+	}-*/;
     
     /* --------------------------------------------------------------------- */
     /* Accessors (I hate these, but it's simple) */

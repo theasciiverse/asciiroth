@@ -108,7 +108,7 @@
         <gwt-compiler gwt-module-classpath ="resources/air-game"
                       app-dir              ="dist/air"
                       app-entry-class      ="us.asciiroth.Launch"/>
-                                          
+
         <gwt-compiler gwt-module-classpath ="resources/full-game"
                       app-dir              ="dist/web"
                       app-entry-class      ="us.asciiroth.Launch"/>

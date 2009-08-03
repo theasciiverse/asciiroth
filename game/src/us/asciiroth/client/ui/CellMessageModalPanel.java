@@ -18,6 +18,7 @@ package us.asciiroth.client.ui;
 import com.google.gwt.user.client.Element;
 import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.Window;
+import com.google.gwt.user.client.Event.NativePreviewEvent;
 
 /**
  * This is a slightly more aggressive form of message panel that
@@ -31,24 +32,27 @@ public class CellMessageModalPanel extends CellPanel {
     private Element td;
     
     public CellMessageModalPanel() {
-        super("n-messageModal", true, true);
+        super("n-messageModal", false, true);
         setAnimationEnabled(true);
     }
     public void setMessage(Element td, String message) {
         this.td = td;
         this.label.setHTML(message);
     }
+    
     @Override
-    public boolean onEventPreview(Event event) {
+    protected void onPreviewNativeEvent(NativePreviewEvent event) {
         if (event.getTypeInt() == Event.ONKEYDOWN) {
-            int charCode = event.getKeyCode();
+            int charCode = event.getNativeEvent().getKeyCode();
             if (charCode == InputManager.KEY_ESC || 
                 charCode == InputManager.KEY_RETURN ||
                 charCode == InputManager.KEY_NUM_5) {
                 DialogManager.get().pop();
             }
         }
-        return false;
+        // Although we're calling cancel here, the event still ultimately
+        // leads to the main menu showing...
+        event.cancel();
     }
     
     @Override

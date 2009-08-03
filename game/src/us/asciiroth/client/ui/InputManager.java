@@ -186,6 +186,14 @@ public class InputManager implements NativePreviewHandler, FlagsListener, MouseC
     public void onContextMenu(Element td, Cell cell, boolean shifted) {}
 
 	public void onPreviewNativeEvent(NativePreviewEvent preview) {
+		// I would very strongly have expected the cancellation of the event by a dialog
+		// to have prevented this onPreviewNativeEvent() handler from even firing in the
+		// first place, but it does. So I manually cancel here... this is almost certainly
+		// wrong but until a good description of even previewing comes along, this will work.
+		if (preview.isCanceled()) {
+			return;
+		}
+		
 		NativeEvent event = preview.getNativeEvent();
         // Capture key on keydown because that's most reliable, and process action on keypress
         // because that's the only event that reliably repeats. However, the way that escape 
@@ -206,14 +214,15 @@ public class InputManager implements NativePreviewHandler, FlagsListener, MouseC
             if (reportKey) {
                 Util.showError("Key #" + charCode);
             }
+            // Other unmodified keys don't have natural defaults...
             if (charCode >= KEY_F1 && charCode <= KEY_F12) {
                 event.preventDefault(); 
             }
-        } else if (type == Event.ONKEYPRESS) {
+        }/* else if (type == Event.ONKEYPRESS) {
             if (event.getKeyCode() != InputManager.KEY_ESC) {
                 processed = false;
             }
-        }
+        }*/
 	}
 
     public void clearActionBuffer() {

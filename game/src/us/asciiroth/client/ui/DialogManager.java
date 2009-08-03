@@ -30,12 +30,12 @@ import com.google.gwt.user.client.ui.PopupPanel;
 
 public class DialogManager implements CloseHandler<PopupPanel> {
 
-    public static final ClickHandler POP_HANDLER = new ClickHandler() {
+    public static final ClickHandler CLOSE_DIALOG_HANDLER = new ClickHandler() {
         public void onClick(ClickEvent event) {
             DialogManager.get().pop();
         }
     };
-    
+
     private static DialogManager instance = new DialogManager();
     public static DialogManager get() {
         return instance;
@@ -133,16 +133,20 @@ public class DialogManager implements CloseHandler<PopupPanel> {
         push(messageDialog);
     }
     
-    public void pop() {
+    public void pop() {    	
         if (!stack.isEmpty()) {
             PopupPanel dialog = stack.pop();
             dialog.hide();
+            if (dialog == mainMenu) {
+            	mainMenu = null;
+            }
         }
         if (stack.isEmpty()) {
             Util.setOpacity(layout, 1.0);
             Events.get().fireGameResumed();
         }
     }
+    
     public void popAll() {
         while (!stack.isEmpty()) {
             pop();
@@ -156,7 +160,7 @@ public class DialogManager implements CloseHandler<PopupPanel> {
         if (!stack.isEmpty()) {
             PopupPanel panel = stack.peek();
             if (panel instanceof CenteredPopupPanel) {
-                ((CenteredPopupPanel)panel).focus();    
+                ((CenteredPopupPanel)panel).focus();
             }
         }
 	}

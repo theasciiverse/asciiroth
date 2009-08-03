@@ -52,13 +52,13 @@ public class CellInfoPanel extends PopupPanel implements MouseCellListener {
         content.setStyleName("n-info");
         add(content);
     }
-    @Override
-    public void show() {
-        super.show();
-        // WARN: This could be wrong
-        setPreviewingAllNativeEvents(false);
-        // DOM.removeEventPreview(this); // no, bad dialog
-    }
+//    @Override
+//    public void show() {
+//        super.show();
+//        // WARN: This could be wrong
+//        setPreviewingAllNativeEvents(false);
+//        // DOM.removeEventPreview(this); // no, bad dialog
+//    }
     public void display() {
         content.setHTML( renderCellInfo(lastCell) );
         setPopupPositionAndShow(new PopupPanel.PositionCallback() {

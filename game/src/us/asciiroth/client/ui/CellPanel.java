@@ -18,7 +18,7 @@ package us.asciiroth.client.ui;
 import com.google.gwt.user.client.ui.HTML;
 import com.google.gwt.user.client.ui.PopupPanel;
 
-public class CellPanel extends PopupPanel {
+public abstract class CellPanel extends PopupPanel {
 
     protected HTML label;
     

@@ -19,7 +19,6 @@ import us.asciiroth.client.core.Game;
 
 import com.google.gwt.event.dom.client.ClickEvent;
 import com.google.gwt.event.dom.client.ClickHandler;
-import com.google.gwt.user.client.Event;
 
 /**
  * This menu is suprisingly hairy. It has to represent the following states:
@@ -44,14 +43,15 @@ public class MainMenu extends CenteredPopupPanel {
     
     public MainMenu() {
         super();
+        setAutoHideEnabled(false);
         addStyleName("n-mainMenu");
-        setAnimationEnabled(false);
+        setAnimationEnabled(true);
         
         isTestGame = Game.get().isTestGame();
         isDesktopApp = Game.get().getProfile().isAirProvided();
         hasPersistence = Game.get().getProfile().isPersistenceProvided();
         
-        playGame = addMainButton("Play", DialogManager.POP_HANDLER);
+        playGame = addMainButton("Play", DialogManager.CLOSE_DIALOG_HANDLER);
         
         if (hasPersistence && !isTestGame) {
             saveGame = addMainButton("Save Game", new ClickHandler() {
@@ -85,13 +85,16 @@ public class MainMenu extends CenteredPopupPanel {
             });
         }
     }
-    @Override
-    public boolean onEventPreview(Event event) {
-        // Maintain the default action...
-        // The game dialog does not dismiss if there's no game in progress.
-        boolean inProgress = Game.get().isGameInProgress();
-        return (inProgress) ? super.onEventPreview(event) : true;
-    }
+    
+//    @Override
+//    protected void onPreviewNativeEvent(NativePreviewEvent event) {
+//    	// We want it to act like any other dialog, except that if there
+//    	// is no game in progress, escape should not dismiss it.
+//        if ( !Game.get().isGameInProgress() ) {
+//        	event.cancel();
+//        }
+//    }
+    
     @Override
     public void center() {
         boolean inProgress = Game.get().isGameInProgress();

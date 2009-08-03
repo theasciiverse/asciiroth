@@ -17,6 +17,7 @@ package us.asciiroth.client.ui;
 
 import com.google.gwt.event.dom.client.ClickHandler;
 import com.google.gwt.user.client.Event;
+import com.google.gwt.user.client.Event.NativePreviewEvent;
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.HorizontalPanel;
 import com.google.gwt.user.client.ui.Label;
@@ -38,7 +39,8 @@ public abstract class CenteredPopupPanel extends PopupPanel {
      * Constructor.
      */
     protected CenteredPopupPanel() {
-        this(false, true);
+    	this(true, true);
+        // this(false, true);
     }
     /**
      * Constructor.
@@ -97,7 +99,6 @@ public abstract class CenteredPopupPanel extends PopupPanel {
         return btn;
     }
     
-    
     /**
      * Add a cancel button. Most (all?) dialogs have one.
      */
@@ -116,21 +117,21 @@ public abstract class CenteredPopupPanel extends PopupPanel {
      */
     protected MousyButton addCancelButton(String label) {
         MousyButton cancelButton = new MousyButton("5em", label);
-        cancelButton.addClickHandler(DialogManager.POP_HANDLER);
+        cancelButton.addClickHandler(DialogManager.CLOSE_DIALOG_HANDLER);
         addButton(cancelButton);
         return cancelButton;
     }
-    
+
     @Override
-    public boolean onEventPreview(Event event) {
+    protected void onPreviewNativeEvent(NativePreviewEvent event) {
         if (event.getTypeInt() == Event.ONKEYDOWN) {
-            int charCode = event.getKeyCode();
+            int charCode = event.getNativeEvent().getKeyCode();
             if (charCode == InputManager.KEY_ESC) {
                 DialogManager.get().pop();
-                return false;
+                event.cancel();
             }
         }
-        return true;
     }
+
     public abstract void focus();
 }

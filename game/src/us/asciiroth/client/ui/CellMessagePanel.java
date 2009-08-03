@@ -16,7 +16,6 @@
 package us.asciiroth.client.ui;
 
 import com.google.gwt.core.client.Duration;
-import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Element;
 
 public class CellMessagePanel extends CellPanel {
@@ -85,12 +84,6 @@ public class CellMessagePanel extends CellPanel {
         label.setHTML("");
         messages.clear();
         super.hide();
-    }
-    @Override
-    public void show() {
-        super.show();
-        setPreviewingAllNativeEvents(false);
-        // DOM.removeEventPreview(this); // no, bad dialog
     }
     public void display(final int left, final int top) {
         setPopupPositionAndShow(new PositionCallback() {
