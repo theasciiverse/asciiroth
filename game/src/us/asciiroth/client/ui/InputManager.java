@@ -166,7 +166,10 @@ public class InputManager implements NativePreviewHandler, FlagsListener, MouseC
         } else {
             // Otherwise assume a fire/move action
             Direction dir = AgentUtils.getDirectionToCell(current, cell);
-            if (shifted) {
+            if (isThrowCommand) {
+            	Game.get().throwItem(dir);
+            	isThrowCommand = false;
+            } else if (shifted) {
                 Game.get().fireWeapon(dir);
             } else {
                 Cell next = current.getAdjacentCell(dir);
@@ -218,7 +221,7 @@ public class InputManager implements NativePreviewHandler, FlagsListener, MouseC
             if (charCode >= KEY_F1 && charCode <= KEY_F12) {
                 event.preventDefault(); 
             }
-        }/* else if (type == Event.ONKEYPRESS) {
+        } /*else if (type == Event.ONKEYPRESS) {
             if (event.getKeyCode() != InputManager.KEY_ESC) {
                 processed = false;
             }

@@ -64,6 +64,7 @@ import com.google.gwt.dom.client.Style;
 import com.google.gwt.user.client.Command;
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Timer;
+import com.google.gwt.user.client.Window;
 import com.google.gwt.user.client.ui.RootPanel;
 
 /**
@@ -166,6 +167,10 @@ public class Game implements HasBoard {
      */
     public boolean isTestGame() {
         return (profile.getTestScenarioURL() != null || profile.getTestBoardID() != null);
+    }
+    
+    public int getHeightOfGameScreen() {
+    	return (boardView != null) ? boardView.getHeight() : Window.getClientHeight();
     }
     /*
     public boolean isGamePaused() {

@@ -47,6 +47,10 @@ public class BoardView implements CellListener {
         grid.addMouseCellListener(listener);
     }
     
+    public int getHeight() {
+    	return tableEl.getOffsetHeight() + tableEl.getAbsoluteTop();
+    }
+    
     /* Did call this after reading a board, but all the model setters
      * are already painting the board, this was just redundant
     public void renderBoard(Board board) {

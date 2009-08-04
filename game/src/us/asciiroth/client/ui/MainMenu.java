@@ -19,6 +19,8 @@ import us.asciiroth.client.core.Game;
 
 import com.google.gwt.event.dom.client.ClickEvent;
 import com.google.gwt.event.dom.client.ClickHandler;
+import com.google.gwt.user.client.Event;
+import com.google.gwt.user.client.Event.NativePreviewEvent;
 
 /**
  * This menu is suprisingly hairy. It has to represent the following states:
@@ -86,14 +88,20 @@ public class MainMenu extends CenteredPopupPanel {
         }
     }
     
-//    @Override
-//    protected void onPreviewNativeEvent(NativePreviewEvent event) {
-//    	// We want it to act like any other dialog, except that if there
-//    	// is no game in progress, escape should not dismiss it.
-//        if ( !Game.get().isGameInProgress() ) {
-//        	event.cancel();
-//        }
-//    }
+    @Override
+    protected void onPreviewNativeEvent(NativePreviewEvent preview) {
+    	boolean inProgress = Game.get().isGameInProgress();
+    	if (!inProgress && isDismissingDialog(preview)) {
+    		preview.cancel();
+    	} else {
+    		super.onPreviewNativeEvent(preview);
+    	}
+    }
+    
+    private boolean isDismissingDialog(NativePreviewEvent preview) {
+    	return (preview.getTypeInt() == Event.ONKEYDOWN && 
+    			preview.getNativeEvent().getKeyCode() == InputManager.KEY_ESC);
+    }
     
     @Override
     public void center() {

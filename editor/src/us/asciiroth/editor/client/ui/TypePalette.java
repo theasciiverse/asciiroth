@@ -69,7 +69,7 @@ public class TypePalette extends Palette {
         ScrollPanel panel = new ScrollPanel();
         panel.setStyleName("n-typePalette");
         panel.setWidth("100%");
-        panel.setHeight("250px");
+        panel.setHeight("326px");
         
         VerticalPanel outerVpanel = new VerticalPanel();
         outerVpanel.setWidth("100%");

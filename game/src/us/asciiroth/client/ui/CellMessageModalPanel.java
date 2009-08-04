@@ -41,9 +41,9 @@ public class CellMessageModalPanel extends CellPanel {
     }
     
     @Override
-    protected void onPreviewNativeEvent(NativePreviewEvent event) {
-        if (event.getTypeInt() == Event.ONKEYDOWN) {
-            int charCode = event.getNativeEvent().getKeyCode();
+    protected void onPreviewNativeEvent(NativePreviewEvent preview) {
+        if (preview.getTypeInt() == Event.ONKEYDOWN) {
+            int charCode = preview.getNativeEvent().getKeyCode();
             if (charCode == InputManager.KEY_ESC || 
                 charCode == InputManager.KEY_RETURN ||
                 charCode == InputManager.KEY_NUM_5) {
@@ -52,7 +52,7 @@ public class CellMessageModalPanel extends CellPanel {
         }
         // Although we're calling cancel here, the event still ultimately
         // leads to the main menu showing...
-        event.cancel();
+        preview.cancel();
     }
     
     @Override

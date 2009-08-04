@@ -16,6 +16,7 @@
 package us.asciiroth.client.ui;
 
 import us.asciiroth.client.Util;
+import us.asciiroth.client.core.Game;
 
 import com.google.gwt.http.client.Request;
 import com.google.gwt.http.client.RequestBuilder;
@@ -67,7 +68,7 @@ public class HTMLDialog extends CenteredPopupPanel {
         setPopupPositionAndShow(new PopupPanel.PositionCallback() {
             public void setPosition(int offsetWidth, int offsetHeight) {
                 int left = (Window.getClientWidth() - offsetWidth) / 2;
-                int top = (Window.getClientHeight() - offsetHeight) / 2;
+                int top = (Game.get().getHeightOfGameScreen() - offsetHeight) >> 1;
                 setPopupPosition(left, top);
             }
         });
