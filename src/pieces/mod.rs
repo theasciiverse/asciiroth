@@ -7,6 +7,7 @@ pub mod grasses;
 pub mod items;
 pub mod npc;
 pub mod terrain;
+pub mod terrain2;
 pub mod trees;
 pub mod triggers;
 
@@ -14,6 +15,7 @@ pub mod triggers;
 pub fn register_all() {
     effects::register();
     terrain::register();
+    terrain2::register();
     grasses::register();
     decorators::register();
     triggers::register();
