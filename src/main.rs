@@ -7,6 +7,7 @@ mod agentutils;
 mod bag;
 mod board;
 mod color;
+mod demo;
 mod combat;
 mod dir;
 mod flags;
@@ -47,6 +48,7 @@ Usage: asciiroth [options]
   --scenario ID       with --new: tutorial, goldcastle or toa (the default)
   --load NAME         load a saved game
   --extended-fonts    the extended character set of the original's option
+  --demo              watch the tutorial played by itself
   --version           print the version
   --help              this help
 
@@ -101,6 +103,8 @@ fn main() -> ExitCode {
     let mut scenario = "toa".to_string();
     let mut load = None;
     let mut ext = false;
+    let mut demo = false;
+    let mut seed_arg: Option<u64> = None;
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
@@ -125,6 +129,11 @@ fn main() -> ExitCode {
                 load = args.get(i).cloned();
             }
             "--extended-fonts" => ext = true,
+            "--demo" => demo = true,
+            "--seed" => {
+                i += 1;
+                seed_arg = args.get(i).and_then(|s| s.parse().ok());
+            }
             a => {
                 eprintln!("asciiroth: unknown option {a}\n\n{HELP}");
                 return ExitCode::from(2);
@@ -139,8 +148,12 @@ fn main() -> ExitCode {
         game::set_extended_fonts(true);
     }
     let seed = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos() as u64).unwrap_or(7);
-    let mut g = Game::new(seed);
-    if let Some(n) = new_name {
+    let mut g = Game::new(seed_arg.unwrap_or(seed));
+    let mut bot = None;
+    if demo {
+        g.new_game("Demo", "scenarios/tutorial/");
+        bot = Some(demo::Bot::new(demo::tutorial()));
+    } else if let Some(n) = new_name {
         let url = format!("scenarios/{scenario}/");
         if scenario::by_url(&url).is_none() {
             eprintln!("asciiroth: no scenario {scenario} (tutorial, goldcastle, toa)");
@@ -152,7 +165,7 @@ fn main() -> ExitCode {
     } else {
         g.push_dialog(Dialog::MainMenu { sel: 0 });
     }
-    let r = run(&mut g);
+    let r = run(&mut g, bot);
     match r {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
@@ -162,7 +175,7 @@ fn main() -> ExitCode {
     }
 }
 
-fn run(g: &mut Game) -> std::io::Result<()> {
+fn run(g: &mut Game, bot: Option<demo::Bot>) -> std::io::Result<()> {
     let mut terminal = ratatui::init();
     let mut out = std::io::stdout();
     execute!(out, EnableMouseCapture)?;
@@ -170,7 +183,7 @@ fn run(g: &mut Game) -> std::io::Result<()> {
     if enhanced {
         let _ = execute!(out, PushKeyboardEnhancementFlags(KeyboardEnhancementFlags::DISAMBIGUATE_ESCAPE_CODES));
     }
-    let result = event_loop(g, &mut terminal);
+    let result = event_loop(g, &mut terminal, bot);
     if enhanced {
         let _ = execute!(out, PopKeyboardEnhancementFlags);
     }
@@ -180,12 +193,37 @@ fn run(g: &mut Game) -> std::io::Result<()> {
     result
 }
 
-fn event_loop(g: &mut Game, terminal: &mut ratatui::DefaultTerminal) -> std::io::Result<()> {
+fn event_loop(g: &mut Game, terminal: &mut ratatui::DefaultTerminal, mut bot: Option<demo::Bot>) -> std::io::Result<()> {
     let mut last = Instant::now();
     let mut lay = ui::Layout::default();
     let mut hover = None;
     let mut last_snapshot = Instant::now();
+    // the demo player: a key every other frame, messages read for a moment
+    let mut bot_frame = 0u64;
+    let mut dialog_since: Option<Instant> = None;
     while !g.quit {
+        if let Some(b) = bot.as_mut() {
+            if g.is_paused() || !g.in_progress {
+                let since = *dialog_since.get_or_insert_with(Instant::now);
+                let wait = if g.in_progress { 1800 } else { 4000 };
+                if g.flash.is_none() && since.elapsed() > Duration::from_millis(wait) {
+                    dialog_since = None;
+                    if !g.in_progress {
+                        g.quit = true;
+                    } else {
+                        g.pop_dialog();
+                    }
+                }
+            } else {
+                dialog_since = None;
+                if g.frames >= bot_frame + 2 && g.input.processed && g.pending.is_none() {
+                    bot_frame = g.frames;
+                    if let Some(k) = b.next_key(g) {
+                        g.key_down(k, false);
+                    }
+                }
+            }
+        }
         terminal.draw(|f| {
             let area = f.area();
             lay = ui::draw(g, f.buffer_mut(), area, hover);

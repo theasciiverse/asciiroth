@@ -1,6 +1,6 @@
 [package]
 name = "asciiroth"
-version = "0.1.0"
+version = "0.9.0"
 edition = "2024"
 description = "The Tombs of Asciiroth: Alx Dark's puzzle adventure in coloured characters, in the terminal"
 license = "Apache-2.0"

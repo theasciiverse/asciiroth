@@ -1,12 +1,11 @@
 //! Scripted routes through the scenarios: the game is played frame by frame
 //! with keys, as a player would, and the board is checked along the way.
 
-use std::collections::{HashMap, VecDeque};
-
 use crate::board::Board;
-use crate::dir::{Dir, ADJ};
+use crate::dir::Dir;
 use crate::game::{Dialog, Game, Key};
 use crate::piece::*;
+pub use crate::demo::{dir_key, path};
 
 pub fn start(scenario: &str, seed: u64) -> Game {
     let mut g = Game::new(seed);
@@ -63,62 +62,9 @@ pub fn fire(g: &mut Game, key: Key) -> Vec<String> {
     step(g)
 }
 
-pub fn dir_key(d: Dir) -> Key {
-    match d {
-        Dir::North => Key::Up,
-        Dir::South => Key::Down,
-        Dir::East => Key::Right,
-        Dir::West => Key::Left,
-        Dir::NorthEast => Key::Char('u'),
-        Dir::NorthWest => Key::Char('y'),
-        Dir::SouthEast => Key::Char('n'),
-        Dir::SouthWest => Key::Char('b'),
-        _ => Key::Char('z'),
-    }
-}
-
 /// Every message shown beside a cell right now.
 pub fn messages(g: &Game) -> String {
     g.msgs.iter().flat_map(|m| m.shown.clone()).collect::<Vec<_>>().join("\n")
-}
-
-/// A shortest walk over cells the player can enter and that hold no agent.
-pub fn path(g: &Game, to: Pos) -> Option<Vec<Dir>> {
-    let from = g.current();
-    let me = g.player_ref.clone();
-    let mut prev: HashMap<Pos, (Pos, Dir)> = HashMap::new();
-    let mut q = VecDeque::new();
-    q.push_back(from);
-    prev.insert(from, (from, Dir::None));
-    while let Some(c) = q.pop_front() {
-        if c == to {
-            let mut v = Vec::new();
-            let mut p = to;
-            while p != from {
-                let (pp, d) = prev[&p];
-                v.push(d);
-                p = pp;
-            }
-            v.reverse();
-            return Some(v);
-        }
-        for d in ADJ {
-            let Some(n) = g.adjacent(c, d) else { continue };
-            if prev.contains_key(&n) {
-                continue;
-            }
-            let t = g.terrain(n);
-            let resist = (t.is(crate::flags::LAVITIC) && g.player_is(crate::flags::FIRE_RESISTANT)) || (t.is(crate::flags::AQUATIC) && g.player_is(crate::flags::WATER_RESISTANT));
-            let ok = (resist || (t.is(crate::flags::TRAVERSABLE) && !d.is_diagonal()) || t.can_enter(&t, g, &me, n, d)) && !t.is_a("Pit") && (g.agent(n).is_none() || n == to);
-            let ct = g.terrain(c);
-            let exit_ok = !d.is_diagonal() || (ct.can_exit(&ct, g, &me, c, d));
-            if ok && exit_ok {
-                prev.insert(n, (c, d));
-                q.push_back(n);
-            }
-        }
-    }
-    None
 }
 
 /// Walks to a cell, one key a frame, letting the world move between.
@@ -202,29 +148,12 @@ pub fn screen(g: &Game) -> String {
 /// (or the rounds run out).
 pub fn fight(g: &mut Game, radius: i32, rounds: usize) {
     for _ in 0..rounds {
-        let cur = g.current();
-        let mut foes: Vec<Pos> = Vec::new();
-        for y in cur.y - radius..=cur.y + radius {
-            for x in cur.x - radius..=cur.x + radius {
-                let p = Pos::new(x, y);
-                if p != cur && Board::in_bounds(p) {
-                    if let Some(a) = g.agent(p) {
-                        if !a.is_a("ImmobileAgent") && !a.is(crate::flags::PUSHABLE) && !a.is_a("NPC") {
-                            foes.push(p);
-                        }
-                    }
-                }
+        match crate::demo::foe_step(g, radius) {
+            None => return,
+            Some(Some(d)) => {
+                press(g, dir_key(d));
             }
-        }
-        let best = foes.iter().filter_map(|f| path(g, *f).map(|p| p)).min_by_key(|p| p.len());
-        match best {
-            Some(p) if !p.is_empty() => {
-                press(g, dir_key(p[0]));
-            }
-            _ => {
-                if foes.is_empty() {
-                    return;
-                }
+            Some(None) => {
                 frames(g, 1);
             }
         }
@@ -363,4 +292,62 @@ fn tombs_opening_boards_and_a_save() {
     assert_eq!(h.current(), p(12, 18));
     assert_eq!(h.player.name, "Tester");
     assert!(h.player.unsaved.contains_key("island.sharub"), "the boards visited are kept");
+}
+
+/// The end of the Tombs: the four Euclidean shards in their engines power
+/// the transporter, which carries you home to Talen with the Helm.
+#[test]
+fn tombs_endgame() {
+    let mut g = Game::new(21);
+    g.log_events = false;
+    g.reset_player("Tester", "scenarios/toa/", "island.irerya", 11, 3);
+    g.in_progress = true;
+    for k in ["EuclideanShard|Coral", "EuclideanShard|Cyan", "EuclideanShard|Indigo", "EuclideanShard|Goldenrod", "HelmOfTheAsciiroth"] {
+        g.bag_add_player(crate::registry::item(k));
+    }
+    g.load_board_and_land();
+    let p = |x, y| Pos::new(x, y);
+    // the cyan engine is north of us, the others around the transporter
+    for (shard, stand, dir) in [
+        ("Cyan Euclidean Shard", p(11, 3), Dir::North),
+        ("Coral Euclidean Shard", p(9, 5), Dir::West),
+        ("Indigo Euclidean Shard", p(13, 5), Dir::East),
+        ("Goldenrod Euclidean Shard", p(11, 7), Dir::South),
+    ] {
+        walk_to(&mut g, stand);
+        select(&mut g, shard);
+        press(&mut g, dir_key(dir));
+        assert!(!carrying(&g, shard), "{shard} went into its engine: {}", messages(&g));
+    }
+    assert!(g.terrain(p(11, 5)).key().ends_with("|on"), "transporter on: {}", g.terrain(p(11, 5)).key());
+    walk_to(&mut g, p(11, 6));
+    select(&mut g, "Helm of the Asciiroth");
+    press(&mut g, Key::Up);
+    frames(&mut g, 20);
+    assert_eq!(g.player.board_id, "home.mansion");
+    // into the study with the helm in hand
+    assert_eq!(g.current(), p(8, 10));
+    walk_to(&mut g, p(6, 9));
+    frames(&mut g, 40);
+    assert!(!g.in_progress, "won: {}", screen(&g));
+}
+
+/// The demo player finishes the tutorial on its own.
+#[test]
+fn demo_bot_wins_the_tutorial() {
+    let mut g = start("tutorial", 7);
+    let mut bot = crate::demo::Bot::new(crate::demo::tutorial());
+    for _ in 0..5000 {
+        if !g.in_progress || bot.done() {
+            break;
+        }
+        if let Some(k) = bot.next_key(&g) {
+            g.key_down(k, false);
+        }
+        step(&mut g);
+        while g.pending.is_some() {
+            step(&mut g);
+        }
+    }
+    assert!(!g.in_progress, "the bot won: {}", screen(&g));
 }

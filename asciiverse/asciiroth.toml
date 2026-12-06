@@ -1,0 +1,54 @@
+schema_version = 1
+id = "asciiroth"
+kind = "game"
+title = "The Tombs of Asciiroth"
+description = "Marooned on the isles where the last kings of the Asciiroth lie buried, you hunt for one artifact to make your name, and for a way home: boulders into pits, keys into doors, arrows off reflectors, and Sleestaks, Tetrites and a blubbering idiot god, in a world drawn entirely in coloured characters."
+year = 2008
+# the Java sources carry the Apache 2.0 header ("Copyright 2008 Alx Dark")
+# and the home page and the game's about page give Apache 2.0 for the game
+# and its scenarios
+license = "Apache-2.0"
+repo = "theasciiverse/asciiroth"
+provenance = "Alx Dark had wanted to make this game since 1980; he wrote it in 2008 and 2009 as a browser game in Java, hosted at icculus.org with a map editor, and anna anthropy built The Chalice of Goldcastle with it."
+changes = "CLAUDE.md"
+topics = ["puzzle", "adventure", "exploration", "archaeology", "boulders", "keys and doors", "monsters", "colour", "mouse", "rust"]
+genre = "puzzle"
+
+[developer]
+name = "Asciiverse"
+url = "https://asciiverse.sh"
+
+# The Tombs of Asciiroth 0.7, Alx Dark, 24 July 2009 (Subversion at
+# svn://svn.icculus.org/asciiroth, replayed into the repo's upstream branch)
+[upstream]
+name = "Alx Dark"
+url = "https://icculus.org/asciiroth/"
+
+# the scenarios are compiled in; saves, settings and the session log go to
+# $XDG_STATE_HOME/asciiroth
+[exec]
+game = "asciiroth"
+args = []
+
+# drawn for 100x30 (board cells two columns wide, the inventory beside);
+# at 80x24 the board scrolls with the player and the inventory becomes a
+# status line
+[min_terminal]
+cols = 80
+rows = 24
+
+[requires]
+utf8 = true
+color = "truecolor"
+mouse = true
+
+# 100x30, `asciiroth --demo`: the tutorial played by the demo player, the
+# key and door, the sword against Rhindles, the red ring across the lava
+# at about 22 s, the boulder into the pit, the chalice on the altar and
+# the win (asciiverse/record-preview.sh)
+[media]
+cast = "asciiverse/asciiroth.cast"
+thumbnail_at = 24.0
+
+[release]
+source = "github"

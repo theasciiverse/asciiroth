@@ -12,7 +12,7 @@ The whole world is drawn in coloured characters. You are the `@`. The sea
 rolls in blue, the Kreniak Desert drifts with tumbleweeds, willows and
 cypresses crowd the islands, and the tombs are full of things with long
 memories: Rhindles that rush you in packs, Sleestaks with crossbows,
-Optilisks whose stare paralyses, Cephalids that turn you to stone, Tetrites
+Optilisks whose bullets paralyse, Cephalids that turn you to stone, Tetrites
 that split in two each time you hit them, and Hooloovoos, hyper-intelligent
 shades of the colour blue, which nothing seems to touch. At the centre of it
 all waits Asciiroth itself, the idiot god that blasphemes and blubbers at
@@ -30,7 +30,7 @@ Three scenarios come with it:
 - **Tutorial**: a short walk through everything you need to know
 - **The Chalice of Goldcastle**, by anna anthropy: your pilgrimage through
   the desert ends at the holy site of the legendary Chalice, and the
-  turnstiles are locked and the gift shop is shut
+  turnstiles lie still and the ticket booth is abandoned
 - **The Tombs of Asciiroth**: the big one, 79 boards of islands, deserts,
   catacombs, lighthouses and a pirates' cave
 
