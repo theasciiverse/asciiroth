@@ -269,9 +269,8 @@ pub fn read_player(g: &mut Game, v: &Value) -> Result<(), String> {
     Ok(())
 }
 
-/// Saves the game under a name: the player and every board visited.
-pub fn save_game(g: &mut Game, name: &str) -> Result<(), String> {
-    let dir = saves_dir().ok_or("no state folder")?;
+/// The saved game as a document: the player and every board visited.
+pub fn save_doc(g: &mut Game, name: &str) -> Result<String, String> {
     let id = g.player.board_id.clone();
     let cur = write_board(g);
     g.player.unsaved.insert(id, cur);
@@ -285,9 +284,16 @@ pub fn save_game(g: &mut Game, name: &str) -> Result<(), String> {
         "player": write_player(g),
         "boards": Value::Object(boards),
     });
+    serde_json::to_string(&doc).map_err(|e| e.to_string())
+}
+
+/// Saves the game under a name in the state folder.
+pub fn save_game(g: &mut Game, name: &str) -> Result<(), String> {
+    let dir = saves_dir().ok_or("no state folder")?;
+    let text = save_doc(g, name)?;
     let path = dir.join(format!("{}.json", stem(name)));
     let tmp = path.with_extension("tmp");
-    std::fs::write(&tmp, serde_json::to_string(&doc).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+    std::fs::write(&tmp, text).map_err(|e| e.to_string())?;
     std::fs::rename(&tmp, &path).map_err(|e| e.to_string())?;
     log::info!("saved {}", path.display());
     Ok(())

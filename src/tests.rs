@@ -284,3 +284,83 @@ fn tutorial_route() {
     frames(&mut g, 30);
     assert!(!g.in_progress, "the tutorial is won: {}", screen(&g));
 }
+
+/// Every board of every scenario, played by a monkey for a while: random
+/// moves, shots, throws, item use and pick-ups, with the board's monsters
+/// all moving. Nothing may panic.
+#[test]
+fn monkey_on_every_board() {
+    let keys = [
+        Key::Up, Key::Down, Key::Left, Key::Right, Key::Char('y'), Key::Char('u'), Key::Char('b'), Key::Char('n'),
+        Key::Char('a'), Key::Char('s'), Key::Enter, Key::Char('p'), Key::Char('d'), Key::Char('t'), Key::Char('z'),
+        Key::Char('w'), Key::Char('e'), Key::Char('1'), Key::Char('r'),
+    ];
+    let mut total = 0;
+    for s in crate::scenario::SCENARIOS {
+        for (path, _) in crate::scenario::FILES {
+            let Some(id) = path.strip_prefix(s.url).and_then(|p| p.strip_suffix(".js")) else { continue };
+            if id.contains('/') {
+                continue;
+            }
+            for seed in 1..=3u64 {
+                let mut g = Game::new(seed * 7919);
+                g.log_events = false;
+                g.reset_player("Monkey", s.url, id, -1, -1);
+                g.in_progress = true;
+                for k in ["Sword", "Bow", "Healer", "Rock", "Grenade", "Bomb", "Gun", "Crowbar", "Key|Red", "FishingPole", "GoldCoin", "Paralyzer"] {
+                    g.bag_add_player(crate::registry::item(k));
+                }
+                for _ in 0..30 {
+                    g.bag_add_player(crate::registry::item("Arrow"));
+                }
+                g.load_board_and_land();
+                assert!(g.dialogs.is_empty(), "{path}: {:?}", g.dialogs);
+                for i in 0..1000u64 {
+                    if let Some(Dialog::Page { .. }) = g.dialogs.last() {
+                        g.pop_dialog();
+                    }
+                    if !g.in_progress {
+                        break;
+                    }
+                    let k = keys[g.rand(keys.len() as u32) as usize];
+                    let special = i % 5 == 0;
+                    g.key_down(k, special);
+                    step(&mut g);
+                    if g.health() < 100 {
+                        g.set_health(255);
+                    }
+                    total += 1;
+                }
+            }
+        }
+    }
+    eprintln!("monkey frames: {total}");
+}
+
+#[test]
+fn tombs_opening_boards_and_a_save() {
+    let mut g = start("toa", 11);
+    let p = |x, y| Pos::new(x, y);
+    // off the pier, reading the crew's farewell on the way
+    let seen = walk_to(&mut g, p(22, 15));
+    assert!(seen.iter().any(|m| m.contains("they weren't kidding")), "{seen:?}");
+    // north to the next island and straight back
+    walk_to(&mut g, p(10, 0));
+    press(&mut g, Key::Up);
+    assert_eq!(g.player.board_id, "island.sharub");
+    assert_eq!(g.current(), p(10, 24));
+    press(&mut g, Key::Down);
+    assert_eq!(g.player.board_id, "start");
+    assert_eq!(g.current(), p(10, 0));
+    // save on the beach and load into a fresh game
+    walk_to(&mut g, p(12, 18));
+    let doc = crate::io::save_doc(&mut g, "Tester").unwrap();
+    let mut h = Game::new(5);
+    h.log_events = false;
+    crate::io::load_game_from(&mut h, &doc).unwrap();
+    h.in_progress = true;
+    h.load_board_and_land();
+    assert_eq!(h.current(), p(12, 18));
+    assert_eq!(h.player.name, "Tester");
+    assert!(h.player.unsaved.contains_key("island.sharub"), "the boards visited are kept");
+}
